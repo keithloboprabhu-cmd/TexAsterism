@@ -94,7 +94,7 @@ def run(slug: str) -> Path:
             rec.setdefault("retrieved_at", retrieved)
             rec.setdefault("extraction", "scraper")
             rows.append({c: rec.get(c, "") or "" for c in cols})
-    out = config.CURATED / mod.KIND / f"{mod.SLUG}.csv"
+    out = config.CURATED / ("programs" if mod.KIND == "program" else mod.KIND) / f"{mod.SLUG}.csv"
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=cols)

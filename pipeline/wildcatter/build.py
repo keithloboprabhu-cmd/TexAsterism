@@ -1,0 +1,363 @@
+"""Analytics layer: resolved mentions -> companies, investors, rounds, participations.
+
+Applies the definitions in SPEC.md §1:
+  * T1–T4 tracked-startup rules and the VERIFIED / LIKELY / UNCONFIRMED label (startup.py)
+  * dated HQ timeline, moved-in / moved-out detection, ZIP-level placement
+  * Form D <-> announced-round reconciliation (rounds.py)
+  * conflicting values are kept in analytics.conflict with the rule that chose the shown one
+"""
+from __future__ import annotations
+
+import json
+import re
+from collections import Counter, defaultdict
+from datetime import date
+
+import pandas as pd
+
+from . import geo
+from .classify import classify
+from .rounds import reconcile
+from .startup import evaluate
+
+BASIS_RANK = {"stated_hq": 0, "listing": 1, "award_address": 2, "filing_address": 3}
+FAMILY_DESC_RANK = {"company_site": 0, "investor_page": 1, "program_page": 2, "university": 3, "news": 4,
+                    "state": 5, "sec": 6, "federal_awards": 7, "patent": 8}
+
+
+def _clean(v):
+    if v is None:
+        return None
+    if isinstance(v, float) and v != v:
+        return None
+    if isinstance(v, pd.Timestamp):
+        return None if pd.isna(v) else v.date()
+    if v is pd.NaT:
+        return None
+    return v
+
+
+def _records(con, sql: str) -> list[dict]:
+    df = con.execute(sql).df()
+    out = []
+    for r in df.to_dict("records"):
+        row = {}
+        for k, v in r.items():
+            if hasattr(v, "tolist") and not isinstance(v, (str, bytes)):
+                v = v.tolist()          # DuckDB list columns arrive as numpy arrays
+            elif isinstance(v, (float, pd.Timestamp, type(None), type(pd.NaT))):
+                v = _clean(v)
+            row[k] = v
+        out.append(row)
+    return out
+
+
+def _js(v):
+    if not v:
+        return {}
+    return v if isinstance(v, dict) else json.loads(v)
+
+
+def _year(d):
+    return d.year if isinstance(d, date) else None
+
+
+def build(con) -> dict:
+    mentions = {m["mention_id"]: m for m in _records(con, "SELECT * FROM clean.mention")}
+    for m in mentions.values():
+        m["extra"] = _js(m.get("extra"))
+    emap = _records(con, "SELECT * FROM analytics.entity_map")
+    ent_of = {r["mention_id"]: r["entity_id"] for r in emap}
+    ent_name = {(r["kind"], r["entity_id"]): r["display_name"] for r in emap}
+    members = defaultdict(list)
+    for r in emap:
+        members[(r["kind"], r["entity_id"])].append(r["mention_id"])
+    ev_by_m, loc_by_m = defaultdict(list), defaultdict(list)
+    for e in _records(con, "SELECT * FROM clean.event"):
+        e["detail"] = _js(e.get("detail"))
+        ev_by_m[e["mention_id"]].append(e)
+    for lo in _records(con, "SELECT * FROM clean.location_obs"):
+        loc_by_m[lo["mention_id"]].append(lo)
+    links = _records(con, "SELECT * FROM clean.link")
+    links_by_company_m = defaultdict(list)
+    for k in links:
+        links_by_company_m[k["company_mention_id"]].append(k)
+    programs = {r["slug"]: r for r in _records(con, "SELECT * FROM raw.program_index")}
+    scores = defaultdict(lambda: 1.0)
+    for r in _records(con, "SELECT a, b, score FROM analytics.match_evidence WHERE accepted"):
+        for x in (r["a"], r["b"]):
+            scores[x] = min(scores[x], r["score"])
+
+    companies, conflicts, locations, rounds_out, grants_out, exits_out, memberships = [], [], [], [], [], [], []
+    signals_out, evidence_out = [], []
+    round_ids_by_event = {}
+
+    for (kind, cid), mids in sorted(members.items()):
+        if kind != "company":
+            continue
+        ms = [mentions[i] for i in sorted(mids)]
+        events = [e for m in ms for e in ev_by_m[m["mention_id"]]]
+        # ---- location observations (SPEC 1.6) ---------------------------------------------
+        obs = []
+        for m in ms:
+            mo = list(loc_by_m[m["mention_id"]])
+            if m["family"] == "federal_awards":
+                # an award address counts as HQ evidence only in years when it is the firm's modal award state
+                per_year = defaultdict(Counter)
+                for e in ev_by_m[m["mention_id"]]:
+                    st, y = e["detail"].get("award_state"), _year(e["event_date"])
+                    if st and y:
+                        per_year[y][st] += 1
+                modal = {y: c.most_common(1)[0][0] for y, c in per_year.items()}
+                overall = Counter(modal.values()).most_common(1)[0][0] if modal else m["state"]
+                keep = []
+                for o in mo:
+                    y = _year(o["obs_date"])
+                    if (y and modal.get(y) == o["state"]) or (not y and o["state"] == overall):
+                        keep.append(o)
+                mo = keep
+                # extend each kept observation through the last year that state stayed modal
+                for y, st in modal.items():
+                    cand = [o for o in mo if o["state"] == st]
+                    if cand:
+                        o = dict(max(cand, key=lambda o: (o["obs_date"] or date(1900, 1, 1))))
+                        o["obs_date"] = date(y, 12, 31) if y < date.today().year else o["obs_date"]
+                        mo.append(o)
+            if not mo and (m["city"] or m["state"]):
+                mo = [{"mention_id": m["mention_id"], "city": m["city"], "state": m["state"], "zip": m["zip"],
+                       "country": m["country"], "obs_date": None, "basis": "listing", "source": m["source"],
+                       "source_url": m["source_url"], "retrieved_at": m["retrieved_at"]}]
+            for o in mo:
+                st = (o["state"] or "").strip().upper() or None
+                if st and len(st) != 2:
+                    st = {"TEXAS": "TX"}.get(st, st)
+                eff = o["obs_date"] or (o["retrieved_at"] if o["basis"] in ("listing", "stated_hq") else None)
+                obs.append({**o, "state": st, "family": m["family"], "eff": eff, "dated": o["obs_date"] is not None})
+        tx_fams = sorted({o["family"] for o in obs if o["state"] == "TX" and o["eff"] and o["eff"].year >= 2015})
+        tx_hist = any(o["state"] == "TX" for o in obs)
+        dated = sorted([o for o in obs if o["eff"] and o["state"]], key=lambda o: (o["eff"], -BASIS_RANK.get(o["basis"], 9)))
+        current = None
+        if dated:
+            latest_day = dated[-1]["eff"]
+            # everything within a year of the newest statement competes; best basis wins, then majority
+            window = [o for o in dated if (latest_day - o["eff"]).days <= 365]
+            best_basis = min(BASIS_RANK.get(o["basis"], 9) for o in window)
+            top = [o for o in window if BASIS_RANK.get(o["basis"], 9) == best_basis]
+            votes = Counter((o["state"], geo.city_key(o["city"])) for o in top)
+            win = votes.most_common(1)[0][0]
+            current = next(o for o in reversed(top) if (o["state"], geo.city_key(o["city"])) == win)
+            alts = {(o["state"], geo.city_key(o["city"])) for o in window}
+            if len({a[0] for a in alts}) > 1 or len(alts) > 1 and len({a[1] for a in alts if a[1]}) > 1:
+                conflicts.append({"entity_id": cid, "attribute": "hq", "shown": f"{current['city'] or ''}, {current['state']}".strip(", "),
+                                  "rule": "newest statements within 12 months; stated HQ > investor/program listing > award address > filing address; then majority",
+                                  "candidates": json.dumps([{"value": f"{o['city'] or ''}, {o['state']}".strip(', '), "basis": o["basis"], "source": o["source"],
+                                                             "source_url": o["source_url"], "date": str(o["eff"])} for o in window])})
+        tx_obs = [o for o in dated if o["state"] == "TX"]
+        first_state = dated[0]["state"] if dated else None
+        moved_out = bool(current and current["state"] != "TX" and tx_obs and tx_obs[-1]["eff"] < current["eff"])
+        moved_in = bool(tx_obs and first_state and first_state != "TX" and dated[0]["eff"] < tx_obs[0]["eff"]
+                        and (tx_obs[0]["eff"] - dated[0]["eff"]).days > 365)
+        # ---- map placement: ZIP centroid of the latest Texas observation, else city centroid --------
+        place, loc_basis = None, None
+        tx_pool = sorted([o for o in obs if o["state"] == "TX"], key=lambda o: (o["eff"] or date(1900, 1, 1)))
+        if tx_pool:
+            ref = tx_pool[-1]
+            if current and current["state"] == "TX":
+                ref = current
+            ck = geo.city_key(ref["city"])
+            with_zip = [o for o in reversed(tx_pool) if o["zip"] and (not ck or geo.city_key(o["city"]) == ck)]
+            place = geo.locate(with_zip[0]["zip"] if with_zip else None, ref["city"])
+            if place is None and with_zip:
+                place = geo.locate(with_zip[0]["zip"], None)
+            loc_basis = ref["basis"]
+        # ---- programs / implied Texas presence -----------------------------------------------
+        prog_events = [e for e in events if e["type"] == "program"]
+        tx_programs = [e for e in prog_events if (programs.get(e["detail"].get("program") or "", {}).get("hq_state") or "").upper() == "TX"
+                       and (programs.get(e["detail"].get("program"), {}).get("type") in ("accelerator", "incubator", "competition", "university_spinout_list", "state_program"))]
+        implied_place = None
+        if not tx_hist and not any(o["state"] for o in obs) and tx_programs:
+            p = programs[tx_programs[0]["detail"]["program"]]
+            implied_place = geo.locate(None, p.get("hq_city"))
+        # ---- signals (SPEC T4) -----------------------------------------------------------------
+        sig = []
+        for e in events:
+            if e["type"] == "grant" and (e["subtype"] or "").startswith(("sbir", "sttr")):
+                sig.append(("sbir", e["event_date"], e["source"], e["source_url"]))
+            elif e["type"] == "grant" and (e["subtype"] or "").startswith("state:"):
+                sig.append(("state_award", e["event_date"], e["source"], e["source_url"]))
+            elif e["type"] == "program":
+                st = "university_spinout" if e["subtype"] == "university_spinout_list" else "program"
+                sig.append((st, e["event_date"], e["source"], e["source_url"]))
+            elif e["type"] == "round":
+                sig.append(("announced_round", e["event_date"], e["source"], e["source_url"]))
+            elif e["type"] == "formd" and e["amount_kind"] == "equity" and (e["amount"] or 0) >= 250000:
+                sig.append(("formd_equity", e["event_date"], e["source"], e["source_url"]))
+        plinks = [k for m in ms for k in links_by_company_m[m["mention_id"]]]
+        for k in plinks:
+            if k["relation"] == "portfolio":
+                sig.append(("portfolio", k["link_date"], k["source"], k["source_url"]))
+        # ---- ages --------------------------------------------------------------------------------
+        fy = [m["founded_year"] for m in ms if m["founded_year"]]
+        founded = Counter(fy).most_common(1)[0][0] if fy else None
+        if len(set(fy)) > 1:
+            conflicts.append({"entity_id": cid, "attribute": "founded_year", "shown": str(founded), "rule": "most common value across sources; ties -> earliest",
+                              "candidates": json.dumps([{"value": m["founded_year"], "source": m["source"], "source_url": m["source_url"]} for m in ms if m["founded_year"]])})
+        all_dates = [e["event_date"] for e in events if e["event_date"]] + [m["first_date"] for m in ms if m["first_date"]] \
+            + [k["link_date"] for k in plinks if k["link_date"]]
+        first_seen = min(all_dates).year if all_dates else None
+        last_dated = max(all_dates) if all_dates else None
+        sig_dates = [s[1] for s in sig if s[1]]
+        # ---- money ---------------------------------------------------------------------------------
+        rounds = reconcile(cid, events)
+        for r in rounds:
+            for eid in r["event_ids"]:
+                round_ids_by_event[eid] = r["round_id"]
+        rounds_out.extend(rounds)
+        equity_total = sum(r["amount"] or 0 for r in rounds if r["amount_kind"] == "equity")
+        g_events = [e for e in events if e["type"] == "grant"]
+        grant_total = sum(e["amount"] or 0 for e in g_events)
+        for e in g_events:
+            grants_out.append({"grant_id": e["event_id"], "company_id": cid, "date": e["event_date"], "amount": e["amount"],
+                               "subtype": e["subtype"], "label": e["label"], "agency": e["detail"].get("agency"),
+                               "title": e["detail"].get("title"), "source": e["source"], "source_url": e["source_url"],
+                               "retrieved_at": e["retrieved_at"], "confidence": e["confidence"]})
+        for e in prog_events:
+            memberships.append({"company_id": cid, "program": e["detail"].get("program"), "label": e["label"],
+                                "cohort": e["detail"].get("cohort"), "year": e["detail"].get("year"),
+                                "source_url": e["source_url"], "retrieved_at": e["retrieved_at"]})
+        ex = sorted([e for e in events if e["type"] == "exit"], key=lambda e: (e["event_date"] or date(1900, 1, 1)))
+        for e in ex:
+            exits_out.append({"company_id": cid, "exit_type": e["subtype"], "date": e["event_date"], "amount": e["amount"],
+                              "label": e["label"], "acquirer": e["detail"].get("acquirer"), "source_url": e["source_url"],
+                              "retrieved_at": e["retrieved_at"], "confidence": e["confidence"]})
+        listed_exited = any(m["extra"].get("status") == "exited" for m in ms)
+        # ---- text, industries ------------------------------------------------------------------------
+        descs = sorted([(FAMILY_DESC_RANK.get(m["family"], 9), -len(m["description"] or ""), m) for m in ms if m["description"]], key=lambda t: t[:2])
+        description = descs[0][2]["description"] if descs else None
+        desc_src = descs[0][2]["source_url"] if descs else None
+        desc_family = descs[0][2]["family"] if descs else None
+        sbir_text = " ".join(f"{e['detail'].get('title') or ''}. {(e['detail'].get('abstract') or '')[:400]}" for e in g_events[-6:])
+        text = " ".join([m["description"] or "" for m in ms]) + " " + sbir_text
+        hints = [m["sector_hint"] for m in ms if m["sector_hint"] and m["family"] != "federal_awards"]
+        agencies = Counter(e["detail"].get("agency") for e in g_events if e["detail"].get("agency"))
+        formd_groups = sorted({e["detail"].get("industry_group") for e in events if e["type"] == "formd" and e["detail"].get("industry_group")})
+        tags, why = classify(text, hints, agencies, formd_groups, explain=True)
+        # ---- the definition ----------------------------------------------------------------------------
+        n_sbir = sum(1 for e in g_events if (e["subtype"] or "").startswith(("sbir", "sttr")))
+        sbir_years = sorted({_year(e["event_date"]) for e in g_events if e["event_date"]})
+        verdict = evaluate(
+            name=ent_name[(kind, cid)], families=sorted({m["family"] for m in ms}), tx_families=tx_fams,
+            tx_historical=tx_hist, has_any_location=any(o["state"] for o in obs), implied_tx=implied_place is not None,
+            founded_year=founded, first_seen_year=first_seen, first_signal_year=min(sig_dates).year if sig_dates else None,
+            signal_types=sorted({s[0] for s in sig}), n_sbir=n_sbir,
+            sbir_span=(sbir_years[-1] - sbir_years[0]) if sbir_years else 0,
+            formd_groups=formd_groups, formd_fund_flag=any(e["detail"].get("pooled_fund") for e in events if e["type"] == "formd"),
+            min_match_score=min((scores[m["mention_id"]] for m in ms), default=1.0),
+        )
+        if ex and ex[-1]["subtype"] in ("acquired",):
+            status = "acquired"
+        elif ex and ex[-1]["subtype"] in ("ipo", "spac", "direct_listing"):
+            status = "public"
+        elif ex and ex[-1]["subtype"] == "shutdown":
+            status = "shut_down"
+        elif moved_out or (ex and ex[-1]["subtype"] == "moved_out"):
+            status = "moved_out"
+        elif listed_exited:
+            status = "exited"
+        else:
+            status = "active"
+        webs = Counter(m["domain"] for m in ms if m["domain"])
+        domain = webs.most_common(1)[0][0] if webs else None
+        if len(webs) > 1:
+            conflicts.append({"entity_id": cid, "attribute": "website", "shown": domain, "rule": "most common domain across sources",
+                              "candidates": json.dumps([{"value": m["domain"], "source": m["source"], "source_url": m["source_url"]} for m in ms if m["domain"]])})
+        shown_place = place or implied_place
+        companies.append({
+            "company_id": cid, "name": ent_name[(kind, cid)], "status": status, "tracked": verdict["tracked"],
+            "label": verdict["label"], "category": verdict["category"], "reasons": json.dumps(verdict["reasons"]),
+            "hq_city": (shown_place or {}).get("city"), "hq_zip": (place or {}).get("zip"), "county": (shown_place or {}).get("county"),
+            "metro": (shown_place or {}).get("metro"), "lat": (shown_place or {}).get("lat"), "lon": (shown_place or {}).get("lon"),
+            "loc_precision": "implied" if (implied_place and not place) else (place or {}).get("precision"),
+            "loc_basis": loc_basis, "current_state": current["state"] if current else None,
+            "current_city": current["city"] if current else None, "moved_in": moved_in, "moved_out": moved_out,
+            "founded_year": founded, "first_seen_year": first_seen, "last_activity": last_dated,
+            "industries": tags, "industry_why": json.dumps(why), "description": description, "description_source": desc_src,
+            "description_family": desc_family, "domain": domain,
+            "families": sorted({m["family"] for m in ms}), "tx_families": tx_fams, "n_mentions": len(ms),
+            "signals": sorted({s[0] for s in sig}), "equity_total": equity_total, "grant_total": grant_total,
+            "n_rounds": len([r for r in rounds if r["amount_kind"] in ("equity", "undisclosed", "mixed")]), "n_grants": len(g_events),
+            "n_sbir": n_sbir, "sources": sorted({m["source"] for m in ms}),
+        })
+        for o in sorted(dated, key=lambda o: o["eff"]):
+            locations.append({"company_id": cid, "city": o["city"], "state": o["state"], "zip": o["zip"], "date": o["eff"],
+                              "dated": o["dated"], "basis": o["basis"], "family": o["family"], "source": o["source"],
+                              "source_url": o["source_url"], "retrieved_at": o["retrieved_at"]})
+        for s in sig:
+            signals_out.append({"company_id": cid, "signal": s[0], "date": s[1], "source": s[2], "source_url": s[3]})
+        for m in ms:
+            evidence_out.append({"company_id": cid, "mention_id": m["mention_id"], "source": m["source"], "family": m["family"],
+                                 "name_as_seen": m["name"], "city": m["city"], "state": m["state"], "domain": m["domain"],
+                                 "source_url": m["source_url"], "retrieved_at": m["retrieved_at"], "match_score": scores[m["mention_id"]]})
+
+    comp_by_id = {c["company_id"]: c for c in companies}
+    # ---- investors -----------------------------------------------------------------------------------
+    investors, participations = [], []
+    for (kind, iid), mids in sorted(members.items()):
+        if kind != "investor":
+            continue
+        ms = [mentions[i] for i in sorted(mids)]
+        prof = next((m for m in ms if m["source"] == "investor_list"), None)
+        x = prof["extra"] if prof else {}
+        city, state, country = (prof["city"], prof["state"], prof["country"]) if prof else (None, None, None)
+        st = (state or "").upper()
+        region = geo.region_of(city, st, country) if prof else "Unknown"
+        pt, metro = None, None
+        if st == "TX":
+            loc = geo.locate(None, city)
+            if loc:
+                pt, metro = (loc["lat"], loc["lon"]), loc["metro"]
+        elif st:
+            pt = geo.locate_us(city, st)
+        investors.append({
+            "investor_id": iid, "name": ent_name[(kind, iid)], "type": x.get("type") or "unknown", "profiled": prof is not None,
+            "hq_city": city, "hq_state": st or None, "hq_country": country, "region": region, "tx_based": st == "TX",
+            "metro": metro, "lat": pt[0] if pt else None, "lon": pt[1] if pt else None,
+            "stages": x.get("stages") or [], "sectors": x.get("sectors") or [], "website": prof["website"] if prof else None,
+            "portfolio_url": x.get("portfolio_url"), "founded_year": prof["founded_year"] if prof else None,
+            "description": prof["description"] if prof else None, "source_url": (prof or ms[0])["source_url"],
+            "retrieved_at": (prof or ms[0])["retrieved_at"],
+        })
+    seen_part = set()
+    for k in links:
+        iid, cid = ent_of.get(k["investor_mention_id"]), ent_of.get(k["company_mention_id"])
+        if not iid or not cid:
+            continue
+        rid = round_ids_by_event.get(k["event_id"]) if k["relation"].startswith("round") else None
+        key = (iid, cid, k["relation"] if not rid else "round", rid, k["source"])
+        if key in seen_part:
+            continue
+        seen_part.add(key)
+        participations.append({"investor_id": iid, "company_id": cid, "relation": k["relation"], "round_id": rid,
+                               "date": k["link_date"], "status": k["status"], "source": k["source"],
+                               "source_url": k["source_url"], "retrieved_at": k["retrieved_at"], "confidence": k["confidence"]})
+
+    def put(name: str, rows: list[dict], cols: list[str] | None = None):
+        df = pd.DataFrame(rows, columns=cols) if not rows else pd.DataFrame(rows)
+        con.execute(f"CREATE OR REPLACE TABLE analytics.{name} AS SELECT * FROM df")
+
+    put("company", companies)
+    put("investor", investors)
+    put("round", [{**r, "sources": json.dumps(r["sources"], default=str), "event_ids": json.dumps(r["event_ids"])} for r in rounds_out],
+        ["round_id", "company_id", "date", "amount", "amount_kind", "stage", "amount_basis", "n_sources", "sources", "event_ids", "has_formd", "has_announcement", "confidence"])
+    put("participation", participations, ["investor_id", "company_id", "relation", "round_id", "date", "status", "source", "source_url", "retrieved_at", "confidence"])
+    put("grant", grants_out, ["grant_id", "company_id", "date", "amount", "subtype", "label", "agency", "title", "source", "source_url", "retrieved_at", "confidence"])
+    put("exit", exits_out, ["company_id", "exit_type", "date", "amount", "label", "acquirer", "source_url", "retrieved_at", "confidence"])
+    put("program_membership", memberships, ["company_id", "program", "label", "cohort", "year", "source_url", "retrieved_at"])
+    put("location", locations, ["company_id", "city", "state", "zip", "date", "dated", "basis", "family", "source", "source_url", "retrieved_at"])
+    put("conflict", conflicts, ["entity_id", "attribute", "shown", "rule", "candidates"])
+    put("signal", signals_out, ["company_id", "signal", "date", "source", "source_url"])
+    put("company_evidence", evidence_out)
+    c = Counter((x["tracked"], x["label"]) for x in companies)
+    return {"companies": len(companies), "tracked": sum(1 for x in companies if x["tracked"]),
+            "by_label": {f"{'tracked' if t else 'untracked'}:{l}": n for (t, l), n in sorted(c.items(), key=str)},
+            "investors": len(investors), "rounds": len(rounds_out), "participations": len(participations)}

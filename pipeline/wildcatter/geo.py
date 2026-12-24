@@ -60,6 +60,45 @@ CBSA_TO_METRO = {c: k for k, (_, _, codes) in METROS.items() for c in codes}
 ZIP_FILE = config.EXTRACTS / "geo_zip_tx.parquet"
 PLACE_FILE = config.EXTRACTS / "geo_place_tx.parquet"
 METRO_FILE = config.EXTRACTS / "geo_metros.json"
+US_PLACE_FILE = config.EXTRACTS / "geo_place_us.parquet"
+
+# Investor regions used by Capital Flow. Texas investors are split by metro instead.
+BAY_AREA = {"san francisco", "palo alto", "menlo park", "mountain view", "san mateo", "redwood city", "oakland",
+            "san jose", "sunnyvale", "berkeley", "burlingame", "los altos", "woodside", "santa clara", "cupertino",
+            "emeryville", "south san francisco", "sausalito", "mill valley", "san carlos", "atherton", "portola valley",
+            "los gatos", "foster city", "san rafael", "walnut creek", "larkspur", "tiburon", "campbell", "milpitas",
+            "fremont", "pleasanton", "san bruno", "half moon bay", "corte madera", "stanford", "saratoga"}
+STATE_REGION = {
+    "CA": "Other California", "NY": "New York", "MA": "Boston",
+    "CT": "Other Northeast", "NJ": "Other Northeast", "PA": "Other Northeast", "RI": "Other Northeast",
+    "NH": "Other Northeast", "VT": "Other Northeast", "ME": "Other Northeast",
+    "DC": "Mid-Atlantic & DC", "MD": "Mid-Atlantic & DC", "VA": "Mid-Atlantic & DC", "DE": "Mid-Atlantic & DC", "WV": "Mid-Atlantic & DC",
+    "FL": "Southeast", "GA": "Southeast", "NC": "Southeast", "SC": "Southeast", "TN": "Southeast", "AL": "Southeast",
+    "MS": "Southeast", "LA": "Southeast", "KY": "Southeast", "AR": "Southeast", "PR": "Southeast",
+    "IL": "Midwest", "OH": "Midwest", "MI": "Midwest", "MN": "Midwest", "WI": "Midwest", "IN": "Midwest", "MO": "Midwest",
+    "IA": "Midwest", "KS": "Midwest", "NE": "Midwest", "ND": "Midwest", "SD": "Midwest",
+    "CO": "Mountain West", "UT": "Mountain West", "ID": "Mountain West", "MT": "Mountain West", "WY": "Mountain West", "NV": "Mountain West",
+    "WA": "Pacific Northwest", "OR": "Pacific Northwest", "AK": "Pacific Northwest", "HI": "Pacific Northwest",
+    "AZ": "Southwest (non-TX)", "NM": "Southwest (non-TX)", "OK": "Southwest (non-TX)",
+}
+REGION_ORDER = ["Texas", "Bay Area", "Other California", "New York", "Boston", "Other Northeast", "Mid-Atlantic & DC",
+                "Southeast", "Midwest", "Mountain West", "Pacific Northwest", "Southwest (non-TX)", "International", "Unknown"]
+
+
+def region_of(city: str | None, state: str | None, country: str | None = None) -> str:
+    c = (country or "").strip().upper()
+    st = (state or "").strip().upper()
+    if c and c not in ("US", "USA", "UNITED STATES"):
+        return "International"
+    if st == "TX":
+        return "Texas"
+    if st == "CA":
+        return "Bay Area" if city_key(city) in BAY_AREA else "Other California"
+    if st in STATE_REGION:
+        return STATE_REGION[st]
+    if st and len(st) > 2:
+        return "International"
+    return "Unknown"
 
 
 def _read_gaz(content: bytes) -> pd.DataFrame:
@@ -163,7 +202,17 @@ def build(fetcher: Fetcher | None = None) -> None:
         metros[key]["lon"] = round(float(pk.loc[ck, "lon"]), 4)
     metros["rest-of-texas"]["lat"], metros["rest-of-texas"]["lon"] = 31.3, -100.1
 
+    # national city centroids: used only to place out-of-state investors for flow arcs
+    us = _read_gaz(get("place"))
+    us["city_key"] = us["NAME"].str.replace(r"\s+(city|town|village|CDP|borough|municipality)$", "", regex=True).map(city_key)
+    us["lat"] = us["INTPTLAT"].astype(float).round(3)
+    us["lon"] = us["INTPTLONG"].astype(float).round(3)
+    us["land"] = us["ALAND"].astype(float)
+    us = us.sort_values("land", ascending=False).drop_duplicates(["USPS", "city_key"])
+    us = us.rename(columns={"USPS": "state"})[["state", "city_key", "lat", "lon"]]
+
     config.EXTRACTS.mkdir(parents=True, exist_ok=True)
+    us.to_parquet(US_PLACE_FILE, index=False)
     zips.to_parquet(ZIP_FILE, index=False)
     places.to_parquet(PLACE_FILE, index=False)
     METRO_FILE.write_text(json.dumps({
@@ -198,6 +247,19 @@ def _tables():
     zips = pd.read_parquet(ZIP_FILE).set_index("zip").to_dict("index")
     places = pd.read_parquet(PLACE_FILE).set_index("city_key").to_dict("index")
     return zips, places
+
+
+@lru_cache(maxsize=1)
+def _us_places() -> dict:
+    df = pd.read_parquet(US_PLACE_FILE)
+    return {(a, b): (c, d) for a, b, c, d in zip(df["state"], df["city_key"], df["lat"], df["lon"])}
+
+
+def locate_us(city: str | None, state: str | None) -> tuple[float, float] | None:
+    """City centroid anywhere in the U.S. (for investor HQs)."""
+    if not city or not state:
+        return None
+    return _us_places().get((state.strip().upper(), city_key(city)))
 
 
 @lru_cache(maxsize=1)

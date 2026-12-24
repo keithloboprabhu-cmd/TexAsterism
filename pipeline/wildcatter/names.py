@@ -42,14 +42,14 @@ def ascii_fold(s: str) -> str:
 
 def clean_display_name(name: str) -> str:
     """Tidy a raw name for display: collapse whitespace, strip trailing punctuation."""
-    s = _ws.sub(" ", (name or "").strip()).strip(" ,;")
+    s = _ws.sub(" ", (name if isinstance(name, str) else "").strip()).strip(" ,;")
     return s
 
 
 def aliases(name: str) -> list[str]:
     """Split 'X (formerly Y)' / 'X dba Y' into separate candidate names."""
     out = []
-    raw = name or ""
+    raw = name if isinstance(name, str) else ""
     m = re.search(r"\b(?:d/?b/?a|doing business as)\b\s*(.+)$", raw, re.I)
     if m:
         out.append(m.group(1))
@@ -62,7 +62,9 @@ def aliases(name: str) -> list[str]:
 
 def normalize_name(name: str) -> str:
     """Canonical matching key: lowercase ascii, no punctuation, no trailing legal forms."""
-    s = ascii_fold(name or "").lower()
+    if not isinstance(name, str):
+        return ""
+    s = ascii_fold(name).lower()
     s = _dba.sub("", s)
     s = _paren.sub(" ", s)
     s = s.replace("&", " and ").replace("+", " and ")
@@ -91,7 +93,7 @@ def squash(name_norm: str) -> str:
 
 def normalize_domain(url: str | None) -> str | None:
     """Registrable-ish domain of a URL; None for platforms and free mail hosts."""
-    if not url:
+    if not isinstance(url, str) or not url:
         return None
     u = url.strip().lower()
     if not u or u in {"n/a", "na", "none", "null", "-"}:

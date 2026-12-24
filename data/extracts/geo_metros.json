@@ -1,0 +1,548 @@
+{
+ "source": "U.S. Census Bureau: 2024 Gazetteer, 2020 ZCTA-county relationship, July 2023 CBSA delineation, Vintage 2024 county population estimates",
+ "source_urls": {
+  "zcta": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_zcta_national.zip",
+  "place": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_place_national.zip",
+  "county": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_counties_national.zip",
+  "zcta_county": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt",
+  "cbsa": "https://www2.census.gov/programs-surveys/metro-micro/geographies/reference-files/2023/delineation-files/list1_2023.xlsx",
+  "pop": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/counties/totals/co-est2024-alldata.csv"
+ },
+ "retrieved_at": {
+  "cbsa": "2026-12-24",
+  "county": "2026-12-24",
+  "zcta_county": "2026-12-24",
+  "zcta": "2026-12-24",
+  "place": "2026-12-24",
+  "pop": "2026-12-24"
+ },
+ "population_vintage": "Census Vintage 2024 estimates (July 1, 2024)",
+ "metros": {
+  "austin": {
+   "name": "Austin",
+   "short": "AUS",
+   "cbsa": [
+    "12420"
+   ],
+   "cbsa_titles": [
+    "Austin-Round Rock-San Marcos, TX"
+   ],
+   "counties": [
+    "Bastrop County",
+    "Caldwell County",
+    "Hays County",
+    "Travis County",
+    "Williamson County"
+   ],
+   "population": 2550637,
+   "lat": 30.2986,
+   "lon": -97.7541
+  },
+  "dfw": {
+   "name": "Dallas\u2013Fort Worth",
+   "short": "DFW",
+   "cbsa": [
+    "19100"
+   ],
+   "cbsa_titles": [
+    "Dallas-Fort Worth-Arlington, TX"
+   ],
+   "counties": [
+    "Collin County",
+    "Dallas County",
+    "Denton County",
+    "Ellis County",
+    "Hunt County",
+    "Johnson County",
+    "Kaufman County",
+    "Parker County",
+    "Rockwall County",
+    "Tarrant County",
+    "Wise County"
+   ],
+   "population": 8344032,
+   "lat": 32.7933,
+   "lon": -96.7665
+  },
+  "houston": {
+   "name": "Houston",
+   "short": "HOU",
+   "cbsa": [
+    "26420"
+   ],
+   "cbsa_titles": [
+    "Houston-Pasadena-The Woodlands, TX"
+   ],
+   "counties": [
+    "Austin County",
+    "Brazoria County",
+    "Chambers County",
+    "Fort Bend County",
+    "Galveston County",
+    "Harris County",
+    "Liberty County",
+    "Montgomery County",
+    "San Jacinto County",
+    "Waller County"
+   ],
+   "population": 7796182,
+   "lat": 29.7857,
+   "lon": -95.3888
+  },
+  "san-antonio": {
+   "name": "San Antonio",
+   "short": "SAT",
+   "cbsa": [
+    "41700"
+   ],
+   "cbsa_titles": [
+    "San Antonio-New Braunfels, TX"
+   ],
+   "counties": [
+    "Atascosa County",
+    "Bandera County",
+    "Bexar County",
+    "Comal County",
+    "Guadalupe County",
+    "Kendall County",
+    "Medina County",
+    "Wilson County"
+   ],
+   "population": 2763006,
+   "lat": 29.4628,
+   "lon": -98.5246
+  },
+  "el-paso": {
+   "name": "El Paso",
+   "short": "ELP",
+   "cbsa": [
+    "21340"
+   ],
+   "cbsa_titles": [
+    "El Paso, TX"
+   ],
+   "counties": [
+    "El Paso County",
+    "Hudspeth County"
+   ],
+   "population": 879392,
+   "lat": 31.8478,
+   "lon": -106.4311
+  },
+  "rgv": {
+   "name": "Rio Grande Valley",
+   "short": "RGV",
+   "cbsa": [
+    "32580",
+    "15180"
+   ],
+   "cbsa_titles": [
+    "McAllen-Edinburg-Mission, TX",
+    "Brownsville-Harlingen, TX"
+   ],
+   "counties": [
+    "Cameron County",
+    "Hidalgo County"
+   ],
+   "population": 1346694,
+   "lat": 26.225,
+   "lon": -98.2461
+  },
+  "college-station": {
+   "name": "College Station\u2013Bryan",
+   "short": "BCS",
+   "cbsa": [
+    "17780"
+   ],
+   "cbsa_titles": [
+    "College Station-Bryan, TX"
+   ],
+   "counties": [
+    "Brazos County",
+    "Burleson County",
+    "Robertson County"
+   ],
+   "population": 287462,
+   "lat": 30.5852,
+   "lon": -96.2964
+  },
+  "lubbock": {
+   "name": "Lubbock",
+   "short": "LBB",
+   "cbsa": [
+    "31180"
+   ],
+   "cbsa_titles": [
+    "Lubbock, TX"
+   ],
+   "counties": [
+    "Cochran County",
+    "Crosby County",
+    "Garza County",
+    "Hockley County",
+    "Lubbock County",
+    "Lynn County"
+   ],
+   "population": 367109,
+   "lat": 33.5619,
+   "lon": -101.8889
+  },
+  "waco": {
+   "name": "Waco",
+   "short": "ACT",
+   "cbsa": [
+    "47380"
+   ],
+   "cbsa_titles": [
+    "Waco, TX"
+   ],
+   "counties": [
+    "Bosque County",
+    "Falls County",
+    "McLennan County"
+   ],
+   "population": 307123,
+   "lat": 31.558,
+   "lon": -97.1898
+  },
+  "permian": {
+   "name": "Midland\u2013Odessa",
+   "short": "MAF",
+   "cbsa": [
+    "33260",
+    "36220"
+   ],
+   "cbsa_titles": [
+    "Midland, TX",
+    "Odessa, TX"
+   ],
+   "counties": [
+    "Ector County",
+    "Martin County",
+    "Midland County"
+   ],
+   "population": 358788,
+   "lat": 32.0246,
+   "lon": -102.1135
+  },
+  "corpus-christi": {
+   "name": "Corpus Christi",
+   "short": "CRP",
+   "cbsa": [
+    "18580"
+   ],
+   "cbsa_titles": [
+    "Corpus Christi, TX"
+   ],
+   "counties": [
+    "Aransas County",
+    "Nueces County",
+    "San Patricio County"
+   ],
+   "population": 450187,
+   "lat": 27.7543,
+   "lon": -97.1734
+  },
+  "killeen-temple": {
+   "name": "Killeen\u2013Temple",
+   "short": "GRK",
+   "cbsa": [
+    "28660"
+   ],
+   "cbsa_titles": [
+    "Killeen-Temple, TX"
+   ],
+   "counties": [
+    "Bell County",
+    "Coryell County",
+    "Lampasas County"
+   ],
+   "population": 509487,
+   "lat": 31.0777,
+   "lon": -97.732
+  },
+  "east-texas": {
+   "name": "Tyler\u2013Longview",
+   "short": "TYR",
+   "cbsa": [
+    "46340",
+    "30980"
+   ],
+   "cbsa_titles": [
+    "Tyler, TX",
+    "Longview, TX"
+   ],
+   "counties": [
+    "Gregg County",
+    "Harrison County",
+    "Rusk County",
+    "Smith County",
+    "Upshur County"
+   ],
+   "population": 544581,
+   "lat": 32.3173,
+   "lon": -95.3059
+  },
+  "amarillo": {
+   "name": "Amarillo",
+   "short": "AMA",
+   "cbsa": [
+    "11100"
+   ],
+   "cbsa_titles": [
+    "Amarillo, TX"
+   ],
+   "counties": [
+    "Armstrong County",
+    "Carson County",
+    "Oldham County",
+    "Potter County",
+    "Randall County"
+   ],
+   "population": 274650,
+   "lat": 35.1981,
+   "lon": -101.8331
+  },
+  "beaumont": {
+   "name": "Beaumont\u2013Port Arthur",
+   "short": "BPT",
+   "cbsa": [
+    "13140"
+   ],
+   "cbsa_titles": [
+    "Beaumont-Port Arthur, TX"
+   ],
+   "counties": [
+    "Hardin County",
+    "Jefferson County",
+    "Orange County"
+   ],
+   "population": 398733,
+   "lat": 30.0849,
+   "lon": -94.1453
+  },
+  "laredo": {
+   "name": "Laredo",
+   "short": "LRD",
+   "cbsa": [
+    "29700"
+   ],
+   "cbsa_titles": [
+    "Laredo, TX"
+   ],
+   "counties": [
+    "Webb County"
+   ],
+   "population": 272823,
+   "lat": 27.5604,
+   "lon": -99.4892
+  },
+  "abilene": {
+   "name": "Abilene",
+   "short": "ABI",
+   "cbsa": [
+    "10180"
+   ],
+   "cbsa_titles": [
+    "Abilene, TX"
+   ],
+   "counties": [
+    "Callahan County",
+    "Jones County",
+    "Taylor County"
+   ],
+   "population": 184278,
+   "lat": 32.4545,
+   "lon": -99.7381
+  },
+  "rest-of-texas": {
+   "name": "Rest of Texas",
+   "short": "TX",
+   "cbsa": [],
+   "cbsa_titles": [],
+   "counties": [
+    "Anderson County",
+    "Andrews County",
+    "Angelina County",
+    "Archer County",
+    "Bailey County",
+    "Baylor County",
+    "Bee County",
+    "Blanco County",
+    "Borden County",
+    "Bowie County",
+    "Brewster County",
+    "Briscoe County",
+    "Brooks County",
+    "Brown County",
+    "Burnet County",
+    "Calhoun County",
+    "Camp County",
+    "Cass County",
+    "Castro County",
+    "Cherokee County",
+    "Childress County",
+    "Clay County",
+    "Coke County",
+    "Coleman County",
+    "Collingsworth County",
+    "Colorado County",
+    "Comanche County",
+    "Concho County",
+    "Cooke County",
+    "Cottle County",
+    "Crane County",
+    "Crockett County",
+    "Culberson County",
+    "Dallam County",
+    "Dawson County",
+    "DeWitt County",
+    "Deaf Smith County",
+    "Delta County",
+    "Dickens County",
+    "Dimmit County",
+    "Donley County",
+    "Duval County",
+    "Eastland County",
+    "Edwards County",
+    "Erath County",
+    "Fannin County",
+    "Fayette County",
+    "Fisher County",
+    "Floyd County",
+    "Foard County",
+    "Franklin County",
+    "Freestone County",
+    "Frio County",
+    "Gaines County",
+    "Gillespie County",
+    "Glasscock County",
+    "Goliad County",
+    "Gonzales County",
+    "Gray County",
+    "Grayson County",
+    "Grimes County",
+    "Hale County",
+    "Hall County",
+    "Hamilton County",
+    "Hansford County",
+    "Hardeman County",
+    "Hartley County",
+    "Haskell County",
+    "Hemphill County",
+    "Henderson County",
+    "Hill County",
+    "Hood County",
+    "Hopkins County",
+    "Houston County",
+    "Howard County",
+    "Hutchinson County",
+    "Irion County",
+    "Jack County",
+    "Jackson County",
+    "Jasper County",
+    "Jeff Davis County",
+    "Jim Hogg County",
+    "Jim Wells County",
+    "Karnes County",
+    "Kenedy County",
+    "Kent County",
+    "Kerr County",
+    "Kimble County",
+    "King County",
+    "Kinney County",
+    "Kleberg County",
+    "Knox County",
+    "La Salle County",
+    "Lamar County",
+    "Lamb County",
+    "Lavaca County",
+    "Lee County",
+    "Leon County",
+    "Limestone County",
+    "Lipscomb County",
+    "Live Oak County",
+    "Llano County",
+    "Loving County",
+    "Madison County",
+    "Marion County",
+    "Mason County",
+    "Matagorda County",
+    "Maverick County",
+    "McCulloch County",
+    "McMullen County",
+    "Menard County",
+    "Milam County",
+    "Mills County",
+    "Mitchell County",
+    "Montague County",
+    "Moore County",
+    "Morris County",
+    "Motley County",
+    "Nacogdoches County",
+    "Navarro County",
+    "Newton County",
+    "Nolan County",
+    "Ochiltree County",
+    "Palo Pinto County",
+    "Panola County",
+    "Parmer County",
+    "Pecos County",
+    "Polk County",
+    "Presidio County",
+    "Rains County",
+    "Reagan County",
+    "Real County",
+    "Red River County",
+    "Reeves County",
+    "Refugio County",
+    "Roberts County",
+    "Runnels County",
+    "Sabine County",
+    "San Augustine County",
+    "San Saba County",
+    "Schleicher County",
+    "Scurry County",
+    "Shackelford County",
+    "Shelby County",
+    "Sherman County",
+    "Somervell County",
+    "Starr County",
+    "Stephens County",
+    "Sterling County",
+    "Stonewall County",
+    "Sutton County",
+    "Swisher County",
+    "Terrell County",
+    "Terry County",
+    "Throckmorton County",
+    "Titus County",
+    "Tom Green County",
+    "Trinity County",
+    "Tyler County",
+    "Upton County",
+    "Uvalde County",
+    "Val Verde County",
+    "Van Zandt County",
+    "Victoria County",
+    "Walker County",
+    "Ward County",
+    "Washington County",
+    "Wharton County",
+    "Wheeler County",
+    "Wichita County",
+    "Wilbarger County",
+    "Willacy County",
+    "Winkler County",
+    "Wood County",
+    "Yoakum County",
+    "Young County",
+    "Zapata County",
+    "Zavala County"
+   ],
+   "population": 3655667,
+   "lat": 31.3,
+   "lon": -100.1
+  }
+ }
+}

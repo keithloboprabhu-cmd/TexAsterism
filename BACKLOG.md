@@ -43,6 +43,8 @@
 37. Alert when a source page changes shape
 38. Date of last check on each fact, not only each source
 
+After these, the brief asks for an audit as an Austin investor, a Houston founder, a skeptical data journalist and a first-time visitor, then 20 more improvements. That has not been done.
+
 ## Done
 
 - [x] Definitions with a test for each

@@ -10,3 +10,5 @@
 8. **SEC contact email** is read from `SEC_CONTACT_EMAIL` and never committed. The scheduled refresh will need it as a repository secret.
 9. **Census population** uses the Vintage 2024 estimates file because the Census API now requires a key.
 10. **Map base** uses OpenFreeMap tiles when reachable and draws without them otherwise.
+11. **Bare names from out-of-state lists** (no city, no domain) merge only on an exact name of 8+ letters. A sample under the looser rule showed about 1 in 10 wrong.
+12. **Robots rules are applied per company, not per host.** The Lightspeed list was dropped: its main domain disallows the page, even though a second domain allows it.

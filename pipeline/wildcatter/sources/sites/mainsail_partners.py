@@ -1,4 +1,4 @@
-"""Mainsail Partners (Austin and San Francisco offices; HQ San Francisco) portfolio. Company
+"""Mainsail Partners (Austin and San Francisco offices) portfolio. Company
 name is only in the profile link slug and logo image, so the display name comes from the slug."""
 from bs4 import BeautifulSoup
 
@@ -23,7 +23,7 @@ def parse(html: str, url: str) -> list[dict]:
                 state = ""
         desc = card.select_one(".company-desc")
         cat = card.select_one(".company-category")
-        status = {"current": "active", "exited": "exited", "past": "exited", "realized": "exited"}.get(
+        status = {"current": "active", "exited": "exited", "past": "exited", "former": "exited", "realized": "exited"}.get(
             cat.get_text(strip=True).lower() if cat else "", "unknown")
         out.append({"company_name": name, "hq_city": city, "hq_state": state, "status": status,
                     "description": desc.get_text(" ", strip=True)[:200] if desc else ""})

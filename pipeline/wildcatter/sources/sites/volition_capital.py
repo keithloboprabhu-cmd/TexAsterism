@@ -1,6 +1,8 @@
 """Volition Capital (Boston) portfolio gallery."""
 from bs4 import BeautifulSoup
 
+from ._outstate_common import tagline
+
 KIND = "portfolio"
 SLUG = "volition-capital"
 URLS = ["https://volitioncapital.com/portfolio/"]
@@ -18,5 +20,5 @@ def parse(html: str, url: str) -> list[dict]:
         cats = [c.get_text(" ", strip=True) for c in item.select(".pfgai-list-item-category")]
         out.append({"company_name": t.get_text(" ", strip=True), "sector": "; ".join(cats), "status": "unknown",
                     "company_url": link["href"] if link and "volitioncapital.com" not in link["href"] else "",
-                    "description": desc.get_text(" ", strip=True)[:200] if desc else ""})
+                    "description": tagline(desc.get_text(" ", strip=True)) if desc else ""})
     return out

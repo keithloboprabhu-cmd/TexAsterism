@@ -87,7 +87,21 @@ def blocks(recs: list[dict]) -> dict[str, list[int]]:
 
 
 def score_pair(a: dict, b: dict) -> tuple[float, str, dict]:
-    """Return (score, rule, evidence). Pure function of two prepared mentions."""
+    """Return (score, rule, evidence). Pure function of two prepared mentions.
+
+    Out-of-state investor lists (`remote`) often give a bare name and no city. Thousands of such
+    names collide by chance with Texas filers, so without a location or a shared domain they merge
+    only on an exact name of eight or more letters."""
+    score, rule, ev = _score(a, b)
+    bare = any(x.get("remote") and not x["state"] for x in (a, b))
+    if bare and score >= ACCEPT and rule != "domain+name" and not rule.startswith("shared_"):
+        distinctive = a["sq"] == b["sq"] and len(a["sq"]) >= 8
+        if not distinctive:
+            return 0.70, rule + "+bare_remote_listing", ev
+    return score, rule, ev
+
+
+def _score(a: dict, b: dict) -> tuple[float, str, dict]:
     ev: dict = {}
     for k in ("duns", "uei", "cik"):
         if a[k] and b[k] and a[k] == b[k]:
@@ -229,6 +243,12 @@ def run(con, kind: str = "company") -> dict:
             r["core"] = " ".join(toks)
             r["sqcore"] = squash(r["core"])
             r["dist"] = _distinctive(r["core"])
+    if kind == "company":
+        remote = {"portfolio:" + r[0] for r in con.execute(
+            "SELECT json_extract_string(extra, '$.slug') FROM clean.mention WHERE source = 'investor_list' AND coalesce(state, '') <> 'TX'"
+        ).fetchall()}
+        for r in recs:
+            r["remote"] = r["source"] in remote
     roots, evidence = cluster(recs)
     groups = defaultdict(list)
     for r, root in zip(recs, roots):

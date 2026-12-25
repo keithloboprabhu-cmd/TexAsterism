@@ -1,4 +1,4 @@
-"""NEA (HQ Menlo Park area; offices stated on its site) portfolio. The page embeds a
+"""NEA (offices in Menlo Park and elsewhere) portfolio. The page embeds a
 schema.org ItemList of every company; no company locations are given."""
 import json
 

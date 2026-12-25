@@ -1,0 +1,32 @@
+company_name,company_url,hq_city,hq_state,status,description,sector,first_investment_year,source_url,retrieved_at,extraction
+Aalyria,http://aalyria.com/,Livermore,CA,unknown,cross domain connectivity,,,https://www.overmatch.vc/portfolio,2026-12-25,scraper
+Apex Space,https://www.apexspace.com/,Los Angeles,CA,unknown,reliable spacecraft platforms,,,https://www.overmatch.vc/portfolio,2026-12-25,scraper
+Armada,https://www.armada.ai/,San Francisco,CA,unknown,compute at the edge,,,https://www.overmatch.vc/portfolio,2026-12-25,scraper
+Base Power,https://www.basepowercompany.com/,Austin,TX,unknown,modern power company,,,https://www.overmatch.vc/portfolio,2026-12-25,scraper
+Calvis,https://calvis.com/,Austin,TX,unknown,AI-powered security for physical environments,,,https://www.overmatch.vc/portfolio,2026-12-25,scraper
+CHAOS Industries,http://chaosinc.com/,,,unknown,advanced radar,,,https://www.overmatch.vc/portfolio,2026-12-25,scraper
+Chariot Defense,https://www.chariotdefense.com/,San Francisco,CA,unknown,Edge power management systems,,,https://www.overmatch.vc/portfolio,2026-12-25,scraper
+Code Metal,https://www.codemetal.ai/,Boston,MA,unknown,Ai-enabled code translation,,,https://www.overmatch.vc/portfolio,2026-12-25,scraper
+Critical Materials Group,https://www.critmatgroup.com/,Austin,TX,unknown,Building America's energetics prime,,,https://www.overmatch.vc/portfolio,2026-12-25,scraper
+Earth AI,http://earth-ai.com/,San Mateo,CA,unknown,predictive exploration and drilling,,,https://www.overmatch.vc/portfolio,2026-12-25,scraper
+Edgescale AI,http://edgescaleai.com/,Denver,CO,unknown,edge digital infrastructure,,,https://www.overmatch.vc/portfolio,2026-12-25,scraper
+Efficient Computer,https://www.efficient.computer/,Pittsburgh,PA,unknown,Solving the energy bottleneck in computing,,,https://www.overmatch.vc/portfolio,2026-12-25,scraper
+Emergent Matter,https://www.emergentmatter.com/,Austin,TX,unknown,"Raw materials in, robots out",,,https://www.overmatch.vc/portfolio,2026-12-25,scraper
+Exowatt,https://www.exowatt.com/,,,unknown,full-stack renewable energy,,,https://www.overmatch.vc/portfolio,2026-12-25,scraper
+Firestorm,https://www.launchfirestorm.com/,San Diego,CA,unknown,distributed manufacturing,,,https://www.overmatch.vc/portfolio,2026-12-25,scraper
+Impulse Space,http://impulsespace.com/,Redondo Beach,CA,unknown,in-space propulsion,,,https://www.overmatch.vc/portfolio,2026-12-25,scraper
+Infleqtion,http://infleqtion.com/,Louisville,CO,unknown,quantum enabled solutions,,,https://www.overmatch.vc/portfolio,2026-12-25,scraper
+Ixana,http://ixana.com/,West Lafayette,IN,unknown,human computer interaction,,,https://www.overmatch.vc/portfolio,2026-12-25,scraper
+Mach9,http://mach9.ai/,,,unknown,automated geospatial production,,,https://www.overmatch.vc/portfolio,2026-12-25,scraper
+Manifest Cyber,https://www.manifestcyber.com/,Westport,CT,unknown,software supply chain visibility,,,https://www.overmatch.vc/portfolio,2026-12-25,scraper
+Nominal,http://nominal.io/,Los Angeles,CA,unknown,rapid hardware testing,,,https://www.overmatch.vc/portfolio,2026-12-25,scraper
+Overland AI,https://www.overland.ai/,Seattle,WA,unknown,off-road autonomy,,,https://www.overmatch.vc/portfolio,2026-12-25,scraper
+Principal Mineral,https://principalmineral.com/,Dallas,TX,unknown,Strategic Materials,,,https://www.overmatch.vc/portfolio,2026-12-25,scraper
+Resurgent Industries,,Austin,TX,unknown,Reindustrializing American manufacturing,,,https://www.overmatch.vc/portfolio,2026-12-25,scraper
+Revalia Bio,http://revaliabio.com/,West Haven,CT,unknown,human organ data,,,https://www.overmatch.vc/portfolio,2026-12-25,scraper
+Saronic,http://saronic.com/,Austin,TX,unknown,unmanned surface vessels,,,https://www.overmatch.vc/portfolio,2026-12-25,scraper
+Sentinel Energy,,Austin,TX,unknown,Distributed power and compute for the AI era,,,https://www.overmatch.vc/portfolio,2026-12-25,scraper
+Sygaldry,https://sygaldry.com/,Ann Arbor,MI,unknown,quantum accelerated AI servers,,,https://www.overmatch.vc/portfolio,2026-12-25,scraper
+True Anomaly,https://www.trueanomaly.space/,Denver,CO,unknown,orbital space defense,,,https://www.overmatch.vc/portfolio,2026-12-25,scraper
+Voya Energy,https://www.voya.energy/,Hayward,CA,unknown,Metal Fuels,,,https://www.overmatch.vc/portfolio,2026-12-25,scraper
+xAI,http://x.ai/,San Francisco,CA,unknown,truth seeking AI,,,https://www.overmatch.vc/portfolio,2026-12-25,scraper

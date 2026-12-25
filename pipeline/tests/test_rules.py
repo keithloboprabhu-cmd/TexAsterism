@@ -85,3 +85,22 @@ def test_classifier_basics():
     assert classify.classify("Silicon carbide power semiconductors")[0] == "semiconductors"
     assert classify.classify("Zero trust identity platform")[0] == "cybersecurity"
     assert classify.classify("") == ["other"]
+
+
+def mention(name, source="portfolio:x", state=None, remote=False, domain=None):
+    import pandas as pd
+
+    from wildcatter import resolve
+    rec = resolve.prepare(pd.DataFrame([{"mention_id": name + source, "source": source, "family": "investor_page", "name": name,
+                                         "name_norm": names.normalize_name(name), "aliases": None, "state": state, "city": None,
+                                         "zip": None, "domain": domain}]))[0]
+    rec["remote"] = remote
+    return rec
+
+
+def test_bare_remote_listing_needs_a_distinctive_exact_name():
+    from wildcatter import resolve
+    tx = mention("NANOTEX CORP", "sbir", "TX")
+    assert resolve.score_pair(mention("Nano-Tex", remote=True), tx)[0] < resolve.ACCEPT
+    tx = mention("Elligo Health Research, Inc.", "formd", "TX")
+    assert resolve.score_pair(mention("Elligo Health Research", remote=True), tx)[0] >= resolve.ACCEPT

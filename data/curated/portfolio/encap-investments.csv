@@ -1,0 +1,37 @@
+company_name,company_url,hq_city,hq_state,status,description,sector,first_investment_year,source_url,retrieved_at,extraction
+Black Swan Oil & Gas,http://www.blackswanog.com,,,unknown,,upstream,2017,https://www.encapinvestments.com/about/upstream/portfolio,2026-12-25,scraper
+Double Eagle IV,http://www.doubleeagledevelopment.com,,,unknown,,upstream,2022,https://www.encapinvestments.com/about/upstream/portfolio,2026-12-25,scraper
+Dunamis Energy,https://www.dunamis-energy.com,,,unknown,,upstream,2024,https://www.encapinvestments.com/about/upstream/portfolio,2026-12-25,scraper
+Encino Environmental Services,https://www.encinoenviron.com,,,unknown,,upstream,2021,https://www.encapinvestments.com/about/upstream/portfolio,2026-12-25,scraper
+Enduring Resources IV,http://www.enduringresources.com,,,unknown,,upstream,2017,https://www.encapinvestments.com/about/upstream/portfolio,2026-12-25,scraper
+Grayson Mill Energy,http://graysonmillenergy.com,,,unknown,,upstream,2016,https://www.encapinvestments.com/about/upstream/portfolio,2026-12-25,scraper
+Grenadier Energy III,https://grenadierenergy.com,,,unknown,,upstream,2021,https://www.encapinvestments.com/about/upstream/portfolio,2026-12-25,scraper
+Novo Oil & Gas,http://novoog.com,,,unknown,,upstream,2016,https://www.encapinvestments.com/about/upstream/portfolio,2026-12-25,scraper
+Paloma Partners IV & Paloma Natural Gas,http://www.palomaresources.com/,,,unknown,,upstream,2014,https://www.encapinvestments.com/about/upstream/portfolio,2026-12-25,scraper
+Pegasus Resources II,http://pegasusresources.com,,,unknown,,upstream,2021,https://www.encapinvestments.com/about/upstream/portfolio,2026-12-25,scraper
+PennEnergy Resources,http://pennenergyresources.com/,,,unknown,,upstream,2011,https://www.encapinvestments.com/about/upstream/portfolio,2026-12-25,scraper
+PetroLegacy Energy II,https://www.plellc.com,,,unknown,,upstream,2016,https://www.encapinvestments.com/about/upstream/portfolio,2026-12-25,scraper
+"Piedra Resources III, IV",,,,unknown,,upstream,2014,https://www.encapinvestments.com/about/upstream/portfolio,2026-12-25,scraper
+"Plains All American Pipeline, L.P",https://www.plainsallamerican.com/,,,unknown,,upstream,2016,https://www.encapinvestments.com/about/upstream/portfolio,2026-12-25,scraper
+Ridge Runner II,https://3roperating.com,,,unknown,,upstream,2023,https://www.encapinvestments.com/about/upstream/portfolio,2026-12-25,scraper
+Sabalo Energy II,https://www.sabaloenergy.com,,,unknown,,upstream,2021,https://www.encapinvestments.com/about/upstream/portfolio,2026-12-25,scraper
+Tumbleweed Royalty IV,http://www.tumbleweedroyalty.com,,,unknown,,upstream,2022,https://www.encapinvestments.com/about/upstream/portfolio,2026-12-25,scraper
+Verdun Oil Company,https://verdunoilco.com,,,unknown,,upstream,2015,https://www.encapinvestments.com/about/upstream/portfolio,2026-12-25,scraper
+X2 Resources,https://www.x2r.com,,,unknown,,upstream,2018,https://www.encapinvestments.com/about/upstream/portfolio,2026-12-25,scraper
+Aspen Midstream,https://www.aspenmidstream.com,Dallas,TX,unknown,,midstream,2017,https://www.encapinvestments.com/midstream/midstream-portfolio,2026-12-25,scraper
+Brazos Midstream,http://brazosmidstream.com/,,,unknown,,midstream,2022,https://www.encapinvestments.com/midstream/midstream-portfolio,2026-12-25,scraper
+Cardinal Midstream Partners,https://www.cardinalmp.com,,,unknown,,midstream,2022,https://www.encapinvestments.com/midstream/midstream-portfolio,2026-12-25,scraper
+Clearfork Midstream,https://clearforkmidstream.com,Fort Worth,TX,unknown,,midstream,2022,https://www.encapinvestments.com/midstream/midstream-portfolio,2026-12-25,scraper
+Edgewater Midstream,https://www.edgewatermidstream.com,Houston,TX,unknown,,midstream,2020,https://www.encapinvestments.com/midstream/midstream-portfolio,2026-12-25,scraper
+Frontier Energy,https://frontierenergyllc.com,,,unknown,,midstream,2026,https://www.encapinvestments.com/midstream/midstream-portfolio,2026-12-25,scraper
+Greenfield Midstream,https://www.greenfieldmidstream.com,,,unknown,,midstream,2017,https://www.encapinvestments.com/midstream/midstream-portfolio,2026-12-25,scraper
+M6 Midstream,https://momentummidstream.com,,,unknown,,midstream,2022,https://www.encapinvestments.com/midstream/midstream-portfolio,2026-12-25,scraper
+Manchester Energy,https://manchesterenergy.com,,,unknown,,midstream,2022,https://www.encapinvestments.com/midstream/midstream-portfolio,2026-12-25,scraper
+Moda Midstream II,https://www.modamidstream.com/,,,unknown,,midstream,2023,https://www.encapinvestments.com/midstream/midstream-portfolio,2026-12-25,scraper
+Rangeland Midstream Canada,https://rangelandmidstream.ca/,,,unknown,,midstream,2022,https://www.encapinvestments.com/midstream/midstream-portfolio,2026-12-25,scraper
+Aither Systems,https://www.aithersystems.com,,,unknown,,energy transition,2024,https://www.encapinvestments.com/energy-transition/portfolio,2026-12-25,scraper
+Bildmore Clean Energy,,,,unknown,,energy transition,2024,https://www.encapinvestments.com/energy-transition/portfolio,2026-12-25,scraper
+Linea Energy,https://www.lineaenergy.com,,,unknown,,energy transition,2022,https://www.encapinvestments.com/energy-transition/portfolio,2026-12-25,scraper
+Mantle Reach,https://mantlereach.com,,,unknown,,energy transition,2026,https://www.encapinvestments.com/energy-transition/portfolio,2026-12-25,scraper
+Parliament Energy,https://parliamentenergy.us,,,unknown,,energy transition,2023,https://www.encapinvestments.com/energy-transition/portfolio,2026-12-25,scraper
+Quantica Infrastructure,https://quanticainfra.com/,,,unknown,,energy transition,2024,https://www.encapinvestments.com/energy-transition/portfolio,2026-12-25,scraper

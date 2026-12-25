@@ -58,6 +58,20 @@ def download(max_age_days: int = 25) -> str:
     return utc_today()
 
 
+EMAIL_RE = re.compile(r"[A-Za-z0-9_.+-]+@([A-Za-z0-9-]+\.[A-Za-z0-9.-]*[A-Za-z]{2,})")
+PHONE_RE = re.compile(r"\(?\b[2-9]\d{2}\)?[-. ]\d{3}[-. ]\d{4}\b")
+
+
+def scrub(df: pd.DataFrame) -> pd.DataFrame:
+    """No personal contact details: an email typed as a website keeps only its domain;
+    emails and phone numbers inside free text are removed."""
+    for col in df.columns:
+        if df[col].dtype == object or str(df[col].dtype) in ("str", "string"):
+            fix = (lambda v: EMAIL_RE.sub(r"\1", v)) if col == "website" else (lambda v: EMAIL_RE.sub("[removed]", v))
+            df[col] = df[col].map(lambda v: PHONE_RE.sub("[removed]", fix(v)) if isinstance(v, str) else v)
+    return df
+
+
 def build_extract(retrieved_at: str | None = None) -> pd.DataFrame:
     """Raw CSV -> Texas-linked slice without personal fields -> committed parquet."""
     retrieved_at = retrieved_at or utc_today()
@@ -73,6 +87,7 @@ def build_extract(retrieved_at: str | None = None) -> pd.DataFrame:
         WHERE state = 'TX' OR duns IN (SELECT duns FROM tx) OR upper(company) IN (SELECT c FROM txn)
         ORDER BY award_date, tracking_no
     """).df()
+    df = scrub(df)
     df["retrieved_at"] = retrieved_at
     config.EXTRACTS.mkdir(parents=True, exist_ok=True)
     df.to_parquet(EXTRACT, index=False, compression="zstd")

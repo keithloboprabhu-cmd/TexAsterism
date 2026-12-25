@@ -1,0 +1,87 @@
+"""One test per definition in SPEC.md that the pipeline enforces."""
+from datetime import date
+
+from wildcatter import classify, names, rounds, startup
+
+
+def verdict(**kw):
+    base = dict(name="Acme Robotics", families=["sec"], tx_families=["sec"], tx_historical=True, has_any_location=True,
+                implied_tx=False, founded_year=2019, first_seen_year=2020, first_signal_year=2020,
+                signal_types=["formd_equity"], formd_groups=["Other Technology"])
+    base.update(kw)
+    return startup.evaluate(**base)
+
+
+def test_formd_only_tech_company_is_likely_not_verified():
+    v = verdict()
+    assert v["tracked"] and v["label"] == "LIKELY"
+
+
+def test_two_source_families_verify():
+    v = verdict(families=["sec", "investor_page"], tx_families=["investor_page", "sec"], signal_types=["formd_equity", "portfolio"])
+    assert v["label"] == "VERIFIED"
+
+
+def test_age_rule():
+    assert not verdict(founded_year=1998)["tracked"]
+    assert not verdict(founded_year=2001, first_signal_year=2020)["tracked"]
+
+
+def test_funds_and_property_vehicles_excluded():
+    assert not verdict(name="Acme Fund II")["tracked"]
+    assert not verdict(formd_groups=["Commercial"])["tracked"]
+    assert not verdict(entity_types=["Limited Partnership"])["tracked"]
+
+
+def test_general_industry_formd_needs_recent_incorporation():
+    assert not verdict(formd_groups=["Other"])["tracked"]
+    assert verdict(formd_groups=["Other"], formd_recent=True)["tracked"]
+
+
+def test_established_business_excluded():
+    assert not verdict(large_revenue=True)["tracked"]
+
+
+def test_no_signal_no_track():
+    assert not verdict(signal_types=[])["tracked"]
+
+
+def test_inferred_texas_presence_is_unconfirmed():
+    v = verdict(families=["program_page"], tx_families=[], tx_historical=False, has_any_location=False,
+                implied_tx=True, signal_types=["program"], formd_groups=[])
+    assert v["label"] == "UNCONFIRMED"
+
+
+def ev(i, type_, when, amount, stage=None, kind="equity"):
+    return {"event_id": str(i), "type": type_, "event_date": when, "amount": amount, "amount_kind": kind, "subtype": stage,
+            "source": type_, "source_url": "https://example.org", "retrieved_at": "2026-01-01", "confidence": 0.9}
+
+
+def test_formd_and_announcement_are_one_round():
+    out = rounds.reconcile("c", [ev(1, "round", date(2024, 3, 1), 10_000_000, "series-a"), ev(2, "formd", date(2024, 2, 10), 9_500_000)])
+    assert len(out) == 1
+    assert out[0]["amount"] == 10_000_000 and out[0]["has_formd"] and out[0]["has_announcement"]
+
+
+def test_two_reports_of_one_round_merge():
+    out = rounds.reconcile("c", [ev(1, "round", date(2024, 3, 1), 10_000_000), ev(2, "round", date(2024, 3, 5), 10_000_000)])
+    assert len(out) == 1 and out[0]["n_sources"] == 2
+
+
+def test_distant_events_stay_separate_and_debt_never_merges():
+    out = rounds.reconcile("c", [ev(1, "round", date(2022, 1, 1), 5_000_000), ev(2, "formd", date(2024, 1, 1), 5_000_000),
+                                 ev(3, "formd", date(2024, 1, 2), 2_000_000, kind="debt")])
+    assert len(out) == 3
+    assert sorted(r["amount_kind"] for r in out) == ["debt", "equity", "equity"]
+
+
+def test_name_and_domain_normalisation():
+    assert names.normalize_name("The Acme Company, Inc.") == "acme"
+    assert names.normalize_domain("https://www.acme.io/about") == "acme.io"
+    assert names.normalize_domain("https://linkedin.com/company/acme") is None
+
+
+def test_classifier_basics():
+    assert classify.classify("Silicon carbide power semiconductors")[0] == "semiconductors"
+    assert classify.classify("Zero trust identity platform")[0] == "cybersecurity"
+    assert classify.classify("") == ["other"]

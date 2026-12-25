@@ -1,0 +1,9 @@
+slug,name,type,operator,hq_city,hq_state,website,source_url,retrieved_at,notes
+capital-factory,Capital Factory,accelerator,Capital Factory,Austin,TX,https://www.capitalfactory.com,https://www.capitalfactory.com/about,2026-12-25,Started as a software accelerator in 2009; the site now describes a venture firm. The company list is its portfolio.
+divinc,DivInc Accelerator,accelerator,DivInc,,,https://www.divinc.org,https://divinc.org/faq,2026-12-25,No headquarters stated; only a care-of mailing address in Austin appears.
+geekdom,Built at Geekdom,membership,Geekdom,San Antonio,TX,https://geekdom.com,https://geekdom.com/about,2026-12-25,Members' club plus a studio; the company list is its 'Built at Geekdom' wall.
+greentown-houston,Greentown Labs Houston,incubator,Greentown Labs,Houston,TX,https://greentownlabs.com,https://greentownlabs.com/contact-us,2026-12-25,"City is the Houston location; Greentown also operates in Somerville, MA. Climatetech incubator."
+sku,SKU,accelerator,SKU,,,https://sku.is,https://sku.is/faq/,2026-12-25,Consumer packaged goods accelerator run from Austin kickoffs; no headquarters stated. Takes 5% equity but says it makes no cash investments.
+tech-wildcatters,Tech Wildcatters,accelerator,Tech Wildcatters,Dallas,TX,https://techwildcatters.com,https://techwildcatters.com/about-us/,2026-12-25,
+tmc-innovation,TMC Innovation,accelerator,Texas Medical Center,Houston,TX,https://www.tmc.edu/innovation/,https://www.tmc.edu/innovation/,2026-12-24,"Company list spans several TMC Innovation programs (TMCx, TMCxi and others)."
+yc-texas,Y Combinator (Texas companies),accelerator,Y Combinator,,,https://www.ycombinator.com,https://www.ycombinator.com/about,2026-12-25,"List is built from the open JSON mirror of YC's public company directory (https://yc-oss.github.io/api/companies/all.json), kept to records with a Texas location; not a YC-published Texas program."

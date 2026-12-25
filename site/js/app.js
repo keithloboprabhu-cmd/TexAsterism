@@ -108,12 +108,13 @@ export function openInvestors(title, investors) {
   const panel = $('#ledger');
   const companies = (v) => D.companies.filter((c) => c.investors.includes(v.i));
   panel.replaceChildren(
-    el('div', { class: 'ledger-head' }, el('div', {}, el('h2', {}, title), el('div', { class: 'sub' }, 'From each firm\u2019s own site')),
+    el('div', { class: 'ledger-head' }, el('div', {}, el('h2', {}, title), el('div', { class: 'sub' }, 'From firm websites and SEC adviser filings')),
       el('button', { class: 'btn small ghost x', onclick: closeLedger }, 'Close')),
     el('div', { class: 'ledger-body' }, [...investors].sort((a, b) => a.name.localeCompare(b.name)).map((v) => el('div', { class: 'rec' },
       el('div', { class: 't' }, el('b', {}, v.name)),
       el('div', { class: 'm' }, [v.city, v.state].filter(Boolean).join(', ')),
       v.desc ? el('div', { class: 'm' }, v.desc) : null,
+      !v.desc && v.vc_funds ? el('div', { class: 'm' }, `Manages ${v.vc_funds} venture fund${v.vc_funds === 1 ? '' : 's'} (SEC Form ADV)`) : null,
       el('div', { class: 'm' },
         el('button', { class: 'linkbtn', onclick: () => openLedger(v.name, 'Tracked Texas companies it lists', companies(v)) }, `${num(companies(v).length)} tracked Texas companies`),
         v.website ? [' ', el('a', { href: v.website, target: '_blank', rel: 'noopener' }, 'Website')] : null)))),

@@ -27,6 +27,7 @@ INVESTOR_TYPES = ["vc", "cvc", "angel_group", "family_office", "accelerator", "u
 SOURCE_INFO = {  # key prefix -> (display name, licence / terms note)
     "sbir": ("SBIR.gov award data", "U.S. government public data"),
     "formd": ("SEC Form D data sets", "U.S. government public data"),
+    "adv": ("SEC Form ADV adviser rosters", "U.S. government public data"),
     "portfolio": ("Investor portfolio page", "Facts and links only"),
     "program": ("Program / cohort page", "Facts and links only"),
     "news": ("News and press releases", "Extracted facts and links only; no article text"),
@@ -93,7 +94,7 @@ def export(con) -> dict:
     inv_companies = defaultdict(set)
     for p in parts:
         inv_companies[p["investor_id"]].add(p["company_id"])
-    investors = [i for i in investors if i["profiled"] or any(c in cidx for c in inv_companies[i["investor_id"]])]
+    investors = [i for i in investors if i["profiled"] or i["tx_based"] or any(c in cidx for c in inv_companies[i["investor_id"]])]
     iidx = {i["investor_id"]: n for n, i in enumerate(investors)}
 
     # ---- rounds ----------------------------------------------------------------------------------
@@ -149,7 +150,7 @@ def export(con) -> dict:
         ])
     # ---- investor rows + detail -----------------------------------------------------------------------
     i_cols = ["id", "name", "type", "city", "state", "country", "region", "tx", "metro", "lat", "lon", "stages",
-              "sectors", "website", "profiled", "n_listed", "n_located", "n_tx", "desc"]
+              "sectors", "website", "profiled", "n_listed", "n_located", "n_tx", "desc", "vc_funds"]
     i_rows = []
     parts_by_inv = defaultdict(list)
     for p in parts:
@@ -161,8 +162,9 @@ def export(con) -> dict:
         tx = {c for c in listed if c in cidx and comps[cidx[c]]["label"] != "UNCONFIRMED"}
         i_rows.append([inv["investor_id"], inv["name"], INVESTOR_TYPES.index(inv["type"] if inv["type"] in INVESTOR_TYPES else "unknown"),
                        inv["hq_city"], inv["hq_state"], inv["hq_country"], inv["region"], int(bool(inv["tx_based"])),
-                       metro_keys.index(inv["metro"]) if inv["metro"] else -1, inv["lat"], inv["lon"], inv["stages"], inv["sectors"],
-                       inv["website"], int(bool(inv["profiled"])), len(listed), len(located), len(tx), inv["description"]])
+                       metro_keys.index(inv["metro"]) if inv["metro"] else -1,
+                       *(_jit(inv["investor_id"], inv["lat"], inv["lon"]) if inv["lat"] is not None else (None, None)), inv["stages"], inv["sectors"],
+                       inv["website"], int(bool(inv["profiled"])), len(listed), len(located), len(tx), inv["description"], int(inv["n_vc_funds"] or 0)])
         portfolio = []
         for cid in sorted(listed, key=lambda x: all_by_id[x]["name"].lower()):
             c = all_by_id[cid]
@@ -231,7 +233,11 @@ def export(con) -> dict:
                   "investor_types": INVESTOR_TYPES, "agencies": agencies, "grant_subtypes": subtypes, "regions": geo.REGION_ORDER},
         "population_vintage": json.loads(geo.METRO_FILE.read_text())["population_vintage"],
     }
+    funds = _records(con, "SELECT * FROM analytics.fund ORDER BY first_date, name")
     core = {
+        "funds": {"cols": ["name", "city", "date", "amount", "url"],
+                  "rows": [[f["name"], f["city"], _iso(f["first_date"]), f["amount_sold"],
+                            f"https://www.sec.gov/Archives/edgar/data/{int(f['cik'])}/{f['accession'].replace('-', '')}/"] for f in funds]},
         "meta": meta,
         "metros": [{"key": k, **{f: v[f] for f in ("name", "short", "population", "lat", "lon")}, "n_counties": len(v["counties"])} for k, v in metros.items()],
         "industries": [{"key": k, "label": l} for k, l in TAXONOMY],

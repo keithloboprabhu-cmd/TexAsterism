@@ -240,7 +240,7 @@ def build(con) -> dict:
         text = " ".join([m["description"] or "" for m in ms]) + " " + sbir_text
         hints = [m["sector_hint"] for m in ms if m["sector_hint"] and m["family"] != "federal_awards"]
         agencies = Counter(e["detail"].get("agency") for e in g_events if e["detail"].get("agency"))
-        formd_groups = sorted({e["detail"].get("industry_group") for e in events if e["type"] == "formd" and e["detail"].get("industry_group")})
+        formd_groups = sorted({g for m in ms for g in m["extra"].get("industry_groups", [])})
         tags, why = classify(text, hints, agencies, formd_groups, explain=True)
         # ---- the definition ----------------------------------------------------------------------------
         n_sbir = sum(1 for e in g_events if (e["subtype"] or "").startswith(("sbir", "sttr")))
@@ -253,6 +253,9 @@ def build(con) -> dict:
             sbir_span=(sbir_years[-1] - sbir_years[0]) if sbir_years else 0,
             formd_groups=formd_groups, formd_fund_flag=any(e["detail"].get("pooled_fund") for e in events if e["type"] == "formd"),
             min_match_score=min((scores[m["mention_id"]] for m in ms), default=1.0),
+            formd_recent=any(m["extra"].get("recently_incorporated") for m in ms),
+            entity_types=[m["extra"].get("entity_type") for m in ms if m["extra"].get("entity_type")],
+            large_revenue=any(m["extra"].get("large_revenue") for m in ms),
         )
         if ex and ex[-1]["subtype"] in ("acquired",):
             status = "acquired"
@@ -264,6 +267,8 @@ def build(con) -> dict:
             status = "moved_out"
         elif listed_exited:
             status = "exited"
+        elif any(m["extra"].get("ticker") for m in ms):
+            status = "public"     # listed in SEC's company_tickers.json
         else:
             status = "active"
         webs = Counter(m["domain"] for m in ms if m["domain"])
@@ -307,6 +312,8 @@ def build(con) -> dict:
             continue
         ms = [mentions[i] for i in sorted(mids)]
         prof = next((m for m in ms if m["source"] == "investor_list"), None)
+        if prof is None:      # an SEC adviser roster entry is a profile too (name, HQ, venture funds)
+            prof = next((m for m in ms if m["source"] == "adv"), None)
         x = prof["extra"] if prof else {}
         city, state, country = (prof["city"], prof["state"], prof["country"]) if prof else (None, None, None)
         st = (state or "").upper()
@@ -326,6 +333,7 @@ def build(con) -> dict:
             "portfolio_url": x.get("portfolio_url"), "founded_year": prof["founded_year"] if prof else None,
             "description": prof["description"] if prof else None, "source_url": (prof or ms[0])["source_url"],
             "retrieved_at": (prof or ms[0])["retrieved_at"],
+            "n_vc_funds": max((m["extra"].get("n_vc_funds") or 0 for m in ms), default=0),
         })
     seen_part = set()
     for k in links:
@@ -345,6 +353,14 @@ def build(con) -> dict:
         df = pd.DataFrame(rows, columns=cols) if not rows else pd.DataFrame(rows)
         con.execute(f"CREATE OR REPLACE TABLE analytics.{name} AS SELECT * FROM df")
 
+    if con.execute("SELECT count(*) FROM information_schema.tables WHERE table_schema='raw' AND table_name='formd'").fetchone()[0]:
+        con.execute("""CREATE OR REPLACE TABLE analytics.fund AS
+            SELECT cik, arg_max(name, filing_date) AS name, arg_max(city, filing_date) AS city,
+                   min(coalesce(sale_date, filing_date)) AS first_date, arg_max(try_cast(amount_sold AS DOUBLE), filing_date) AS amount_sold,
+                   arg_max(accession, filing_date) AS accession, max(retrieved_at) AS retrieved_at
+            FROM raw.formd WHERE state = 'TX' AND fund_type = 'Venture Capital Fund' GROUP BY cik""")
+    else:
+        con.execute("CREATE OR REPLACE TABLE analytics.fund (cik VARCHAR, name VARCHAR, city VARCHAR, first_date DATE, amount_sold DOUBLE, accession VARCHAR, retrieved_at VARCHAR)")
     put("company", companies)
     put("investor", investors)
     put("round", [{**r, "sources": json.dumps(r["sources"], default=str), "event_ids": json.dumps(r["event_ids"])} for r in rounds_out],

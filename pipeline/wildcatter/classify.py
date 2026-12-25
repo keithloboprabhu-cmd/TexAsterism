@@ -28,7 +28,7 @@ TAXONOMY = [
     ("proptech", "Proptech"),
     ("agtech", "Agtech"),
     ("cybersecurity", "Cybersecurity"),
-    ("other", "Other"),
+    ("other", "Other or unclassified"),
 ]
 TAGS = [t for t, _ in TAXONOMY]
 THRESHOLD = 2.0

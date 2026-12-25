@@ -28,6 +28,9 @@ def load(con):
             out["formd"] = formd.load(con)
     except ImportError:
         pass
+    from .sources import adv
+    if adv.EXTRACT.exists():
+        out["adv"] = adv.load(con)
     out["curated"] = curated.load(con)
     return out
 
@@ -41,6 +44,12 @@ def main(argv=None) -> int:
     if stage == "fetch":
         when = sbir.download()
         print("sbir", len(sbir.build_extract(when)))
+        from .sources import formd
+        formd.download()
+        print("formd", len(formd.build_extract()))
+        from .sources import adv
+        adv.download()
+        print("adv", len(adv.build_extract()))
         return 0
     if stage == "sites":
         from .sources import sites

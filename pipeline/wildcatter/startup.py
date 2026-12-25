@@ -21,6 +21,13 @@ FORMD_EXCLUDED_GROUPS = {
     "Other Real Estate", "Oil and Gas", "Commercial Banking", "Investing", "Insurance",
     "Restaurants", "Lodging and Conventions",
 }
+# When a Form D is the ONLY evidence, an ordinary business cannot be told from a startup unless it
+# sits in a venture-typical industry group or was incorporated within five years of filing.
+FORMD_VENTURE_GROUPS = {
+    "Computers", "Other Technology", "Telecommunications", "Biotechnology", "Pharmaceuticals",
+    "Energy Conservation", "Environmental Services", "Other Energy",
+}
+
 # Name patterns for vehicles and non-companies. Applied to every candidate.
 NOT_A_COMPANY = [
     (re.compile(r"\b(university|college|school district|independent school|isd|city of|county of|state of|department of|u\.?s\.? (army|navy|air force))\b", re.I), "public or academic institution"),
@@ -39,7 +46,8 @@ def evaluate(*, name: str, families: list[str], tx_families: list[str], tx_histo
              has_any_location: bool, implied_tx: bool, founded_year: int | None, first_seen_year: int | None,
              first_signal_year: int | None, signal_types: list[str], n_sbir: int = 0, sbir_span: int = 0,
              formd_groups: list[str] | None = None, formd_fund_flag: bool = False,
-             min_match_score: float = 1.0) -> dict:
+             min_match_score: float = 1.0, formd_recent: bool = False, entity_types: list[str] | None = None,
+             large_revenue: bool = False) -> dict:
     reasons: list[str] = []
     formd_groups = formd_groups or []
     signals = set(signal_types)
@@ -90,6 +98,16 @@ def evaluate(*, name: str, families: list[str], tx_families: list[str], tx_histo
     if t3 and sec_only and VEHICLE.search(name):
         t3, category = False, "fund_or_vehicle"
         reasons.append("T3 fail: only evidence is a Form D and the name reads as a fund, SPV or property/mineral vehicle")
+    if t3 and sec_only and any("Partnership" in (e or "") for e in entity_types or []):
+        t3, category = False, "fund_or_vehicle"
+        reasons.append("T3 fail: only evidence is a Form D and the issuer is a partnership")
+    if t3 and sec_only and not (set(formd_groups) & FORMD_VENTURE_GROUPS or formd_recent):
+        t3, category = False, "unproven_business"
+        reasons.append("T3 fail: only evidence is a Form D in a general industry group and the company was not newly incorporated, "
+                       "so it cannot be told apart from an ordinary business")
+    if t3 and sec_only and large_revenue:
+        t3, category = False, "established_business"
+        reasons.append("T3 fail: reported revenue over $100M on its first Form D and nothing else marks it as a startup")
     if t3:
         reasons.append("T3 pass: no fund, vehicle or institution markers")
 

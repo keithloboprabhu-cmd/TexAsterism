@@ -1,0 +1,11 @@
+duckdb>=1.1
+pandas>=2.2
+pyarrow>=17
+rapidfuzz>=3.9
+requests>=2.32
+beautifulsoup4>=4.12
+lxml>=5
+openpyxl>=3.1
+pyshp>=2.3
+pytest>=8
+playwright>=1.45

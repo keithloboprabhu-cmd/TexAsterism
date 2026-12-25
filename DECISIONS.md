@@ -1,0 +1,12 @@
+# Decisions
+
+1. **Texas HQ from public addresses.** Location comes from stated HQ, investor or program listing, award address, then filing address, in that order. Map points are ZIP or city centroids only.
+2. **Form D is for raises only.** Amendments share the SEC file number and count once. Offerings with nothing sold are not raises. Convertibles count as equity; debt-only is debt; merger consideration is not a raise.
+3. **Form D alone is weak evidence of a startup.** Such a company is tracked only if it is in a venture-typical industry group or was incorporated within five years of filing, is not a partnership or fund-like name, and did not report revenue over $100M. It is labelled LIKELY at best.
+4. **Public companies** are flagged from SEC's company_tickers.json. A ticker listing is not dated, so no exit date is shown from it.
+5. **Companies with no stated location** that appear in a Texas program are UNCONFIRMED and left out of totals.
+6. **Investor profiles** come from the firm's own site or its SEC Form ADV entry (Texas advisers with venture funds). Out-of-state advisers are not added without a Texas link.
+7. **No split cheques.** Round size is stored once; investors are credited with participation only.
+8. **SEC contact email** is read from `SEC_CONTACT_EMAIL` and never committed. The scheduled refresh will need it as a repository secret.
+9. **Census population** uses the Vintage 2024 estimates file because the Census API now requires a key.
+10. **Map base** uses OpenFreeMap tiles when reachable and draws without them otherwise.

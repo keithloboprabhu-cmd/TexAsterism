@@ -102,14 +102,15 @@ export function mapView(root) {
     if (layers.startups) {
       // glow: two wide faint discs under each point; they add up to a heat where companies crowd
       const k = innerWidth < 820 ? 0.55 : 1;
+      const thin = Math.min(1, 900 / Math.max(list.length, 1)); // keep the glow from saturating as counts grow
       for (const [id, radius, alpha] of [['glow-wide', 18 * k, dark ? 9 : 7], ['glow-near', 8 * k, dark ? 24 : 16]]) {
-        out.push(new deck.ScatterplotLayer({ id, data: list, getPosition: (c) => [c.lon, c.lat], getRadius: radius, radiusUnits: 'pixels', getFillColor: rgb(flare, alpha), pickable: false }));
+        out.push(new deck.ScatterplotLayer({ id, data: list, getPosition: (c) => [c.lon, c.lat], getRadius: radius, radiusUnits: 'pixels', getFillColor: rgb(flare, Math.max(3, Math.round(alpha * thin))), pickable: false }));
       }
       out.push(new deck.ScatterplotLayer({ id: 'companies', data: list, getPosition: (c) => [c.lon, c.lat], radiusUnits: 'pixels', getRadius: zoom < 7 ? 2.2 : zoom < 9 ? 3.4 : 5.5, getFillColor: rgb(dark ? hot : flare, 235), pickable: true, autoHighlight: true, highlightColor: rgb(bonnet, 255), onClick: ({ object, coordinate }) => object && show(object, coordinate), updateTriggers: { getFillColor: dark } }));
     }
     if (layers.investors) {
       const inv = investorsFor(list);
-      out.push(new deck.TextLayer({ id: 'investors', data: inv, getPosition: (v) => [v.lon, v.lat], getText: () => '◆', characterSet: ['◆'], getSize: zoom < 7 ? 15 : 20, getColor: rgb(bonnet, 255), pickable: true, getPixelOffset: (v) => [((v.i % 5) - 2) * 7, ((Math.floor(v.i / 5) % 5) - 2) * 7], onClick: ({ object, coordinate }) => {
+      out.push(new deck.TextLayer({ id: 'investors', data: inv, getPosition: (v) => [v.lon, v.lat], getText: () => '◆', characterSet: ['◆'], getSize: zoom < 7 ? 11 : 17, getColor: rgb(bonnet, 255), pickable: true, onClick: ({ object, coordinate }) => {
         if (!object) return;
         popup?.remove();
         popup = new maplibregl.Popup({ offset: 12 }).setLngLat(coordinate).setDOMContent(el('div', { class: 'pc' }, el('h4', {}, object.name), el('div', { class: 'w' }, `${object.city}, ${object.state}`), object.desc ? el('p', {}, object.desc) : null,

@@ -210,3 +210,15 @@ def test_descriptions_drop_collector_notes():
     assert t("[stage: Seed]") is None and t("Syndicate; Veteran-Led") is None and t("Listed under Exited Deals") is None
     assert t("Engineering the future [YC status: Acquired]") == "Engineering the future"
     assert t("SBIR Phase I:Low Cost Antenna Array", "federal_awards") == "Award title: Low Cost Antenna Array"
+
+
+def test_holding_companies_in_tech_groups_are_not_vehicles():
+    from wildcatter.startup import reads_as_vehicle as v
+    assert not v("Socialsuite Holdings, Inc.", ["Other Technology"]) and v("Socialsuite Holdings, Inc.", ["Other"]) and v("Acme Biotech Fund II, LP", ["Biotechnology"])
+
+
+@pytest.mark.parametrize("name", ["USRC Garland", "Greenville Surgery Center", "North Texas Renal Management IV", "B&Z Homes"])
+def test_clinics_and_local_businesses_need_more_than_a_form_d(name):
+    kw = dict(name=name, families=["sec"], tx_families=["sec"], formd_groups=["Other Health Care"], signal_types=["formd_equity"])
+    assert not ev(**kw)["tracked"] and ev(**{**kw, "name": "Nuvectra Health"})["tracked"]
+    assert not ev(**{**kw, "name": "Oprex Baytown", "sister_entities": 6})["tracked"]

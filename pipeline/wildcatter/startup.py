@@ -42,13 +42,34 @@ VEHICLE = re.compile(
     r"development|multifamily|storage|hotel|plaza|tower|village|crossing|portfolio|equity|joint venture|jv|"
     r"series [a-z0-9]+ of|a series of|feeder|offshore|onshore|qp|access vehicle)\b", re.I)
 
+# Holding companies are how many real startups file ("Socialsuite Holdings, Inc."). These words alone do not make a vehicle
+# when every Form D the company filed is in a science or technology industry group.
+SOFT = re.compile(r"\b(holdings?|partners|capital|ventures|investments?|development|storage|portfolio|equity|land|village|tower)\b", re.I)
+TECH_GROUPS = {"Biotechnology", "Pharmaceuticals", "Other Health Care", "Computers", "Telecommunications", "Other Technology"}
+
+
+# Clinics, homebuilders, breweries and the like raise money on Form D too. They are ordinary businesses here unless another source
+# (an investor, a program, an award, the news) treats them as startups.
+LOCAL = re.compile(
+    r"\b(surg\w+ (cent\w+|hospital|management)|surgery|hospitals?|clinics?|dialysis|medical cent\w+|physicians? (group|network|organi[sz]ation)|imaging cent\w+|urgent care|"
+    r"emergency (center|room|care)|er$|orthodontics|dentistry|dental (management|partners|group|services)|rehab\w*|usrc|lithotripsy|endoscopy|radiology|asc|pain (management|center)|"
+    r"wellness center|med ?spa|animal hospital|hospice|home health|nursing|snf|assisted living|senior living|treatment center|renal|kidney (care|center)|cancer center|"
+    r"homes|builders|brewing|brewery|restaurants?|grill|cafe|winery|vineyards?|distill\w+|spirits|films?|church|farms|bancorp\w*|insurance agency|law firm)\b", re.I)
+SERIAL = re.compile(r"\b(project \w+|(ii|iii|iv|vi{1,3}|ix|xi{1,3}|xiv|xv))$", re.I)
+
+
+def reads_as_vehicle(name: str, formd_groups: list[str]) -> bool:
+    if formd_groups and set(formd_groups) <= TECH_GROUPS:
+        name = SOFT.sub(" ", name)
+    return bool(VEHICLE.search(name))
+
 
 def evaluate(*, name: str, families: list[str], tx_families: list[str], tx_historical: bool,
              has_any_location: bool, implied_tx: bool, founded_year: int | None, first_seen_year: int | None,
              first_signal_year: int | None, signal_types: list[str], n_sbir: int = 0, sbir_span: int = 0,
              formd_groups: list[str] | None = None, formd_fund_flag: bool = False,
              formd_age_over_five: bool = False, formd_revenue: list[str] | None = None,
-             min_match_score: float = 1.0) -> dict:
+             min_match_score: float = 1.0, sister_entities: int = 0) -> dict:
     reasons: list[str] = []
     formd_groups = formd_groups or []
     signals = set(signal_types)
@@ -96,9 +117,13 @@ def evaluate(*, name: str, families: list[str], tx_families: list[str], tx_histo
     if t3 and sec_only and formd_groups and any(g in FORMD_EXCLUDED_GROUPS for g in formd_groups):
         t3, category = False, "fund_or_vehicle"
         reasons.append(f"T3 fail: only evidence is Form D in excluded industry group(s): {', '.join(formd_groups)}")
-    if t3 and sec_only and VEHICLE.search(name):
+    if t3 and sec_only and reads_as_vehicle(name, formd_groups):
         t3, category = False, "fund_or_vehicle"
         reasons.append("T3 fail: only evidence is a Form D and the name reads as a fund, SPV or property/mineral vehicle")
+    if t3 and sec_only and (LOCAL.search(name) or SERIAL.search(name) or sister_entities >= 4):
+        t3, category = False, "local_business" if LOCAL.search(name) else "fund_or_vehicle"
+        reasons.append("T3 fail: only evidence is a Form D and " + ("the name reads as a clinic or ordinary local business" if LOCAL.search(name)
+                       else f"it is one of {sister_entities} sister entities with the same name and officers" if sister_entities >= 4 else "the name is one of a numbered series"))
     if t3:
         reasons.append("T3 pass: no fund, vehicle or institution markers")
 
@@ -127,6 +152,9 @@ def evaluate(*, name: str, families: list[str], tx_families: list[str], tx_histo
     elif sec_only and set(formd_revenue or []) & LARGE_REVENUE:
         label = "UNCONFIRMED"
         reasons.append("Label: UNCONFIRMED because the only evidence is a Form D and it reports the revenue of an established company")
+    elif sec_only and VEHICLE.search(name):
+        label = "UNCONFIRMED"
+        reasons.append("Label: UNCONFIRMED because the only evidence is a Form D and the name could be a holding or investment vehicle")
     elif min_match_score < 0.85 and len(tx_families) < 2:
         label = "UNCONFIRMED"
         reasons.append(f"Label: UNCONFIRMED because records were merged on a weak match (score {min_match_score:.2f})")

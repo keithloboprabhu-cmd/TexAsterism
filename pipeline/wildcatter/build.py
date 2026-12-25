@@ -112,6 +112,17 @@ def _funds(con) -> list[dict]:
     return out
 
 
+def _sisters(con) -> dict[str, int]:
+    """CIK -> how many Form D filers share its first word and an officer. Chains file once per clinic, well or building."""
+    groups, mine = defaultdict(set), defaultdict(set)
+    for cik, name, people in con.execute("SELECT DISTINCT cik, name, people FROM raw.formd WHERE people IS NOT NULL AND name IS NOT NULL").fetchall():
+        w = re.sub(r"^the ", "", (name or "").lower()).split(" ")[0].strip(",.")
+        for p in people.split("|"):
+            groups[(w, p.lower())].add(cik)
+            mine[cik].add((w, p.lower()))
+    return {cik: max(len(groups[k]) for k in ks) for cik, ks in mine.items()}
+
+
 def build(con) -> dict:
     mentions = {m["mention_id"]: m for m in _records(con, "SELECT * FROM clean.mention")}
     for m in mentions.values():
@@ -120,6 +131,7 @@ def build(con) -> dict:
     ent_of = {r["mention_id"]: r["entity_id"] for r in emap}
     with (config.CURATED / "industry_overrides.csv").open(newline="", encoding="utf-8") as fh:
         tag_overrides = {normalize_name(r["name"]): r["tags"].split("|") for r in csv.DictReader(fh)}
+    sisters = _sisters(con)
     ent_name = {(r["kind"], r["entity_id"]): r["display_name"] for r in emap}
     members = defaultdict(list)
     for r in emap:
@@ -311,6 +323,7 @@ def build(con) -> dict:
             formd_groups=formd_groups, formd_fund_flag=any(e["detail"].get("pooled_fund") for e in events if e["type"] == "formd"),
             formd_age_over_five=any(e["detail"].get("over_five") for e in events if e["type"] == "formd"),
             formd_revenue=sorted({e["detail"].get("revenue_range") for e in events if e["type"] == "formd" and e["detail"].get("revenue_range")}),
+            sister_entities=max((sisters.get(str(m["cik"]), 0) for m in ms if m["cik"]), default=0),
             min_match_score=min((scores[m["mention_id"]] for m in ms), default=1.0),
         )
         if ex and ex[-1]["subtype"] in ("acquired",):

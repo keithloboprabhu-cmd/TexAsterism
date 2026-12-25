@@ -159,7 +159,7 @@ def score_pair(a: dict, b: dict) -> tuple[float, str, dict]:
         elif state_conflict:
             s = 0.74 if dist == 2 else 0.50
         else:  # at least one side has no location
-            s = (0.86, 0.83, 0.83 if len(a["sq"]) >= 3 else 0.70)[2 - dist]
+            s = 0.86 if len(a["sq"]) >= 6 else 0.83 if len(a["sq"]) >= 3 else 0.70    # under six letters it merges, but the profile stays unconfirmed
         if domain_conflict:
             s -= 0.12 if near else 0.06 if dist == 2 and len(a["sq"]) >= 10 and not state_conflict else 0.25   # sites get renamed; long names rarely collide
             rule += "+domain_conflict"

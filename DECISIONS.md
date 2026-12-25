@@ -23,3 +23,4 @@ Choices made while building, newest last. Each says what was chosen, why, and wh
 19. **divinc.org stayed in.** One tool refused the page on robots grounds. The pipeline's own robots.txt check, which follows the standard, allowed it.
 20. **The repository is private and the site is not published.** Both are for the owner to decide.
 21. **Screenshots come from CI.** No browser runs on the build machine. Each push opens every view in Chromium on desktop and phone and saves the pictures to the `ci-shots` branch.
+22. **One small patch to the vendored MapLibre.** Inside a sandboxed frame, which is how previews and many embeds work, the map and its worker saw different origins and ignored each other, so the map stayed blank. The patched check accepts a `null` origin. The worker is created by the page itself, so nothing outside can reach it. A browser test covers it. Redo the patch when upgrading from 4.7.1.

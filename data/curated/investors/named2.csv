@@ -1,0 +1,83 @@
+slug,name,type,hq_city,hq_state,hq_country,website,portfolio_url,stages,sectors,founded_year,description,source_url,retrieved_at,notes
+cottonwood-venture-partners,Cottonwood Venture Partners,vc,Houston,TX,US,,,,,,,https://builtin.com/company/cottonwood-venture-partners,2026-12-25,Since renamed Montrose Lane
+blackrock,BlackRock,growth_pe,New York,NY,US,https://www.blackrock.com,,,,,Global asset manager.,https://en.wikipedia.org/wiki/BlackRock,2026-12-25,
+goldman-sachs,Goldman Sachs,growth_pe,New York,NY,US,https://www.goldmansachs.com,,,,,Global investment bank and asset manager.,https://en.wikipedia.org/wiki/Goldman_Sachs,2026-12-25,
+eic-rose-rock,EIC Rose Rock,vc,Tulsa,OK,US,,,seed|early-stage,energy transition|sustainability|energy digitization,,Early-stage energy technology investor.,https://eicroserock-website.pages.dev/,2026-12-25,
+autotech-ventures,Autotech Ventures,vc,Menlo Park,CA,US,https://www.autotechvc.com,,seed|series-a|series-b|series-c,ground transportation|deep tech|marketplaces|fintech|SaaS,,Venture firm focused on ground transportation technology.,https://builtin.com/company/autotech-ventures,2026-12-25,Stages and sectors from the firm's own site
+revolutions-rise-of-the-rest-seed-fund,Revolution's Rise of the Rest Seed Fund,vc,Washington,DC,US,https://revolution.com,,seed,,,Seed fund run by Revolution.,https://revolution.com/entity/rotr/,2026-12-25,
+macquarie-capital,Macquarie Capital,growth_pe,Sydney,,Australia,,,,,,Advisory and investing arm of Macquarie Group.,https://en.wikipedia.org/wiki/Macquarie_Group,2026-12-25,"HQ is that of the parent, Macquarie Group"
+victorum-capital,Victorum Capital,vc,Oklahoma City,OK,US,https://www.victorumcapital.com,,,,,,https://www.victorumcapital.com,2026-12-25,
+chicago-ventures,Chicago Ventures,vc,Chicago,IL,US,https://www.chicagoventures.com,,seed,,,Venture firm that leads seed rounds.,https://www.chicagoventures.com,2026-12-25,
+cpp-investments,CPP Investments,growth_pe,Toronto,,Canada,https://www.cppinvestments.com,,,,,Manager of the Canada Pension Plan fund.,https://en.wikipedia.org/wiki/CPP_Investment_Board,2026-12-25,
+equinor-ventures,Equinor Ventures,cvc,Stavanger,,Norway,,,,,,Venture arm of energy company Equinor.,https://en.wikipedia.org/wiki/Equinor,2026-12-25,"HQ is that of the parent, Equinor"
+equinor-technology-ventures,Equinor Technology Ventures,cvc,Stavanger,,Norway,,,,,,Venture arm of energy company Equinor.,https://en.wikipedia.org/wiki/Equinor,2026-12-25,"HQ is that of the parent, Equinor"
+peak-6,Peak 6,growth_pe,Austin,TX,US,https://peak6.com,,,,,Investment and technology firm that also takes stakes in private companies.,https://peak6.com,2026-12-25,
+paradigm,Paradigm,vc,San Francisco,CA,US,https://www.paradigm.xyz,,,,,Crypto-focused investment firm.,https://en.wikipedia.org/wiki/Paradigm_(venture_capital_firm),2026-12-25,
+franklin-templeton-venture-fund,Franklin Templeton Venture Fund,growth_pe,San Mateo,CA,US,,,,,,Venture investing by asset manager Franklin Templeton.,https://en.wikipedia.org/wiki/Franklin_Templeton_Investments,2026-12-25,"HQ is that of the parent, Franklin Templeton"
+ge-ventures,GE Ventures,cvc,Menlo Park,CA,US,,,,,,Former venture arm of General Electric.,https://en.wikipedia.org/wiki/GE_Ventures,2026-12-25,
+baillie-gifford,Baillie Gifford,growth_pe,Edinburgh,,United Kingdom,https://www.bailliegifford.com,,,,,Investment management partnership.,https://en.wikipedia.org/wiki/Baillie_Gifford,2026-12-25,
+leaps-by-bayer,Leaps by Bayer,cvc,Leverkusen,,Germany,https://leaps.bayer.com,,,healthcare|agriculture,,Impact investment arm of Bayer.,https://en.wikipedia.org/wiki/Bayer,2026-12-25,"HQ is that of the parent, Bayer. Sectors from its own site"
+j-p-morgan-growth-equity-partners,J.P. Morgan Growth Equity Partners,growth_pe,New York,NY,US,,,,,,Growth equity arm of JPMorgan Chase.,https://en.wikipedia.org/wiki/JPMorgan_Chase,2026-12-25,"HQ is that of the parent, JPMorgan Chase"
+cisco-investments,Cisco Investments,cvc,San Jose,CA,US,,,,,,Venture arm of Cisco.,https://en.wikipedia.org/wiki/Cisco,2026-12-25,"HQ is that of the parent, Cisco"
+aramco-ventures,Aramco Ventures,cvc,Dhahran,,Saudi Arabia,https://aramcoventures.com,,,,,Venture arm of Saudi Aramco.,https://aramcoventures.com,2026-12-25,
+evok-innovations,Evok Innovations,vc,Vancouver,,Canada,https://www.evokinnovations.com,,,,,,https://www.evokinnovations.com,2026-12-25,
+human-capital,Human Capital,vc,San Francisco,CA,US,https://human.capital,,,,,Multi-stage venture firm.,https://builtin.com/company/human-capital,2026-12-25,
+samsung-catalyst-fund,Samsung Catalyst Fund,cvc,San Jose,CA,US,https://www.samsungcatalyst.com,,,,,Samsung venture fund.,https://www.samsungcatalyst.com,2026-12-25,Lists San Jose first; other offices in Seoul and Tel Aviv
+hall-group,HALL Group,family_office,Dallas,TX,US,https://www.hallgroup.com,,,,,,https://www.hallgroup.com,2026-12-25,
+first-star-ventures,First Star Ventures,vc,Cambridge,MA,US,https://www.firststar.vc,,,,,,https://www.firststar.vc,2026-12-25,
+lightspeed-venture-partners,Lightspeed Venture Partners,vc,Menlo Park,CA,US,https://lsvp.com,,,,,,https://en.wikipedia.org/wiki/Lightspeed_Venture_Partners,2026-12-25,
+grotech-ventures,Grotech Ventures,vc,Owings Mills,MD,US,https://www.grotech.com,,,,,,https://www.grotech.com,2026-12-25,
+plug-and-play-ventures,Plug and Play Ventures,accelerator,Sunnyvale,CA,US,https://www.plugandplaytechcenter.com,,,,,Startup accelerator and early-stage investor.,https://en.wikipedia.org/wiki/Plug_and_Play_Tech_Center,2026-12-25,
+2-the-moon-ventures,2 the Moon Ventures,vc,,FL,US,https://www.2themoonventures.com,,,,,,https://www.2themoonventures.com,2026-12-25,Site says only that it is based in Florida
+greatpoint-ventures,GreatPoint Ventures,vc,San Francisco,CA,US,https://gpv.com,,,,,,https://gpv.com/,2026-12-25,
+blackstone,Blackstone,growth_pe,New York,NY,US,https://www.blackstone.com,,,,,Global alternative asset manager.,https://en.wikipedia.org/wiki/The_Blackstone_Group,2026-12-25,
+tpg-sixth-street-partners,TPG Sixth Street Partners,growth_pe,San Francisco,CA,US,https://sixthstreet.com,,,,,,https://en.wikipedia.org/wiki/Sixth_Street_Partners,2026-12-25,Now Sixth Street
+box-group,Box Group,vc,New York,NY,US,https://www.boxgroup.com,,,,,,https://en.wikipedia.org/wiki/BoxGroup,2026-12-25,
+washington-university-in-st-louis,Washington University in St. Louis,university_fund,St. Louis,MO,US,https://washu.edu,,,,,Private research university.,https://en.wikipedia.org/wiki/Washington_University_in_St._Louis,2026-12-25,
+mufg-bank,MUFG Bank,growth_pe,Tokyo,,Japan,,,,,,Japanese bank.,https://en.wikipedia.org/wiki/MUFG_Bank,2026-12-25,
+pfizer-ventures,Pfizer Ventures,cvc,New York,NY,US,,,,,,Venture arm of Pfizer.,https://en.wikipedia.org/wiki/Pfizer,2026-12-25,"HQ is that of the parent, Pfizer"
+temasek-holdings,Temasek Holdings,growth_pe,Singapore,,Singapore,https://www.temasek.com.sg,,,,,Investment company owned by the Singapore government.,https://en.wikipedia.org/wiki/Temasek_Holdings,2026-12-25,
+moderne-ventures,Moderne Ventures,vc,Chicago,IL,US,https://www.moderneventures.com,,,,,,https://www.moderneventures.com,2026-12-25,
+ae-industrial,AE Industrial,growth_pe,Boca Raton,FL,US,https://www.aeroequity.com,,,,,,https://www.aeroequity.com,2026-12-25,
+animoca-brands,Animoca Brands,cvc,Hong Kong,,Hong Kong,https://www.animocabrands.com,,,,,Games and blockchain company with a venture portfolio.,https://en.wikipedia.org/wiki/Animoca_Brands,2026-12-25,
+jazz-ventures,Jazz Ventures,vc,San Francisco,CA,US,https://www.jazzvp.com,,,,,,https://www.jazzvp.com,2026-12-25,
+legacy-knight-capital-partners,Legacy Knight Capital Partners,family_office,Dallas,TX,US,https://www.legacyknight.com,,,,,Multi-family office.,https://www.legacyknight.com,2026-12-25,
+clearco,Clearco,growth_pe,Toronto,,Canada,,,,,,Financing provider for online businesses.,https://en.wikipedia.org/wiki/Clearco,2026-12-25,
+prosperity7-ventures,Prosperity7 Ventures,cvc,Dhahran,,Saudi Arabia,https://www.prosperity7vc.com,,,,,,https://www.prosperity7vc.com,2026-12-25,Site lists Dhahran first among six offices and names no headquarters
+generation-investment-management,Generation Investment Management,growth_pe,London,,United Kingdom,https://www.generationim.com,,,,,Sustainability-focused investment manager.,https://en.wikipedia.org/wiki/Generation_Investment_Management,2026-12-25,
+citadel-securities,Citadel Securities,growth_pe,Miami,FL,US,https://www.citadelsecurities.com,,,,,Market maker.,https://en.wikipedia.org/wiki/Citadel_Securities,2026-12-25,
+bank-of-america,Bank of America,growth_pe,Charlotte,NC,US,https://www.bankofamerica.com,,,,,US bank.,https://en.wikipedia.org/wiki/Bank_of_America,2026-12-25,
+jera-co,JERA Co,cvc,Tokyo,,Japan,,,,,,Japanese power generation company.,https://en.wikipedia.org/wiki/JERA,2026-12-25,
+argonaut-private-equity,Argonaut Private Equity,growth_pe,Tulsa,OK,US,https://www.argonautpe.com,,,,,,https://www.argonautpe.com,2026-12-25,
+softbank-vision-fund-2,SoftBank Vision Fund 2,vc,London,,United Kingdom,https://visionfund.com,,,,,Second technology fund in SoftBank's Vision Fund line.,https://en.wikipedia.org/wiki/SoftBank_Vision_Fund,2026-12-25,
+uchealth,UCHealth,cvc,Aurora,CO,US,,,,,,Colorado health system.,https://en.wikipedia.org/wiki/UCHealth,2026-12-25,
+ngp,NGP,growth_pe,Dallas,TX,US,https://ngpenergy.com,,,,,Energy-focused private equity firm.,https://ngpenergy.com,2026-12-25,
+xcarb-innovation-fund,XCarb Innovation Fund,cvc,Luxembourg,,Luxembourg,,,,,,Climate technology fund of steelmaker ArcelorMittal.,https://en.wikipedia.org/wiki/ArcelorMittal,2026-12-25,"HQ is that of the parent, ArcelorMittal"
+hewlett-packard-enterprise,Hewlett Packard Enterprise,cvc,Spring,TX,US,https://www.hpe.com,,,,,Enterprise technology company.,https://en.wikipedia.org/wiki/Hewlett_Packard_Enterprise,2026-12-25,
+verizon-ventures,Verizon Ventures,cvc,New York,NY,US,,,,,,Venture arm of Verizon.,https://en.wikipedia.org/wiki/Verizon,2026-12-25,"HQ is that of the parent, Verizon"
+verizon-communications,Verizon Communications,cvc,New York,NY,US,https://www.verizon.com,,,,,Telecommunications company.,https://en.wikipedia.org/wiki/Verizon,2026-12-25,
+invenergy-future-fund,Invenergy Future Fund,cvc,Chicago,IL,US,,,,,,Venture fund of energy developer Invenergy.,https://en.wikipedia.org/wiki/Invenergy,2026-12-25,"HQ is that of the parent, Invenergy"
+the-helm,The Helm,vc,New York,NY,US,https://thehelm.co,,early-stage,,,,https://thehelm.co,2026-12-25,Also describes itself as London-based
+american-tower,American Tower,cvc,Boston,MA,US,https://www.americantower.com,,,,,Wireless tower owner.,https://en.wikipedia.org/wiki/List_of_S%26P_500_companies,2026-12-25,
+broadridge-financial-solutions,Broadridge Financial Solutions,cvc,Lake Success,NY,US,https://www.broadridge.com,,,,,Financial services technology company.,https://en.wikipedia.org/wiki/List_of_S%26P_500_companies,2026-12-25,
+conocophillips,ConocoPhillips,cvc,Houston,TX,US,https://www.conocophillips.com,,,,,Oil and gas producer.,https://en.wikipedia.org/wiki/List_of_S%26P_500_companies,2026-12-25,
+nabors-industries,Nabors Industries,cvc,Houston,TX,US,https://www.nabors.com,,,,,Drilling contractor.,https://en.wikipedia.org/wiki/Nabors_Industries,2026-12-25,Operational headquarters; incorporated in Bermuda
+nabors,Nabors,cvc,Houston,TX,US,https://www.nabors.com,,,,,Drilling contractor.,https://en.wikipedia.org/wiki/Nabors_Industries,2026-12-25,Same company as Nabors Industries. Operational headquarters; incorporated in Bermuda
+ormat-technologies,Ormat Technologies,cvc,Reno,NV,US,https://www.ormat.com,,,,,Geothermal power company.,https://en.wikipedia.org/wiki/Ormat_Technologies,2026-12-25,
+rakuten,Rakuten,cvc,Tokyo,,Japan,https://www.rakuten.com,,,,,Internet and telecom group.,https://en.wikipedia.org/wiki/Rakuten,2026-12-25,
+clean-energy-ventures,Clean Energy Ventures,vc,Boston,MA,US,https://cleanenergyventures.com,,,,,,https://cleanenergyventures.com,2026-12-25,Lists Boston first; second office in London
+royal-bank-of-canada,Royal Bank of Canada,growth_pe,Toronto,,Canada,https://www.rbc.com,,,,,Canadian bank.,https://en.wikipedia.org/wiki/Royal_Bank_of_Canada,2026-12-25,Corporate headquarters; formal head office is in Montreal
+servicemaster,ServiceMaster,cvc,Atlanta,GA,US,,,,,,Home and restoration services company.,https://en.wikipedia.org/wiki/ServiceMaster,2026-12-25,
+conductive-ventures,Conductive Ventures,vc,Mountain View,CA,US,https://conductive.vc,,,,,,https://conductive.vc,2026-12-25,
+mitsui,Mitsui,cvc,Tokyo,,Japan,https://www.mitsui.com,,,,,Trading and investment company.,https://en.wikipedia.org/wiki/Mitsui_%26_Co.,2026-12-25,Same company as Mitsui & Co
+mitsui-co,Mitsui & Co,cvc,Tokyo,,Japan,https://www.mitsui.com,,,,,Trading and investment company.,https://en.wikipedia.org/wiki/Mitsui_%26_Co.,2026-12-25,
+vanderbilt-university,Vanderbilt University,university_fund,Nashville,TN,US,https://www.vanderbilt.edu,,,,,Private research university.,https://en.wikipedia.org/wiki/Vanderbilt_University,2026-12-25,
+monogram-capital-partners,Monogram Capital Partners,growth_pe,Beverly Hills,CA,US,https://www.monogramcapital.com,,,,,,https://www.monogramcapital.com,2026-12-25,
+kensington-capital-partners,Kensington Capital Partners,growth_pe,Toronto,,Canada,https://www.kcpl.ca,,,,,,https://www.kcpl.ca,2026-12-25,Lists Toronto first; second office in Vancouver
+nea,NEA,vc,Menlo Park,CA,US,https://www.nea.com,,,,,,https://en.wikipedia.org/wiki/New_Enterprise_Associates,2026-12-25,"Another Wikipedia page lists Chevy Chase, MD alongside Menlo Park"
+saudi-aramco-energy-ventures,Saudi Aramco Energy Ventures,cvc,Dhahran,,Saudi Arabia,https://aramcoventures.com,,,,,Venture arm of Saudi Aramco.,https://aramcoventures.com,2026-12-25,"Address is that of Aramco Ventures, the group's current venture arm"
+merck-global-health-innovation-fund,Merck Global Health Innovation Fund,cvc,Rahway,NJ,US,,,,,,Health technology venture fund of Merck.,https://en.wikipedia.org/wiki/Merck_%26_Co.,2026-12-25,"HQ is that of the parent, Merck & Co."
+syngenta-ventures,Syngenta Ventures,cvc,Basel,,Switzerland,,,,,,Venture arm of crop science company Syngenta.,https://en.wikipedia.org/wiki/Syngenta,2026-12-25,"HQ is that of the parent, Syngenta"
+bmw-i-ventures,BMW i Ventures,cvc,Mountain View,CA,US,https://www.bmwiventures.com,,,,,Venture arm of BMW.,https://www.bmwiventures.com,2026-12-25,
+drive-capital,Drive Capital,vc,Columbus,OH,US,https://www.drivecapital.com,,,,,,https://techcrunch.com/2025/07/05/drive-capitals-second-act-how-the-columbus-venture-firm-found-success-after-a-split,2026-12-25,"City read from the search result for this article, not a fetched page"
+goldman-sachs-alternatives-growth-equity,Goldman Sachs Alternatives' Growth Equity,growth_pe,New York,NY,US,,,,,,Growth equity arm of Goldman Sachs.,https://en.wikipedia.org/wiki/Goldman_Sachs,2026-12-25,"HQ is that of the parent, Goldman Sachs"

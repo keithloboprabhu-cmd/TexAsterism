@@ -7,7 +7,7 @@ const script = src => new Promise((ok, no) => { const s = document.createElement
 const ml = () => mlP ||= (document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="vendor/maplibre-gl.css">'), script('vendor/maplibre-gl.js'));
 const fc = f => ({ type: 'FeatureCollection', features: f });
 // Where each label sits against its metro, so neighbors on I-35 do not print over each other.
-const SIDE = { austin: ['right', [-22, 0]], 'san-antonio': ['right', [-20, 4]], 'killeen-temple': ['right', [-12, -4]], waco: ['left', [10, -4]], 'college-station': ['left', [12, -8]], houston: ['left', [22, 6]], beaumont: ['left', [10, -8]], 'corpus-christi': ['left', [10, 2]], rgv: ['left', [12, 2]], laredo: ['right', [-10, 2]] };
+const SIDE = { austin: ['right', [-34, 0]], 'san-antonio': ['right', [-26, 4]], 'killeen-temple': ['right', [-12, -4]], waco: ['left', [10, -4]], 'college-station': ['left', [18, -10]], houston: ['left', [34, 8]], beaumont: ['left', [10, -8]], 'corpus-christi': ['left', [10, 2]], rgv: ['left', [12, 2]], laredo: ['right', [-10, 2]] };
 const TX = [[-106.7, 25.8], [-93.4, 36.6]];
 
 // Street, water and place context comes from OpenFreeMap when it can be reached. The map works without it.
@@ -58,7 +58,7 @@ function paint() {
     const m = D.metros.find(x => x.key === k); if (!m || k === 'rest-of-texas' || !m.lat) continue;
     const d = document.createElement('button'); d.className = 'mlabel' + (cs.length > 150 ? ' big' : cs.length > 25 ? ' mid' : cs.length < 10 ? ' tiny' : ''); d.innerHTML = `<b>${esc(m.name)}</b><span>${num(cs.length)}</span>`;
     d.setAttribute('aria-label', `${m.name}: ${cs.length} startups. Zoom in`); d.onclick = () => map.flyTo({ center: [m.lon, m.lat], zoom: 9.4, animate: !still() });
-    markers.push(new maplibregl.Marker({ element: d, anchor: SIDE[k]?.[0] || 'top', offset: SIDE[k]?.[1] || [0, 12] }).setLngLat([m.lon, m.lat]).addTo(map));
+    markers.push(new maplibregl.Marker({ element: d, ...(innerWidth > 820 && SIDE[k] ? { anchor: SIDE[k][0], offset: SIDE[k][1] } : innerWidth <= 820 && (k === 'austin' || k === 'san-antonio') ? { anchor: 'right', offset: [-16, 0] } : { anchor: 'top', offset: [0, 16] }) }).setLngLat([m.lon, m.lat]).addTo(map));
   }
   const total = sum(f.equity.filter(r => inYears(r.year)), r => r.amount), h = el.querySelector('.map-readout h1');
   const scope = F.metros.size === 1 ? metroName([...F.metros][0]) : F.metros.size ? `${F.metros.size} metros` : 'Texas';

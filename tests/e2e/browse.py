@@ -177,12 +177,21 @@ with sync_playwright() as p:
     check(rm.locator(".pulse").count() == 0, "arcs still move with reduced motion on")
     fr = b.new_context(viewport={"width": 1320, "height": 840}).new_page()
     watch(fr, "framed")
+    said = []
+    fr.on("console", lambda m: said.append(f"{m.type}: {m.text[:200]}"))
+    fr.on("requestfailed", lambda r: said.append(f"failed: {r.url[-80:]} {r.failure}"))
     fr.goto(BASE + "__framed")
     inner = fr.frame_locator("iframe")
-    inner.locator(".mapwrap[data-ready]").wait_for(timeout=40000)
-    inner.locator('a[href*="startups"]').first.click()
-    inner.locator(".tbl tbody tr a.name").first.click()
-    inner.locator(".profile h1").wait_for(timeout=15000)
+    try:
+        inner.locator(".mapwrap[data-ready]").wait_for(timeout=30000)
+        inner.locator('a[href*="startups"]').first.click()
+        inner.locator(".tbl tbody tr a.name").first.click()
+        inner.locator(".profile h1").wait_for(timeout=15000)
+    except Exception as e:
+        check(False, f"framed: {str(e)[:200]}")
+        print("\n".join(["framed console:", *said[:40]]))
+        for f in fr.frames:
+            print(f.url, f.evaluate("[document.body.className, document.querySelector('#main')?.innerText.slice(0,200), !!window.maplibregl, document.querySelector('.mapwrap')?.dataset.ready, document.querySelectorAll('canvas').length]"))
     if OUT:
         fr.screenshot(path=str(OUT / "framed.jpg"), type="jpeg", quality=60)
     b.close()

@@ -172,7 +172,7 @@ async function start() {
   $('#theme').addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
-    localStorage.setItem('wc-theme', next);
+    try { localStorage.setItem('wc-theme', next); } catch { /* private mode */ }
     current?.theme?.();
   });
   $('#filters-toggle').addEventListener('click', (e) => {

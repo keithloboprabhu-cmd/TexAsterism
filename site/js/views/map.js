@@ -98,6 +98,7 @@ export async function render(main) {
     map = new maplibregl.Map({ container: 'map', style: style(geo), bounds: TX, fitBoundsOptions: { padding: pad() }, minZoom: 4, maxZoom: 13, attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false });
   } catch { el.querySelector('#map').innerHTML = '<div class="empty" style="padding-top:40vh">This browser can’t draw the map (WebGL is off). The Startups and Investors lists hold the same records.</div>'; return; }
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right'); map.touchZoomRotate.disableRotation();
+  map.on('error', e => console.warn('map', e.error?.message || e)); window.__wcmap = map;
   map.on('load', () => {
     map.addImage('dia', diamond(css('--bonnet'), css('--bg')));
     map.addSource('co', { type: 'geojson', data: fc([]) }); map.addSource('iv', { type: 'geojson', data: fc([]) });

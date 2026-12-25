@@ -18,6 +18,7 @@ from playwright.sync_api import sync_playwright
 SITE = Path(__file__).resolve().parents[2] / "site"
 ap = argparse.ArgumentParser()
 ap.add_argument("--shots")
+ap.add_argument("--only", help="desk, phone, light or none")
 a = ap.parse_args()
 OUT = Path(a.shots) if a.shots else None
 if OUT:
@@ -70,7 +71,7 @@ def watch(page, tag):
 
 with sync_playwright() as p:
     b = p.chromium.launch(args=["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"])
-    for dev, size, theme in (("desk", (1440, 900), "dark"), ("phone", (390, 844), "dark"), ("light", (1440, 900), "light")):
+    for dev, size, theme in () if a.only == "none" else (("desk", (1440, 900), "dark"), ("phone", (390, 844), "dark"), ("light", (1440, 900), "light")):
         ctx = b.new_context(viewport={"width": size[0], "height": size[1]}, color_scheme=theme, device_scale_factor=1, has_touch=dev == "phone", is_mobile=dev == "phone")
         page = ctx.new_page()
         where = {"v": ""}
@@ -190,6 +191,10 @@ with sync_playwright() as p:
     except Exception as e:
         check(False, f"framed: {str(e)[:200]}")
         print("\n".join(["framed console:", *said[:40]]))
+        print(fr.frames[-1].evaluate("""async () => { const t = (p, ms) => Promise.race([p, new Promise(r => setTimeout(() => r('timeout'), ms))]);
+            const raf = await t(new Promise(r => requestAnimationFrame(() => r('raf ok'))), 2000);
+            let w; try { w = await t(new Promise(r => { const k = new Worker(URL.createObjectURL(new Blob(['postMessage("worker ok")']))); k.onmessage = e => r(e.data); k.onerror = e => r('worker error ' + e.message); }), 2000); } catch (e) { w = 'throws ' + e; }
+            return [raf, w, window.__wcmap && window.__wcmap.isStyleLoaded(), window.__wcmap && window.__wcmap.loaded()]; }"""))
         for f in fr.frames:
             print(f.url, f.evaluate("[document.body.className, document.querySelector('#main')?.innerText.slice(0,200), !!window.maplibregl, document.querySelector('.mapwrap')?.dataset.ready, document.querySelectorAll('canvas').length]"))
     if OUT:

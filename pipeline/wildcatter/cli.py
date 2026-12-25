@@ -38,7 +38,7 @@ def main(argv=None) -> int:
         geo.build()
         return 0
     if stage == "fetch":
-        want = set(argv[1:]) or {"sbir", "formd", "federal_recent"}
+        want = set(argv[1:]) or {"sbir", "formd", "federal_recent", "adv"}
         failed = 0
         for name in sorted(want):
             try:
@@ -47,6 +47,9 @@ def main(argv=None) -> int:
                 elif name == "formd":
                     from .sources import formd
                     formd.build_extract(utc_today())
+                elif name == "adv":
+                    from .sources import adv
+                    print("adv", len(adv.build_extract(utc_today())))
                 elif name == "federal_recent":
                     from .sources import federal_recent
                     print("federal_recent", len(federal_recent.build_extract(utc_today())))

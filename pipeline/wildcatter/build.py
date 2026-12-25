@@ -252,6 +252,8 @@ def build(con) -> dict:
             signal_types=sorted({s[0] for s in sig}), n_sbir=n_sbir,
             sbir_span=(sbir_years[-1] - sbir_years[0]) if sbir_years else 0,
             formd_groups=formd_groups, formd_fund_flag=any(e["detail"].get("pooled_fund") for e in events if e["type"] == "formd"),
+            formd_age_over_five=any(e["detail"].get("over_five") for e in events if e["type"] == "formd"),
+            formd_revenue=sorted({e["detail"].get("revenue_range") for e in events if e["type"] == "formd" and e["detail"].get("revenue_range")}),
             min_match_score=min((scores[m["mention_id"]] for m in ms), default=1.0),
         )
         if ex and ex[-1]["subtype"] in ("acquired",):

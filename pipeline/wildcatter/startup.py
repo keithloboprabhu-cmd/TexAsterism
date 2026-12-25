@@ -21,6 +21,14 @@ FORMD_EXCLUDED_GROUPS = {
     "Other Real Estate", "Oil and Gas", "Commercial Banking", "Investing", "Insurance",
     "Restaurants", "Lodging and Conventions",
 }
+# Form D industry groups that say too little about whether the filer is a venture-type company. When a
+# Form D is the only evidence, these stay UNCONFIRMED until another source family supports them.
+FORMD_AMBIGUOUS_GROUPS = {
+    "Other", "Retailing", "Business Services", "Hospitals and Physicians", "Other Banking and Financial Services",
+    "Health Insurance", "Tourism and Travel Services", "Other Travel", "Airlines and Airports", "Coal Mining",
+    "Investment Banking", "Electric Utilities", "Agriculture", "Other Energy",
+}
+LARGE_REVENUE = {"$25,000,001 - $100,000,000", "Over $100,000,000"}
 # Name patterns for vehicles and non-companies. Applied to every candidate.
 NOT_A_COMPANY = [
     (re.compile(r"\b(university|college|school district|independent school|isd|city of|county of|state of|department of|u\.?s\.? (army|navy|air force))\b", re.I), "public or academic institution"),
@@ -39,6 +47,7 @@ def evaluate(*, name: str, families: list[str], tx_families: list[str], tx_histo
              has_any_location: bool, implied_tx: bool, founded_year: int | None, first_seen_year: int | None,
              first_signal_year: int | None, signal_types: list[str], n_sbir: int = 0, sbir_span: int = 0,
              formd_groups: list[str] | None = None, formd_fund_flag: bool = False,
+             formd_age_over_five: bool = False, formd_revenue: list[str] | None = None,
              min_match_score: float = 1.0) -> dict:
     reasons: list[str] = []
     formd_groups = formd_groups or []
@@ -84,7 +93,7 @@ def evaluate(*, name: str, families: list[str], tx_families: list[str], tx_histo
     if t3 and (formd_fund_flag or any(g == "Pooled Investment Fund" for g in formd_groups)):
         t3, category = False, "fund_or_vehicle"
         reasons.append("T3 fail: files Form D as a pooled investment fund")
-    if t3 and sec_only and formd_groups and all(g in FORMD_EXCLUDED_GROUPS for g in formd_groups):
+    if t3 and sec_only and formd_groups and any(g in FORMD_EXCLUDED_GROUPS for g in formd_groups):
         t3, category = False, "fund_or_vehicle"
         reasons.append(f"T3 fail: only evidence is Form D in excluded industry group(s): {', '.join(formd_groups)}")
     if t3 and sec_only and VEHICLE.search(name):
@@ -109,6 +118,15 @@ def evaluate(*, name: str, families: list[str], tx_families: list[str], tx_histo
         label = "EXCLUDED"
     elif t1_implied:
         label = "UNCONFIRMED"
+    elif sec_only and formd_groups and all(g in FORMD_AMBIGUOUS_GROUPS for g in formd_groups):
+        label = "UNCONFIRMED"
+        reasons.append(f"Label: UNCONFIRMED because the only evidence is a Form D filed under a broad industry group ({', '.join(formd_groups)})")
+    elif sec_only and founded_year is None and formd_age_over_five:
+        label = "UNCONFIRMED"
+        reasons.append("Label: UNCONFIRMED because the only evidence is a Form D that says the company was formed over five years earlier, with no year")
+    elif sec_only and set(formd_revenue or []) & LARGE_REVENUE:
+        label = "UNCONFIRMED"
+        reasons.append("Label: UNCONFIRMED because the only evidence is a Form D and it reports the revenue of an established company")
     elif min_match_score < 0.85 and len(tx_families) < 2:
         label = "UNCONFIRMED"
         reasons.append(f"Label: UNCONFIRMED because records were merged on a weak match (score {min_match_score:.2f})")

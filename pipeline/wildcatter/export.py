@@ -20,7 +20,7 @@ from .classify import TAXONOMY
 
 LABELS = ["VERIFIED", "LIKELY", "UNCONFIRMED"]
 STATUSES = ["active", "acquired", "public", "shut_down", "moved_out", "exited"]
-SIGNALS = ["portfolio", "announced_round", "formd_equity", "sbir", "state_award", "program", "university_spinout"]
+SIGNALS = ["portfolio", "announced_round", "formd_equity", "sbir", "state_award", "program", "university_spinout", "pe_holding"]
 FAMILIES = ["sec", "federal_awards", "state", "investor_page", "program_page", "news", "company_site", "university", "patent"]
 RELATIONS = ["portfolio", "cohort", "round_participant", "round_lead"]
 INVESTOR_TYPES = ["vc", "cvc", "angel_group", "family_office", "accelerator", "university_fund", "state_fund", "growth_pe", "unknown"]

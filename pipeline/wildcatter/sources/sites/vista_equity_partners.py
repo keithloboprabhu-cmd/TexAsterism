@@ -17,6 +17,7 @@ def parse(html: str, url: str) -> list[dict]:
     for tile in soup.select("[data-status][data-search]"):
         img = tile.select_one("img[alt]")
         name = re.sub(r"(?i)^logo of (software )?company (the )?", "", img["alt"] if img else "").strip(" .")
+        name = re.sub(r"(?i)^the\s+(?=.* logo\b)|\s+(company\s+)?logo\b.*$", "", name).strip(" .")
         name = name or tile.get("data-title", "").title()
         text = ihtml.unescape(tile["data-search"])
         status = "exited" if tile["data-status"] == "former" else "active"

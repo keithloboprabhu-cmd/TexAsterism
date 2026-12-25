@@ -25,6 +25,9 @@ oil-and-gas drilling programs, restaurants and franchises, law and medical pract
 older than the age rule (long-running SBIR contractors are kept in the database as
 `research_contractor` but are not counted as startups).
 
+A listing on a private-equity firm's page is not a T4 signal. A company with such a listing and no venture,
+program or research-award signal is counted as a PE holding, not a startup.
+
 **Lifecycle status** (one per company, dated, sourced): `active`, `acquired`, `public`,
 `shut_down`, `moved_out` (HQ left Texas), plus the flag `moved_in` (HQ arrived from elsewhere).
 Status changes only on a sourced fact. No source ⇒ `active (not re-verified)` is displayed as

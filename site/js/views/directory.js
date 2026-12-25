@@ -148,7 +148,9 @@ function investorList(root) {
   const where = el('select', { class: 'btn', 'aria-label': 'Investor location' },
     el('option', { value: 'all' }, 'Texas and elsewhere'), el('option', { value: 'tx' }, 'Based in Texas'), el('option', { value: 'out' }, 'Based outside Texas'));
   const search = el('input', { type: 'search', class: 'btn', placeholder: 'Filter by name or city', 'aria-label': 'Filter investors by name or city' });
-  const page = el('div', { class: 'page' }, el('div', { class: 'page-head' }, el('div', {}, el('h1', {}, 'Investors'), count), el('div', { class: 'tools' }, where, search)));
+  const kind = el('select', { class: 'btn', 'aria-label': 'Investor type' },
+    el('option', { value: 'venture' }, 'Venture investors'), el('option', { value: 'growth_pe' }, 'Private and growth equity'), el('option', { value: 'every' }, 'Every type'));
+  const page = el('div', { class: 'page' }, el('div', { class: 'page-head' }, el('div', {}, el('h1', {}, 'Investors'), count), el('div', { class: 'tools' }, kind, where, search)));
   root.append(page);
   let filters; let setRows;
   const refresh = () => {
@@ -158,7 +160,7 @@ function investorList(root) {
     const narrowed = filters.metro.length || filters.ind.length;
     const q = search.value.trim().toLowerCase();
     const list = D.investors.map((v) => ({ ...v, k: n.get(v.i)?.size || 0 }))
-      .filter((v) => (!narrowed || v.k) && (where.value === 'all' || (where.value === 'tx') === Boolean(v.tx)) && (!q || `${v.name} ${v.city || ''}`.toLowerCase().includes(q)));
+      .filter((v) => (kind.value === 'every' || (kind.value === 'growth_pe') === (D.meta.vocab.investor_types[v.type] === 'growth_pe')) && (!narrowed || v.k) && (where.value === 'all' || (where.value === 'tx') === Boolean(v.tx)) && (!q || `${v.name} ${v.city || ''}`.toLowerCase().includes(q)));
     count.textContent = `${num(list.length)} tracked. Ranked by tracked Texas startups linked to the firm, which reflects which portfolios could be read, not how much anyone invested.`;
     if (setRows) setRows(list);
     else {
@@ -177,6 +179,7 @@ function investorList(root) {
   };
   search.addEventListener('input', refresh);
   where.addEventListener('change', refresh);
+  kind.addEventListener('change', refresh);
   return { update(f) { filters = f; refresh(); } };
 }
 

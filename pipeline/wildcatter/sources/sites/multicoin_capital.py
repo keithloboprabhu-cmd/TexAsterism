@@ -14,6 +14,6 @@ def parse(html: str, url: str) -> list[dict]:
     soup = BeautifulSoup(html, "lxml")
     out = []
     for img in soup.select('[class*="Project__StyledLogo"] img[alt]'):
-        name = re.sub(r"\s+(Light|Dark)$", "", img["alt"]).strip()
+        name = re.sub(r"(?i)\s+(logo\s+)?(light|dark)$|\s+logo$", "", img["alt"]).strip()
         out.append({"company_name": name, "status": "unknown"})
     return out

@@ -171,7 +171,7 @@ main { grid-area: main; position: relative; overflow: auto; min-width: 0; }
 .page-head { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
 .page-head h1 { font-size: 26px; font-stretch: 108%; font-weight: 730; line-height: 1.1; }
 .page-head .lede { color: var(--ink-2); max-width: 70ch; margin-top: 5px; }
-.page-head .tools { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.page-head .tools { margin-left: auto; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .kpis { display: flex; flex-wrap: wrap; gap: 0; border: 1px solid var(--line); border-radius: var(--r2); background: var(--surface); margin-bottom: 18px; }
 .kpi { all: unset; box-sizing: border-box; cursor: pointer; padding: 12px 18px 11px; border-right: 1px solid var(--line); min-width: 150px; flex: 1; }
 .kpi:last-child { border-right: 0; }

@@ -17,7 +17,7 @@ def parse(html: str, url: str) -> list[dict]:
         stem = img.get("src", "").split("/")[-1].rsplit(".", 1)[0]
         stem = re.sub(r"-e\d{8,}$|-\d+x\d+$", "", stem)
         words = [w for w in re.split(r"[-_]+", stem)
-                 if w and w.lower() not in ("logo", "official", "white", "circle", "large", "color") and not w.isdigit()]
+                 if w and w.lower() not in ("logo", "official", "white", "circle", "large", "color", "two", "lines", "primary") and not w.isdigit()]
         if words:
             out.append({"company_name": " ".join(words), "status": "unknown"})
     return out

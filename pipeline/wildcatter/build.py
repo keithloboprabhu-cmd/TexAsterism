@@ -200,7 +200,8 @@ def build(con) -> dict:
         plinks = [k for m in ms for k in links_by_company_m[m["mention_id"]]]
         for k in plinks:
             if k["relation"] == "portfolio":
-                sig.append(("portfolio", k["link_date"], k["source"], k["source_url"]))
+                backer = mentions.get(k["investor_mention_id"], {}).get("extra", {}).get("type")
+                sig.append(("pe_holding" if backer == "growth_pe" else "portfolio", k["link_date"], k["source"], k["source_url"]))
         # ---- ages --------------------------------------------------------------------------------
         fy = [m["founded_year"] for m in ms if m["founded_year"]]
         founded = Counter(fy).most_common(1)[0][0] if fy else None

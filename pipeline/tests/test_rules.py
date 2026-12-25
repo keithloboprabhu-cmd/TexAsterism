@@ -125,3 +125,9 @@ def test_numbered_vehicles_are_not_startups_or_one_company():
     assert verdict(name="Studio 54 Labs")["tracked"]
     a, b = mention("Renal Management VI", "formd", "TX"), mention("Renal Management IX", "formd", "TX")
     assert resolve.score_pair(a, b)[0] == 0.0
+
+
+def test_private_equity_holding_is_not_a_startup():
+    assert not verdict(signal_types=["formd_equity", "pe_holding"])["tracked"]
+    assert not verdict(families=["investor_page"], tx_families=["investor_page"], signal_types=["pe_holding"])["tracked"]
+    assert verdict(signal_types=["formd_equity", "pe_holding", "sbir"])["tracked"]

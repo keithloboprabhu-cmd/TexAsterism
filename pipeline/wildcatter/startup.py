@@ -122,6 +122,12 @@ def evaluate(*, name: str, families: list[str], tx_families: list[str], tx_histo
     t4 = bool(signals & PRIMARY_SIGNALS)
     reasons.append(("T4 pass: " + ", ".join(sorted(signals))) if t4 else "T4 fail: no venture or growth signal")
 
+    # a private-equity firm owning the company is not a venture signal, and with only a filing beside it
+    # the company is treated as a PE holding rather than a startup
+    if t3 and "pe_holding" in signals and not (signals & (PRIMARY_SIGNALS - {"formd_equity"})):
+        category = "pe_holding"
+        reasons.append("Not counted as a startup: listed by a private-equity firm and no venture, program or research-award signal")
+
     # long-running research contractors are kept but not counted as startups
     if t3 and n_sbir >= CONTRACTOR_MIN_AWARDS and sbir_span >= CONTRACTOR_MIN_SPAN and not (signals & EQUITY_SIGNALS):
         category = "research_contractor"

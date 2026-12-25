@@ -78,7 +78,8 @@ export function mapView(root) {
   function investorsFor(companies) {
     const ids = new Set(companies.flatMap((c) => c.investors));
     const narrowed = filters.metro.length || filters.ind.length;
-    return D.investors.filter((v) => v.tx && v.lat != null && (!narrowed || ids.has(v.i)));
+    const pe = D.meta.vocab.investor_types.indexOf('growth_pe'); // venture investors only on the map
+    return D.investors.filter((v) => v.tx && v.type !== pe && v.lat != null && (!narrowed || ids.has(v.i)));
   }
 
   function show(c, lngLat) {

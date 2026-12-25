@@ -1,0 +1,7 @@
+company_name,company_url,hq_city,hq_state,status,description,sector,first_investment_year,source_url,retrieved_at,extraction
+"Canvas Energy, LLC",,,,active,,,,https://www.bayoucityenergy.com/portfolio/,2026-12-25,scraper
+Mach Natural Resources LP,,,,active,,,,https://www.bayoucityenergy.com/portfolio/,2026-12-25,scraper
+"Alta Mesa Resources, INC.",,,,exited,,,,https://www.bayoucityenergy.com/portfolio/,2026-12-25,scraper
+Own Energy Partners LLC,,,,exited,,,,https://www.bayoucityenergy.com/portfolio/,2026-12-25,scraper
+"TXON-SCZ, LLC",,,,exited,,,,https://www.bayoucityenergy.com/portfolio/,2026-12-25,scraper
+"White Knight Production I, LLC",,,,exited,,,,https://www.bayoucityenergy.com/portfolio/,2026-12-25,scraper

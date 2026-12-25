@@ -1,0 +1,32 @@
+company_name,company_url,hq_city,hq_state,status,description,sector,first_investment_year,source_url,retrieved_at,extraction
+American Wire Group,,,,active,"Supplier of wire, cable, hardware, equipment and accessory solutions servicing the power utility, renewable energy, data center, and commercial and industrial markets.",grid,,https://www.greenbeltcapital.com/portfolio.html,2026-12-25,scraper
+Bowe & Gant,,,,active,Founder-led provider of mission-critical electrical and energy infrastructure services across the Northeastern United States.,services,,https://www.greenbeltcapital.com/portfolio.html,2026-12-25,scraper
+BRUSH Group,,,,active,Specializes in power transformers and electrical switchgear for critical UK energy infrastructure.,grid,,https://www.greenbeltcapital.com/portfolio.html,2026-12-25,scraper
+CTC Global,,,,active,Advanced conductors for high-voltage transmission cables enabling grid modernization and capacity expansion.,grid,,https://www.greenbeltcapital.com/portfolio.html,2026-12-25,scraper
+Peak Utility Services Group,,,,active,"Outsourced provider of maintenance, repair, and upgrade services for the utility sector, specializing in resiliency solutions that support critical energy infrastructure.",services,,https://www.greenbeltcapital.com/portfolio.html,2026-12-25,scraper
+Intersect Power,,,,unknown,Utility-scale clean energy developer operating one of the largest renewable and storage platforms in the U.S.,renewable,,https://www.greenbeltcapital.com/portfolio.html,2026-12-25,scraper
+ION Solar,,,,active,Residential rooftop solar provider delivering clean energy solutions to homeowners across the western United States.,renewable,,https://www.greenbeltcapital.com/portfolio.html,2026-12-25,scraper
+Unirac,,,,active,Manufacturer of PV mounting and racking systems for residential and commercial solar markets.,renewable,,https://www.greenbeltcapital.com/portfolio.html,2026-12-25,scraper
+Saber Power Services,,,,exited,Integrated substation and medium-to-high-voltage infrastructure platform serving the nation's power grid.,grid,,https://www.greenbeltcapital.com/portfolio.html,2026-12-25,scraper
+AEGIS Hedging Solutions,,,,exited,Software-based advisory platform in the commodity and rate hedging markets serving energy producers and consumers.,digital,,https://www.greenbeltcapital.com/portfolio.html,2026-12-25,scraper
+Antero Midstream,,,,exited,"Developer and operator of critical water and natural gas treatment, recycling, and transportation infrastructure.",legacy,,https://www.greenbeltcapital.com/portfolio.html,2026-12-25,scraper
+Aris Midstream,,,,exited,"Developer and owner of critical water treatment, recycling, and transportation infrastructure.",legacy,,https://www.greenbeltcapital.com/portfolio.html,2026-12-25,scraper
+Eagle Energy Partners,,,,exited,Houston-based energy merchant platform.,legacy,,https://www.greenbeltcapital.com/portfolio.html,2026-12-25,scraper
+LB Pacific,,,,exited,"Critical transportation and storage platform for energy products, via Pacific Energy Partners (PPX).",legacy,,https://www.greenbeltcapital.com/portfolio.html,2026-12-25,scraper
+MacLean Power Systems,,,,exited,Manufacturer of transmission and distribution products essential to the utility grid.,grid,,https://www.greenbeltcapital.com/portfolio.html,2026-12-25,scraper
+Momentum Midstream,,,,exited,Developer of critical water and natural gas infrastructure.,legacy,,https://www.greenbeltcapital.com/portfolio.html,2026-12-25,scraper
+Powin Energy,,,,exited,Battery energy storage systems manufacturer delivering grid-scale storage for utility and commercial customers.,renewable,,https://www.greenbeltcapital.com/portfolio.html,2026-12-25,scraper
+SemaConnect,,,,exited,Electric vehicle charging infrastructure provider building the backbone of transportation electrification.,digital,,https://www.greenbeltcapital.com/portfolio.html,2026-12-25,scraper
+Antero Resources,,,,exited,Leading publicly traded natural gas production company focused in the Appalachian Basin.,legacy,,https://www.greenbeltcapital.com/portfolio.html,2026-12-25,scraper
+DJR Energy,,,,active,"Operated production position in the San Juan Basin, New Mexico.",legacy,,https://www.greenbeltcapital.com/portfolio.html,2026-12-25,scraper
+Elephant Oil & Gas,,,,exited,Independent energy production company focused in Wyoming.,legacy,,https://www.greenbeltcapital.com/portfolio.html,2026-12-25,scraper
+Enduring Resources,,,,exited,"Independent energy production company focused in multiple geographies, including the Permian, Eagleford, East Texas, and San Juan basins.",legacy,,https://www.greenbeltcapital.com/portfolio.html,2026-12-25,scraper
+Indigo Natural Resources,,,,exited,Independent natural gas production company focused in North Louisiana.,legacy,,https://www.greenbeltcapital.com/portfolio.html,2026-12-25,scraper
+Mediterranean Resources,,,,exited,Independent oil production company focused in Italy.,legacy,,https://www.greenbeltcapital.com/portfolio.html,2026-12-25,scraper
+Templar Energy,,,,exited,Independent energy production company focused in the Mid Continent region.,legacy,,https://www.greenbeltcapital.com/portfolio.html,2026-12-25,scraper
+TLP Energy,,,,exited,Independent energy production company focused in the Mid Continent region.,legacy,,https://www.greenbeltcapital.com/portfolio.html,2026-12-25,scraper
+Trail Ridge Energy,,,,exited,Independent oil production company focused in the Permian Basin.,legacy,,https://www.greenbeltcapital.com/portfolio.html,2026-12-25,scraper
+TRP Energy,,,,active,"Houston-based oil and gas acquisition, exploitation, and financing platform.",legacy,,https://www.greenbeltcapital.com/portfolio.html,2026-12-25,scraper
+VantaCore Partners,,,,exited,Multi-regional provider of critical aggregates and building materials for infrastructure and energy end markets.,legacy,,https://www.greenbeltcapital.com/portfolio.html,2026-12-25,scraper
+Velvet Energy,,,,exited,Independent energy production company focused in the Western Canadian Sedimentary Basin.,legacy,,https://www.greenbeltcapital.com/portfolio.html,2026-12-25,scraper
+Ward Petroleum,,,,exited,Independent energy production and infrastructure company focused in the Mid Continent and Colorado.,legacy,,https://www.greenbeltcapital.com/portfolio.html,2026-12-25,scraper

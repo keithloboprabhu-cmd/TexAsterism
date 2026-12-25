@@ -222,3 +222,9 @@ def test_clinics_and_local_businesses_need_more_than_a_form_d(name):
     kw = dict(name=name, families=["sec"], tx_families=["sec"], formd_groups=["Other Health Care"], signal_types=["formd_equity"])
     assert not ev(**kw)["tracked"] and ev(**{**kw, "name": "Nuvectra Health"})["tracked"]
     assert not ev(**{**kw, "name": "Oprex Baytown", "sister_entities": 6})["tracked"]
+
+
+def test_standby_equity_lines_are_not_counted_as_raised():
+    big = dict(total_sold=3e8, total_offering=3e8, n_investors=2)
+    assert collapse_offerings([filing(**big)])[0]["amount"] is None
+    assert collapse_offerings([filing(**{**big, "n_investors": 40})])[0]["amount"] == 3e8

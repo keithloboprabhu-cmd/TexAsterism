@@ -171,7 +171,11 @@ def collapse_offerings(filings: list[dict]) -> list[dict]:
         # the date of first sale is the better event date when it is plausible (within a year before filing)
         when = sale if sale and d and 0 <= (d - sale).days <= 365 else d
         sold = [r["total_sold"] for r in o if r["total_sold"] is not None]
-        out.append({"first": first, "last": last, "date": when, "filed": d, "amount": sold[-1] if sold else None,
+        amount = sold[-1] if sold else None
+        # A round $100M or more "sold in full" to one or two buyers is usually a standby equity line: a promise to buy shares
+        # over time, not cash raised. The filing stays on the profile, its amount stays out of totals.
+        standby = bool(amount and amount >= 1e8 and amount % 1e7 == 0 and amount == last.get("total_offering") and (last.get("n_investors") or 9) <= 2)
+        out.append({"standby": standby, "first": first, "last": last, "date": when, "filed": d, "amount": None if standby else amount,
                     "n_filings": len(o), "history": [[str(r["filing_date"]), r["total_sold"]] for r in o]})
     return out
 
@@ -221,7 +225,7 @@ def load(con) -> dict:
             events.append({
                 "event_id": f"{SOURCE}:{first['accession']}", "mention_id": mid, "type": "formd", "subtype": None,
                 "event_date": o["date"], "date_precision": "day", "amount": o["amount"] or None, "amount_kind": kind,
-                "label": "Form D notice", "detail": json.dumps({
+                "label": f"Form D notice (${(r['total_sold'] or 0) / 1e6:.0f}M standby line, not counted)" if o["standby"] else "Form D notice", "detail": json.dumps({
                     "industry_group": r["industry_group"], "pooled_fund": kind == "fund", "fund_type": r["fund_type"],
                     "filed": str(o["filed"]), "n_filings": o["n_filings"], "total_offering": r["total_offering"],
                     "n_investors": int(r["n_investors"]) if r["n_investors"] is not None else None, "merger": bool(r["is_merger"]),

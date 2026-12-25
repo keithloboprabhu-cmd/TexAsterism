@@ -86,6 +86,13 @@ def blocks(recs: list[dict]) -> dict[str, list[int]]:
     return b
 
 
+_ROMAN = re.compile(r"^(?:\d+|[ivx]{1,5})$")
+
+
+def _series_numbers(norm: str) -> tuple:
+    return tuple(t for t in norm.split(" ") if _ROMAN.match(t))
+
+
 def score_pair(a: dict, b: dict) -> tuple[float, str, dict]:
     """Return (score, rule, evidence). Pure function of two prepared mentions.
 
@@ -160,6 +167,8 @@ def _score(a: dict, b: dict) -> tuple[float, str, dict]:
             s -= 0.25
         return round(s, 3), "core_name" + ("+near" if near else "+state" if same_state else "+xstate" if state_conflict else "+noloc"), ev
 
+    if _series_numbers(a["norm"]) != _series_numbers(b["norm"]):
+        return 0.0, "different_series", ev      # "Fund II" is not "Fund III"
     if min(len(a["sq"]), len(b["sq"])) >= 8 and jw >= 0.95 and sim >= 0.88:
         s = 0.82 if near else 0.62 if same_state else 0.40
         if domain_conflict:
@@ -182,6 +191,22 @@ class UnionFind:
         ra, rb = self.find(a), self.find(b)
         if ra != rb:
             self.p[max(ra, rb)] = min(ra, rb)
+
+
+MAX_NAMES_PER_DOMAIN = 3
+
+
+def drop_shared_domains(recs: list[dict], reserved: set[str]) -> None:
+    """A domain listed for many differently named companies (an acquirer's, an investor's own,
+    a placeholder) identifies none of them."""
+    names = defaultdict(set)
+    for r in recs:
+        if r["domain"]:
+            names[r["domain"]].add(r["sqcore"])
+    bad = reserved | {d for d, n in names.items() if len(n) > MAX_NAMES_PER_DOMAIN}
+    for r in recs:
+        if r["domain"] in bad:
+            r["domain"] = None
 
 
 def cluster(recs: list[dict]) -> tuple[list[int], list[dict]]:
@@ -249,6 +274,9 @@ def run(con, kind: str = "company") -> dict:
         ).fetchall()}
         for r in recs:
             r["remote"] = r["source"] in remote
+        investor_domains = {r[0] for r in con.execute(
+            "SELECT domain FROM clean.mention WHERE source = 'investor_list' AND domain IS NOT NULL").fetchall()}
+        drop_shared_domains(recs, investor_domains)
     roots, evidence = cluster(recs)
     groups = defaultdict(list)
     for r, root in zip(recs, roots):

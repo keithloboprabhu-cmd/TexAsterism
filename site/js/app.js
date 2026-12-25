@@ -1,11 +1,14 @@
 import { $, el, num, money } from './util.js';
 import { D, load, readFilters, filtered } from './data.js';
 import { mapView } from './views/map.js';
+import { startupsView, investorsView } from './views/directory.js';
 
 const ICONS = {
   map: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  startups: '<path d="M4 6h16M4 12h16M4 18h10"/>',
+  investors: '<path d="M12 3l9 9-9 9-9-9z"/>',
 };
-const VIEWS = [{ key: 'map', label: 'Live map', view: mapView }];
+const VIEWS = [{ key: 'map', label: 'Live map', view: mapView }, { key: 'startups', label: 'Startups', view: startupsView }, { key: 'investors', label: 'Investors', view: investorsView }];
 
 export function route() {
   const [path, query = ''] = location.hash.replace(/^#\/?/, '').split('?');
@@ -19,10 +22,14 @@ function render() {
   const def = VIEWS.find((v) => v.key === parts[0]) || VIEWS[0];
   const filters = readFilters(params);
   const main = $('#main');
-  if (current?.key !== def.key) {
+  const id = parts[1] ? decodeURIComponent(parts[1]) : null;
+  const key = `${def.key}/${id || ''}`;
+  if (current?.key !== key) {
     current?.destroy?.();
     main.replaceChildren();
-    current = { key: def.key, ...def.view(main) };
+    main.scrollTop = 0;
+    closeLedger();
+    current = { key, ...def.view(main, id) };
   }
   current.update(filters);
   renderFilters(filters);
@@ -93,7 +100,7 @@ export function openLedger(title, sub, companies) {
       el('button', { class: 'btn small ghost x', onclick: closeLedger }, 'Close')),
     el('div', { class: 'ledger-body' },
       sorted.slice(0, 300).map((c) => el('div', { class: 'rec' },
-        el('div', { class: 't' }, el('b', {}, c.name), el('span', { class: `badge ${vocab.labels[c.label]}` }, vocab.labels[c.label].toLowerCase()),
+        el('div', { class: 't' }, el('a', { href: `#/startups/${c.id}` }, el('b', {}, c.name)), el('span', { class: `badge ${vocab.labels[c.label]}` }, vocab.labels[c.label].toLowerCase()),
           el('span', { class: 'amt' }, c.grants ? `${money(c.grants)} grants` : '')),
         el('div', { class: 'm' }, [c.city, c.inds.map((i) => D.industries[i].label).join(', ')].filter(Boolean).join(' · ')),
         c.desc ? el('div', { class: 'm' }, c.desc) : null)),
@@ -111,7 +118,7 @@ export function openInvestors(title, investors) {
     el('div', { class: 'ledger-head' }, el('div', {}, el('h2', {}, title), el('div', { class: 'sub' }, 'From firm websites and SEC adviser filings')),
       el('button', { class: 'btn small ghost x', onclick: closeLedger }, 'Close')),
     el('div', { class: 'ledger-body' }, [...investors].sort((a, b) => a.name.localeCompare(b.name)).map((v) => el('div', { class: 'rec' },
-      el('div', { class: 't' }, el('b', {}, v.name)),
+      el('div', { class: 't' }, el('a', { href: `#/investors/${v.id}` }, el('b', {}, v.name))),
       el('div', { class: 'm' }, [v.city, v.state].filter(Boolean).join(', ')),
       v.desc ? el('div', { class: 'm' }, v.desc) : null,
       !v.desc && v.vc_funds ? el('div', { class: 'm' }, `Manages ${v.vc_funds} venture fund${v.vc_funds === 1 ? '' : 's'} (SEC Form ADV)`) : null,
@@ -130,8 +137,7 @@ function setupSearch() {
   const hide = () => { list.hidden = true; input.setAttribute('aria-expanded', 'false'); };
   const pick = (h) => {
     hide(); input.value = '';
-    if (h.kind === 'investor') openInvestors(h.item.name, [h.item]);
-    else openLedger(h.item.name, 'Search result', [h.item]);
+    location.hash = `/${h.kind === 'investor' ? 'investors' : 'startups'}/${h.item.id}`;
   };
   const paint = () => {
     list.replaceChildren(...hits.map((h, i) => el('li', { role: 'option', 'aria-selected': String(i === at), onmousedown: (e) => { e.preventDefault(); pick(h); } },

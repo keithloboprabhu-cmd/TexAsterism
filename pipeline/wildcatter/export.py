@@ -53,8 +53,9 @@ def _iso(d):
     return d.isoformat() if isinstance(d, (date, datetime)) else d
 
 
-def _shard(cid: str) -> str:
-    return hashlib.sha1(cid.encode()).hexdigest()[:2]
+def _shard(key: str, n: int = 16) -> str:
+    """Detail files are grouped so a static host serves a few dozen files, not thousands."""
+    return format(hashlib.sha1(key.encode()).digest()[0] % n, "02x")
 
 
 def _mask(values, vocab) -> int:
@@ -152,6 +153,7 @@ def export(con) -> dict:
     i_cols = ["id", "name", "type", "city", "state", "country", "region", "tx", "metro", "lat", "lon", "stages",
               "sectors", "website", "profiled", "n_listed", "n_located", "n_tx", "desc", "vc_funds"]
     i_rows = []
+    inv_shards: dict[str, dict] = defaultdict(dict)
     parts_by_inv = defaultdict(list)
     for p in parts:
         parts_by_inv[p["investor_id"]].append(p)
@@ -174,12 +176,14 @@ def export(con) -> dict:
                               "tracked": cid in cidx, "label": c["label"] if cid in cidx else None,
                               "relation": sorted({p["relation"] for p in ps if p["company_id"] == cid}),
                               "status": p0["status"], "source_url": p0["source_url"], "retrieved_at": _iso(p0["retrieved_at"])})
-        (out / "investor" / f"{inv['investor_id']}.json").write_text(json.dumps({
+        inv_shards[_shard(inv["investor_id"], 16)][inv["investor_id"]] = ({
             "id": inv["investor_id"], "name": inv["name"], "type": inv["type"], "hq_city": inv["hq_city"], "hq_state": inv["hq_state"],
             "hq_country": inv["hq_country"], "region": inv["region"], "stages": inv["stages"], "sectors": inv["sectors"],
             "website": inv["website"], "portfolio_url": inv["portfolio_url"], "founded_year": inv["founded_year"],
             "description": inv["description"], "source_url": inv["source_url"], "retrieved_at": _iso(inv["retrieved_at"]),
-            "profiled": bool(inv["profiled"]), "portfolio": portfolio}, separators=(",", ":")))
+            "profiled": bool(inv["profiled"]), "portfolio": portfolio})
+    for sh, payload in inv_shards.items():
+        (out / "investor" / f"{sh}.json").write_text(json.dumps(payload, separators=(",", ":"), default=str))
     # ---- company detail shards -------------------------------------------------------------------------
     by = lambda rows, key="company_id": _group(rows, key)  # noqa: E731
     g_by, r_by, x_by, m_by, loc_by, ev_by = by(grants), by(rounds), by(exits), by(members), by(locations), by(evidence)

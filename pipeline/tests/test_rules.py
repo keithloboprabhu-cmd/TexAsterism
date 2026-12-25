@@ -104,3 +104,24 @@ def test_bare_remote_listing_needs_a_distinctive_exact_name():
     assert resolve.score_pair(mention("Nano-Tex", remote=True), tx)[0] < resolve.ACCEPT
     tx = mention("Elligo Health Research, Inc.", "formd", "TX")
     assert resolve.score_pair(mention("Elligo Health Research", remote=True), tx)[0] >= resolve.ACCEPT
+
+
+def test_placeholder_duns_is_not_an_identifier():
+    from wildcatter.sources import sbir
+    assert sbir.valid_duns("000000000") is None and sbir.valid_duns("999999999") is None
+    assert sbir.valid_duns("33171534") == "033171534"
+
+
+def test_shared_domain_identifies_nobody():
+    from wildcatter import resolve
+    recs = [mention(n, domain="bigco.com") for n in ("Alpha One", "Bravo Two", "Charlie Three", "Delta Four")]
+    resolve.drop_shared_domains(recs, set())
+    assert all(r["domain"] is None for r in recs)
+
+
+def test_numbered_vehicles_are_not_startups_or_one_company():
+    from wildcatter import resolve
+    assert not verdict(name="North Texas Renal Management VIII")["tracked"]
+    assert verdict(name="Studio 54 Labs")["tracked"]
+    a, b = mention("Renal Management VI", "formd", "TX"), mention("Renal Management IX", "formd", "TX")
+    assert resolve.score_pair(a, b)[0] == 0.0

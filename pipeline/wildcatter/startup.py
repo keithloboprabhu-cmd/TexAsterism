@@ -42,6 +42,10 @@ VEHICLE = re.compile(
     r"series [a-z0-9]+ of|a series of|feeder|offshore|onshore|qp|access vehicle)\b", re.I)
 
 
+# "... VIII", "... 2023", "... No. 4": syndication vehicles are numbered; companies rarely are.
+SERIES_NUMBER = re.compile(r"\s(?:[IVX]{2,5}|(?:19|20)\d\d|(?:no\.?|number|#)\s*\d+)$|\s(?:partnership|stables|investors?)\b.*\s\d+$", re.I)
+
+
 def evaluate(*, name: str, families: list[str], tx_families: list[str], tx_historical: bool,
              has_any_location: bool, implied_tx: bool, founded_year: int | None, first_seen_year: int | None,
              first_signal_year: int | None, signal_types: list[str], n_sbir: int = 0, sbir_span: int = 0,
@@ -105,6 +109,9 @@ def evaluate(*, name: str, families: list[str], tx_families: list[str], tx_histo
         t3, category = False, "unproven_business"
         reasons.append("T3 fail: only evidence is a Form D in a general industry group and the company was not newly incorporated, "
                        "so it cannot be told apart from an ordinary business")
+    if t3 and sec_only and SERIES_NUMBER.search(re.sub(r",?\s+(llc|inc\.?|corp\.?|l\.?p\.?|ltd\.?)$", "", name, flags=re.I)):
+        t3, category = False, "fund_or_vehicle"
+        reasons.append("T3 fail: only evidence is a Form D and the name is one of a numbered series of vehicles")
     if t3 and sec_only and large_revenue:
         t3, category = False, "established_business"
         reasons.append("T3 fail: reported revenue over $100M on its first Form D and nothing else marks it as a startup")

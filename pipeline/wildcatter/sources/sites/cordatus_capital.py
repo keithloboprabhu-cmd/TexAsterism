@@ -1,8 +1,10 @@
-"""Cordatus Capital (Dallas) portfolio. Logo images with empty alt text, so the display name
-is derived from the logo file name."""
+"""Cordatus Capital (Dallas) portfolio; each tile's modal has the company name and a blurb that
+usually states where it is based."""
 import re
 
 from bs4 import BeautifulSoup
+
+from ._hq import city_state
 
 KIND = "portfolio"
 SLUG = "cordatus-capital"
@@ -13,9 +15,15 @@ RENDER = False
 def parse(html: str, url: str) -> list[dict]:
     soup = BeautifulSoup(html, "lxml")
     out = []
-    for box in soup.select(".our-portfolio_overlay_logo img[src]"):
-        stem = box["src"].split("/")[-1].rsplit(".", 1)[0]
-        stem = re.sub(r"(?i)[-_ ]*(logo|white|color|final|\d+x\d+)\b.*$", "", stem)
-        name = " ".join(w.capitalize() for w in re.split(r"[-_]+", stem) if w)
-        out.append({"company_name": name, "status": "unknown"})
+    for modal in soup.select("div.myModal_content"):
+        head = modal.find("h2")
+        if not head:
+            continue
+        p = modal.find("p")
+        text = p.get_text(" ", strip=True) if p else ""
+        m = re.search(r"(?:headquartered|based) in ([A-Z][A-Za-z .]+?, (?:[A-Z]{2}\b|[A-Z][a-z]+))", text)
+        city, state = city_state(m.group(1)) if m else ("", "")
+        sector = modal.find("strong")
+        out.append({"company_name": head.get_text(" ", strip=True), "hq_city": city, "hq_state": state,
+                    "status": "unknown", "sector": sector.get_text(strip=True) if sector else ""})
     return out

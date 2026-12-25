@@ -14,6 +14,7 @@ import re
 
 import duckdb
 import pandas as pd
+from rapidfuzz import fuzz
 
 from .. import config
 from ..fetch import utc_today
@@ -94,6 +95,17 @@ def build_extract(retrieved_at: str | None = None) -> pd.DataFrame:
     return df
 
 
+MAX_NAMES_PER_DUNS = 3
+
+
+def valid_duns(v) -> str | None:
+    """Nine digits (leading zeros restored); repeated or sequential filler values are rejected."""
+    if not isinstance(v, str) or not v.isdigit() or not 7 <= len(v) <= 9:
+        return None
+    v = v.zfill(9)
+    return None if len(set(v)) <= 2 or v in ("123456789", "987654321") else v
+
+
 def _phase(p: str | None) -> str:
     p = (p or "").lower()
     if "ii" in p and "iii" not in p:
@@ -114,6 +126,16 @@ def load(con) -> dict:
     df = df.astype(object).where(df.notna(), None)
     df["name_norm"] = df["company"].map(normalize_name)
     df["zip5"] = df["zip"].map(zip5)
+    df["duns"] = df["duns"].map(valid_duns)
+    # A DUNS number used under several unrelated names is a placeholder or a typo, not an identifier.
+    spread = df.dropna(subset=["duns"]).groupby("duns")["name_norm"].nunique()
+    shared = set(spread[spread > MAX_NAMES_PER_DUNS].index)
+    df["duns"] = [None if d in shared else d for d in df["duns"]]
+    # SBIR rows sometimes carry another firm's DUNS. Keep it only on names that resemble the
+    # name it appears with most.
+    main = df.dropna(subset=["duns"]).groupby("duns")["name_norm"].agg(lambda s: s.value_counts().index[0]).to_dict()
+    df["duns"] = [d if d is None or d not in main or fuzz.token_set_ratio(n, main[d]) >= 70 else None
+                  for d, n in zip(df["duns"], df["name_norm"])]
     # One mention per firm: DUNS when present, otherwise normalised name.
     name_duns = (df.dropna(subset=["duns"]).groupby("name_norm")["duns"].agg(lambda s: s.value_counts().index[0]).to_dict())
     df["firm_key"] = [d if isinstance(d, str) and d else name_duns.get(n) or "n-" + n.replace(" ", "-")

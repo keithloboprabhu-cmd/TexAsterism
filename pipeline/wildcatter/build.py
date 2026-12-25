@@ -88,6 +88,11 @@ def build(con) -> dict:
         for x in (r["a"], r["b"]):
             scores[x] = min(scores[x], r["score"])
 
+    by_domain = defaultdict(set)
+    for m in mentions.values():
+        if m["kind"] == "company" and m["domain"]:
+            by_domain[m["domain"]].add(m["name_norm"])
+    unusable_domains = {d for d, n in by_domain.items() if len(n) > 3}
     companies, conflicts, locations, rounds_out, grants_out, exits_out, memberships = [], [], [], [], [], [], []
     signals_out, evidence_out = [], []
     round_ids_by_event = {}
@@ -271,7 +276,7 @@ def build(con) -> dict:
             status = "public"     # listed in SEC's company_tickers.json
         else:
             status = "active"
-        webs = Counter(m["domain"] for m in ms if m["domain"])
+        webs = Counter(m["domain"] for m in ms if m["domain"] and m["domain"] not in unusable_domains)
         domain = webs.most_common(1)[0][0] if webs else None
         if len(webs) > 1:
             conflicts.append({"entity_id": cid, "attribute": "website", "shown": domain, "rule": "most common domain across sources",

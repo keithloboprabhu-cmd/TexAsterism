@@ -85,7 +85,7 @@ export function mapView(root) {
     popup?.remove();
     const vocab = D.meta.vocab;
     popup = new maplibregl.Popup({ offset: 10, maxWidth: '300px' }).setLngLat(lngLat).setDOMContent(el('div', { class: 'pc' },
-      el('h4', {}, c.name),
+      el('h4', {}, el('a', { href: `#/startups/${c.id}` }, c.name)),
       el('div', { class: 'w' }, [c.city, c.inds.map((i) => D.industries[i].label).join(', ')].filter(Boolean).join(' · ')),
       c.desc ? el('p', {}, c.desc) : null,
       el('span', { class: `badge ${vocab.labels[c.label]}` }, vocab.labels[c.label].toLowerCase()),
@@ -113,7 +113,7 @@ export function mapView(root) {
       out.push(new deck.TextLayer({ id: 'investors', data: inv, getPosition: (v) => [v.lon, v.lat], getText: () => '◆', characterSet: ['◆'], getSize: zoom < 7 ? 11 : 17, getColor: rgb(bonnet, 255), pickable: true, onClick: ({ object, coordinate }) => {
         if (!object) return;
         popup?.remove();
-        popup = new maplibregl.Popup({ offset: 12 }).setLngLat(coordinate).setDOMContent(el('div', { class: 'pc' }, el('h4', {}, object.name), el('div', { class: 'w' }, `${object.city}, ${object.state}`), object.desc ? el('p', {}, object.desc) : null,
+        popup = new maplibregl.Popup({ offset: 12 }).setLngLat(coordinate).setDOMContent(el('div', { class: 'pc' }, el('h4', {}, el('a', { href: `#/investors/${object.id}` }, object.name)), el('div', { class: 'w' }, `${object.city}, ${object.state}`), object.desc ? el('p', {}, object.desc) : null,
           el('div', { class: 'go' }, el('button', { class: 'btn small', onclick: () => openLedger(object.name, 'Tracked Texas companies it lists', list.filter((c) => c.investors.includes(object.i))) }, `${num(list.filter((c) => c.investors.includes(object.i)).length)} tracked Texas companies`)))).addTo(map);
       } }));
     }

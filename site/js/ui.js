@@ -1,0 +1,130 @@
+// Records drawer, table and chart-panel components shared by every view.
+import { D, F, badge, coLink, day, download, esc, href, invLink, metroName, num, safeUrl, stageName, usd, indName, typeLabel } from './core.js';
+
+const $ = s => document.querySelector(s);
+let lastFocus = null;
+
+// ---- ledger: "every number opens its records" -----------------------------------------------------
+const KINDS = {
+  companies: {
+    sort: (a, b) => b.equity - a.equity || b.grants - a.grants || a.name.localeCompare(b.name),
+    row: c => `<div class="rec"><div class="t"><b>${coLink(c)}</b> ${badge(c)}<span class="amt">${c.equity ? usd(c.equity) : ''}</span></div>
+      <div class="m">${esc(c.city || '')}${c.city ? ' · ' : ''}${c.inds.map(indName).map(esc).join(', ')}</div></div>`,
+    cols: ['name', 'city', 'metro', 'industries', 'label', 'status', 'founded', 'first_seen', 'equity_raised_usd', 'grants_usd', 'website'],
+    csv: c => [c.name, c.city, metroName(c.metroKey), c.inds.map(indName).join('; '), c.labelName, c.statusName, c.founded, c.first_seen, c.equity, c.grants, c.domain],
+  },
+  rounds: {
+    sort: (a, b) => (b.date || '').localeCompare(a.date || ''),
+    row: r => `<div class="rec"><div class="t"><b>${coLink(r.co)}</b><span class="amt">${usd(r.amount)}</span></div>
+      <div class="m">${day(r.date)} · ${r.stage === 'unstated' ? (r.formd && !r.announced ? 'Form D filing' : 'stage not stated') : esc(stageName(r.stage))}${r.kind !== 'equity' ? ' · ' + esc(r.kind) : ''}
+      ${r.investors.length ? ' · ' + r.investors.slice(0, 4).map(i => esc(D.investors[i].name)).join(', ') + (r.investors.length > 4 ? ` and ${r.investors.length - 4} more` : '') : ' · investors not named'}
+      ${r.url ? ` · <a href="${safeUrl(r.url)}" target="_blank" rel="noopener">source</a>` : ''}</div></div>`,
+    cols: ['company', 'date', 'amount_usd', 'kind', 'stage', 'investors', 'in_form_d', 'announced', 'source_url'],
+    csv: r => [r.co.name, r.date, r.amount, r.kind, r.stage, r.investors.map(i => D.investors[i].name).join('; '), r.formd, r.announced, r.url],
+  },
+  grants: {
+    sort: (a, b) => (b.date || '').localeCompare(a.date || ''),
+    row: g => `<div class="rec"><div class="t"><b>${coLink(g.co)}</b><span class="amt">${usd(g.amount)}</span></div><div class="m">${day(g.date)} · ${esc(g.agencyName)} · ${esc(g.sub.replace('state:', '').replace(/-/g, ' '))}</div></div>`,
+    cols: ['company', 'date', 'amount_usd', 'agency', 'type'], csv: g => [g.co.name, g.date, g.amount, g.agencyName, g.sub],
+  },
+  links: {
+    sort: (a, b) => a.inv.name.localeCompare(b.inv.name) || a.co.name.localeCompare(b.co.name),
+    row: l => `<div class="rec"><div class="t"><b>${invLink(l.inv)}</b></div><div class="m">${{ portfolio: 'lists in its portfolio', cohort: 'had in its program', round_participant: 'joined a round of', round_lead: 'led a round of' }[l.relName]} ${coLink(l.co)}${l.year ? ' · ' + l.year : ''}</div></div>`,
+    cols: ['investor', 'relation', 'company', 'year'], csv: l => [l.inv.name, l.relName, l.co.name, l.year],
+  },
+  investors: {
+    sort: (a, b) => b.n_tx - a.n_tx || a.name.localeCompare(b.name),
+    row: v => `<div class="rec"><div class="t"><b>${invLink(v)}</b><span class="amt">${num(v.n_tx)}</span></div><div class="m">${esc([v.city, v.state || v.country].filter(Boolean).join(', ') || 'HQ not known')} · ${esc(typeLabel[v.typeName])}</div></div>`,
+    cols: ['name', 'type', 'city', 'state', 'country', 'region', 'tracked_texas_startups', 'website'], csv: v => [v.name, v.typeName, v.city, v.state, v.country, v.region, v.n_tx, v.website],
+  },
+  exits: {
+    sort: (a, b) => (b.date || '').localeCompare(a.date || ''),
+    row: x => `<div class="rec"><div class="t"><b>${coLink(x.co)}</b><span class="amt">${x.amount ? usd(x.amount) : ''}</span></div><div class="m">${day(x.date)} · ${esc(x.label)}${x.url ? ` · <a href="${safeUrl(x.url)}" target="_blank" rel="noopener">source</a>` : ''}</div></div>`,
+    cols: ['company', 'type', 'date', 'price_usd', 'detail', 'source_url'], csv: x => [x.co.name, x.type, x.date, x.amount, x.label, x.url],
+  },
+  funds: {
+    sort: (a, b) => (b.date || '').localeCompare(a.date || ''),
+    row: f => `<div class="rec"><div class="t"><b>${esc(f.name)}</b><span class="amt">${usd(f.amount)}</span></div><div class="m">${day(f.date)} · ${esc(f.city || '')} · <a href="${safeUrl(f.url)}" target="_blank" rel="noopener">Form D</a></div></div>`,
+    cols: ['fund', 'date', 'raised_usd', 'target_usd', 'city', 'source_url'], csv: f => [f.name, f.date, f.amount, f.target, f.city, f.url],
+  },
+};
+export function openLedger(kind, rows, title, sub = '') {
+  const K = KINDS[kind], L = $('#ledger'); rows = [...rows].sort(K.sort); let shown = 80;
+  if (!L.contains(document.activeElement)) lastFocus = document.activeElement;
+  L.innerHTML = `<div class="ledger-head"><div><h2 id="ledger-h" tabindex="-1">${esc(title)}</h2><div class="sub">${esc(sub)}</div></div><button class="btn small x" data-x aria-label="Close records">Close</button></div>
+    <div class="ledger-tools"><span>${num(rows.length)} ${rows.length === 1 ? 'record' : 'records'}</span><button class="linkbtn" data-csv style="margin-left:auto">Download CSV</button></div><div class="ledger-body"></div>`;
+  const body = L.querySelector('.ledger-body');
+  const paint = () => { body.innerHTML = rows.slice(0, shown).map(K.row).join('') + (rows.length > shown ? `<div class="empty"><button class="btn" data-more>Show ${Math.min(200, rows.length - shown)} more</button></div>` : '') || '<div class="empty">No records match.</div>'; };
+  paint(); L.hidden = false; $('#scrim').hidden = false; L.querySelector('#ledger-h').focus({ preventScroll: true });
+  L.onclick = e => {
+    if (e.target.closest('[data-x]')) closeLedger();
+    else if (e.target.closest('[data-csv]')) download(`wildcatter-${kind}.csv`, [K.cols, ...rows.map(K.csv)]);
+    else if (e.target.closest('[data-more]')) { shown += 200; paint(); }
+  };
+  window.dispatchEvent(new Event('resize'));
+}
+export function closeLedger() { const L = $('#ledger'); if (L.hidden) return; L.hidden = true; $('#scrim').hidden = true; lastFocus?.isConnected && lastFocus.focus(); window.dispatchEvent(new Event('resize')); }
+
+// ---- figures ---------------------------------------------------------------------------------------
+// Bind any element with data-open="n" to a function that opens the ledger.
+export function opener(el) {
+  const fns = [];
+  el.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b && el.contains(b)) { e.preventDefault(); fns[+b.dataset.open]?.(); } });
+  el.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('[data-open]:not(button)')) { e.preventDefault(); fns[+e.target.dataset.open]?.(); } });
+  return fn => `data-open="${fns.push(fn) - 1}"`;
+}
+export const kpis = (open, items) => `<div class="kpis">${items.map(k => `<button class="kpi" ${open(k.open)}><span class="n">${k.n}</span><span class="l">${esc(k.l)}</span><span class="s">${esc(k.s || '')}</span></button>`).join('')}</div>`;
+
+export function bars(open, items, cls = '') {
+  const max = Math.max(1, ...items.map(x => x.v));
+  return `<div class="bars">${items.map(x => `<span class="lab">${x.html || esc(x.l)}</span><button class="bar ${cls}" style="width:${Math.max(.5, 100 * x.v / max)}%" ${x.open ? open(x.open) : ''} aria-label="${esc(x.l)}: ${esc(x.t)}. Open records"></button><span class="val">${esc(x.t)}</span>`).join('')}</div>`;
+}
+// A chart panel always carries its caption and a table twin.
+export function panel(el, { title, cap = '', draw, head, rows, wide = false, id }) {
+  const p = document.createElement('section'); p.className = 'panel' + (wide ? ' wide' : ''); if (id) p.id = 'chart-' + id;
+  p.innerHTML = `<div class="panel-head"><div><h2>${esc(title)}</h2><div class="cap">${cap}</div></div><div class="panel-tools"><button class="linkbtn" data-t aria-pressed="false">Table</button><button class="linkbtn" data-c>CSV</button>${id ? '<button class="linkbtn" data-e>Embed</button>' : ''}</div></div><div class="fig"></div>`;
+  el.append(p); const fig = p.querySelector('.fig'); let asTable = false;
+  const paint = () => {
+    fig.innerHTML = '';
+    if (asTable) fig.innerHTML = `<div class="tbl-wrap" style="max-height:420px"><table class="tbl"><thead><tr>${head.map((h, i) => `<th class="${i ? 'num' : ''}">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((v, i) => `<td class="${i ? 'num' : ''}">${esc(typeof v === 'number' ? (Math.abs(v) >= 1000 ? num(v) : +v.toFixed(2)) : v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    else draw(fig);
+  };
+  p.querySelector('[data-t]').onclick = e => { asTable = !asTable; e.target.textContent = asTable ? 'Chart' : 'Table'; e.target.setAttribute('aria-pressed', asTable); paint(); };
+  p.querySelector('[data-c]').onclick = () => download(`wildcatter-${(id || title).toLowerCase().replace(/[^a-z0-9]+/g, '-')}.csv`, [head, ...rows]);
+  const eb = p.querySelector('[data-e]'); if (eb) eb.onclick = () => {
+    const base = location.href.split('#')[0], path = location.hash.replace(/^#\/?/, '').split('?')[0];
+    const url = base + href(path, { embed: 1, chart: id });
+    const box = document.createElement('div'); box.className = 'embed-box';
+    box.innerHTML = `<label>Paste this where you want the chart<textarea readonly rows="3">${esc(`<iframe src="${url}" width="100%" height="460" style="border:0" title="${title} (Wildcatter)"></iframe>`)}</textarea></label>`;
+    p.querySelector('.embed-box')?.remove() ?? fig.before(box); box.querySelector('textarea')?.select();
+  };
+  paint(); return p;
+}
+// ---- sortable, paged table ----------------------------------------------------------------------------
+export function dataTable(el, { cols, rows, sort = 0, desc = true, page = 50, name }) {
+  let s = sort, d = desc, n = 0;
+  const wrap = document.createElement('div'); el.append(wrap);
+  const val = (c, r) => c.sort ? c.sort(r) : c.val(r);
+  const paint = () => {
+    const c = cols[s];
+    const sorted = [...rows].sort((a, b) => { const x = val(c, a), y = val(c, b); const r = x == null ? 1 : y == null ? -1 : typeof x === 'number' ? x - y : String(x).localeCompare(String(y)); return (x == null || y == null) ? r : d ? -r : r; });
+    const pages = Math.max(1, Math.ceil(rows.length / page)); n = Math.min(n, pages - 1);
+    wrap.innerHTML = `<div class="tbl-wrap"><table class="tbl"><thead><tr>${cols.map((k, i) => `<th class="${k.num ? 'num' : ''} ${k.hide ? 'hide-phone' : ''}" ${i === s ? `aria-sort="${d ? 'descending' : 'ascending'}"` : ''}><button data-s="${i}">${esc(k.label)}</button></th>`).join('')}</tr></thead>
+      <tbody>${sorted.slice(n * page, (n + 1) * page).map(r => `<tr>${cols.map(k => `<td class="${k.num ? 'num' : ''} ${k.hide ? 'hide-phone' : ''}">${k.html ? k.html(r) : esc(k.val(r) ?? '')}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${cols.length}"><div class="empty">Nothing matches these filters.</div></td></tr>`}</tbody></table></div>
+      <div class="pager"><button class="linkbtn" data-csv>Download CSV</button><span style="flex:1"></span><button class="btn small" data-p="-1" ${n ? '' : 'disabled'}>Previous</button><span>${num(Math.min(rows.length, n * page + 1))} to ${num(Math.min(rows.length, (n + 1) * page))} of ${num(rows.length)}</span><button class="btn small" data-p="1" ${n < pages - 1 ? '' : 'disabled'}>Next</button></div>`;
+  };
+  wrap.onclick = e => {
+    const h = e.target.closest('[data-s]'), p = e.target.closest('[data-p]');
+    if (h) { const i = +h.dataset.s; if (i === s) d = !d; else { s = i; d = !!cols[i].num; } n = 0; paint(); wrap.querySelector(`[data-s="${i}"]`).focus(); }
+    else if (p) { n += +p.dataset.p; paint(); wrap.scrollIntoView({ block: 'start' }); }
+    else if (e.target.closest('[data-csv]')) download(`wildcatter-${name}.csv`, [cols.map(c => c.label), ...rows.map(r => cols.map(c => c.csv ? c.csv(r) : c.val(r)))]);
+  };
+  paint();
+}
+export const head = (title, lede, tools = '') => `<div class="page-head"><div><h1>${title}</h1><p class="lede">${lede}</p></div><div class="tools">${tools}</div></div>`;
+export const icon = {
+  map: '<path d="M3 5l5-2 5 2 5-2v13l-5 2-5-2-5 2zM8 3v13M13 5v13"/>', flow: '<path d="M2 5c7 0 8 10 16 10M2 15c7 0 8-7 16-7"/>', investors: '<path d="M10 2l8 8-8 8-8-8z"/>',
+  startups: '<circle cx="10" cy="10" r="3"/><path d="M10 2v3M10 15v3M2 10h3M15 10h3M4.5 4.5l2 2M13.5 13.5l2 2M15.5 4.5l-2 2M6.5 13.5l-2 2"/>', network: '<circle cx="5" cy="5" r="2"/><circle cx="15" cy="7" r="2"/><circle cx="8" cy="15" r="2"/><path d="M7 5.5l6 1M6 7l1.5 6M13.5 8.5L9.5 13.5"/>',
+  industries: '<path d="M2 3h16v14H2zM11 3v14M11 10h7M2 11h9"/>', metros: '<path d="M4 17V8M8 17V4M12 17v-6M16 17V6"/>', momentum: '<path d="M2 15l5-5 3 3 8-9M13 4h5v5"/>', pulse: '<path d="M2 10h4l2-6 4 12 2-6h4"/>',
+  stories: '<path d="M4 3h12v14H4zM7 7h6M7 10h6M7 13h4"/>', coverage: '<circle cx="10" cy="10" r="8"/><path d="M10 2v8l6 5"/>', about: '<circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6v.5"/>',
+};

@@ -1,0 +1,28 @@
+// Metro face-off: any two or more metros, raw and per 100,000 residents.
+import { D, F, HASH, esc, group, href, indName, metroName, num, sel, sum, usd, pct, filterParams } from '../core.js';
+import { bars, head, openLedger, opener, panel } from '../ui.js';
+import { lines } from '../charts.js';
+const CO = ['--flare', '--bonnet', '--sage', '--oxide', '--violet'], DEF = ['austin', 'dfw', 'houston', 'san-antonio']; let per = false;
+export function render(main) {
+  const keep = new Set(F.metros); F.metros.clear(); // the picker below decides the metros, so the state totals stay whole
+  const q = HASH().q.get('vs'), pick = (q ? q.split(',') : keep.size > 1 ? [...keep] : DEF).filter(k => D.metros.some(m => m.key === k)).slice(0, 5);
+  let s; { const { invalidate, sel: g } = window.__wc; invalidate(); s = g(); keep.forEach(k => F.metros.add(k)); invalidate(); }
+  const page = document.createElement('div'); page.className = 'page'; main.append(page);
+  const M = pick.map((k, n) => { const m = D.metros.find(x => x.key === k), is = c => c.metroKey === k, cos = s.companies.filter(is), eq = s.equity.filter(r => is(r.co)), gr = s.grants.filter(r => is(r.co)), ln = s.links.filter(l => is(l.co) && l.inv.region !== 'Unknown'); return { m, k, color: CO[n], cos, eq, gr, ln, inv: D.investors.filter(v => v.tx && v.metroKey === k), ex: s.exits.filter(x => is(x.co)) }; });
+  page.innerHTML = head('Metro face-off', 'Compare any two to five Texas metros.', `<div class="seg" role="group" aria-label="Units"><button data-p="0" aria-pressed="${!per}">Totals</button><button data-p="1" aria-pressed="${per}">Per 100,000 people</button></div>`)
+    + `<div class="picks">${D.metros.map(m => `<button class="chip ${pick.includes(m.key) ? 'on' : ''}" data-m="${m.key}" aria-pressed="${pick.includes(m.key)}">${esc(m.name)}</button>`).join('')}</div><div class="stack"></div>`;
+  page.querySelector('.seg').onclick = e => { const b = e.target.closest('[data-p]'); if (b) { per = b.dataset.p === '1'; main.innerHTML = ''; render(main); } };
+  page.querySelector('.picks').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; const k = b.dataset.m, n = pick.includes(k) ? pick.filter(x => x !== k) : [...pick, k].slice(-5); if (n.length < 2) return; history.replaceState(null, '', href('metros', { vs: n.join(',') })); main.innerHTML = ''; render(main); };
+  const box = page.querySelector('.stack'), u = (v, m) => per ? v / m.m.population * 1e5 : v, f1 = v => per && v < 100 ? v.toFixed(1) : num(v);
+  const rows = [
+    ['Tracked startups', m => m.cos.length, f1, m => openLedger('companies', m.cos, `Startups in ${m.m.name}`)], ['Equity raised', m => sum(m.eq, r => r.amount), usd, m => openLedger('rounds', m.eq, `Equity raised in ${m.m.name}`)],
+    ['Equity rounds', m => m.eq.length, f1, m => openLedger('rounds', m.eq, `Equity rounds in ${m.m.name}`)], ['Federal and state awards', m => sum(m.gr, r => r.amount), usd, m => openLedger('grants', m.gr, `Awards in ${m.m.name}`)],
+    ['Investors based here', m => m.inv.length, f1, m => openLedger('investors', m.inv, `Investors based in ${m.m.name}`)], ['Sourced exits', m => m.ex.length, f1, m => openLedger('exits', m.ex, `Exits in ${m.m.name}`)]];
+  panel(box, { id: 'faceoff', wide: true, title: per ? 'Side by side, per 100,000 residents' : 'Side by side', cap: `Population: Census ${esc(D.meta.population_vintage)}. ${M.map(m => `${esc(m.m.name)} ${(m.m.population / 1e6).toFixed(m.m.population < 1e6 ? 2 : 1)}M`).join(', ')}.`, head: ['Measure', ...M.map(m => m.m.name)], rows: rows.map(r => [r[0], ...M.map(m => u(r[1](m), m))]), draw: f => {
+    f.classList.add('face'); const o = opener(f); f.innerHTML = rows.map(([l, v, fm, op]) => { const mx = Math.max(1e-9, ...M.map(m => u(v(m), m))); return `<div><h3>${l}</h3>${M.map(m => { const x = u(v(m), m); return `<div class="fr"><span class="lab">${esc(m.m.name)}</span><button class="bar" style="width:${Math.max(.6, 100 * x / mx)}%;background:var(${m.color})" ${o(() => op(m))} aria-label="${esc(m.m.name)}, ${l}: ${fm(x)}. Open records"></button><span class="val">${fm(x)}</span></div>`; }).join('')}</div>`; }).join(''); } });
+  const ys = d3.range(F.y0, F.y1 + 1), ser = M.map(m => { const g = group(m.eq, r => r.year); return { name: m.m.name, color: m.color, pts: ys.map(y => [y, u(sum(g.get(y) || [], r => r.amount), m)]) }; });
+  panel(box, { id: 'metro-trend', wide: true, title: `Equity raised each year${per ? ', per 100,000 residents' : ''}`, cap: `One very large round can move a whole year. ${F.y1 === D.maxYear ? `${D.maxYear} is a part year.` : ''}`, head: ['Metro', ...ys], rows: ser.map(x => [x.name, ...x.pts.map(p => p[1])]), draw: f => lines(f, { h: 300, series: ser, fmt: usd, labels: innerWidth > 700 }) });
+  const g = document.createElement('div'); g.className = 'cols'; box.append(g);
+  M.forEach(m => { const mix = [...group(m.cos.flatMap(c => c.inds.slice(0, 1).map(i => [i, c])), x => x[0])].sort((a, b) => b[1].length - a[1].length).slice(0, 6); panel(g, { title: `${m.m.name}: main industries`, cap: `${m.ln.length >= 15 ? pct(m.ln.filter(l => !l.inv.tx).length / m.ln.length) + ' of known investor links come from outside Texas.' : 'Too few known investor links to describe.'}`, head: ['Industry', 'Startups'], rows: mix.map(([i, x]) => [indName(i), x.length]), draw: f => { const o = opener(f); f.innerHTML = bars(o, mix.map(([i, x]) => ({ l: indName(i), v: x.length, t: pct(x.length / m.cos.length), open: () => openLedger('companies', x.map(y => y[1]), `${indName(i)} in ${m.m.name}`) }))); } }); });
+}
+export const update = main => { const y = main.scrollTop; main.innerHTML = ''; render(main); main.scrollTop = y; };

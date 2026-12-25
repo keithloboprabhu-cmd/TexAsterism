@@ -23,11 +23,11 @@ Among tracked startups that raised equity since 2015, Form D shows 1,560, news s
 | 2015 | 300 | 265 | 54 | 19 | 31 |
 | 2016 | 303 | 282 | 39 | 18 | 25 |
 | 2017 | 318 | 283 | 71 | 36 | 48 |
-| 2018 | 392 | 358 | 60 | 26 | 30 |
-| 2019 | 369 | 310 | 84 | 25 | 50 |
+| 2018 | 390 | 357 | 59 | 26 | 30 |
+| 2019 | 370 | 311 | 85 | 26 | 50 |
 | 2020 | 360 | 296 | 94 | 30 | 60 |
 | 2021 | 446 | 382 | 97 | 33 | 67 |
-| 2022 | 411 | 342 | 105 | 36 | 62 |
+| 2022 | 411 | 342 | 105 | 36 | 61 |
 | 2023 | 328 | 285 | 63 | 20 | 40 |
 | 2024 | 312 | 277 | 56 | 21 | 42 |
 | 2025 | 342 | 268 | 96 | 22 | 72 |
@@ -47,10 +47,10 @@ Among tracked startups that raised equity since 2015, Form D shows 1,560, news s
 | el-paso | 0 | 14 | 3 |
 | waco | 0 | 8 | 5 |
 | corpus-christi | 0 | 4 | 6 |
-| rgv | 0 | 6 | 3 |
 | killeen-temple | 0 | 8 | 1 |
-| east-texas | 1 | 2 | 3 |
+| rgv | 0 | 6 | 3 |
 | amarillo | 0 | 4 | 2 |
+| east-texas | 1 | 2 | 3 |
 | permian | 1 | 0 | 5 |
 | abilene | 0 | 2 | 3 |
 | laredo | 0 | 3 | 0 |
@@ -59,18 +59,27 @@ Among tracked startups that raised equity since 2015, Form D shows 1,560, news s
 
 | Industry | Companies |
 |---|---:|
-| other | 1,141 |
-| health-bio | 784 |
-| ai-software | 370 |
-| defense | 247 |
-| energy-climate | 197 |
-| robotics-manufacturing | 197 |
-| consumer-cpg | 131 |
-| mobility | 131 |
-| space | 89 |
-| fintech | 58 |
-| proptech | 52 |
-| semiconductors | 43 |
-| cybersecurity | 42 |
-| agtech | 36 |
-| edtech | 32 |
+| ai-software | 1,106 |
+| health-bio | 818 |
+| other | 352 |
+| energy-climate | 228 |
+| defense | 211 |
+| robotics-manufacturing | 206 |
+| consumer-cpg | 159 |
+| mobility | 125 |
+| space | 99 |
+| fintech | 64 |
+| proptech | 51 |
+| semiconductors | 50 |
+| cybersecurity | 43 |
+| agtech | 39 |
+| edtech | 35 |
+
+## Held-out lists
+
+Lists that were never used for collection.
+
+| List | Companies | Tracked | Unconfirmed | In database, excluded | Missing |
+|---|---:|---:|---:|---:|---:|
+| [MassChallenge Texas Austin accelerator, 2019 cohort (Texas entries)](https://www.siliconhillsnews.com/2019/05/15/masschallenge-texas-selects-74-startups-for-its-austin-accelerator/) | 49 | 4 | 3 | 2 | 40 |
+| [Deloitte Technology Fast 500, 2026 and 2025 (all Texas entries)](https://www.deloitte.com/content/dam/assets-zone3/us/en/docs/services/deloitte-private/2026/us-fast-500-2026-winners-ranking-list.pdf) | 38 | 14 | 3 | 2 | 19 |

@@ -1,0 +1,17 @@
+// Small SVG charts shared by views.
+import { css, esc, num } from './core.js';
+export function lines(el, { series, h = 260, fmt = num, area = false, onYear, labels = false, y0 = 0 }) {
+  const W = el.clientWidth || 320, m = { t: 8, r: labels ? 120 : 8, b: 20, l: 46 }, xs = series[0].pts.map(p => p[0]), x = d3.scaleLinear().domain(d3.extent(xs)).range([m.l, W - m.r]);
+  const mx = d3.max(series, s => d3.max(s.pts, p => p[1])) || 1, y = d3.scaleLinear().domain([y0, mx]).nice(3).range([h - m.b, m.t]);
+  const box = document.createElement('div'); box.className = 'linebox'; el.append(box);
+  const s = d3.select(box).append('svg').attr('viewBox', `0 0 ${W} ${h}`).attr('width', '100%').attr('role', 'img').attr('aria-label', series.map(q => `${q.name}: ${fmt(q.pts[0][1])} in ${q.pts[0][0]} to ${fmt(q.pts.at(-1)[1])} in ${q.pts.at(-1)[0]}`).join('; '));
+  s.append('g').selectAll('g').data(y.ticks(3)).join('g').call(g => { g.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', d => y(d)).attr('y2', d => y(d)).attr('stroke', css('--line-soft')); g.append('text').attr('x', m.l - 6).attr('y', d => y(d) + 4).attr('text-anchor', 'end').attr('class', 'ax').text(d => fmt(d)); });
+  const tx = xs.length > 7 && W < 420 ? [xs[0], xs.at(-1)] : xs.filter((_, i) => xs.length <= 8 || i % Math.ceil(xs.length / 7) === 0);
+  s.append('g').selectAll('text').data(tx).join('text').attr('x', d => x(d)).attr('y', h - 5).attr('text-anchor', d => d === xs[0] ? 'start' : d === xs.at(-1) ? 'end' : 'middle').attr('class', 'ax').text(d => d);
+  const ends = []; series.forEach(q => { const c = css(q.color); if (area) s.append('path').attr('fill', c).attr('opacity', .16).attr('d', d3.area().x(p => x(p[0])).y0(y(y0)).y1(p => y(p[1]))(q.pts)); s.append('path').attr('fill', 'none').attr('stroke', c).attr('stroke-width', 2).attr('stroke-dasharray', q.dash || null).attr('d', d3.line().x(p => x(p[0])).y(p => y(p[1]))(q.pts)); ends.push({ q, c, y: y(q.pts.at(-1)[1]) }); });
+  if (labels) { ends.sort((a, b) => a.y - b.y); ends.forEach((e, i) => { if (i && e.y < ends[i - 1].y + 15) e.y = ends[i - 1].y + 15; }); const over = ends.at(-1).y - (h - m.b); if (over > 0) ends.forEach(e => { e.y -= over; }); ends.forEach(e => s.append('text').attr('x', W - m.r + 7).attr('y', e.y + 4).attr('class', 'lbl').attr('fill', e.c).style('fill', e.c).text(e.q.name)); }
+  const rule = s.append('line').attr('y1', m.t).attr('y2', h - m.b).attr('stroke', css('--ink-3')).attr('visibility', 'hidden'), tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; box.append(tip);
+  const at = e => { const r = box.getBoundingClientRect(), k = W / r.width, v = x.invert((e.clientX - r.left) * k); return xs.reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a); };
+  box.onpointermove = e => { const v = at(e), r = box.getBoundingClientRect(); rule.attr('x1', x(v)).attr('x2', x(v)).attr('visibility', 'visible'); tip.hidden = false; tip.innerHTML = `<b>${v}</b><br>` + series.map(q => `${series.length > 1 ? esc(q.name) + ': ' : ''}${fmt(q.pts.find(p => p[0] === v)[1])}`).join('<br>'); const px = x(v) * r.width / W; tip.style.left = (px > r.width / 2 ? px - tip.offsetWidth - 10 : px + 10) + 'px'; tip.style.top = '4px'; };
+  box.onpointerleave = () => { tip.hidden = true; rule.attr('visibility', 'hidden'); }; if (onYear) { box.style.cursor = 'pointer'; box.onclick = e => onYear(at(e)); }
+}

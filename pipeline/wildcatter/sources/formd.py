@@ -145,32 +145,34 @@ def filing_url(cik: str, accession: str) -> str:
     return f"https://www.sec.gov/Archives/edgar/data/{cik}/{accession.replace('-', '')}/{accession}-index.htm"
 
 
-def amount_kind(r) -> str:
+def amount_kind(r: dict) -> str:
     """Money type of an offering (SPEC 1.3). A deal that issues stock to buy a business is not a raise."""
-    if r.is_pooled or r.industry_group == "Pooled Investment Fund":
+    if r["is_pooled"] or r["industry_group"] == "Pooled Investment Fund":
         return "fund"
-    if r.is_merger or r.is_tic or r.is_mineral:
+    if r["is_merger"] or r["is_tic"] or r["is_mineral"]:
         return "undisclosed"
-    if r.is_equity or r.is_option:
+    if r["is_equity"] or r["is_option"]:
         return "equity"
-    if r.is_debt:
+    if r["is_debt"]:
         return "debt"
     return "undisclosed"
 
 
-def collapse_offerings(g: pd.DataFrame) -> list[dict]:
-    """One dict per offering: amendments (same SEC file number) update the first notice."""
+def collapse_offerings(filings: list[dict]) -> list[dict]:
+    """One dict per offering: amendments (same SEC file number) update the first notice.
+    `filings` are one issuer's, oldest first."""
+    by: dict[str, list[dict]] = {}
+    for r in filings:
+        by.setdefault(r["file_num"] or r["accession"], []).append(r)
     out = []
-    key = g["file_num"].where(g["file_num"].notna(), g["accession"])
-    for _, o in g.sort_values(["filing_date", "accession"]).groupby(key, sort=False):
-        first, last = o.iloc[0], o.iloc[-1]
-        sold = o["total_sold"].dropna()
-        d = first["filing_date"]
-        sale = first["sale_date"]
+    for o in by.values():
+        first, last = o[0], o[-1]
+        d, sale = first["filing_date"], first["sale_date"]
         # the date of first sale is the better event date when it is plausible (within a year before filing)
-        when = sale if isinstance(sale, type(d)) and d is not None and pd.notna(sale) and 0 <= (d - sale).days <= 365 else d
-        out.append({"first": first, "last": last, "date": when, "filed": d, "amount": float(sold.iloc[-1]) if len(sold) else None,
-                    "n_filings": len(o), "history": [[str(a), None if pd.isna(b) else float(b)] for a, b in zip(o["filing_date"], o["total_sold"])]})
+        when = sale if sale and d and 0 <= (d - sale).days <= 365 else d
+        sold = [r["total_sold"] for r in o if r["total_sold"] is not None]
+        out.append({"first": first, "last": last, "date": when, "filed": d, "amount": sold[-1] if sold else None,
+                    "n_filings": len(o), "history": [[str(r["filing_date"]), r["total_sold"]] for r in o]})
     return out
 
 
@@ -178,54 +180,52 @@ def load(con) -> dict:
     from ..db import reset_source
     reset_source(con, SOURCE)
     con.execute(f"CREATE OR REPLACE TABLE raw.formd AS SELECT * FROM read_parquet('{EXTRACT}')")
-    df = con.execute("SELECT * FROM raw.formd WHERE name IS NOT NULL AND cik IS NOT NULL").df()
-    df["filing_date"] = pd.to_datetime(df["filing_date"]).dt.date
-    df["sale_date"] = [x.date() if pd.notna(x) else None for x in pd.to_datetime(df["sale_date"])]
-    df["file_num"] = df["file_num"].astype(object).where(df["file_num"].notna(), None)
-    text = ["name", "city", "state", "zip", "industry_group", "previous_names", "people", "year_inc_choice", "entity_type", "revenue_range", "fund_type"]
-    df[text] = df[text].astype(object).where(df[text].notna(), None)
+    cur = con.execute("SELECT * FROM raw.formd WHERE name IS NOT NULL AND cik IS NOT NULL ORDER BY cik, filing_date, accession")
+    cols = [c[0] for c in cur.description]
+    by_cik: dict[str, list[dict]] = {}
+    for row in cur.fetchall():      # plain tuples: far faster than a pandas groupby over 30,000 issuers
+        r = {k: (None if isinstance(v, float) and v != v else v) for k, v in zip(cols, row)}
+        by_cik.setdefault(r["cik"], []).append(r)
     mentions, locs, events = [], [], []
-    for cik, g in df.groupby("cik", sort=False):
-        g = g.sort_values(["filing_date", "accession"])
-        last = g.iloc[-1]
-        tx = g[g["state"] == "TX"]
-        ref = tx.iloc[-1] if len(tx) else last
+    title = lambda c: (c or "").title() or None  # noqa: E731
+    for cik, g in by_cik.items():
+        last = g[-1]
+        ref = next((r for r in reversed(g) if r["state"] == "TX"), last)
         mid = f"{SOURCE}:{cik}"
         display = clean_display_name(last["name"])
-        names = list(dict.fromkeys(clean_display_name(n) for n in g["name"]))
-        prev = [p for s in g["previous_names"].dropna() for p in s.split("|")]
-        alias = [a for n in names + prev for a in [n] + aliases(n) if normalize_name(a) != normalize_name(display)]
-        years = g.loc[g["year_inc"].between(1900, 2100), "year_inc"]
-        url = filing_url(cik, last["accession"])
+        names = dict.fromkeys(clean_display_name(r["name"]) for r in g)
+        prev = dict.fromkeys(p for r in g for p in (r["previous_names"] or "").split("|") if p)
+        alias = [a for n in [*names, *prev] for a in [n] + aliases(n) if normalize_name(a) != normalize_name(display)]
+        years = [int(r["year_inc"]) for r in g if r["year_inc"] and 1900 <= r["year_inc"] <= 2100]
+        people = dict.fromkeys(p for r in g for p in (r["people"] or "").split("|") if p)
         mentions.append({
             "mention_id": mid, "source": SOURCE, "family": FAMILY, "kind": "company", "name": display,
             "name_norm": normalize_name(display), "aliases": list(dict.fromkeys(alias)) or None, "website": None, "domain": None,
-            "city": (ref["city"] or "").title() or None, "state": ref["state"], "zip": ref["zip"], "country": "US" if len(ref["state"] or "") == 2 else None,
-            "duns": None, "uei": None, "cik": cik, "founded_year": int(years.iloc[-1]) if len(years) else None,
-            "description": None, "sector_hint": None, "first_date": g["filing_date"].min(), "last_date": g["filing_date"].max(),
-            "people": list(dict.fromkeys(p for s in g["people"].dropna() for p in s.split("|")))[:20] or None,
-            "source_url": url, "retrieved_at": last["retrieved_at"],
+            "city": title(ref["city"]), "state": ref["state"], "zip": ref["zip"], "country": "US" if len(ref["state"] or "") == 2 else None,
+            "duns": None, "uei": None, "cik": cik, "founded_year": years[-1] if years else None,
+            "description": None, "sector_hint": None, "first_date": g[0]["filing_date"], "last_date": last["filing_date"],
+            "people": list(people)[:20] or None, "source_url": filing_url(cik, last["accession"]), "retrieved_at": last["retrieved_at"],
             "extra": json.dumps({"n_filings": len(g), "industry_group": last["industry_group"], "entity_type": last["entity_type"]}),
         })
         seen = None
-        for r in g.itertuples(index=False):
-            k = (r.city, r.state, r.zip)
-            if k != seen or r.accession == last["accession"]:
-                locs.append({"mention_id": mid, "city": (r.city or "").title() or None, "state": r.state, "zip": r.zip,
-                             "country": "US", "obs_date": r.filing_date, "basis": "filing_address", "source": SOURCE,
-                             "source_url": filing_url(cik, r.accession), "retrieved_at": r.retrieved_at})
+        for r in g:
+            k = (r["city"], r["state"], r["zip"])
+            if k != seen or r is last:
+                locs.append({"mention_id": mid, "city": title(r["city"]), "state": r["state"], "zip": r["zip"],
+                             "country": "US", "obs_date": r["filing_date"], "basis": "filing_address", "source": SOURCE,
+                             "source_url": filing_url(cik, r["accession"]), "retrieved_at": r["retrieved_at"]})
             seen = k
         for o in collapse_offerings(g):
-            r = o["last"]
+            r, first = o["last"], o["first"]
             kind = amount_kind(r)
             events.append({
-                "event_id": f"{SOURCE}:{o['first']['accession']}", "mention_id": mid, "type": "formd", "subtype": None,
+                "event_id": f"{SOURCE}:{first['accession']}", "mention_id": mid, "type": "formd", "subtype": None,
                 "event_date": o["date"], "date_precision": "day", "amount": o["amount"] or None, "amount_kind": kind,
                 "label": "Form D notice", "detail": json.dumps({
                     "industry_group": r["industry_group"], "pooled_fund": kind == "fund", "fund_type": r["fund_type"],
-                    "filed": str(o["filed"]), "n_filings": o["n_filings"], "total_offering": None if pd.isna(r["total_offering"]) else float(r["total_offering"]),
-                    "n_investors": None if pd.isna(r["n_investors"]) else int(r["n_investors"]), "merger": bool(r["is_merger"]), "history": o["history"],
-                    "over_five": "over" in (o["first"]["year_inc_choice"] or "").lower(), "revenue_range": o["first"]["revenue_range"]}),
+                    "filed": str(o["filed"]), "n_filings": o["n_filings"], "total_offering": r["total_offering"],
+                    "n_investors": int(r["n_investors"]) if r["n_investors"] is not None else None, "merger": bool(r["is_merger"]),
+                    "history": o["history"], "over_five": "over" in (first["year_inc_choice"] or "").lower(), "revenue_range": first["revenue_range"]}),
                 "source": SOURCE, "source_url": filing_url(cik, r["accession"]), "source_date": o["filed"],
                 "retrieved_at": r["retrieved_at"], "confidence": 0.95})
     mdf, ldf, edf = pd.DataFrame(mentions), pd.DataFrame(locs), pd.DataFrame(events)

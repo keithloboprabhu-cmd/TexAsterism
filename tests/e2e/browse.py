@@ -1,0 +1,160 @@
+"""Open the built site in Chromium: every view, desktop and phone, plus the main interactions.
+
+    python tests/e2e/browse.py [--shots DIR]
+
+Fails on any page error, console error, failed same-origin request, sideways overflow or broken check.
+"""
+import argparse
+import http.server
+import json
+import sys
+import threading
+import time
+from functools import partial
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+SITE = Path(__file__).resolve().parents[2] / "site"
+ap = argparse.ArgumentParser()
+ap.add_argument("--shots")
+a = ap.parse_args()
+OUT = Path(a.shots) if a.shots else None
+if OUT:
+    OUT.mkdir(parents=True, exist_ok=True)
+
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+
+
+srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(SITE)))
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+BASE = f"http://127.0.0.1:{srv.server_port}/"
+core = json.loads((SITE / "data" / "core.json").read_text())
+cols = core["companies"]["cols"]
+big = max(core["companies"]["rows"], key=lambda r: r[cols.index("equity")] if r[cols.index("label")] == 0 else 0)
+icols = core["investors"]["cols"]
+top_inv = max(core["investors"]["rows"], key=lambda r: r[icols.index("n_tx")])
+VIEWS = ["map", "flow", "investors", "startups", "network", "industries", "metros", "momentum", "pulse", "stories", "story/outside-money", "story/defense-and-space",
+         "story/semiconductors", "story/three-metros", "story/overlooked-regions", "coverage", "about", f"startup/{big[0]}", f"investor/{top_inv[0]}"]
+problems, notes = [], {}
+
+
+def check(ok, msg):
+    if not ok:
+        problems.append(msg)
+        print("  FAIL", msg)
+
+
+def watch(page, tag):
+    page.on("pageerror", lambda e: check(False, f"{tag}: page error {str(e)[:300]}"))
+    page.on("console", lambda m: check(False, f"{tag}: console {m.text[:300]}") if m.type == "error" and "openfreemap" not in m.text.lower() and "Failed to load resource" not in m.text else None)
+    page.on("response", lambda r: check(False, f"{tag}: HTTP {r.status} {r.url}") if r.url.startswith(BASE) and r.status >= 400 else None)
+
+
+with sync_playwright() as p:
+    b = p.chromium.launch(args=["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"])
+    for dev, size, theme in (("desk", (1440, 900), "dark"), ("phone", (390, 844), "dark"), ("light", (1440, 900), "light")):
+        ctx = b.new_context(viewport={"width": size[0], "height": size[1]}, color_scheme=theme, device_scale_factor=1, has_touch=dev == "phone", is_mobile=dev == "phone")
+        page = ctx.new_page()
+        where = {"v": ""}
+        watch(page, dev)
+        for v in VIEWS if dev != "light" else ["map", "flow", "industries", "metros", f"startup/{big[0]}"]:
+            t = time.time()
+            page.goto(BASE + "#/" + v)
+            page.wait_for_selector("body.ready", timeout=30000)
+            page.wait_for_function("document.querySelector('#main').children.length > 0", timeout=30000)
+            if v == "map":
+                notes[f"{dev}_first_view_s"] = round(time.time() - t, 2)
+                page.wait_for_selector(".mapwrap[data-ready]", timeout=40000)
+                page.wait_for_timeout(3500)
+            page.wait_for_timeout(700)
+            over = page.evaluate("document.querySelector('#main').scrollWidth - document.querySelector('#main').clientWidth")
+            check(over <= 1, f"{dev} {v}: main scrolls sideways by {over}px")
+            empty = page.evaluate("document.querySelector('#main').innerText.trim().length")
+            check(empty > 60, f"{dev} {v}: almost no text")
+            bad = page.evaluate(r"(document.querySelector('#main').innerText.match(/\b(undefined|NaN|null|Infinity)\b/) || [])[0]")
+            check(not bad, f"{dev} {v}: shows '{bad}'")
+            if OUT:
+                n = f"{dev}-{v.replace('/', '_')[:40]}"
+                page.screenshot(path=str(OUT / f"{n}.jpg"), type="jpeg", quality=62)
+                h = page.evaluate("document.querySelector('#main').scrollHeight")
+                if h > size[1] * 1.3 and not v.startswith("story/"):      # second and third screens
+                    for k in (1, 2):
+                        page.evaluate(f"document.querySelector('#main').scrollTop = {k} * (document.querySelector('#main').clientHeight - 40)")
+                        page.wait_for_timeout(350)
+                        page.screenshot(path=str(OUT / f"{n}-{k + 1}.jpg"), type="jpeg", quality=62)
+                elif v.startswith("story/"):
+                    page.evaluate("document.querySelectorAll('.step')[1].scrollIntoView({block:'center'})")
+                    page.wait_for_timeout(600)
+                    page.screenshot(path=str(OUT / f"{n}-2.jpg"), type="jpeg", quality=62)
+        ctx.close()
+    # ---- interactions ------------------------------------------------------------------------------
+    ctx = b.new_context(viewport={"width": 1440, "height": 900}, color_scheme="dark", accept_downloads=True)
+    page = ctx.new_page()
+    watch(page, "use")
+    page.goto(BASE)
+    page.wait_for_selector(".mapwrap[data-ready]", timeout=40000)
+    shown = int(page.inner_text('.map-readout [data-o="c"]').split()[0].replace(",", ""))
+    want = sum(1 for r in core["companies"]["rows"] if r[cols.index("label")] < 2)
+    check(shown == want, f"map headline {shown} is not the {want} verified and likely startups in the data")
+    page.click('.map-readout [data-o="c"]')
+    page.wait_for_selector(".ledger .rec")
+    n = int(page.inner_text(".ledger-tools span").split()[0].replace(",", ""))
+    check(n == shown, f"ledger opens {n} records for a headline of {shown}")
+    with page.expect_download() as d:
+        page.click(".ledger [data-csv]")
+    check(len(Path(d.value.path()).read_text().splitlines()) == n + 1, "CSV row count differs from the ledger")
+    page.keyboard.press("Escape")
+    check(page.is_hidden("#ledger"), "Escape does not close the ledger")
+    page.click('[data-f="m"]')
+    page.check('.pop input[value="houston"]')
+    page.wait_for_timeout(500)
+    check("m=houston" in page.url, "metro filter is not in the URL")
+    hou = int(page.inner_text('.map-readout [data-o="c"]').split()[0].replace(",", ""))
+    check(0 < hou < shown, "metro filter does not change the headline")
+    page.goto(BASE + "#/startups?m=houston&i=energy-climate")
+    page.wait_for_selector(".tbl tbody tr")
+    url = page.url
+    p2 = ctx.new_page()
+    p2.goto(url)
+    p2.wait_for_selector(".tbl tbody tr")
+    check(p2.inner_text(".kpi .n") == page.inner_text(".kpi .n"), "a shared link shows different numbers")
+    p2.close()
+    page.keyboard.press("/")
+    page.keyboard.type(str(big[1])[:9])
+    page.wait_for_selector("#q-results li[data-i]")
+    page.keyboard.press("Enter")
+    page.wait_for_selector(".profile h1")
+    check(big[1][:6].lower() in page.inner_text(".profile h1").lower(), "search does not open the company")
+    page.goto(BASE + "#/map")
+    page.wait_for_selector(".mapwrap[data-ready]")
+    page.click(".play")
+    page.wait_for_timeout(2600)
+    check(page.inner_text(".yr") != str(core["meta"]["as_of"][:4]), "Play does not move the year")
+    page.goto(BASE + "#/metros?embed=1&chart=metro-trend")
+    page.wait_for_selector("#chart-metro-trend svg")
+    check(page.is_hidden(".rail"), "embed mode still shows the menu")
+    page.goto(BASE + "#/industries")
+    page.wait_for_selector(".tree button")
+    page.click("#chart-treemap [data-t]")
+    check(page.locator("#chart-treemap .tbl tbody tr").count() >= 10, "table twin is empty")
+    page.goto(BASE + "#/momentum")
+    page.wait_for_selector("[data-w]")
+    first = page.inner_text(".mom .tbl tbody tr")
+    page.eval_on_selector('[data-w="grants"]', "e => { e.value = 60; e.dispatchEvent(new Event('input', {bubbles: true})); }")
+    page.eval_on_selector('[data-w="size"]', "e => { e.value = 0; e.dispatchEvent(new Event('input', {bubbles: true})); }")
+    check(page.inner_text(".mom .tbl tbody tr") != first, "moving the weights does not re-rank")
+    rm = b.new_context(viewport={"width": 1200, "height": 800}, reduced_motion="reduce").new_page()
+    watch(rm, "reduced")
+    rm.goto(BASE + "#/flow")
+    rm.wait_for_selector(".arcs")
+    check(rm.locator(".pulse").count() == 0, "arcs still move with reduced motion on")
+    b.close()
+print(json.dumps(notes))
+print(f"{len(problems)} problem(s)")
+if OUT:
+    (OUT / "report.txt").write_text(json.dumps(notes) + "\n" + "\n".join(problems) + f"\n{len(problems)} problem(s)\n")
+sys.exit(1 if problems else 0)

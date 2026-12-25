@@ -1,0 +1,17 @@
+// The Pulse: the newest dated facts in the build.
+import { D, coLink, badge, day, esc, num, safeUrl, sel, stageName, usd, group, sum, F } from '../core.js';
+import { head, openLedger, opener } from '../ui.js';
+export function render(main) {
+  const s = sel(), page = document.createElement('div'); page.className = 'page'; main.append(page); const open = opener(page), asof = D.meta.as_of, nd = a => a.filter(x => x.date && x.date <= asof).sort((x, y) => y.date.localeCompare(x.date));
+  const rounds = nd(s.rounds.filter(r => r.kind !== 'debt' && r.kind !== 'grant')), exits = nd(s.exits), funds = nd(s.funds), grants = nd(s.grants), fresh = nd(s.companies.filter(c => c.first_seen).map(c => ({ c, date: firstDate(c) })).filter(x => x.date));
+  const lastF = nd(D.rounds.filter(r => r.formd))[0]?.date;
+  const col = (t, cap, items, html, all) => `<section class="panel"><div class="panel-head"><div><h2>${t}</h2><div class="cap">${cap}</div></div><button class="linkbtn" ${open(all)}>See ${num(items.length)}</button></div><ol class="feed">${items.slice(0, 14).map(html).join('') || '<li class="muted">Nothing dated in these filters.</li>'}</ol></section>`;
+  page.innerHTML = head('The Pulse', `The newest dated facts, as of ${day(asof)}. Form D data currently ends ${day(lastF)}, so later weeks rest on news alone.`) + '<div class="cols pulse">'
+    + col('Latest raises', 'By date of first sale or announcement', rounds, r => `<li><time>${day(r.date)}</time><span>${coLink(r.co)} <b class="amt">${usd(r.amount)}</b><small>${r.stage === 'unstated' ? (r.announced ? 'Announced' : 'Form D') : esc(stageName(r.stage))}${r.investors.length ? ' · ' + r.investors.slice(0, 3).map(i => esc(D.investors[i].name)).join(', ') : ''}${r.url ? ` · <a href="${safeUrl(r.url)}" target="_blank" rel="noopener">source</a>` : ''}</small></span></li>`, () => openLedger('rounds', rounds, 'Raises, newest first'))
+    + col('New to the map', 'Startups by their first dated record', fresh, x => `<li><time>${day(x.date)}</time><span>${coLink(x.c)} ${x.c.label ? badge(x.c) : ''}<small>${esc(x.c.city || '')}${x.c.desc ? ' · ' + esc(x.c.desc) : ''}</small></span></li>`, () => openLedger('companies', fresh.map(x => x.c), 'Newest startups'))
+    + col('Exits and moves', 'Acquired, listed, closed or left Texas', exits, x => `<li><time>${day(x.date)}</time><span>${coLink(x.co)} ${x.amount ? `<b class="amt">${usd(x.amount)}</b>` : ''}<small>${esc(x.label)} · <a href="${safeUrl(x.url)}" target="_blank" rel="noopener">source</a></small></span></li>`, () => openLedger('exits', exits, 'Exits, newest first'))
+    + col('Texas venture funds raising', 'Form D filings by venture capital funds. Investor money, not startup money', funds, f => `<li><time>${day(f.date)}</time><span><b>${esc(f.name)}</b> <b class="amt">${f.amount ? usd(f.amount) : ''}</b><small>${esc(f.city || '')} · <a href="${safeUrl(f.url)}" target="_blank" rel="noopener">Form D</a></small></span></li>`, () => openLedger('funds', funds, 'Texas venture funds'))
+    + col('Federal and state awards', 'SBIR, STTR and Texas programs', grants, g => `<li><time>${day(g.date)}</time><span>${coLink(g.co)} <b class="amt">${usd(g.amount)}</b><small>${esc(g.agencyName)}</small></span></li>`, () => openLedger('grants', grants, 'Awards, newest first')) + '</div>';
+}
+const firstDate = c => [...c.rounds, ...c.grantRows].map(x => x.date).filter(Boolean).sort()[0] || null;
+export const update = main => { main.innerHTML = ''; render(main); };

@@ -210,6 +210,7 @@ def test_descriptions_drop_collector_notes():
     assert t("[stage: Seed]") is None and t("Syndicate; Veteran-Led") is None and t("Listed under Exited Deals") is None
     assert t("Engineering the future [YC status: Acquired]") == "Engineering the future"
     assert t("SBIR Phase I:Low Cost Antenna Array", "federal_awards") == "Award title: Low Cost Antenna Array"
+    assert t("STTR PHASE I MICROGRAVITY SYNTHESIS OF PEROVSKITE", "federal_awards") == "Award title: Microgravity synthesis of perovskite"
 
 
 def test_holding_companies_in_tech_groups_are_not_vehicles():

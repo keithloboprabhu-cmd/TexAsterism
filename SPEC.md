@@ -64,7 +64,8 @@ same company are the **same money** when filing date and announcement date are w
 the amounts are compatible (Form D amount sold ≤ 1.25 × announced amount, or either is missing).
 They merge into one round; the displayed amount is the announced amount when present, otherwise
 Form D "total amount sold"; both values and both sources stay on the record. Amendments (D/A) to
-the same offering update that round instead of creating a new one.
+the same offering update that round instead of creating a new one. A filing of $100M or more sold in full to one or two buyers
+is treated as a standby equity line: listed, not counted.
 
 ### 1.6 Location and privacy
 * Only city, ZIP, county and metro are stored for display. Street addresses are dropped at ingest.
@@ -89,6 +90,10 @@ Assigned per company by `startup.label()`; every individual fact also carries it
 * **UNCONFIRMED** — a T-rule is inferred or conflicted (e.g. HQ only implied, industry code
   ambiguous, entity match below the auto-accept threshold). Shown only when the confidence filter
   asks for it; **excluded from every headline total**.
+
+  A Form D as the only evidence is not enough when the filing's industry group is vague, the company reports large revenue,
+  or the name could be a holding vehicle. Clinics, homebuilders, breweries, numbered series and chains of sister entities
+  known only from Form D are left out altogether.
 
 Source families: `sec`, `federal_awards`, `state`, `investor_page`, `program_page`, `news`,
 `company_site`, `university`, `patent`.
@@ -116,6 +121,8 @@ DuckDB, three schemas. Every row in `clean` and `analytics` carries `source`, `s
 Entity resolution: blocking on normalised name, domain, identifier (UEI/DUNS/CIK); scoring on name
 similarity, domain, ZIP/city, people, identifiers; evidence stored per merged pair; evaluated on
 ≥500 labelled pairs with precision/recall published and AI labelling disclosed.
+
+Not built yet, though the schema allows for them: patents, procurement contracts and people (see `BACKLOG.md`).
 
 ## 3. Product
 Static site (`site/`), no server. Views: Live Map (home), Capital Flow, Investors, Startups,

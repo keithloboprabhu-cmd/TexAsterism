@@ -57,7 +57,7 @@ def _records(con, sql: str) -> list[dict]:
 
 _NOTE = re.compile(r"\s*[\[(][^\[\]()]*\b(?:stage|status|round|fund|acq|acquired|ipo|nyse|nasdaq|syndicate|angel)\b[^\[\]()]*(?:\([^()]*\))?[^\[\]()]*[\])]\s*$", re.I)
 _ONLY_NOTE = re.compile(r"^(?:listed (?:on|under|as)|name derived|stage at|fund \w+\b|syndicate|angel\b|acquired by|strategic acquisition|veteran-led|seed\b|exited)", re.I)
-_AWARD = re.compile(r"^(?:.*--\s*title\s*--\s*|(?:sbir|sttr)[^:]{0,40}:\s*|full phase \w+ proposal$|small business (?:innovat\w+|technology transfer) research.{0,200}$)", re.I)
+_AWARD = re.compile(r"^(?:.*--\s*title\s*--\s*|(?:sbir|sttr)[^:]{0,40}:\s*|(?:sbir|sttr)\s+(?:fast[- ]track|phase\s+(?:i{1,3}b?|[123]))\b[\s:–-]*|full phase \w+ proposal$|small business (?:innovat\w+|technology transfer) research.{0,200}$)", re.I)
 
 
 def tidy_description(text, family=None) -> str | None:

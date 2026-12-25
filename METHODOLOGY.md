@@ -1,0 +1,87 @@
+# Methodology
+
+How each number is made. Definitions with their exact rules are in [SPEC.md](SPEC.md), counts are in [COVERAGE.md](COVERAGE.md), and reasons are in [DECISIONS.md](DECISIONS.md).
+
+## What is tracked
+
+A **startup** passes four tests: a source puts its headquarters in Texas at some time since 2015; it was founded or first seen in 2000 or later and showed its first venture signal within 15 years; it is an operating company; and it has at least one signal (a Form D equity raise of $250,000 or more, an investor's portfolio, a tracked program, an SBIR or state award, an announced round, or a university spinout list).
+
+An **investor** is a venture firm, corporate venture arm, angel group, active family office, accelerator, or university or state fund with a sourced link to a tracked startup, or based in Texas.
+
+## Sources
+
+| Source | Used for | How it is read |
+|---|---|---|
+| SEC Form D data sets | raises | quarterly bulk files, with the contact header SEC asks for |
+| SEC adviser registrations (Form ADV) | investor headquarters | bulk file |
+| SBIR.gov, NIH RePORTER, NSF, USAspending | research awards | bulk file and public APIs |
+| CPRIT, Texas semiconductor and space funds, Emerging Technology Fund | state awards | public award pages |
+| Investors' own portfolio pages (47 parsers with programs) | investor links | robots.txt obeyed, one request at a time |
+| Accelerator, incubator and spinout lists | program links | same |
+| News and press releases | announced rounds, investors, exits | facts and links only, read by an AI and marked `ai_extracted` |
+| Census | places, metros, population | Gazetteer, July 2023 metro definitions, Vintage 2024 estimates |
+
+Crunchbase, PitchBook, LinkedIn and similar sites are on a deny list in code. Nothing behind a login, paywall or bot check is read.
+
+## Matching records to companies
+
+Names are normalized, then only records that share a name, domain, identifier or name start are compared. A pair is scored by rules: a shared CIK, UEI or valid DUNS settles it, and otherwise name, domain, city and state add up. At 0.80 or more records merge, and each merge keeps its evidence. Between 0.60 and 0.80 the pair is only noted.
+
+**Evaluation.** 505 pairs, drawn by score band so the hard cases are over-represented: precision 97.7%, recall 96.6%. A second sample of 113 harder pairs, scored the moment it was labelled and before any rule changed: precision 96.2%, recall 81.7%. The lower recall is the fairer guide to difficult names. The labels were made by an AI that did not see the scores. No person has checked them. To repeat: `tools/er_sample.py`, `tools/er_eval.py`.
+
+## Money
+
+Equity, debt, grants, fund raises and sale prices are kept apart. "Raised" means equity.
+
+- A Form D and an announced round describe the same raise when they fall within 120 days and the Form D amount is at most 1.25 times the announced one. Two news reports of one round merge the same way.
+- Amendments update an offering. They do not add a new one.
+- A filing of $100M or more sold in full to one or two buyers is listed but not counted, because it is usually a standby line.
+- A round's amount is stored once, on the round. It is never split or credited in full to an investor.
+- Rounds with no date are listed on profiles and left out of totals.
+
+## Labels
+
+- **Verified:** two independent kinds of source place the headquarters in Texas.
+- **Likely:** one kind does.
+- **Unconfirmed:** something is inferred or weak. Kept out of headline numbers.
+
+Where sources disagree, every value is kept in `analytics.conflict` with the rule that chose the one shown.
+
+## Industries
+
+Keyword rules over descriptions, award titles, funding agency and Form D industry group, with up to three tags. On 100 startups labelled by an AI, the main tag was reasonable for 84 and matched the labeller's first choice for 69. Most misses are companies known only by an award title. Treat industry totals as approximate.
+
+## How complete is it?
+
+Two tests, and the first matters more.
+
+1. **Lists we never collect from.** MassChallenge Austin 2019: 5 of 49 Texas names tracked. Deloitte Technology Fast 500 (2025 and 2026): 17 of 38. The misses are mostly very young companies that never filed or made the news, and mature companies that grew without venture money, which the definition leaves out. Each miss is listed on the Coverage page.
+2. **Overlap of two routes.** Among startups that raised equity since 2015, Form D and news overlap enough to imply that roughly 60% are seen, if the two routes were independent. They are not, since companies that file also get covered. Treat that as a ceiling.
+
+Coverage is uneven. About 40 Texas portfolio pages are read in full and very few elsewhere, so the share of out-of-state investors is understated. About a quarter of investor links go to firms whose headquarters we could not source.
+
+## Momentum
+
+A 0 to 100 score from five parts: recency of the last raise, amount in 24 months, growth over the 24 months before, awards, and named investors. The weights can be changed on the page. It was tested at four past year-ends using only facts dated before each one. Of the 100 top-scored startups, 32 to 40 raised again within two years, against 11% to 18% overall. Sorting by the most recent raise did as well. The score is for browsing. It is not a forecast or advice.
+
+## Checks on collected data
+
+A separate AI agent, which had not collected the data, compared random rows with their sources. A batch over 5% wrong is rejected.
+
+| Batch | Checked | Wrong |
+|---|---|---|
+| Rounds: Austin, Dallas, Houston, other metros | 100 | 3 |
+| Exits | 25 | 1 |
+| State awards | 15 | 0 |
+| Texas investors | all 104 | 5, after a sample failed the limit |
+| Other investors | 51 | 2 |
+
+Wrong rows were fixed.
+
+## Limits
+
+- An AI did the reading, labelling and checking. Every fact links to its source so a person can check it.
+- News rounds do not refresh on their own. The weekly job updates the federal files and portfolio pages.
+- Form D can be late, missing or badly filled in, and a filing address may be a lawyer's office.
+- Status "No exit found" means what it says. It does not mean the company is still running.
+- Nothing here shows cause, and nothing is investment advice.

@@ -69,7 +69,16 @@ with sync_playwright() as p:
             if v == "map":
                 notes[f"{dev}_first_view_s"] = round(time.time() - t, 2)
                 page.wait_for_selector(".mapwrap[data-ready]", timeout=40000)
-                page.wait_for_timeout(3500)
+                # Software rendering can be slow on a cold start, so wait for the state to be drawn, then insist on it.
+                w, h = size
+                box = {"x": w * .45, "y": h * .3, "width": w * .3, "height": h * .3}
+                for k in range(12):
+                    page.wait_for_timeout(1000)
+                    n = len(page.screenshot(clip=box))
+                    if n > w * h * .3 * .3 * .12:
+                        break
+                notes[f"{dev}_map_px_bytes"], notes[f"{dev}_map_drawn_after_s"] = n, k + 1
+                check(k < 11, f"{dev} map: nothing drawn after 12 seconds")
             page.wait_for_timeout(700)
             over = page.evaluate("document.querySelector('#main').scrollWidth - document.querySelector('#main').clientWidth")
             check(over <= 1, f"{dev} {v}: main scrolls sideways by {over}px")

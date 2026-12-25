@@ -75,7 +75,7 @@ with sync_playwright() as p:
                 for k in range(12):
                     page.wait_for_timeout(1000)
                     n = len(page.screenshot(clip=box))
-                    if n > w * h * .3 * .3 * .12:
+                    if n > w * h * .3 * .3 * .35:
                         break
                 notes[f"{dev}_map_px_bytes"], notes[f"{dev}_map_drawn_after_s"] = n, k + 1
                 check(k < 11, f"{dev} map: nothing drawn after 12 seconds")

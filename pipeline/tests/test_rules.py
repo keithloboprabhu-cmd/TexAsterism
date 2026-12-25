@@ -191,3 +191,22 @@ def test_momentum_uses_no_future_facts():
 def test_overlap_estimate():
     e = chapman(100, 80, 40)
     assert 190 < e["estimate"] < 200 and e["low"] >= 140
+
+
+def test_filler_duns_numbers_never_join_companies():
+    from wildcatter.sources.sbir import valid_duns
+    assert valid_duns("184758308") == "184758308"
+    assert not any(valid_duns(d) for d in ("000000000", "9", "111111111", None)) and valid_duns("184758308", {"184758308": 9}) is None
+
+
+def test_numbered_sister_entities_do_not_merge():
+    a, b = recs(dict(name="Wildlife Partners EBP 8 LLC", city="Boerne", state="TX"), dict(name="Wildlife Partners EBP 9 LLC", city="Boerne", state="TX"))
+    assert score_pair(a, b)[0] < ACCEPT
+
+
+def test_descriptions_drop_collector_notes():
+    from wildcatter.build import tidy_description as t
+    assert t("Robots for welding. [stage: Seed]") == "Robots for welding."
+    assert t("[stage: Seed]") is None and t("Syndicate; Veteran-Led") is None and t("Listed under Exited Deals") is None
+    assert t("Engineering the future [YC status: Acquired]") == "Engineering the future"
+    assert t("SBIR Phase I:Low Cost Antenna Array", "federal_awards") == "Award title: Low Cost Antenna Array"

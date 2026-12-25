@@ -43,6 +43,14 @@ def _distinctive(core: str) -> int:
     return 0
 
 
+_SERIAL = re.compile(r"^(?:\d+\w?|[ivx]+(?:-?[a-z])?|[a-h]|qp|gp|north|south|east|west|north\w+|south\w+)$")
+
+
+def _serials(norm: str) -> list[str]:
+    """Numbers and letters that tell sister entities apart: 'Fund X' and 'Fund XII' are not spellings of each other."""
+    return [t for t in norm.split(" ")[1:] if _SERIAL.match(t)]
+
+
 def _clean(v):
     """pandas hands back NaN for SQL NULL; matching code wants None."""
     if v is None or isinstance(v, float) and v != v:
@@ -50,14 +58,26 @@ def _clean(v):
     return v
 
 
+def load_company_aliases() -> dict[str, str]:
+    """Hand-checked renames that no rule could infer (Firefly Research -> Firefly Aerospace)."""
+    p = config.CURATED / "company_aliases.csv"
+    if not p.exists():
+        return {}
+    with p.open(newline="", encoding="utf-8") as fh:
+        return {normalize_name(r["alias"]): normalize_name(r["name"]) for r in csv.DictReader(fh)}
+
+
 def prepare(df: pd.DataFrame) -> list[dict]:
     recs = []
+    renames = load_company_aliases()
     for r in df.to_dict("records"):
         r = {k: (_clean(v) if not hasattr(v, "__len__") or isinstance(v, str) else v) for k, v in r.items()}
         norm = r["name_norm"] or normalize_name(r["name"])
         al = r.get("aliases")
         al = [] if al is None else list(al)
         alias_norms = {normalize_name(a) for a in al if a} - {norm, ""}
+        if r.get("kind", "company") == "company" and norm in renames:
+            alias_norms.add(renames[norm])
         core = core_name(norm)
         recs.append({
             "id": r["mention_id"], "source": r["source"], "family": r["family"], "name": r["name"], "norm": norm,
@@ -67,6 +87,15 @@ def prepare(df: pd.DataFrame) -> list[dict]:
             "duns": r.get("duns") or None, "uei": r.get("uei") or None, "cik": r.get("cik") or None,
             "dist": _distinctive(core),
         })
+    # A core name is rare when few different company names use its first word: "Kronologic" is, "Branch" is not.
+    users = defaultdict(set)
+    for r in recs:
+        for t in set(r["norm"].split(" ")):
+            users[t].add(r["sqcore"])
+    for r in recs:
+        first = r["core"].split(" ")[0] if r["core"] else ""
+        r["common"] = " " not in r["core"] and len(users[first]) > 15
+        r["rare"] = len(r["sqcore"]) >= 5 and len(users[first]) <= 2
     return recs
 
 
@@ -108,6 +137,7 @@ def score_pair(a: dict, b: dict) -> tuple[float, str, dict]:
     same_city = same_state and bool(a["city"]) and a["city"] == b["city"]
     near = same_zip or same_city
     dist = min(a["dist"], b["dist"])
+    rare = bool(a.get("rare")) and bool(b.get("rare"))
     ev.update({"name_a": a["name"], "name_b": b["name"], "sim": round(sim, 3), "jw": round(jw, 3),
                "same_domain": same_domain, "domain_conflict": domain_conflict, "same_city": same_city,
                "same_zip": same_zip, "same_state": same_state, "state_conflict": state_conflict})
@@ -129,26 +159,26 @@ def score_pair(a: dict, b: dict) -> tuple[float, str, dict]:
         elif state_conflict:
             s = 0.74 if dist == 2 else 0.50
         else:  # at least one side has no location
-            s = (0.86, 0.82, 0.70)[2 - dist]
+            s = (0.86, 0.83, 0.83 if len(a["sq"]) >= 3 else 0.70)[2 - dist]
         if domain_conflict:
-            s -= 0.12 if near else 0.25
+            s -= 0.12 if near else 0.06 if dist == 2 and len(a["sq"]) >= 10 and not state_conflict else 0.25   # sites get renamed; long names rarely collide
             rule += "+domain_conflict"
         return round(s - pen, 3), rule + ("+near" if near else "+state" if same_state else "+xstate" if state_conflict else "+noloc"), ev
 
-    if core_exact and len(a["sqcore"]) >= 5:
+    if core_exact and len(a["sqcore"]) >= 5 and not a.get("common"):     # 'Energy Services' and 'Energy Innovations' share nothing
         if near:
             s = 0.88
         elif same_state:
-            s = 0.80 if dist == 2 else 0.72
+            s = 0.80 if dist == 2 or rare else 0.72
         elif state_conflict:
             s = 0.45
         else:
-            s = 0.80 if dist == 2 else 0.66
+            s = 0.80 if rare else 0.75 if dist == 2 else 0.66
         if domain_conflict:
             s -= 0.25
         return round(s, 3), "core_name" + ("+near" if near else "+state" if same_state else "+xstate" if state_conflict else "+noloc"), ev
 
-    if min(len(a["sq"]), len(b["sq"])) >= 8 and jw >= 0.95 and sim >= 0.88:
+    if min(len(a["sq"]), len(b["sq"])) >= 8 and jw >= 0.95 and sim >= 0.88 and _serials(a["norm"]) == _serials(b["norm"]):
         s = 0.82 if near else 0.62 if same_state else 0.40
         if domain_conflict:
             s -= 0.25
@@ -174,7 +204,8 @@ class UnionFind:
 
 def investor_key(norm: str) -> str:
     """'X Venture Partners', 'X Venture Capital' and 'X Ventures' are spellings of one house name."""
-    return squash(re.sub(r"\bventure (partners|capital)\b", "ventures", norm))
+    n = re.sub(r"\b(vc|venture)$", "ventures", re.sub(r"\bventure (partners|capital)\b", "ventures", norm))
+    return squash(re.sub(r"\bcapital partners$", "capital", n))
 
 
 def load_investor_aliases() -> dict[str, str]:
@@ -189,11 +220,15 @@ def score_investor_pair(a: dict, b: dict) -> tuple[float, str, dict]:
     """Investor names form a small, mostly unique universe, so an identical house name is enough;
     names that share only a first word ('Highland Capital Partners' / 'Highland Capital Management') are not."""
     s, rule, ev = score_pair(a, b)
-    if s >= ACCEPT:
+    if s >= ACCEPT and not rule.startswith("core_name"):
         return s, rule, ev
+    s = min(s, 0.75)
+    ta, tb = sorted((a["norm"].split(" "), b["norm"].split(" ")), key=len)
+    if len(ta) >= 2 and tb[:len(ta)] == ta and all(t in INVESTOR_GENERIC for t in tb[len(ta):]):
+        return 0.84, "investor_longer_form", ev          # 'March Capital' / 'March Capital Partners'
     if a["sq"] == b["sq"] or investor_key(a["norm"]) == investor_key(b["norm"]):
         return 0.90, "investor_name", ev
-    if a["sqcore"] == b["sqcore"] and len(a["sqcore"]) >= 5 and (a["sq"] == a["sqcore"] or b["sq"] == b["sqcore"]):
+    if a["sqcore"] == b["sqcore"] and len(a["sqcore"]) >= 3 and (a["sq"] == a["sqcore"] or b["sq"] == b["sqcore"]):
         return 0.82, "investor_short_name", ev
     return s, rule, ev
 

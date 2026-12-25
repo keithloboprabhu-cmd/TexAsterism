@@ -63,13 +63,13 @@ export const invalidate = () => { cache = null; };
 export function sel() {
   if (cache) return cache;
   const attr = new Set(D.companies.filter(okAttr));
-  let rounds = D.rounds.filter(r => attr.has(r.co) && (inYears(r.year) || (fullSpan() && r.year == null)));
+  let rounds = D.rounds.filter(r => attr.has(r.co) && (inYears(r.year) || (fullSpan() && r.year == null)));   // undated rounds are listed, but never added to totals
   if (F.stages.size) rounds = rounds.filter(r => F.stages.has(r.stage));
   const byStage = F.stages.size ? new Set(rounds.map(r => r.co)) : null;
   const companies = [...attr].filter(c => (fullSpan() || (c.first_seen != null && c.first_seen <= F.y1 && (c.lastYear == null || c.lastYear >= F.y0))) && (!byStage || byStage.has(c)));
   const cs = new Set(companies);
   rounds = rounds.filter(r => cs.has(r.co) || !fullSpan());
-  const equity = rounds.filter(r => r.kind === 'equity' && r.amount);
+  const equity = rounds.filter(r => r.kind === 'equity' && r.amount && r.year != null);
   const grants = D.grants.filter(g => cs.has(g.co) && inYears(g.year));
   const exits = D.exits.filter(x => cs.has(x.co) && (inYears(x.year) || (fullSpan() && x.year == null)));
   const links = D.links.filter(l => cs.has(l.co) && (fullSpan() || l.year == null || inYears(l.year)) && (!F.stages.size || (l.roundRow && F.stages.has(l.roundRow.stage))));
@@ -78,6 +78,8 @@ export function sel() {
   cache = { companies, cs, rounds, equity, grants, exits, links, funds, investors: [...invs] };
   return cache;
 }
+// One investor backing one startup counts once, however many rounds or pages mention it.
+export const uniq = ls => { const m = new Map(); ls.forEach(l => { const k = l.inv.id + '|' + l.co.id, p = m.get(k); if (!p || (l.roundRow && !p.roundRow)) m.set(k, l); }); return [...m.values()]; };
 export const filtersOn = () => Object.keys(filterParams()).length > 0;
 
 // ---- helpers --------------------------------------------------------------------------------------
@@ -100,7 +102,7 @@ export const indName = i => D.industries[i]?.label;
 export const stageName = k => D.stages.find(s => s.key === k)?.label || '';
 export const typeLabel = { vc: 'Venture firm', cvc: 'Corporate venture', angel_group: 'Angel group', family_office: 'Family office', accelerator: 'Accelerator', university_fund: 'University fund', state_fund: 'State fund', growth_pe: 'Growth equity', unknown: 'Type not known' };
 export const signalLabel = { portfolio: 'Listed in an investor’s portfolio', announced_round: 'Announced a round', formd_equity: 'Filed a Form D equity raise', sbir: 'Won an SBIR or STTR award', state_award: 'Won a state award', program: 'Took part in a tracked program', university_spinout: 'University spinout' };
-export const statusLabel = { active: 'Active or not re-verified', acquired: 'Acquired', public: 'Went public', shut_down: 'Shut down', moved_out: 'HQ left Texas', exited: 'Listed as exited' };
+export const statusLabel = { active: 'No exit found', acquired: 'Acquired', public: 'Went public', shut_down: 'Shut down', moved_out: 'HQ left Texas', exited: 'Listed as exited' };
 export const HASH = () => { const [path, q] = location.hash.replace(/^#\/?/, '').split('?'); return { path: path || 'map', q: new URLSearchParams(q || '') }; };
 export function href(path, extra = {}) {
   const p = new URLSearchParams({ ...filterParams(), ...(document.body.classList.contains('embed') ? { embed: 1 } : {}), ...extra });

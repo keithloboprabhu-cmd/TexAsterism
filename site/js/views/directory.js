@@ -1,5 +1,5 @@
 // Searchable lists of startups and investors.
-import { D, badge, coLink, day, esc, href, indName, invLink, metroName, num, sel, statusLabel, sum, typeLabel, usd, HASH } from '../core.js';
+import { D, F, badge, coLink, day, esc, href, indName, invLink, metroName, num, sel, statusLabel, sum, typeLabel, usd, HASH } from '../core.js';
 import { dataTable, head, kpis, openLedger, opener } from '../ui.js';
 
 export function render(main) {
@@ -9,7 +9,7 @@ export function render(main) {
     const eq = sum(s.equity, r => r.amount), withEq = new Set(s.equity.map(r => r.co)).size;
     page.innerHTML = head('Startups', 'Tracked companies with a Texas headquarters and at least one venture or innovation signal in a public source.', '<input id="find" type="search" class="find" placeholder="Filter this list" aria-label="Filter this list">')
       + kpis(open, [{ n: num(s.companies.length), l: 'tracked startups', s: `${num(s.companies.filter(c => c.label === 0).length)} verified`, open: () => openLedger('companies', s.companies, 'Tracked startups') },
-        { n: usd(eq), l: 'equity raised', s: `${num(withEq)} companies with a known amount`, open: () => openLedger('rounds', s.equity, 'Equity rounds') },
+        { n: usd(eq), l: 'equity raised since ' + F.y0, s: `${num(withEq)} companies with a known amount`, open: () => openLedger('rounds', s.equity, 'Equity rounds') },
         { n: usd(sum(s.grants, g => g.amount)), l: 'federal and state awards', s: `${num(s.grants.length)} awards, never added to equity`, open: () => openLedger('grants', s.grants, 'Awards') },
         { n: num(s.exits.length), l: 'sourced exits', s: 'acquired, listed, closed or left', open: () => openLedger('exits', s.exits, 'Exits') }]) + '<div data-t></div>';
     const cols = [

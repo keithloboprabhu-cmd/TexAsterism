@@ -1,0 +1,234 @@
+{
+ "pairs": 505,
+ "unsure": 3,
+ "precision": 0.9769,
+ "recall": 0.9657,
+ "weighted_precision": 0.9788,
+ "weighted_recall": 0.9836,
+ "by_kind": {
+  "company": {
+   "tp": 274,
+   "fp": 8,
+   "fn": 4,
+   "tn": 113
+  },
+  "investor": {
+   "tp": 64,
+   "fp": 0,
+   "fn": 8,
+   "tn": 34
+  }
+ },
+ "labelled_by": "Claude (AI)",
+ "note": "Labels were made by an AI reading both records without seeing the score; no person has checked them. Pairs it could not settle are left out. The rules were corrected after an early look at this sample, so a second, fresh sample was drawn afterwards and is reported beside it.",
+ "errors": [
+  {
+   "n": 49,
+   "error": "wrong merge",
+   "a": "Integrated Micro Sensors, Inc.",
+   "b": "EXTREME DEVICES INCOPORATED",
+   "score": 0.85
+  },
+  {
+   "n": 102,
+   "error": "wrong merge",
+   "a": "Energy Services Holdings, LLC",
+   "b": "Ardent",
+   "score": 0.8
+  },
+  {
+   "n": 153,
+   "error": "wrong merge",
+   "a": "Oprex Surgery (Baytown), L.P.",
+   "b": "Oprex Surgery (Beaumont), L.P.",
+   "score": 0.88
+  },
+  {
+   "n": 169,
+   "error": "missed match",
+   "a": "Kayne Anderson",
+   "b": "Kayne Partners",
+   "score": 0.0
+  },
+  {
+   "n": 177,
+   "error": "missed match",
+   "a": "Iberdrola",
+   "b": "Iberdrola Ventures - PERSEO",
+   "score": 0.0
+  },
+  {
+   "n": 205,
+   "error": "wrong merge",
+   "a": "HealthScripts of America - Pearland, LLC",
+   "b": "HealthScripts of America - Stafford, LLC",
+   "score": 0.92
+  },
+  {
+   "n": 213,
+   "error": "missed match",
+   "a": "Revolution Growth",
+   "b": "Revolution Rise of the Rest",
+   "score": 0.0
+  },
+  {
+   "n": 217,
+   "error": "missed match",
+   "a": "REATA PHARMACEUTICALS INC",
+   "b": "Reata Discovery, Inc.",
+   "score": 0.77
+  },
+  {
+   "n": 249,
+   "error": "missed match",
+   "a": "Saudi Aramco",
+   "b": "Saudi Aramco Energy Ventures",
+   "score": 0.0
+  },
+  {
+   "n": 292,
+   "error": "wrong merge",
+   "a": "AMERICAN LOCKER GROUP INC",
+   "b": "Avm",
+   "score": 0.8
+  },
+  {
+   "n": 366,
+   "error": "missed match",
+   "a": "Setpoint Technologies Inc.",
+   "b": "Setpoint",
+   "score": 0.66
+  },
+  {
+   "n": 379,
+   "error": "missed match",
+   "a": "Place Technology, Inc.",
+   "b": "Place",
+   "score": 0.0
+  },
+  {
+   "n": 380,
+   "error": "wrong merge",
+   "a": "Verb, Inc.",
+   "b": "Verb",
+   "score": 0.83
+  },
+  {
+   "n": 395,
+   "error": "wrong merge",
+   "a": "Verb",
+   "b": "Verb",
+   "score": 0.83
+  },
+  {
+   "n": 400,
+   "error": "missed match",
+   "a": "Revolution Growth",
+   "b": "Revolution's Rise of the Rest Seed Fund",
+   "score": 0.0
+  },
+  {
+   "n": 414,
+   "error": "missed match",
+   "a": "Covie Systems, Inc.",
+   "b": "Covie",
+   "score": 0.77
+  },
+  {
+   "n": 435,
+   "error": "wrong merge",
+   "a": "Retina AI",
+   "b": "Retina",
+   "score": 0.8
+  },
+  {
+   "n": 436,
+   "error": "missed match",
+   "a": "Topspin Fund LP",
+   "b": "Topspin Partners LP",
+   "score": 0.75
+  },
+  {
+   "n": 460,
+   "error": "missed match",
+   "a": "Saudi Aramco Energy Ventures",
+   "b": "Saudi Aramco",
+   "score": 0.0
+  },
+  {
+   "n": 488,
+   "error": "missed match",
+   "a": "Morgan Stanley",
+   "b": "Morgan Stanley Expansion Capital",
+   "score": 0.0
+  }
+ ],
+ "fresh": {
+  "pairs": 113,
+  "precision": 0.9775,
+  "recall": 0.9355,
+  "errors": [
+   {
+    "n": 18,
+    "error": "missed match",
+    "a": "Reata Pharmaceuticals",
+    "b": "Reata Discovery, Inc.",
+    "score": 0.77
+   },
+   {
+    "n": 25,
+    "error": "missed match",
+    "a": "Cyber Defense Labs, LLC",
+    "b": "Cyber Defense",
+    "score": 0.75
+   },
+   {
+    "n": 43,
+    "error": "missed match",
+    "a": "IMAGE VISION LABS, INC.",
+    "b": "Image Vision",
+    "score": 0.75
+   },
+   {
+    "n": 57,
+    "error": "missed match",
+    "a": "KEY",
+    "b": "Keydotco",
+    "score": 0.7
+   },
+   {
+    "n": 77,
+    "error": "wrong merge",
+    "a": "Tango Networks, Inc.",
+    "b": "Tango",
+    "score": 0.8
+   },
+   {
+    "n": 86,
+    "error": "missed match",
+    "a": "Nok",
+    "b": "Nokking",
+    "score": 0.7
+   },
+   {
+    "n": 89,
+    "error": "wrong merge",
+    "a": "RETINA-AI Health, Inc.",
+    "b": "Retina",
+    "score": 0.8
+   },
+   {
+    "n": 106,
+    "error": "missed match",
+    "a": "BI02 MEDICAL, INC.",
+    "b": "BiO2 Medical",
+    "score": 0.77
+   }
+  ],
+  "first_run": {
+   "precision": 0.962,
+   "recall": 0.8172,
+   "note": "Measured the moment the sample was labelled, before any rule changed in response"
+  }
+ }
+}

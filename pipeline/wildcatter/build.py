@@ -8,6 +8,8 @@ Applies the definitions in SPEC.md §1:
 """
 from __future__ import annotations
 
+import csv
+import html
 import json
 import re
 from collections import Counter, defaultdict
@@ -15,8 +17,9 @@ from datetime import date
 
 import pandas as pd
 
-from . import geo
+from . import config, geo
 from .classify import classify
+from .names import normalize_name
 from .rounds import reconcile
 from .startup import evaluate
 
@@ -50,6 +53,29 @@ def _records(con, sql: str) -> list[dict]:
             row[k] = v
         out.append(row)
     return out
+
+
+_NOTE = re.compile(r"\s*[\[(][^\[\]()]*\b(?:stage|status|round|fund|acq|acquired|ipo|nyse|nasdaq|syndicate|angel)\b[^\[\]()]*(?:\([^()]*\))?[^\[\]()]*[\])]\s*$", re.I)
+_ONLY_NOTE = re.compile(r"^(?:listed (?:on|under|as)|name derived|stage at|fund \w+\b|syndicate|angel\b|acquired by|strategic acquisition|veteran-led|seed\b|exited)", re.I)
+_AWARD = re.compile(r"^(?:.*--\s*title\s*--\s*|(?:sbir|sttr)[^:]{0,40}:\s*|full phase \w+ proposal$|small business (?:innovat\w+|technology transfer) research.{0,200}$)", re.I)
+
+
+def tidy_description(text, family=None) -> str | None:
+    """What the company does, without the collector's notes about funds and stages (those live in their own fields)."""
+    t = re.sub(r"\s+", " ", html.unescape(html.unescape(text or ""))).strip()
+    while (n := _NOTE.sub("", t)) != t:
+        t = n
+    t = re.sub(r"\.{3}$", "…", t.strip(" ;·"))
+    if len(t) < 6 or _ONLY_NOTE.match(t):
+        return None
+    if family == "federal_awards":
+        t = _AWARD.sub("", t).strip()
+        if len(t) < 12:
+            return None
+        if t.upper() == t:
+            t = t.lower()
+        t = "Award title: " + t[0].upper() + t[1:]
+    return t[0].upper() + t[1:] if t[:2].islower() else t
 
 
 def _js(v):
@@ -92,6 +118,8 @@ def build(con) -> dict:
         m["extra"] = _js(m.get("extra"))
     emap = _records(con, "SELECT * FROM analytics.entity_map")
     ent_of = {r["mention_id"]: r["entity_id"] for r in emap}
+    with (config.CURATED / "industry_overrides.csv").open(newline="", encoding="utf-8") as fh:
+        tag_overrides = {normalize_name(r["name"]): r["tags"].split("|") for r in csv.DictReader(fh)}
     ent_name = {(r["kind"], r["entity_id"]): r["display_name"] for r in emap}
     members = defaultdict(list)
     for r in emap:
@@ -228,8 +256,9 @@ def build(con) -> dict:
                               "candidates": json.dumps([{"value": m["founded_year"], "source": m["source"], "source_url": m["source_url"]} for m in ms if m["founded_year"]])})
         all_dates = [e["event_date"] for e in events if e["event_date"]] + [m["first_date"] for m in ms if m["first_date"]] \
             + [k["link_date"] for k in plinks if k["link_date"]]
-        first_seen = min(all_dates).year if all_dates else None
-        last_dated = max(all_dates) if all_dates else None
+        # A 2027 accelerator batch announced in 2026 was seen in 2026.
+        first_seen = min(min(all_dates).year, date.today().year) if all_dates else None
+        last_dated = min(max(all_dates), date.today()) if all_dates else None
         sig_dates = [s[1] for s in sig if s[1]]
         # ---- money ---------------------------------------------------------------------------------
         rounds = reconcile(cid, events)
@@ -257,7 +286,8 @@ def build(con) -> dict:
         listed_exited = any(m["extra"].get("status") == "exited" for m in ms)
         # ---- text, industries ------------------------------------------------------------------------
         descs = sorted([(FAMILY_DESC_RANK.get(m["family"], 9), -len(m["description"] or ""), m) for m in ms if m["description"]], key=lambda t: t[:2])
-        description = descs[0][2]["description"] if descs else None
+        descs = [d for d in descs if tidy_description(d[2]["description"], d[2]["family"])]
+        description = tidy_description(descs[0][2]["description"], descs[0][2]["family"]) if descs else None
         desc_src = descs[0][2]["source_url"] if descs else None
         desc_family = descs[0][2]["family"] if descs else None
         sbir_text = " ".join(f"{e['detail'].get('title') or ''}. {(e['detail'].get('abstract') or '')[:400]}" for e in g_events[-6:])
@@ -266,6 +296,9 @@ def build(con) -> dict:
         agencies = Counter(e["detail"].get("agency") for e in g_events if e["detail"].get("agency"))
         formd_groups = sorted({e["detail"].get("industry_group") for e in events if e["type"] == "formd" and e["detail"].get("industry_group")})
         tags, why = classify(text, hints, agencies, formd_groups, explain=True, name=ent_name[(kind, cid)])
+        if tags == ["other"] and normalize_name(ent_name[(kind, cid)]) in tag_overrides:
+            tags = tag_overrides[normalize_name(ent_name[(kind, cid)])]
+            why = {t: ["tagged by hand, no source text"] for t in tags}
         # ---- the definition ----------------------------------------------------------------------------
         n_sbir = sum(1 for e in g_events if (e["subtype"] or "").startswith(("sbir", "sttr")))
         sbir_years = sorted({_year(e["event_date"]) for e in g_events if e["event_date"]})

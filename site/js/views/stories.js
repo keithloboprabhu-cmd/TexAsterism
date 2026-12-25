@@ -1,6 +1,6 @@
 // Five data-backed pieces. Every figure is computed from the same records the rest of the site uses, so the
 // text updates with the data. Wording describes; it never claims a cause.
-import { D, coLink, css, esc, group, href, indName, metroName, num, pct, sum, topBy, usd } from '../core.js';
+import { D, coLink, css, esc, group, href, indName, metroName, num, pct, sum, topBy, uniq, usd } from '../core.js';
 import { bars, openLedger, opener } from '../ui.js';
 import { lines } from '../charts.js';
 
@@ -11,7 +11,7 @@ const years = () => d3.range(D.minYear, D.maxYear + 1);
 const byYear = (rs, v) => { const g = group(rs, r => r.year); return years().map(y => [y, v ? sum(g.get(y) || [], v) : (g.get(y) || []).length]); };
 const bar = (items, cls) => f => { const o = opener(f); f.innerHTML = bars(o, items, cls); };
 const cos = (l, a, t) => ({ l, v: a.length, t: t || num(a.length), open: () => openLedger('companies', a, l) });
-const pairs = () => { const m = new Map(); D.links.filter(l => l.co.label < 2).forEach(l => m.set(l.inv.id + '|' + l.co.id, l)); return [...m.values()]; };
+const pairs = () => uniq(D.links.filter(l => l.co.label < 2));
 const metroCos = k => H().filter(c => c.metroKey === k), pop = k => D.metros.find(m => m.key === k).population;
 
 const S = {
@@ -52,11 +52,19 @@ const S = {
       [`<p>These places also look different in the records. <b>${pct(awr.filter(c => c.grants && !c.equity).length / awr.length)}</b> of their startups show research awards and no equity raise that we could find, against ${pct(aw3)} in the big three.</p><p>Some of the gap is ours. Local news covers fewer rounds here, and small raises go unreported. If you know a company we missed, <a href="${href('about')}">tell us</a>.</p>`, bar(aw.map(z => ({ l: z.l, v: z.v, t: pct(z.v), open: () => openLedger('companies', z.y.c.filter(c => c.grants && !c.equity), `${z.l}: awards, no equity found`) })), 'g')]];
   } },
 };
+// The one number each story turns on, computed the same way as inside the story.
+const KEY = {
+  'outside-money': () => { const p = pairs().filter(l => l.inv.region !== 'Unknown'); return [pct(p.filter(l => !l.inv.tx).length / p.length), 'of the investors we can place are outside Texas']; },
+  'defense-and-space': () => { const d = has('defense'), s = has('space'); return [num(H().filter(c => d(c) || s(c)).length), 'defense and space startups tracked']; },
+  semiconductors: () => { const a = H().filter(has('semiconductors')); return [num(a.length), `chip startups out of ${num(H().length)}`]; },
+  'three-metros': () => [`${(metroCos('austin').length / pop('austin') * 1e5).toFixed(0)}`, 'startups per 100,000 people in Austin'],
+  'overlooked-regions': () => { const n = H().filter(c => !['austin', 'dfw', 'houston'].includes(c.metroKey)).length; return [pct(n / H().length), 'of tracked startups sit outside the big three metros']; },
+};
 let io;
 export function render(main, id) {
   const page = document.createElement('div'); page.className = 'page'; main.append(page);
   if (!S[id]) {
-    page.innerHTML = `<div class="page-head"><div><h1>Stories</h1><p class="lede">Five short reads from the data. The numbers update with each refresh, and every bar opens its records.</p></div></div><div class="story-list">${Object.entries(S).map(([k, s]) => `<a href="${href('story/' + k)}"><h2>${esc(s.title)}</h2><p>${esc(s.dek)}</p></a>`).join('')}</div>`; return;
+    page.innerHTML = `<div class="page-head"><div><h1>Stories</h1><p class="lede">Five short reads from the data. The numbers update with each refresh, and every bar opens its records.</p></div></div><div class="story-list">${Object.entries(S).map(([k, s]) => `<a href="${href('story/' + k)}"><h2>${esc(s.title)}</h2><p>${esc(s.dek)}</p><span class="key">${KEY[k]()[0]}<small>${esc(KEY[k]()[1])}</small></span></a>`).join('')}</div>`; return;
   }
   const s = S[id], steps = s.steps(), ks = Object.keys(S), nx = ks[(ks.indexOf(id) + 1) % ks.length]; document.title = `${s.title} · Wildcatter`;
   page.classList.add('story'); page.innerHTML = `<div class="crumbs"><a href="${href('stories')}">Stories</a></div><h1>${esc(s.title)}</h1><p class="dek">${esc(s.dek)}</p><div class="scrolly"><div class="steps">${steps.map(([t], i) => `<section class="step" data-i="${i}">${t}</section>`).join('')}</div><div class="stage"><div class="panel"><div class="fig"></div></div></div></div>

@@ -6,6 +6,8 @@ let map, el, timer, year, markers = [], geoP, layers = { co: true, inv: true }, 
 const script = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
 const ml = () => mlP ||= (document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="vendor/maplibre-gl.css">'), script('vendor/maplibre-gl.js'));
 const fc = f => ({ type: 'FeatureCollection', features: f });
+// Where each label sits against its metro, so neighbors on I-35 do not print over each other.
+const SIDE = { austin: ['right', [-22, 0]], 'san-antonio': ['right', [-20, 4]], 'killeen-temple': ['right', [-12, -4]], waco: ['left', [10, -4]], 'college-station': ['left', [12, -8]], houston: ['left', [22, 6]], beaumont: ['left', [10, -8]], 'corpus-christi': ['left', [10, 2]], rgv: ['left', [12, 2]], laredo: ['right', [-10, 2]] };
 const TX = [[-106.7, 25.8], [-93.4, 36.6]];
 
 // Street, water and place context comes from OpenFreeMap when it can be reached. The map works without it.
@@ -38,13 +40,13 @@ function diamond(color, edge) {
 }
 const alive = c => (c.first_seen ?? 0) <= year;
 function features() {
-  const s = sel(), eq = group(s.rounds.filter(r => r.kind === 'equity' && (r.year ?? 0) <= year), r => r.c);
+  const s = sel(), eq = group(s.rounds.filter(r => r.kind === 'equity' && r.year != null && r.year <= year), r => r.c);
   const cos = s.companies.filter(alive);
   const co = cos.map(c => { const raised = sum(eq.get(c.i) || [], r => r.amount); return { type: 'Feature', geometry: { type: 'Point', coordinates: [c.lon, c.lat] }, properties: { i: c.i, r: raised, u: c.label === 2 ? 1 : 0, fresh: c.first_seen === year ? 1 : 0 } }; });
   const on = new Set(s.links.map(l => l.inv));
-  const inv = D.investors.filter(v => v.tx && v.lat && (!F.metros.size || F.metros.has(v.metroKey)) && (!(F.inds.size || F.stages.size || F.investor) || on.has(v)));
+  const inv = D.investors.filter(v => v.tx && (!F.metros.size || F.metros.has(v.metroKey)) && (!(F.inds.size || F.stages.size || F.investor) || on.has(v)));
   const seen = new Map();   // firms share a city centroid: fan them out in a small spiral
-  const iv = inv.map(v => { const k = v.lat + ',' + v.lon, n = seen.get(k) || 0; seen.set(k, n + 1); const a = n * 2.4, d = .012 * Math.sqrt(n); return { type: 'Feature', geometry: { type: 'Point', coordinates: [v.lon + d * Math.cos(a) * 1.15, v.lat + d * Math.sin(a)] }, properties: { i: v.i, n: v.n_tx } }; });
+  const iv = inv.filter(v => v.lat).map(v => { const k = v.lat + ',' + v.lon, n = seen.get(k) || 0; seen.set(k, n + 1); const a = n * 2.4, d = .012 * Math.sqrt(n); return { type: 'Feature', geometry: { type: 'Point', coordinates: [v.lon + d * Math.cos(a) * 1.15, v.lat + d * Math.sin(a)] }, properties: { i: v.i, n: v.n_tx } }; });
   return { cos, inv, co, iv, equity: [...eq.values()].flat() };
 }
 function paint() {
@@ -54,9 +56,9 @@ function paint() {
   markers.forEach(m => m.remove()); markers = [];
   if (map) for (const [k, cs] of byM) {
     const m = D.metros.find(x => x.key === k); if (!m || k === 'rest-of-texas' || !m.lat) continue;
-    const d = document.createElement('button'); d.className = 'mlabel' + (cs.length > 150 ? ' big' : cs.length > 25 ? ' mid' : ''); d.innerHTML = `<b>${esc(m.name)}</b><span>${num(cs.length)}</span>`;
+    const d = document.createElement('button'); d.className = 'mlabel' + (cs.length > 150 ? ' big' : cs.length > 25 ? ' mid' : cs.length < 10 ? ' tiny' : ''); d.innerHTML = `<b>${esc(m.name)}</b><span>${num(cs.length)}</span>`;
     d.setAttribute('aria-label', `${m.name}: ${cs.length} startups. Zoom in`); d.onclick = () => map.flyTo({ center: [m.lon, m.lat], zoom: 9.4, animate: !still() });
-    markers.push(new maplibregl.Marker({ element: d, anchor: 'top', offset: [0, 12] }).setLngLat([m.lon, m.lat]).addTo(map));
+    markers.push(new maplibregl.Marker({ element: d, anchor: SIDE[k]?.[0] || 'top', offset: SIDE[k]?.[1] || [0, 12] }).setLngLat([m.lon, m.lat]).addTo(map));
   }
   const total = sum(f.equity.filter(r => inYears(r.year)), r => r.amount), h = el.querySelector('.map-readout h1');
   const scope = F.metros.size === 1 ? metroName([...F.metros][0]) : F.metros.size ? `${F.metros.size} metros` : 'Texas';
@@ -115,7 +117,7 @@ export async function render(main) {
     vis(); paint(); addTiles(); el.dataset.ready = 1;
   });
 }
-const pad = () => innerWidth <= 820 ? { top: 96, bottom: 130, left: 14, right: 14 } : { top: 70, bottom: 140, left: 40, right: 40 };
+const pad = () => innerWidth <= 820 ? { top: 96, bottom: 130, left: 14, right: 14 } : { top: 30, bottom: 150, left: 330, right: 60 };
 const vis = () => { if (!map?.getLayer('co')) return; for (const [k, ids] of [['co', ['co', 'heat']], ['inv', ['iv']]]) ids.forEach(i => map.setLayoutProperty(i, 'visibility', layers[k] ? 'visible' : 'none')); };
 function barsUp() {
   const by = group(sel().equity, r => r.year), ys = []; for (let y = F.y0; y <= F.y1; y++) ys.push([y, sum(by.get(y) || [], r => r.amount)]);

@@ -46,7 +46,8 @@ export async function render(main, id) {
     nn.append('path').attr('d', n => d3.symbol(n.co ? d3.symbolCircle : d3.symbolDiamond, n.co ? Math.PI * r(n) ** 2 : r(n) ** 2 * 2.4)()).attr('fill', n => css(n.co ? '--flare' : '--bonnet')).attr('stroke', css('--bg')).attr('stroke-width', 1.5);
     const big = new Set([...N].sort((a, b) => (b.co ? 0 : 50) + (deg.get(b) || 0) - (a.co ? 0 : 50) - (deg.get(a) || 0)).slice(0, 26));
     nn.append('text').attr('x', n => r(n) + 4).attr('y', 4).attr('class', n => 'nl' + (big.has(n) || opened.has(n.k) ? '' : ' faint')).text(n => n.name.length > 26 ? n.name.slice(0, 25) + '…' : n.name);
-    const place = () => { N.forEach(n => { n.x = Math.max(14, Math.min(w - 20, n.x)); n.y = Math.max(14, Math.min(H - 14, n.y)); }); ln.attr('x1', l => l.source.x).attr('y1', l => l.source.y).attr('x2', l => l.target.x).attr('y2', l => l.target.y); nn.attr('transform', n => `translate(${n.x},${n.y})`); };
+    const lab = nn.select('text');
+    const place = () => { N.forEach(n => { n.x = Math.max(14, Math.min(w - 20, n.x)); n.y = Math.max(14, Math.min(H - 14, n.y)); }); ln.attr('x1', l => l.source.x).attr('y1', l => l.source.y).attr('x2', l => l.target.x).attr('y2', l => l.target.y); nn.attr('transform', n => `translate(${n.x},${n.y})`); lab.attr('text-anchor', n => n.x > w - 130 ? 'end' : 'start').attr('x', n => (r(n) + 4) * (n.x > w - 130 ? -1 : 1)); };
     sim = d3.forceSimulation(N).force('l', d3.forceLink(L).distance(62).strength(.5)).force('c', d3.forceManyBody().strength(-190)).force('x', d3.forceX(w / 2).strength(.045)).force('y', d3.forceY(H / 2).strength(.07)).force('k', d3.forceCollide(n => r(n) + 9)).on('tick', place);
     sim.stop(); sim.tick(still() ? 260 : 130); place(); if (!still()) sim.alpha(.25).restart();
   }

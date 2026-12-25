@@ -67,7 +67,7 @@ def build_extract(retrieved_at: str | None = None) -> pd.DataFrame:
             quote='"', escape='"', max_line_size=20000000, strict_mode=false, parallel=false)
     """)
     df = con.execute("""
-        WITH tx AS (SELECT DISTINCT duns FROM s WHERE state = 'TX' AND duns IS NOT NULL),
+        WITH tx AS (SELECT DISTINCT duns FROM s WHERE state = 'TX' AND length(duns) = 9 AND NOT regexp_matches(duns, '^(0+|1+|9+)$')),
              txn AS (SELECT DISTINCT upper(company) AS c FROM s WHERE state = 'TX')
         SELECT s.* FROM s
         WHERE state = 'TX' OR duns IN (SELECT duns FROM tx) OR upper(company) IN (SELECT c FROM txn)
@@ -77,6 +77,15 @@ def build_extract(retrieved_at: str | None = None) -> pd.DataFrame:
     config.EXTRACTS.mkdir(parents=True, exist_ok=True)
     df.to_parquet(EXTRACT, index=False, compression="zstd")
     return df
+
+
+def valid_duns(duns, names_per_duns: dict | None = None) -> str | None:
+    """A DUNS number is nine digits. The file also holds fillers ('000000000', '9', '111111111') typed by many
+    unrelated firms; trusting them once merged about 1,000 companies into one."""
+    d = str(duns) if duns is not None and duns == duns else ""
+    if len(d) != 9 or len(set(d)) == 1 or d == "123456789" or (names_per_duns or {}).get(d, 1) > 3:
+        return None
+    return d
 
 
 def _phase(p: str | None) -> str:
@@ -99,6 +108,11 @@ def load(con) -> dict:
     df = df.astype(object).where(df.notna(), None)
     df["name_norm"] = df["company"].map(normalize_name)
     df["zip5"] = df["zip"].map(zip5)
+    per = df.dropna(subset=["duns"]).groupby("duns")["name_norm"].nunique().to_dict()
+    df["duns"] = [valid_duns(d, per) for d in df["duns"]]
+    # Rows that only came along because they shared a filler DUNS with a Texas firm are dropped.
+    tx = df["state"] == "TX"
+    df = df[tx | df["duns"].isin(set(df.loc[tx, "duns"].dropna())) | df["company"].str.upper().isin(set(df.loc[tx, "company"].str.upper()))].copy()
     # One mention per firm: DUNS when present, otherwise normalised name.
     name_duns = (df.dropna(subset=["duns"]).groupby("name_norm")["duns"].agg(lambda s: s.value_counts().index[0]).to_dict())
     df["firm_key"] = [d if isinstance(d, str) and d else name_duns.get(n) or "n-" + n.replace(" ", "-")
@@ -122,7 +136,7 @@ def load(con) -> dict:
             "mention_id": mid, "source": SOURCE, "family": FAMILY, "kind": "company",
             "name": display, "name_norm": normalize_name(display), "aliases": list(dict.fromkeys(alias)) or None,
             "website": web, "domain": normalize_domain(web), "city": ref["city"], "state": ref["state"],
-            "zip": zip5(ref["zip"]), "country": "US", "duns": key if key.isdigit() else None, "uei": None, "cik": None,
+            "zip": zip5(ref["zip"]), "country": "US", "duns": key if key.isdigit() and len(key) == 9 else None, "uei": None, "cik": None,
             "founded_year": None, "description": None if desc_row.empty else str(desc_row.iloc[0]["title"])[:200],
             "sector_hint": "; ".join(sorted({str(a) for a in g["agency"].dropna()})),
             "first_date": dates.min() if len(dates) else None, "last_date": dates.max() if len(dates) else None,

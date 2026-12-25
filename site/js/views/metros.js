@@ -1,5 +1,5 @@
 // Metro face-off: any two or more metros, raw and per 100,000 residents.
-import { D, F, HASH, esc, group, href, indName, metroName, num, sel, sum, usd, pct, filterParams } from '../core.js';
+import { D, F, HASH, esc, group, href, indName, metroName, num, sel, sum, uniq, usd, pct, filterParams } from '../core.js';
 import { bars, head, openLedger, opener, panel } from '../ui.js';
 import { lines } from '../charts.js';
 const CO = ['--flare', '--bonnet', '--sage', '--oxide', '--violet'], DEF = ['austin', 'dfw', 'houston', 'san-antonio']; let per = false;
@@ -8,7 +8,7 @@ export function render(main) {
   const q = HASH().q.get('vs'), pick = (q ? q.split(',') : keep.size > 1 ? [...keep] : DEF).filter(k => D.metros.some(m => m.key === k)).slice(0, 5);
   let s; { const { invalidate, sel: g } = window.__wc; invalidate(); s = g(); keep.forEach(k => F.metros.add(k)); invalidate(); }
   const page = document.createElement('div'); page.className = 'page'; main.append(page);
-  const M = pick.map((k, n) => { const m = D.metros.find(x => x.key === k), is = c => c.metroKey === k, cos = s.companies.filter(is), eq = s.equity.filter(r => is(r.co)), gr = s.grants.filter(r => is(r.co)), ln = s.links.filter(l => is(l.co) && l.inv.region !== 'Unknown'); return { m, k, color: CO[n], cos, eq, gr, ln, inv: D.investors.filter(v => v.tx && v.metroKey === k), ex: s.exits.filter(x => is(x.co)) }; });
+  const M = pick.map((k, n) => { const m = D.metros.find(x => x.key === k), is = c => c.metroKey === k, cos = s.companies.filter(is), eq = s.equity.filter(r => is(r.co)), gr = s.grants.filter(r => is(r.co)), ln = uniq(s.links).filter(l => is(l.co) && l.inv.region !== 'Unknown'); return { m, k, color: CO[n], cos, eq, gr, ln, inv: D.investors.filter(v => v.tx && v.metroKey === k), ex: s.exits.filter(x => is(x.co)) }; });
   page.innerHTML = head('Metro face-off', 'Compare any two to five Texas metros.', `<div class="seg" role="group" aria-label="Units"><button data-p="0" aria-pressed="${!per}">Totals</button><button data-p="1" aria-pressed="${per}">Per 100,000 people</button></div>`)
     + `<div class="picks">${D.metros.map(m => `<button class="chip ${pick.includes(m.key) ? 'on' : ''}" data-m="${m.key}" aria-pressed="${pick.includes(m.key)}">${esc(m.name)}</button>`).join('')}</div><div class="stack"></div>`;
   page.querySelector('.seg').onclick = e => { const b = e.target.closest('[data-p]'); if (b) { per = b.dataset.p === '1'; main.innerHTML = ''; render(main); } };

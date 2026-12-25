@@ -218,7 +218,7 @@ def build(fetcher: Fetcher | None = None) -> None:
     METRO_FILE.write_text(json.dumps({
         "source": "U.S. Census Bureau: 2024 Gazetteer, 2020 ZCTA-county relationship, July 2023 CBSA "
                   "delineation, Vintage 2024 county population estimates",
-        "source_urls": URLS, "retrieved_at": retrieved, "population_vintage": "Census Vintage 2024 estimates (July 1, 2024)",
+        "source_urls": URLS, "retrieved_at": retrieved, "population_vintage": "Vintage 2024 estimates (July 1, 2024)",
         "metros": metros}, indent=1))
 
 

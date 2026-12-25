@@ -10,6 +10,7 @@ union-find clusters -> stable slug ids.
 """
 from __future__ import annotations
 
+import csv
 import json
 import re
 from collections import defaultdict
@@ -19,6 +20,7 @@ import pandas as pd
 from rapidfuzz import fuzz
 from rapidfuzz.distance import JaroWinkler
 
+from . import config
 from .geo import city_key
 from .names import GENERIC_TOKENS, LEGAL_SUFFIXES, core_name, normalize_name, slugify, squash
 
@@ -170,7 +172,33 @@ class UnionFind:
             self.p[max(ra, rb)] = min(ra, rb)
 
 
-def cluster(recs: list[dict]) -> tuple[list[int], list[dict]]:
+def investor_key(norm: str) -> str:
+    """'X Venture Partners', 'X Venture Capital' and 'X Ventures' are spellings of one house name."""
+    return squash(re.sub(r"\bventure (partners|capital)\b", "ventures", norm))
+
+
+def load_investor_aliases() -> dict[str, str]:
+    p = config.CURATED / "investor_aliases.csv"
+    if not p.exists():
+        return {}
+    with p.open(newline="", encoding="utf-8") as fh:
+        return {normalize_name(r["alias"]): normalize_name(r["name"]) for r in csv.DictReader(fh)}
+
+
+def score_investor_pair(a: dict, b: dict) -> tuple[float, str, dict]:
+    """Investor names form a small, mostly unique universe, so an identical house name is enough;
+    names that share only a first word ('Highland Capital Partners' / 'Highland Capital Management') are not."""
+    s, rule, ev = score_pair(a, b)
+    if s >= ACCEPT:
+        return s, rule, ev
+    if a["sq"] == b["sq"] or investor_key(a["norm"]) == investor_key(b["norm"]):
+        return 0.90, "investor_name", ev
+    if a["sqcore"] == b["sqcore"] and len(a["sqcore"]) >= 5 and (a["sq"] == a["sqcore"] or b["sq"] == b["sqcore"]):
+        return 0.82, "investor_short_name", ev
+    return s, rule, ev
+
+
+def cluster(recs: list[dict], scorer=None) -> tuple[list[int], list[dict]]:
     """Return (cluster root per record, evidence rows for scored pairs >= REVIEW)."""
     uf = UnionFind(len(recs))
     seen, evidence = set(), []
@@ -181,7 +209,7 @@ def cluster(recs: list[dict]) -> tuple[list[int], list[dict]]:
             if (i, j) in seen:
                 continue
             seen.add((i, j))
-            s, rule, ev = score_pair(recs[i], recs[j])
+            s, rule, ev = (scorer or score_pair)(recs[i], recs[j])
             if s >= REVIEW:
                 evidence.append({"a": recs[i]["id"], "b": recs[j]["id"], "score": s, "rule": rule,
                                  "accepted": s >= ACCEPT, "evidence": json.dumps(ev)})
@@ -229,7 +257,13 @@ def run(con, kind: str = "company") -> dict:
             r["core"] = " ".join(toks)
             r["sqcore"] = squash(r["core"])
             r["dist"] = _distinctive(r["core"])
-    roots, evidence = cluster(recs)
+    if kind == "investor":
+        al = load_investor_aliases()
+        for r in recs:
+            if r["norm"] in al:
+                r["norm"] = al[r["norm"]]
+                r["sq"] = squash(r["norm"])
+    roots, evidence = cluster(recs, score_investor_pair if kind == "investor" else None)
     groups = defaultdict(list)
     for r, root in zip(recs, roots):
         groups[root].append(r)

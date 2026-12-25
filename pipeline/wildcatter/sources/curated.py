@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from datetime import date
 from pathlib import Path
 
@@ -55,8 +56,17 @@ def _loc(mid, city, state, basis, source, url, retrieved, obs_date=None, country
             "basis": basis, "source": source, "source_url": url, "retrieved_at": _d(retrieved)}
 
 
+# Agencies sometimes appear in a press release's list of backers. They award grants and contracts; they are not investors.
+NOT_INVESTORS = re.compile(r"^(national science foundation|nsf|nasa|national institutes? of health|nih|u\.?s\.? .*|department of .*|darpa|arpa-?[eh]|cprit|"
+                           r"cancer prevention.*|air force.*|afwerx|spacewerx|army.*|navy.*|undisclosed.*|existing investors?|angel investors?|individual.*|others?|various.*)$", re.I)
+
+
 def split_names(s: str) -> list[str]:
     return [x.strip() for x in (s or "").split("|") if x.strip()]
+
+
+def investor_names(s: str) -> list[str]:
+    return [x for x in split_names(s) if not NOT_INVESTORS.match(x)]
 
 
 def load(con) -> dict:
@@ -161,7 +171,7 @@ def load(con) -> dict:
                       "source": src, "source_url": r["source_url"], "source_date": _d(r["source_date"]),
                       "retrieved_at": _d(r["retrieved_at"]), "confidence": conf}
             leads = {normalize_name(x) for x in split_names(r["lead_investors"])}
-            for nm in dict.fromkeys(split_names(r["investors"]) + split_names(r["lead_investors"])):
+            for nm in dict.fromkeys(investor_names(r["investors"]) + investor_names(r["lead_investors"])):
                 imid = f"newsinv:{slugify(nm)}"
                 add_m(_mention(imid, "newsinv", "news", "investor", nm, source_url=r["source_url"], retrieved_at=r["retrieved_at"]))
                 lid = f"{eid}:{slugify(nm)}"

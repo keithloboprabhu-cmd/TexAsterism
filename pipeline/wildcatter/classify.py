@@ -28,7 +28,7 @@ TAXONOMY = [
     ("proptech", "Proptech"),
     ("agtech", "Agtech"),
     ("cybersecurity", "Cybersecurity"),
-    ("other", "Other"),
+    ("other", "Not classified"),
 ]
 TAGS = [t for t, _ in TAXONOMY]
 THRESHOLD = 2.0
@@ -110,7 +110,7 @@ AGENCY_HINT = {  # federal funder -> (tag, weight per award, cap)
 FORMD_HINT = {  # SEC Form D "industry group" -> tag weight
     "Biotechnology": ("health-bio", 3), "Pharmaceuticals": ("health-bio", 3), "Health Insurance": ("health-bio", 2),
     "Hospitals and Physicians": ("health-bio", 2), "Other Health Care": ("health-bio", 2.5),
-    "Computers": ("ai-software", 2), "Other Technology": ("ai-software", 1.5), "Telecommunications": ("ai-software", 1.5),
+    "Computers": ("ai-software", 2), "Other Technology": ("ai-software", 2), "Telecommunications": ("ai-software", 1.5),
     "Coal Mining": ("energy-climate", 2), "Electric Utilities": ("energy-climate", 2.5), "Energy Conservation": ("energy-climate", 3),
     "Environmental Services": ("energy-climate", 2), "Oil and Gas": ("energy-climate", 2.5), "Other Energy": ("energy-climate", 2.5),
     "Commercial Banking": ("fintech", 1.5), "Insurance": ("fintech", 1.5), "Investing": ("fintech", 1), "Other Banking and Financial Services": ("fintech", 2),
@@ -122,7 +122,7 @@ FORMD_HINT = {  # SEC Form D "industry group" -> tag weight
 
 
 def classify(text: str = "", sector_hints: list[str] | None = None, agencies: Counter | dict | None = None,
-             formd_groups: list[str] | None = None, explain: bool = False):
+             formd_groups: list[str] | None = None, explain: bool = False, name: str = ""):
     """Return ordered tag list (or (tags, reasons) with explain=True)."""
     scores: Counter = Counter()
     why: dict[str, list[str]] = {t: [] for t in TAGS}
@@ -134,17 +134,25 @@ def classify(text: str = "", sector_hints: list[str] | None = None, agencies: Co
                 # repeated mentions count, with diminishing returns
                 scores[tag] += w * min(1 + 0.25 * (len(hits) - 1), 1.75)
                 why[tag].extend(sorted(hits)[:4])
-    for hint in sector_hints or []:
-        h = " " + (hint or "").lower() + " "
+    # a company's own name is often the only clue ("X Therapeutics", "Y Robotics"): treat it like a stated sector
+    nm = " ".join(w for w in re.split(r"[^a-z0-9]+", (name or "").lower()) if w)
+    nm += "".join(f" {x}" for sfx, x in (("bio", "biotech"), ("pharma", "pharma"), ("health", "health"), ("robotics", "robotics"), ("foods", "food"), ("medical", "medical"),
+                                         ("rx", "medicine"), ("pay", "payments"), ("power", "power"), ("med", "medical"), ("genics", "biotech"), ("bot", "robotics"))
+                  if any(w != sfx and w.endswith(sfx) and len(w) > len(sfx) + 1 for w in nm.split()) or sfx in ("foods",) and sfx in nm.split())
+    hints = [(h, f"sector: {h.strip()[:40]}") for h in sector_hints or [] if h] + ([(nm, "company name")] if nm else [])
+    for hint, shown in hints:
+        h = " " + hint.lower() + " "
         for tag, pats in _COMPILED.items():
             for rx, w in pats:
                 if rx.search(h):
                     scores[tag] += w * 1.5
-                    why[tag].append(f"sector: {hint.strip()[:40]}")
+                    why[tag].append(shown)
                     break
     for ag, n in (agencies or {}).items():
         if ag in AGENCY_HINT:
             tag, w, cap = AGENCY_HINT[ag]
+            if tag == "defense" and not why[tag]:
+                cap = 1.5       # the Pentagon funds sleep apps and coaching too: its money alone does not make a defense company
             scores[tag] += min(w * n, cap)
             why[tag].append(f"{n} award(s) from {ag}")
     for g in formd_groups or []:

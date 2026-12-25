@@ -170,7 +170,7 @@ def collapse_offerings(g: pd.DataFrame) -> list[dict]:
         # the date of first sale is the better event date when it is plausible (within a year before filing)
         when = sale if isinstance(sale, type(d)) and d is not None and pd.notna(sale) and 0 <= (d - sale).days <= 365 else d
         out.append({"first": first, "last": last, "date": when, "filed": d, "amount": float(sold.iloc[-1]) if len(sold) else None,
-                    "n_filings": len(o)})
+                    "n_filings": len(o), "history": [[str(a), None if pd.isna(b) else float(b)] for a, b in zip(o["filing_date"], o["total_sold"])]})
     return out
 
 
@@ -224,7 +224,7 @@ def load(con) -> dict:
                 "label": "Form D notice", "detail": json.dumps({
                     "industry_group": r["industry_group"], "pooled_fund": kind == "fund", "fund_type": r["fund_type"],
                     "filed": str(o["filed"]), "n_filings": o["n_filings"], "total_offering": None if pd.isna(r["total_offering"]) else float(r["total_offering"]),
-                    "n_investors": None if pd.isna(r["n_investors"]) else int(r["n_investors"]), "merger": bool(r["is_merger"]),
+                    "n_investors": None if pd.isna(r["n_investors"]) else int(r["n_investors"]), "merger": bool(r["is_merger"]), "history": o["history"],
                     "over_five": "over" in (o["first"]["year_inc_choice"] or "").lower(), "revenue_range": o["first"]["revenue_range"]}),
                 "source": SOURCE, "source_url": filing_url(cik, r["accession"]), "source_date": o["filed"],
                 "retrieved_at": r["retrieved_at"], "confidence": 0.95})

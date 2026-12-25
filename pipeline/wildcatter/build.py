@@ -62,6 +62,30 @@ def _year(d):
     return d.year if isinstance(d, date) else None
 
 
+FUND_COLS = ["cik", "name", "city", "metro", "date", "amount", "target", "n_investors", "source_url", "retrieved_at"]
+
+
+def _funds(con) -> list[dict]:
+    """Texas venture funds that told the SEC they are raising (Form D, fund type 'Venture Capital Fund').
+    Fund money is money raised by investors, so it is kept apart from money raised by startups."""
+    if not con.execute("SELECT count(*) FROM information_schema.tables WHERE table_schema='raw' AND table_name='formd'").fetchone()[0]:
+        return []
+    from .sources.formd import filing_url
+    rows = _records(con, """SELECT * FROM raw.formd WHERE fund_type = 'Venture Capital Fund' AND state = 'TX' ORDER BY filing_date, accession""")
+    by = defaultdict(list)
+    for r in rows:
+        by[(r["cik"], r["file_num"] or r["accession"])].append(r)
+    out = []
+    for (cik, _), rs in by.items():
+        last = rs[-1]
+        city = (last["city"] or "").title()
+        loc = geo.locate(last["zip"], city) or {}
+        out.append({"cik": cik, "name": last["name"], "city": loc.get("city") or city, "metro": loc.get("metro"), "date": rs[0]["filing_date"],
+                    "amount": last["total_sold"], "target": last["total_offering"], "n_investors": last["n_investors"],
+                    "source_url": filing_url(cik, last["accession"]), "retrieved_at": last["retrieved_at"]})
+    return out
+
+
 def build(con) -> dict:
     mentions = {m["mention_id"]: m for m in _records(con, "SELECT * FROM clean.mention")}
     for m in mentions.values():
@@ -241,7 +265,7 @@ def build(con) -> dict:
         hints = [m["sector_hint"] for m in ms if m["sector_hint"] and m["family"] != "federal_awards"]
         agencies = Counter(e["detail"].get("agency") for e in g_events if e["detail"].get("agency"))
         formd_groups = sorted({e["detail"].get("industry_group") for e in events if e["type"] == "formd" and e["detail"].get("industry_group")})
-        tags, why = classify(text, hints, agencies, formd_groups, explain=True)
+        tags, why = classify(text, hints, agencies, formd_groups, explain=True, name=ent_name[(kind, cid)])
         # ---- the definition ----------------------------------------------------------------------------
         n_sbir = sum(1 for e in g_events if (e["subtype"] or "").startswith(("sbir", "sttr")))
         sbir_years = sorted({_year(e["event_date"]) for e in g_events if e["event_date"]})
@@ -304,6 +328,8 @@ def build(con) -> dict:
     comp_by_id = {c["company_id"]: c for c in companies}
     # ---- investors -----------------------------------------------------------------------------------
     investors, participations = [], []
+    from .sources.adv import LANDING as ADV_URL, lookup as adv_lookup, match_key
+    adv = adv_lookup()
     for (kind, iid), mids in sorted(members.items()):
         if kind != "investor":
             continue
@@ -311,8 +337,15 @@ def build(con) -> dict:
         prof = next((m for m in ms if m["source"] == "investor_list"), None)
         x = prof["extra"] if prof else {}
         city, state, country = (prof["city"], prof["state"], prof["country"]) if prof else (None, None, None)
+        hq_basis, hq_url = ("own_site", prof["source_url"]) if prof and (city or state) else (None, None)
+        if not (city or state):
+            hit = next((adv[k] for k in dict.fromkeys(match_key(m["name"]) for m in ms) if k in adv), None)
+            if hit:
+                country = "US" if (hit["country"] or "").lower().startswith("united states") else (hit["country"] or "").title() or None
+                city, state = str(hit["city"]).title(), hit["state"] if country == "US" else None
+                hq_basis, hq_url = "form_adv", ADV_URL
         st = (state or "").upper()
-        region = geo.region_of(city, st, country) if prof else "Unknown"
+        region = geo.region_of(city, st, country) if (st or country) else "Unknown"
         pt, metro = None, None
         if st == "TX":
             loc = geo.locate(None, city)
@@ -322,7 +355,7 @@ def build(con) -> dict:
             pt = geo.locate_us(city, st)
         investors.append({
             "investor_id": iid, "name": ent_name[(kind, iid)], "type": x.get("type") or "unknown", "profiled": prof is not None,
-            "hq_city": city, "hq_state": st or None, "hq_country": country, "region": region, "tx_based": st == "TX",
+            "hq_city": city, "hq_state": st or None, "hq_country": country, "hq_basis": hq_basis, "hq_url": hq_url, "region": region, "tx_based": st == "TX",
             "metro": metro, "lat": pt[0] if pt else None, "lon": pt[1] if pt else None,
             "stages": x.get("stages") or [], "sectors": x.get("sectors") or [], "website": prof["website"] if prof else None,
             "portfolio_url": x.get("portfolio_url"), "founded_year": prof["founded_year"] if prof else None,
@@ -348,6 +381,7 @@ def build(con) -> dict:
         con.execute(f"CREATE OR REPLACE TABLE analytics.{name} AS SELECT * FROM df")
 
     put("company", companies)
+    put("fund", _funds(con), FUND_COLS)
     put("investor", investors)
     put("round", [{**r, "sources": json.dumps(r["sources"], default=str), "event_ids": json.dumps(r["event_ids"])} for r in rounds_out],
         ["round_id", "company_id", "date", "amount", "amount_kind", "stage", "amount_basis", "n_sources", "sources", "event_ids", "has_formd", "has_announcement", "confidence"])

@@ -41,7 +41,7 @@ def build_extract(retrieved_at: str) -> pd.DataFrame:
     hrefs = [h if h.startswith("http") else "https://www.sec.gov" + h for h in re.findall(r'href="([^"]+\.(?:zip|xlsx))"', html, re.I)]
     print("adv links:", len(hrefs), hrefs[:6])
     exempt = [h for h in hrefs if "exempt" in h.lower()][:1]
-    reg = [h for h in hrefs if "exempt" not in h.lower()][:1]
+    reg = [h for h in hrefs if "registered.zip" in h.lower()][:1] or [h for h in hrefs if "exempt.zip" not in h.lower()][:1]
     frames = []
     for url, kind in [(u, "era") for u in exempt] + [(u, "ria") for u in reg]:
         blob = _get(s, url).content

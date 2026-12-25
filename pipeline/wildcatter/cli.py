@@ -16,7 +16,7 @@ import json
 import sys
 
 from . import build as build_mod
-from . import db, export as export_mod, geo, resolve
+from . import coverage, db, export as export_mod, geo, momentum, resolve
 from .fetch import utc_today
 from .sources import curated, sbir
 
@@ -62,8 +62,8 @@ def main(argv=None) -> int:
         return sites.main(argv[1:] or ["--all"])
     con = db.connect()
     steps = {"load": [load], "resolve": [lambda c: {k: resolve.run(c, k) for k in ("company", "investor")}],
-             "build": [build_mod.build], "export": [export_mod.export]}
-    order = ["load", "resolve", "build", "export"]
+             "build": [build_mod.build], "export": [export_mod.export], "momentum": [momentum.run], "coverage": [coverage.run]}
+    order = ["load", "resolve", "build", "export", "momentum", "coverage"]
     todo = order if stage in ("build-db", "all") else [stage]
     for s in todo:
         for fn in steps[s]:

@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import re
 import shutil
 from collections import Counter, defaultdict
 from datetime import date, datetime, timezone
@@ -30,10 +31,34 @@ SOURCE_INFO = {  # key prefix -> (display name, licence / terms note)
     "portfolio": ("Investor portfolio page", "Facts and links only"),
     "program": ("Program / cohort page", "Facts and links only"),
     "news": ("News and press releases", "Extracted facts and links only; no article text"),
+    "newsinv": ("Investors named in news", "Extracted facts and links only"),
+    "nsf": ("NSF award search", "U.S. government public data"), "nih": ("NIH RePORTER", "U.S. government public data"),
+    "usaspending": ("USAspending.gov", "U.S. government public data"),
     "exits": ("News and press releases (exits)", "Extracted facts and links only"),
     "state": ("State of Texas records", "Public records"),
     "investor_list": ("Investor's own site", "Facts and links only"),
 }
+
+
+STAGES = [("pre-seed", "Pre-seed"), ("seed", "Seed"), ("series-a", "Series A"), ("series-b", "Series B"), ("series-c", "Series C"),
+          ("series-d-plus", "Series D+"), ("growth", "Growth & late"), ("other", "Other stated"), ("unstated", "Stage not stated")]
+
+
+def stage_bucket(s: str | None) -> str:
+    """Sources word stages many ways. Bucket the wording; never infer a stage from the amount."""
+    if not s:
+        return "unstated"
+    t = s.lower().replace("_", "-")
+    if t.startswith(("pre-seed", "angel", "friends")):
+        return "pre-seed"
+    m = re.search(r"series[- ]([a-k])", t)
+    if m and not t.startswith("pre-series"):
+        return {"a": "series-a", "b": "series-b", "c": "series-c"}.get(m.group(1), "series-d-plus")
+    if "seed" in t or t.startswith("pre-series"):
+        return "seed"
+    if re.search(r"growth|late|mezz|pre-ipo", t):
+        return "growth"
+    return "other"
 
 
 def _jit(cid: str, lat: float, lon: float) -> tuple[float, float]:
@@ -52,8 +77,15 @@ def _iso(d):
     return d.isoformat() if isinstance(d, (date, datetime)) else d
 
 
-def _shard(cid: str) -> str:
-    return hashlib.sha1(cid.encode()).hexdigest()[:2]
+COMPANY_SHARDS, INVESTOR_SHARDS = 96, 32     # few enough files for any static host, small enough to load on a click
+
+
+def _shard(cid: str, n: int = COMPANY_SHARDS) -> str:
+    """FNV-1a, because the browser computes the same hash to find the file."""
+    h = 2166136261
+    for b in cid.encode():
+        h = ((h ^ b) * 16777619) & 0xFFFFFFFF
+    return str(h % n)
 
 
 def _mask(values, vocab) -> int:
@@ -109,7 +141,7 @@ def export(con) -> dict:
         ridx[r["round_id"]] = len(r_rows)
         invs = sorted({iidx[p["investor_id"]] for p in part_by_round[r["round_id"]] if p["investor_id"] in iidx})
         leads = sorted({iidx[p["investor_id"]] for p in part_by_round[r["round_id"]] if p["relation"] == "round_lead" and p["investor_id"] in iidx})
-        r_rows.append([cidx[r["company_id"]], _iso(r["date"]), r["amount"], r["amount_kind"], r["stage"], r["amount_basis"],
+        r_rows.append([cidx[r["company_id"]], _iso(r["date"]), r["amount"], r["amount_kind"], stage_bucket(r["stage"]), r["amount_basis"],
                        invs, leads, int(bool(r["has_formd"])), int(bool(r["has_announcement"])),
                        next((s["source_url"] for s in srcs if s["type"] == "round"), srcs[0]["source_url"] if srcs else None)])
     # ---- grants ------------------------------------------------------------------------------------
@@ -152,6 +184,7 @@ def export(con) -> dict:
               "sectors", "website", "profiled", "n_listed", "n_located", "n_tx", "desc"]
     i_rows = []
     parts_by_inv = defaultdict(list)
+    inv_shards = defaultdict(dict)
     for p in parts:
         parts_by_inv[p["investor_id"]].append(p)
     for inv in investors:
@@ -172,12 +205,12 @@ def export(con) -> dict:
                               "tracked": cid in cidx, "label": c["label"] if cid in cidx else None,
                               "relation": sorted({p["relation"] for p in ps if p["company_id"] == cid}),
                               "status": p0["status"], "source_url": p0["source_url"], "retrieved_at": _iso(p0["retrieved_at"])})
-        (out / "investor" / f"{inv['investor_id']}.json").write_text(json.dumps({
-            "id": inv["investor_id"], "name": inv["name"], "type": inv["type"], "hq_city": inv["hq_city"], "hq_state": inv["hq_state"],
-            "hq_country": inv["hq_country"], "region": inv["region"], "stages": inv["stages"], "sectors": inv["sectors"],
-            "website": inv["website"], "portfolio_url": inv["portfolio_url"], "founded_year": inv["founded_year"],
-            "description": inv["description"], "source_url": inv["source_url"], "retrieved_at": _iso(inv["retrieved_at"]),
-            "profiled": bool(inv["profiled"]), "portfolio": portfolio}, separators=(",", ":")))
+        inv_shards[_shard(inv["investor_id"], INVESTOR_SHARDS)][inv["investor_id"]] = {
+            "stages": inv["stages"], "sectors": inv["sectors"], "portfolio_url": inv["portfolio_url"], "founded_year": inv["founded_year"],
+            "hq_basis": inv["hq_basis"], "hq_url": inv["hq_url"], "source_url": inv["source_url"], "retrieved_at": _iso(inv["retrieved_at"]),
+            "portfolio": portfolio}
+    for sh, payload in inv_shards.items():
+        (out / "investor" / f"{sh}.json").write_text(json.dumps(payload, separators=(",", ":"), default=str))
     # ---- company detail shards -------------------------------------------------------------------------
     by = lambda rows, key="company_id": _group(rows, key)  # noqa: E731
     g_by, r_by, x_by, m_by, loc_by, ev_by = by(grants), by(rounds), by(exits), by(members), by(locations), by(evidence)
@@ -228,7 +261,7 @@ def export(con) -> dict:
         "sources": [{"key": s["key"], "name": SOURCE_INFO.get(s["key"], (s["key"], ""))[0], "terms": SOURCE_INFO.get(s["key"], ("", ""))[1],
                      "mentions": s["mentions"], "pages": s["n_sources"], "retrieved_at": _iso(s["retrieved_at"])} for s in src_rows],
         "vocab": {"labels": LABELS, "statuses": STATUSES, "signals": SIGNALS, "families": FAMILIES, "relations": RELATIONS,
-                  "investor_types": INVESTOR_TYPES, "agencies": agencies, "grant_subtypes": subtypes, "regions": geo.REGION_ORDER},
+                  "investor_types": INVESTOR_TYPES, "agencies": agencies, "grant_subtypes": subtypes, "regions": geo.REGION_ORDER, "stages": STAGES},
         "population_vintage": json.loads(geo.METRO_FILE.read_text())["population_vintage"],
     }
     core = {
@@ -241,6 +274,9 @@ def export(con) -> dict:
         "rounds": {"cols": ["c", "date", "amount", "kind", "stage", "basis", "investors", "leads", "formd", "announced", "url"], "rows": r_rows},
         "grants": {"cols": ["c", "date", "amount", "subtype", "agency"], "rows": g_rows},
         "links": {"cols": ["i", "c", "rel", "round", "year"], "rows": l_rows},
+        "funds": {"cols": ["name", "city", "metro", "date", "amount", "target", "url"],
+                  "rows": [[f["name"], f["city"], metro_keys.index(f["metro"]) if f["metro"] in metro_keys else -1, _iso(f["date"]), f["amount"], f["target"], f["source_url"]]
+                           for f in _records(con, "SELECT * FROM analytics.fund ORDER BY date")]},
         "memberships": {"cols": ["c", "program", "year"], "rows": [[cidx[m["company_id"]], m["program"], m["year"]] for m in members if m["company_id"] in cidx]},
         "exits": {"cols": ["c", "type", "date", "amount", "label", "url"],
                   "rows": [[cidx[x["company_id"]], x["exit_type"], _iso(x["date"]), x["amount"], x["label"], x["source_url"]] for x in exits if x["company_id"] in cidx]},

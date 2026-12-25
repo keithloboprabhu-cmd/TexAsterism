@@ -1,0 +1,8 @@
+company_name,company_url,hq_city,hq_state,status,description,sector,first_investment_year,source_url,retrieved_at,extraction
+SitePro,,Lubbock,TX,active,Scaling a Lubbock company and keeping it local,,,https://westtexasangelnetwork.com/investment-thesis,2026-12-25,scraper
+Good Line Beer Co.,,Lubbock,TX,active,Backing exceptional West Texas brick-and-mortar companies,,,https://westtexasangelnetwork.com/investment-thesis,2026-12-25,scraper
+Seraph Hub Fuel Fund,,,,active,Targeted fund investing with West Texas synergies,,,https://westtexasangelnetwork.com/investment-thesis,2026-12-25,scraper
+Metaphite,,,,active,Ag tech investments in the future of West Texas,,,https://westtexasangelnetwork.com/investment-thesis,2026-12-25,scraper
+Onit,,Houston,TX,exited,Houston legal-operations software; recapitalized by K1 Investment Management,,,https://westtexasangelnetwork.com/investment-thesis,2026-12-25,scraper
+TenantCloud,,,,exited,Property management software for independent landlords; acquired 2021,,,https://westtexasangelnetwork.com/investment-thesis,2026-12-25,scraper
+NuPark,,Lubbock,TX,exited,Lubbock license-plate-recognition parking platform; acquired by Passport in 2018,,,https://westtexasangelnetwork.com/investment-thesis,2026-12-25,scraper

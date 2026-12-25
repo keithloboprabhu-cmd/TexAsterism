@@ -1,0 +1,23 @@
+company_name,company_url,hq_city,hq_state,status,description,sector,first_investment_year,source_url,retrieved_at,extraction
+Data Sentinel,https://www.data-sentinel.com/,,,active,,,,https://sentiero.vc/portfolio,2026-12-25,scraper
+SingleKey,https://www.singlekey.com/,,,active,,,,https://sentiero.vc/portfolio,2026-12-25,scraper
+Trellis,https://gotrellis.com/,,,active,,,,https://sentiero.vc/portfolio,2026-12-25,scraper
+Auquan,https://www.auquan.com/,,,active,,,,https://sentiero.vc/portfolio,2026-12-25,scraper
+Mia,https://mia-ml.com/,,,active,,,,https://sentiero.vc/portfolio,2026-12-25,scraper
+Geminus,https://www.geminus.ai/,,,active,,,,https://sentiero.vc/portfolio,2026-12-25,scraper
+oPRO.ai,https://opro.ai/,,,active,,,,https://sentiero.vc/portfolio,2026-12-25,scraper
+Notably AI,https://www.notably.ai/,,,active,,,,https://sentiero.vc/portfolio,2026-12-25,scraper
+ThoughtForge,https://www.thoughtforge.ai/,,,active,,,,https://sentiero.vc/portfolio,2026-12-25,scraper
+testRigor,https://testrigor.com/,,,active,,,,https://sentiero.vc/portfolio,2026-12-25,scraper
+Shearwater Aerospace,https://www.shearwater.ai/,,,active,,,,https://sentiero.vc/portfolio,2026-12-25,scraper
+velou,https://www.velou.com/,,,active,,,,https://sentiero.vc/portfolio,2026-12-25,scraper
+Gestalt,https://gestalttech.com/,,,active,,,,https://sentiero.vc/portfolio,2026-12-25,scraper
+Scalestack,https://scalestack.ai/,,,active,,,,https://sentiero.vc/portfolio,2026-12-25,scraper
+Jozu,https://jozu.com/,,,active,,,,https://sentiero.vc/portfolio,2026-12-25,scraper
+Science On Call,https://scienceoncall.com/,,,active,,,,https://sentiero.vc/portfolio,2026-12-25,scraper
+Authentrics AI,https://authentrics.ai/,,,active,,,,https://sentiero.vc/portfolio,2026-12-25,scraper
+Moveris,https://www.moveris.com/,,,active,,,,https://sentiero.vc/portfolio,2026-12-25,scraper
+Datasent,https://www.datasent.com/,,,active,,,,https://sentiero.vc/portfolio,2026-12-25,scraper
+Jobotics,https://www.jobotics.ai/,,,active,,,,https://sentiero.vc/portfolio,2026-12-25,scraper
+Sumatra,,,,exited,Name taken from the logo file name on the investor's page.,,,https://sentiero.vc/portfolio,2026-12-25,scraper
+Skintelligent,,,,exited,Name taken from the logo file name on the investor's page.,,,https://sentiero.vc/portfolio,2026-12-25,scraper

@@ -1,0 +1,23 @@
+company_name,company_url,hq_city,hq_state,status,description,sector,first_investment_year,source_url,retrieved_at,extraction
+Saronic,https://www.saronic.com,,,active,name derived from link domain,,,https://alamoventures.vc/success-stories/,2026-12-25,scraper
+Vulcan Elements,https://www.vulcanelements.com,,,active,name derived from link domain,,,https://alamoventures.vc/success-stories/,2026-12-25,scraper
+SpaceX,https://www.spacex.com,,,exited,IPO; name derived from link domain,,,https://alamoventures.vc/success-stories/,2026-12-25,scraper
+Jennipro,https://jennipro.com,,,active,name derived from link domain,,,https://alamoventures.vc/success-stories/,2026-12-25,scraper
+Freyya,https://freyya.com,,,active,name derived from link domain,,,https://alamoventures.vc/success-stories/,2026-12-25,scraper
+Samay Health,https://www.samayhealth.com,,,active,name derived from link domain,,,https://alamoventures.vc/success-stories/,2026-12-25,scraper
+Taiv,https://taiv.tv,,,active,name derived from link domain,,,https://alamoventures.vc/success-stories/,2026-12-25,scraper
+Nibbles,https://nibbles.com,,,active,name derived from link domain,,,https://alamoventures.vc/success-stories/,2026-12-25,scraper
+Alt Bionics,https://www.altbionics.com,,,active,name derived from link domain,,,https://alamoventures.vc/success-stories/,2026-12-25,scraper
+FloatMe,https://www.floatme.com,,,active,name derived from link domain,,,https://alamoventures.vc/success-stories/,2026-12-25,scraper
+Darkhive,https://www.darkhive.com,San Antonio,TX,active,name derived from link domain,,,https://alamoventures.vc/success-stories/,2026-12-25,scraper
+Parlevel Systems,https://www.parlevelsystems.com,,,exited,Acquired by 365 Retail Markets; Acquired; name derived from link domain,,,https://alamoventures.vc/success-stories/,2026-12-25,scraper
+Bluegrass Vascular,https://www.bluegrassvascular.com,,,exited,Acquired by Merit Medical; Acquired; name derived from link domain,,,https://alamoventures.vc/success-stories/,2026-12-25,scraper
+Aformic,https://aformic.com,,,active,name derived from link domain,,,https://alamoventures.vc/success-stories/,2026-12-25,scraper
+Nopalera,https://nopalera.com,San Antonio,TX,active,name derived from link domain,,,https://alamoventures.vc/success-stories/,2026-12-25,scraper
+Kirafin,https://kirafin.ai,,,active,name derived from link domain,,,https://alamoventures.vc/success-stories/,2026-12-25,scraper
+Coop,https://coop.farm,,,active,name derived from link domain,,,https://alamoventures.vc/success-stories/,2026-12-25,scraper
+SupplyPay,https://supplypay.io,,,active,name derived from link domain,,,https://alamoventures.vc/success-stories/,2026-12-25,scraper
+Gloset,https://gloset.mx,,,active,name derived from link domain,,,https://alamoventures.vc/success-stories/,2026-12-25,scraper
+Liquet Medical,https://liquetmedical.com,,,active,name derived from link domain,,,https://alamoventures.vc/success-stories/,2026-12-25,scraper
+Noleus Technologies,https://www.noleustechnologies.com,,,active,name derived from link domain,,,https://alamoventures.vc/success-stories/,2026-12-25,scraper
+Key,https://key.co,,,active,name derived from link domain,,,https://alamoventures.vc/success-stories/,2026-12-25,scraper

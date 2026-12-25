@@ -1,0 +1,267 @@
+"""Analytics layer -> static JSON for the site (site/data).
+
+core.json holds every tracked company, investor, round, award and link in compact columnar
+form so the browser can filter and aggregate everything itself: each number on the site is a
+count or sum over these rows, which is what lets every number open its underlying records.
+Long-form facts with their sources live in sharded detail files loaded on demand.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import shutil
+from collections import Counter, defaultdict
+from datetime import date, datetime, timezone
+
+from . import config, geo
+from .build import _records
+from .classify import TAXONOMY
+
+LABELS = ["VERIFIED", "LIKELY", "UNCONFIRMED"]
+STATUSES = ["active", "acquired", "public", "shut_down", "moved_out", "exited"]
+SIGNALS = ["portfolio", "announced_round", "formd_equity", "sbir", "state_award", "program", "university_spinout"]
+FAMILIES = ["sec", "federal_awards", "state", "investor_page", "program_page", "news", "company_site", "university", "patent"]
+RELATIONS = ["portfolio", "cohort", "round_participant", "round_lead"]
+INVESTOR_TYPES = ["vc", "cvc", "angel_group", "family_office", "accelerator", "university_fund", "state_fund", "growth_pe", "unknown"]
+SOURCE_INFO = {  # key prefix -> (display name, licence / terms note)
+    "sbir": ("SBIR.gov award data", "U.S. government public data"),
+    "formd": ("SEC Form D data sets", "U.S. government public data"),
+    "portfolio": ("Investor portfolio page", "Facts and links only"),
+    "program": ("Program / cohort page", "Facts and links only"),
+    "news": ("News and press releases", "Extracted facts and links only; no article text"),
+    "exits": ("News and press releases (exits)", "Extracted facts and links only"),
+    "state": ("State of Texas records", "Public records"),
+    "investor_list": ("Investor's own site", "Facts and links only"),
+}
+
+
+def _jit(cid: str, lat: float, lon: float) -> tuple[float, float]:
+    """Deterministic ~<=700 m offset so companies sharing a ZIP centroid do not stack exactly."""
+    h = hashlib.sha1(cid.encode()).digest()
+    ang = (h[0] * 256 + h[1]) / 65536 * 2 * math.pi
+    rad = 0.0008 + (h[2] / 255) * 0.0055
+    return round(lat + rad * math.sin(ang), 5), round(lon + rad * math.cos(ang) / math.cos(math.radians(lat)), 5)
+
+
+def _int(v):
+    return int(v) if v is not None else None
+
+
+def _iso(d):
+    return d.isoformat() if isinstance(d, (date, datetime)) else d
+
+
+def _shard(cid: str) -> str:
+    return hashlib.sha1(cid.encode()).hexdigest()[:2]
+
+
+def _mask(values, vocab) -> int:
+    return sum(1 << vocab.index(v) for v in values if v in vocab)
+
+
+def _src_name(source: str) -> str:
+    return SOURCE_INFO.get(source.split(":")[0], (source, ""))[0]
+
+
+def export(con) -> dict:
+    out = config.SITE_DATA
+    out.mkdir(parents=True, exist_ok=True)
+    for sub in ("company", "investor"):
+        shutil.rmtree(out / sub, ignore_errors=True)
+        (out / sub).mkdir()
+    metros = geo.metros()
+    metro_keys = list(metros)
+    ind_keys = [k for k, _ in TAXONOMY]
+
+    comps_all = _records(con, "SELECT * FROM analytics.company")
+    comps = sorted([c for c in comps_all if c["tracked"] and c["lat"] is not None], key=lambda c: c["company_id"])
+    cidx = {c["company_id"]: i for i, c in enumerate(comps)}
+    all_by_id = {c["company_id"]: c for c in comps_all}
+    investors = sorted(_records(con, "SELECT * FROM analytics.investor"), key=lambda r: r["investor_id"])
+    parts = _records(con, "SELECT * FROM analytics.participation")
+    rounds = _records(con, "SELECT * FROM analytics.round ORDER BY date NULLS FIRST, round_id")
+    grants = _records(con, "SELECT * FROM analytics.grant ORDER BY date NULLS FIRST, grant_id")
+    exits = _records(con, "SELECT * FROM analytics.exit ORDER BY date NULLS FIRST")
+    members = _records(con, "SELECT * FROM analytics.program_membership")
+    locations = _records(con, "SELECT * FROM analytics.location ORDER BY date")
+    conflicts = _records(con, "SELECT * FROM analytics.conflict")
+    evidence = _records(con, "SELECT * FROM analytics.company_evidence")
+    programs = {r["slug"]: r for r in _records(con, "SELECT * FROM raw.program_index")}
+
+    # ---- investors: keep profiled ones and any name-only investor tied to a tracked company ------
+    inv_companies = defaultdict(set)
+    for p in parts:
+        inv_companies[p["investor_id"]].add(p["company_id"])
+    investors = [i for i in investors if i["profiled"] or any(c in cidx for c in inv_companies[i["investor_id"]])]
+    iidx = {i["investor_id"]: n for n, i in enumerate(investors)}
+
+    # ---- rounds ----------------------------------------------------------------------------------
+    r_rows, ridx = [], {}
+    part_by_round = defaultdict(list)
+    for p in parts:
+        if p["round_id"]:
+            part_by_round[p["round_id"]].append(p)
+    for r in rounds:
+        if r["company_id"] not in cidx:
+            continue
+        srcs = json.loads(r["sources"])
+        ridx[r["round_id"]] = len(r_rows)
+        invs = sorted({iidx[p["investor_id"]] for p in part_by_round[r["round_id"]] if p["investor_id"] in iidx})
+        leads = sorted({iidx[p["investor_id"]] for p in part_by_round[r["round_id"]] if p["relation"] == "round_lead" and p["investor_id"] in iidx})
+        r_rows.append([cidx[r["company_id"]], _iso(r["date"]), r["amount"], r["amount_kind"], r["stage"], r["amount_basis"],
+                       invs, leads, int(bool(r["has_formd"])), int(bool(r["has_announcement"])),
+                       next((s["source_url"] for s in srcs if s["type"] == "round"), srcs[0]["source_url"] if srcs else None)])
+    # ---- grants ------------------------------------------------------------------------------------
+    agencies = sorted({g["agency"] or "State of Texas" for g in grants})
+    subtypes = sorted({g["subtype"] or "" for g in grants})
+    g_rows = [[cidx[g["company_id"]], _iso(g["date"]), g["amount"], subtypes.index(g["subtype"] or ""),
+               agencies.index(g["agency"] or "State of Texas")] for g in grants if g["company_id"] in cidx]
+    # ---- links (investor <-> tracked company) ------------------------------------------------------
+    l_rows, seen = [], set()
+    for p in parts:
+        if p["investor_id"] in iidx and p["company_id"] in cidx:
+            key = (p["investor_id"], p["company_id"], p["relation"], p["round_id"])
+            if key in seen:
+                continue
+            seen.add(key)
+            l_rows.append([iidx[p["investor_id"]], cidx[p["company_id"]], RELATIONS.index(p["relation"]),
+                           ridx.get(p["round_id"], -1), p["date"].year if p["date"] else None])
+    inv_of_company = defaultdict(set)
+    for l in l_rows:
+        inv_of_company[l[1]].add(l[0])
+    # ---- companies -----------------------------------------------------------------------------------
+    c_cols = ["id", "name", "city", "metro", "lat", "lon", "prec", "label", "status", "inds", "founded", "first_seen",
+              "last", "equity", "grants", "n_rounds", "n_grants", "signals", "families", "moved_in", "moved_out",
+              "desc", "domain", "investors"]
+    c_rows = []
+    for c in comps:
+        lat, lon = _jit(c["company_id"], c["lat"], c["lon"])
+        d = c["description"] or ""
+        c_rows.append([
+            c["company_id"], c["name"], c["hq_city"], metro_keys.index(c["metro"]), lat, lon,
+            {"zip": 0, "city": 1, "implied": 2}.get(c["loc_precision"], 1), LABELS.index(c["label"]),
+            STATUSES.index(c["status"]), [ind_keys.index(t) for t in c["industries"]], _int(c["founded_year"]),
+            _int(c["first_seen_year"]), _iso(c["last_activity"]), round(c["equity_total"] or 0), round(c["grant_total"] or 0),
+            c["n_rounds"], c["n_grants"], _mask(c["signals"], SIGNALS), _mask(c["families"], FAMILIES),
+            int(bool(c["moved_in"])), int(bool(c["moved_out"])), (d[:157] + "…") if len(d) > 160 else d, c["domain"],
+            sorted(inv_of_company[cidx[c["company_id"]]]),
+        ])
+    # ---- investor rows + detail -----------------------------------------------------------------------
+    i_cols = ["id", "name", "type", "city", "state", "country", "region", "tx", "metro", "lat", "lon", "stages",
+              "sectors", "website", "profiled", "n_listed", "n_located", "n_tx", "desc"]
+    i_rows = []
+    parts_by_inv = defaultdict(list)
+    for p in parts:
+        parts_by_inv[p["investor_id"]].append(p)
+    for inv in investors:
+        ps = parts_by_inv[inv["investor_id"]]
+        listed = {p["company_id"] for p in ps}
+        located = {c for c in listed if all_by_id[c]["current_state"] or all_by_id[c]["hq_city"]}
+        tx = {c for c in listed if c in cidx and comps[cidx[c]]["label"] != "UNCONFIRMED"}
+        i_rows.append([inv["investor_id"], inv["name"], INVESTOR_TYPES.index(inv["type"] if inv["type"] in INVESTOR_TYPES else "unknown"),
+                       inv["hq_city"], inv["hq_state"], inv["hq_country"], inv["region"], int(bool(inv["tx_based"])),
+                       metro_keys.index(inv["metro"]) if inv["metro"] else -1, inv["lat"], inv["lon"], inv["stages"], inv["sectors"],
+                       inv["website"], int(bool(inv["profiled"])), len(listed), len(located), len(tx), inv["description"]])
+        portfolio = []
+        for cid in sorted(listed, key=lambda x: all_by_id[x]["name"].lower()):
+            c = all_by_id[cid]
+            p0 = next(p for p in ps if p["company_id"] == cid)
+            portfolio.append({"id": cid if cid in cidx else None, "name": c["name"],
+                              "hq": ", ".join(x for x in (c["current_city"] or c["hq_city"], c["current_state"]) if x) or None,
+                              "tracked": cid in cidx, "label": c["label"] if cid in cidx else None,
+                              "relation": sorted({p["relation"] for p in ps if p["company_id"] == cid}),
+                              "status": p0["status"], "source_url": p0["source_url"], "retrieved_at": _iso(p0["retrieved_at"])})
+        (out / "investor" / f"{inv['investor_id']}.json").write_text(json.dumps({
+            "id": inv["investor_id"], "name": inv["name"], "type": inv["type"], "hq_city": inv["hq_city"], "hq_state": inv["hq_state"],
+            "hq_country": inv["hq_country"], "region": inv["region"], "stages": inv["stages"], "sectors": inv["sectors"],
+            "website": inv["website"], "portfolio_url": inv["portfolio_url"], "founded_year": inv["founded_year"],
+            "description": inv["description"], "source_url": inv["source_url"], "retrieved_at": _iso(inv["retrieved_at"]),
+            "profiled": bool(inv["profiled"]), "portfolio": portfolio}, separators=(",", ":")))
+    # ---- company detail shards -------------------------------------------------------------------------
+    by = lambda rows, key="company_id": _group(rows, key)  # noqa: E731
+    g_by, r_by, x_by, m_by, loc_by, ev_by = by(grants), by(rounds), by(exits), by(members), by(locations), by(evidence)
+    conf_by = _group(conflicts, "entity_id")
+    p_by = by(parts)
+    inv_name = {i["investor_id"]: i["name"] for i in investors}
+    shards = defaultdict(dict)
+    for c in comps:
+        cid = c["company_id"]
+        shards[_shard(cid)][cid] = {
+            "name": c["name"], "description": c["description"], "description_source": c["description_source"],
+            "description_family": c["description_family"], "domain": c["domain"],
+            "reasons": json.loads(c["reasons"]), "industry_why": json.loads(c["industry_why"]),
+            "current": {"city": c["current_city"], "state": c["current_state"]},
+            "locations": [{"city": l["city"], "state": l["state"], "zip": l["zip"], "date": _iso(l["date"]), "dated": bool(l["dated"]),
+                           "basis": l["basis"], "source": _src_name(l["source"]), "url": l["source_url"]} for l in _dedupe_locs(loc_by[cid])],
+            "rounds": [{"date": _iso(r["date"]), "amount": r["amount"], "kind": r["amount_kind"], "stage": r["stage"],
+                        "basis": r["amount_basis"], "sources": [{**s, "name": _src_name(s["source"])} for s in json.loads(r["sources"])],
+                        "investors": sorted({(p["investor_id"], inv_name.get(p["investor_id"], p["investor_id"]), p["relation"]) for p in part_by_round[r["round_id"]]})}
+                       for r in r_by[cid]],
+            "grants": [{"date": _iso(g["date"]), "amount": g["amount"], "label": g["label"], "title": g["title"],
+                        "source": _src_name(g["source"]), "url": g["source_url"]} for g in g_by[cid]],
+            "programs": [{"label": m["label"], "program": m["program"], "year": m["year"], "url": m["source_url"]} for m in m_by[cid]],
+            "exits": [{"type": x["exit_type"], "date": _iso(x["date"]), "label": x["label"], "amount": x["amount"], "url": x["source_url"]} for x in x_by[cid]],
+            "investors": [{"id": p["investor_id"] if p["investor_id"] in iidx else None, "name": inv_name.get(p["investor_id"], p["investor_id"]),
+                           "relation": p["relation"], "status": p["status"], "url": p["source_url"], "retrieved_at": _iso(p["retrieved_at"])}
+                          for p in sorted(p_by[cid], key=lambda p: (p["investor_id"], p["relation"]))],
+            "evidence": [{"source": _src_name(e["source"]), "key": e["source"], "family": e["family"], "seen_as": e["name_as_seen"],
+                          "where": ", ".join(x for x in (e["city"], e["state"]) if x) or None, "url": e["source_url"],
+                          "retrieved_at": _iso(e["retrieved_at"]), "match": e["match_score"]} for e in ev_by[cid]],
+            "conflicts": [{"attribute": k["attribute"], "shown": k["shown"], "rule": k["rule"], "candidates": json.loads(k["candidates"])} for k in conf_by[cid]],
+        }
+    for sh, payload in shards.items():
+        (out / "company" / f"{sh}.json").write_text(json.dumps(payload, separators=(",", ":"), default=str))
+    # ---- meta ------------------------------------------------------------------------------------------
+    src_rows = _records(con, """SELECT split_part(source, ':', 1) AS key, count(*) AS mentions, max(retrieved_at) AS retrieved_at,
+                                 count(DISTINCT source) AS n_sources FROM clean.mention GROUP BY 1 ORDER BY 1""")
+    as_of = max((s["retrieved_at"] for s in src_rows if s["retrieved_at"]), default=None)
+    headline = [c for c in comps if c["label"] != "UNCONFIRMED"]
+    meta = {
+        "name": "Wildcatter", "as_of": _iso(as_of), "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
+        "start_year": config.START_YEAR,
+        "counts": {"companies_tracked": len(headline), "companies_unconfirmed": len(comps) - len(headline),
+                   "investors": len(investors), "investors_tx": sum(1 for i in investors if i["tx_based"]),
+                   "rounds": len(r_rows), "grants": len(g_rows), "links": len(l_rows),
+                   "records_examined": len(comps_all),
+                   "excluded": dict(Counter(c["category"] for c in comps_all if not c["tracked"]))},
+        "sources": [{"key": s["key"], "name": SOURCE_INFO.get(s["key"], (s["key"], ""))[0], "terms": SOURCE_INFO.get(s["key"], ("", ""))[1],
+                     "mentions": s["mentions"], "pages": s["n_sources"], "retrieved_at": _iso(s["retrieved_at"])} for s in src_rows],
+        "vocab": {"labels": LABELS, "statuses": STATUSES, "signals": SIGNALS, "families": FAMILIES, "relations": RELATIONS,
+                  "investor_types": INVESTOR_TYPES, "agencies": agencies, "grant_subtypes": subtypes, "regions": geo.REGION_ORDER},
+        "population_vintage": json.loads(geo.METRO_FILE.read_text())["population_vintage"],
+    }
+    core = {
+        "meta": meta,
+        "metros": [{"key": k, **{f: v[f] for f in ("name", "short", "population", "lat", "lon")}, "n_counties": len(v["counties"])} for k, v in metros.items()],
+        "industries": [{"key": k, "label": l} for k, l in TAXONOMY],
+        "programs": [{"key": k, "name": v["name"], "type": v["type"], "city": v["hq_city"], "state": v["hq_state"], "url": v["website"]} for k, v in sorted(programs.items())],
+        "companies": {"cols": c_cols, "rows": c_rows},
+        "investors": {"cols": i_cols, "rows": i_rows},
+        "rounds": {"cols": ["c", "date", "amount", "kind", "stage", "basis", "investors", "leads", "formd", "announced", "url"], "rows": r_rows},
+        "grants": {"cols": ["c", "date", "amount", "subtype", "agency"], "rows": g_rows},
+        "links": {"cols": ["i", "c", "rel", "round", "year"], "rows": l_rows},
+        "memberships": {"cols": ["c", "program", "year"], "rows": [[cidx[m["company_id"]], m["program"], m["year"]] for m in members if m["company_id"] in cidx]},
+        "exits": {"cols": ["c", "type", "date", "amount", "label", "url"],
+                  "rows": [[cidx[x["company_id"]], x["exit_type"], _iso(x["date"]), x["amount"], x["label"], x["source_url"]] for x in exits if x["company_id"] in cidx]},
+    }
+    (out / "core.json").write_text(json.dumps(core, separators=(",", ":"), default=str))
+    return {"companies": len(c_rows), "investors": len(i_rows), "rounds": len(r_rows), "grants": len(g_rows), "links": len(l_rows),
+            "core_bytes": (out / "core.json").stat().st_size, "shards": len(shards)}
+
+
+def _group(rows, key):
+    d = defaultdict(list)
+    for r in rows:
+        d[r[key]].append(r)
+    return d
+
+
+def _dedupe_locs(rows):
+    out, last = [], None
+    for l in rows:
+        k = (geo.city_key(l["city"]), l["state"], l["basis"], l["source"])
+        if k != last:
+            out.append(l)
+        last = k
+    return out

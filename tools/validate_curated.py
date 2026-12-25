@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Schema and rule checks for everything under data/curated. Exit 1 on any violation."""
+import csv
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CUR = ROOT / "data" / "curated"
+sys.path.insert(0, str(ROOT / "pipeline"))
+from wildcatter.config import DENY_HOSTS  # noqa: E402
+
+SCHEMAS = {
+    "investors.csv": "slug,name,type,hq_city,hq_state,hq_country,website,portfolio_url,stages,sectors,founded_year,description,source_url,retrieved_at,notes",
+    "programs.csv": "slug,name,type,operator,hq_city,hq_state,website,source_url,retrieved_at,notes",
+    "portfolio": "company_name,company_url,hq_city,hq_state,status,description,sector,first_investment_year,source_url,retrieved_at,extraction",
+    "programs": "company_name,company_url,hq_city,hq_state,cohort,year,description,sector,source_url,retrieved_at,extraction",
+    "rounds": "company_name,company_url,hq_city,hq_state,announced_date,amount_usd,amount_kind,stage,investors,lead_investors,source_url,source_name,source_date,retrieved_at,extraction,notes",
+    "exits": "company_name,company_url,hq_city,hq_state,exit_type,exit_date,acquirer,price_usd,source_url,source_name,retrieved_at,extraction,notes",
+    "state": "recipient_name,recipient_url,hq_city,hq_state,program,award_date,amount_usd,purpose,source_url,source_name,retrieved_at,extraction,notes",
+}
+ENUMS = {
+    ("investors.csv", "type"): {"vc", "cvc", "angel_group", "family_office", "accelerator", "university_fund", "state_fund", "growth_pe"},
+    ("programs.csv", "type"): {"accelerator", "incubator", "competition", "university_spinout_list", "state_program", "membership"},
+    ("portfolio", "status"): {"active", "exited", "unknown", ""},
+    ("rounds", "amount_kind"): {"equity", "debt", "grant", "mixed", "undisclosed"},
+    ("rounds", "extraction"): {"ai_extracted", "manual"},
+    ("exits", "exit_type"): {"acquired", "ipo", "spac", "direct_listing", "shutdown", "moved_out"},
+}
+DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
+PHONE = re.compile(r"\(?\b\d{3}\)?[-. ]\d{3}[-. ]\d{4}\b")
+STREET = re.compile(r"\b\d{2,6}\s+\w+(\s\w+)?\s+(st|street|ave|avenue|blvd|boulevard|rd|road|dr|drive|ln|lane|pkwy|hwy|suite|ste)\b\.?", re.I)
+
+errors = []
+
+
+def check(path: Path, kind: str):
+    want = SCHEMAS[kind].split(",")
+    with path.open(newline="", encoding="utf-8") as fh:
+        rd = csv.DictReader(fh)
+        if rd.fieldnames != want:
+            errors.append(f"{path.relative_to(ROOT)}: header mismatch\n   got  {rd.fieldnames}\n   want {want}")
+            return
+        for i, row in enumerate(rd, start=2):
+            where = f"{path.relative_to(ROOT)}:{i}"
+            name_col = want[0] if kind not in ("investors.csv", "programs.csv") else "name"
+            if not (row.get(name_col) or "").strip():
+                errors.append(f"{where}: empty {name_col}")
+            src = row.get("source_url", "")
+            if not src.startswith("http"):
+                errors.append(f"{where}: missing source_url")
+            if any(d in src for d in DENY_HOSTS):
+                errors.append(f"{where}: deny-listed source {src}")
+            if not DATE.match(row.get("retrieved_at", "")):
+                errors.append(f"{where}: retrieved_at must be YYYY-MM-DD")
+            for col in ("announced_date", "source_date", "exit_date", "award_date"):
+                v = row.get(col)
+                if v and not DATE.match(v):
+                    errors.append(f"{where}: {col}={v!r} not ISO")
+            for col in ("amount_usd", "price_usd", "founded_year", "first_investment_year", "year"):
+                v = row.get(col)
+                if v and not re.match(r"^\d+$", v):
+                    errors.append(f"{where}: {col}={v!r} not a whole number")
+            for (k, col), allowed in ENUMS.items():
+                if k == kind and row.get(col, "") not in allowed:
+                    errors.append(f"{where}: {col}={row.get(col)!r} not in {sorted(allowed)}")
+            st = row.get("hq_state", "")
+            if st and not re.match(r"^[A-Z]{2}$", st) and kind != "investors.csv":
+                errors.append(f"{where}: hq_state={st!r} should be a 2-letter code")
+            blob = " ".join(v or "" for k, v in row.items() if k not in ("source_url", "company_url", "website", "portfolio_url", "recipient_url"))
+            if EMAIL.search(blob):
+                errors.append(f"{where}: contains an email address")
+            if PHONE.search(blob):
+                errors.append(f"{where}: contains a phone number")
+            if STREET.search(" ".join((row.get("hq_city") or "", row.get("notes") or ""))):
+                errors.append(f"{where}: looks like a street address")
+            if len(row.get("description") or "") > 300:
+                errors.append(f"{where}: description longer than 300 chars")
+
+
+for d, name in (("investors", "investors.csv"), ("program_index", "programs.csv")):
+    for p in sorted((CUR / d).glob("*.csv")):
+        check(p, name)
+for kind in ("portfolio", "programs", "rounds", "exits", "state"):
+    for p in sorted((CUR / kind).glob("*.csv")):
+        check(p, kind)
+if errors:
+    print("\n".join(errors[:200]))
+    print(f"\n{len(errors)} problem(s)")
+    sys.exit(1)
+print("curated data OK")

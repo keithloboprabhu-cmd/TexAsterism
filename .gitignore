@@ -1,0 +1,11 @@
+*.pyc
+.DS_Store
+.env
+.pytest_cache/
+__pycache__/
+data/*.duckdb
+data/*.duckdb.wal
+data/cache/
+data/raw/
+node_modules/
+test-results/

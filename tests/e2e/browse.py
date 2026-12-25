@@ -25,6 +25,20 @@ if OUT:
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
+    def end_headers(self):
+        self.send_header("Access-Control-Allow-Origin", "*")
+        super().end_headers()
+
+    def do_GET(self):
+        if self.path == "/__framed":          # the way hosted previews and embeds show the site: no storage, no origin
+            b = b'<!doctype html><iframe sandbox="allow-scripts" src="/index.html" style="width:1300px;height:800px"></iframe>'
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html")
+            self.end_headers()
+            self.wfile.write(b)
+            return
+        super().do_GET()
+
     def log_message(self, *_):
         pass
 
@@ -161,6 +175,16 @@ with sync_playwright() as p:
     rm.goto(BASE + "#/flow")
     rm.wait_for_selector(".arcs")
     check(rm.locator(".pulse").count() == 0, "arcs still move with reduced motion on")
+    fr = b.new_context(viewport={"width": 1320, "height": 840}).new_page()
+    watch(fr, "framed")
+    fr.goto(BASE + "__framed")
+    inner = fr.frame_locator("iframe")
+    inner.locator(".mapwrap[data-ready]").wait_for(timeout=40000)
+    inner.locator('a[href*="startups"]').first.click()
+    inner.locator(".tbl tbody tr a.name").first.click()
+    inner.locator(".profile h1").wait_for(timeout=15000)
+    if OUT:
+        fr.screenshot(path=str(OUT / "framed.jpg"), type="jpeg", quality=60)
     b.close()
 print(json.dumps(notes))
 print(f"{len(problems)} problem(s)")

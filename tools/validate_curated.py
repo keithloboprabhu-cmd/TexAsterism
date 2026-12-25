@@ -20,7 +20,7 @@ SCHEMAS = {
     "state": "recipient_name,recipient_url,hq_city,hq_state,program,award_date,amount_usd,purpose,source_url,source_name,retrieved_at,extraction,notes",
 }
 ENUMS = {
-    ("investors.csv", "type"): {"vc", "cvc", "angel_group", "family_office", "accelerator", "university_fund", "state_fund", "growth_pe"},
+    ("investors.csv", "type"): {"vc", "cvc", "angel_group", "family_office", "accelerator", "university_fund", "state_fund", "growth_pe", "unknown"},
     ("programs.csv", "type"): {"accelerator", "incubator", "competition", "university_spinout_list", "state_program", "membership"},
     ("portfolio", "status"): {"active", "exited", "unknown", ""},
     ("rounds", "amount_kind"): {"equity", "debt", "grant", "mixed", "undisclosed"},

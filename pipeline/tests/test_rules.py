@@ -36,7 +36,7 @@ def test_two_independent_families_verify():
 
 @pytest.mark.parametrize("kw", [
     dict(tx_families=[], tx_historical=False), dict(founded_year=1995), dict(founded_year=2001, first_signal_year=2020),
-    dict(signal_types=[]), dict(name="University of Somewhere"), dict(name="Hill Country Foundation"),
+    dict(signal_types=[]), dict(name="Reid D, Sherri"), dict(name="University of Somewhere"), dict(name="Hill Country Foundation"),
     dict(families=["sec"], tx_families=["sec"], formd_groups=["Pooled Investment Fund"], signal_types=["formd_equity"]),
     dict(families=["sec"], tx_families=["sec"], name="Elm Street Apartments LP", signal_types=["formd_equity"]),
     dict(families=["sec"], tx_families=["sec"], formd_groups=["Oil and Gas"], signal_types=["formd_equity"]),

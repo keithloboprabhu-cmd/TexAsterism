@@ -10,7 +10,7 @@ Generated 2026-12-25 by `python -m wildcatter coverage`. Counts are tracked star
 | News of rounds and exits | 793 | 256 |
 | Investor portfolio pages | 442 | 87 |
 | Program and cohort pages | 376 | 61 |
-| Federal and state awards | 901 | 610 |
+| Federal and state awards | 898 | 607 |
 
 ## How much is probably missing
 
@@ -37,35 +37,35 @@ Among tracked startups that raised equity since 2015, Form D shows 1,542, news s
 
 | Metro | Verified | Likely | Unconfirmed |
 |---|---:|---:|---:|
-| austin | 228 | 865 | 1,221 |
-| houston | 143 | 503 | 625 |
-| dfw | 181 | 648 | 354 |
+| austin | 228 | 864 | 1,221 |
+| houston | 143 | 502 | 625 |
+| dfw | 181 | 647 | 354 |
 | san-antonio | 37 | 108 | 53 |
 | college-station | 8 | 27 | 6 |
 | rest-of-texas | 0 | 21 | 20 |
 | lubbock | 2 | 14 | 6 |
 | el-paso | 1 | 14 | 1 |
 | waco | 0 | 8 | 4 |
-| rgv | 0 | 5 | 4 |
 | corpus-christi | 0 | 5 | 4 |
 | killeen-temple | 0 | 8 | 1 |
+| rgv | 0 | 5 | 4 |
+| east-texas | 1 | 2 | 3 |
 | amarillo | 0 | 4 | 2 |
 | permian | 1 | 0 | 5 |
-| east-texas | 1 | 2 | 3 |
 | abilene | 0 | 2 | 3 |
-| laredo | 0 | 1 | 0 |
 | beaumont | 0 | 0 | 1 |
+| laredo | 0 | 1 | 0 |
 
 ## By industry (a company can carry up to three tags)
 
 | Industry | Companies |
 |---|---:|
-| ai-software | 1,174 |
+| ai-software | 1,173 |
 | health-bio | 785 |
-| energy-climate | 259 |
+| energy-climate | 258 |
 | other | 225 |
-| defense | 223 |
-| robotics-manufacturing | 214 |
+| defense | 221 |
+| robotics-manufacturing | 213 |
 | consumer-cpg | 206 |
 | mobility | 146 |
 | space | 114 |
@@ -73,8 +73,8 @@ Among tracked startups that raised equity since 2015, Form D shows 1,542, news s
 | proptech | 73 |
 | cybersecurity | 56 |
 | semiconductors | 54 |
-| agtech | 40 |
-| edtech | 39 |
+| agtech | 39 |
+| edtech | 38 |
 
 ## Held-out lists
 

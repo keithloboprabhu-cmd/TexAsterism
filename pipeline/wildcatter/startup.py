@@ -33,6 +33,7 @@ LARGE_REVENUE = {"$25,000,001 - $100,000,000", "Over $100,000,000"}
 NOT_A_COMPANY = [
     (re.compile(r"\b(university|college|school district|independent school|isd|city of|county of|state of|department of|u\.?s\.? (army|navy|air force))\b", re.I), "public or academic institution"),
     (re.compile(r"\b(foundation|church|ministr(y|ies)|association|society|chamber of commerce|non-?profit)\b", re.I), "non-profit style name"),
+    (re.compile(r"^[A-Z][\w'-]+( [A-Z]\.?)?, [A-Z][\w'-]+( [A-Z]\.?)?$"), "a person applying in their own name"),
 ]
 # Name patterns that mark funds / SPVs / property and mineral vehicles. Applied when SEC filings are the only evidence.
 VEHICLE = re.compile(

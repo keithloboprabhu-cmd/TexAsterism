@@ -1,0 +1,129 @@
+{
+ "n": 100,
+ "main_tag_exact": 0.69,
+ "main_tag_reasonable": 0.84,
+ "left_unclassified": 4,
+ "labelled_by": "Claude (AI)",
+ "errors": [
+  {
+   "name": "PureWRX",
+   "shown": "health-bio",
+   "expected": [
+    "ai-software"
+   ]
+  },
+  {
+   "name": "Unaliwear",
+   "shown": "ai-software",
+   "expected": [
+    "health-bio",
+    "consumer-cpg"
+   ]
+  },
+  {
+   "name": "Sensorops",
+   "shown": "mobility",
+   "expected": [
+    "ai-software",
+    "defense"
+   ]
+  },
+  {
+   "name": "Crossroads",
+   "shown": "other",
+   "expected": [
+    "ai-software"
+   ]
+  },
+  {
+   "name": "Reid D, Sherri",
+   "shown": "defense",
+   "expected": [
+    "health-bio",
+    "ai-software"
+   ]
+  },
+  {
+   "name": "Technik Industrial",
+   "shown": "space",
+   "expected": [
+    "robotics-manufacturing"
+   ]
+  },
+  {
+   "name": "Softworthy",
+   "shown": "health-bio",
+   "expected": [
+    "ai-software"
+   ]
+  },
+  {
+   "name": "Stretch Med",
+   "shown": "ai-software",
+   "expected": [
+    "health-bio"
+   ]
+  },
+  {
+   "name": "CoachCRM",
+   "shown": "other",
+   "expected": [
+    "ai-software"
+   ]
+  },
+  {
+   "name": "Pie",
+   "shown": "consumer-cpg",
+   "expected": [
+    "ai-software"
+   ]
+  },
+  {
+   "name": "Applied Novel Devices",
+   "shown": "defense",
+   "expected": [
+    "semiconductors"
+   ]
+  },
+  {
+   "name": "Novothelium",
+   "shown": "other",
+   "expected": [
+    "health-bio"
+   ]
+  },
+  {
+   "name": "Photon Sciences",
+   "shown": "space",
+   "expected": [
+    "semiconductors",
+    "defense",
+    "other"
+   ]
+  },
+  {
+   "name": "Skyllful",
+   "shown": "agtech",
+   "expected": [
+    "ai-software",
+    "edtech"
+   ]
+  },
+  {
+   "name": "Carbon Carbon Advanced Technologies",
+   "shown": "energy-climate",
+   "expected": [
+    "robotics-manufacturing",
+    "defense",
+    "space"
+   ]
+  },
+  {
+   "name": "Rarefied Studios",
+   "shown": "other",
+   "expected": [
+    "space"
+   ]
+  }
+ ]
+}

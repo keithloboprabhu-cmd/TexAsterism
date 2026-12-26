@@ -10,7 +10,7 @@ SLUG = "ttu-innovation-hub"
 URLS = ["https://www.depts.ttu.edu/research/research-park/portfolio/tenants/index.php"]
 RENDER = True
 
-_NOT_STARTUPS = ("texas tech", "texas manufacturing assistance", "warner seeds")
+_NOT_STARTUPS = ("texas tech", "texas manufacturing assistance", "warner seeds", "explore hub")
 
 
 async def interact(page):
@@ -24,10 +24,10 @@ async def interact(page):
         if not fresh:
             break
         seen += fresh
-        btn = page.get_by_text("Next →", exact=False).first
-        if not await btn.count():
+        # click from script: a cookie-consent backdrop covers the button
+        if not await page.evaluate("""() => { const b = document.getElementById('tenant-next');
+                if (!b || b.disabled) return false; b.click(); return true; }"""):
             break
-        await btn.click()
         await page.wait_for_timeout(1500)
     await page.evaluate("""d => { const s = document.createElement('script'); s.type = 'application/json';
         s.id = 'wildcatter-tenants'; s.textContent = JSON.stringify(d); document.body.appendChild(s); }""", seen)

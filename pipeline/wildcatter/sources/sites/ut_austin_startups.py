@@ -16,7 +16,7 @@ def parse(html: str, url: str) -> list[dict]:
     out = []
     for card in soup.select("li"):
         h = card.find("h3")
-        web = card.find("a", string=lambda s: s and s.strip() == "Website", href=True)
+        web = next((a for a in card.find_all("a", href=True) if a.get_text(strip=True) == "Website"), None)
         if not h or not web:
             continue
         sectors = [li.get_text(" ", strip=True) for li in (h.find_next_sibling("ul") or card).find_all("li")]

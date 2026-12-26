@@ -92,7 +92,7 @@ def squash(name_norm: str) -> str:
 
 
 # Domains found to have been taken over (spam, gambling). Never shown or used for matching.
-HIJACKED_DOMAINS = {"scriberule.com"}
+HIJACKED_DOMAINS = {"scriberule.com", "houstonexponential.org", "buildsecfoundry.com"}
 
 
 def normalize_domain(url: str | None) -> str | None:

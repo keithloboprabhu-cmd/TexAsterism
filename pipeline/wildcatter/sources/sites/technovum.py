@@ -12,6 +12,9 @@ SLUG = "technovum"
 URLS = ["https://uthscsa.edu/research/stories/technovum-accelerator-researchers-graduates-8-new-companies"]
 RENDER = False
 
+# typos on the page -> corrected spelling
+_NAME_FIXES = {"Diabetic Innovaitons, Inc.": "Diabetic Innovations, Inc."}
+
 
 def parse(html: str, url: str) -> list[dict]:
     soup = BeautifulSoup(html, "lxml")
@@ -23,6 +26,7 @@ def parse(html: str, url: str) -> list[dict]:
         m = re.match(r"(.+?(?:, (?:Inc|LLC)\.?)?),\s+(?:an?\s+)?(.*)", text)
         if not m:
             continue
-        out.append({"company_name": m.group(1).strip(), "cohort": "First cohort", "year": "2020",
-                    "description": m.group(2).rstrip(";, and.")[:200]})
+        name = m.group(1).strip()
+        out.append({"company_name": _NAME_FIXES.get(name, name), "cohort": "First cohort", "year": "2020",
+                    "description": re.sub(r"(?:[;,.]\s*(?:and)?|\s+and)\s*$", "", m.group(2))[:200]})
     return out

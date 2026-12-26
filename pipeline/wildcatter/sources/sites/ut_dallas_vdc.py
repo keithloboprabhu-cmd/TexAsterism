@@ -10,6 +10,9 @@ SLUG = "ut-dallas-vdc"
 URLS = ["https://venture.utdallas.edu/companies/"]
 RENDER = False
 
+# typos on the page -> the name its own description and URL write
+_NAME_FIXES = {"Emtec Solution": "Emtech Solution"}
+
 
 def parse(html: str, url: str) -> list[dict]:
     soup = BeautifulSoup(html, "lxml")
@@ -30,6 +33,6 @@ def parse(html: str, url: str) -> list[dict]:
         desc = " ".join(p.get_text(" ", strip=True).split())
         if desc.startswith(name):
             desc = desc[len(name):].strip()
-        out.append({"company_name": name, "company_url": href if href.startswith("http") else "",
+        out.append({"company_name": _NAME_FIXES.get(name, name), "company_url": href if href.startswith("http") else "",
                     "cohort": "VDC resident", "description": desc[:197] + "…" if len(desc) > 200 else desc})
     return out

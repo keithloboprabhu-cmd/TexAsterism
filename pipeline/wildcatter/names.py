@@ -91,6 +91,10 @@ def squash(name_norm: str) -> str:
     return name_norm.replace(" ", "")
 
 
+# Domains found to have been taken over (spam, gambling). Never shown or used for matching.
+HIJACKED_DOMAINS = {"scriberule.com"}
+
+
 def normalize_domain(url: str | None) -> str | None:
     """Registrable-ish domain of a URL; None for platforms and free mail hosts."""
     if not isinstance(url, str) or not url:
@@ -117,7 +121,7 @@ def normalize_domain(url: str | None) -> str | None:
         dom = ".".join(parts[-3:])
     else:
         dom = ".".join(parts[-2:])
-    if dom in FREE_MAIL_OR_PLATFORM or host in FREE_MAIL_OR_PLATFORM:
+    if dom in FREE_MAIL_OR_PLATFORM or host in FREE_MAIL_OR_PLATFORM or dom in HIJACKED_DOMAINS:
         return None
     return dom
 

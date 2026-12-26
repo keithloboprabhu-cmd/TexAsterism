@@ -145,6 +145,7 @@ def test_investor_names_merge_with_their_profiles():
     def inv(name, core):
         r = mention(name)
         r["core"], r["sqcore"] = core, core.replace(" ", "")
+        r["dist"] = resolve._distinctive(core)   # as resolve.run does for investors
         return r
     assert resolve.score_investor(inv("S3 Ventures", "s3"), inv("S3 Ventures", "s3"))[0] >= resolve.ACCEPT
     assert resolve.score_investor(inv("Live Oak Venture Partners", "live oak"), inv("LiveOak Ventures", "liveoak"))[0] >= resolve.ACCEPT

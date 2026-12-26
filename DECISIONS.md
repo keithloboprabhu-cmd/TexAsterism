@@ -15,3 +15,4 @@
 13. **Private equity is not venture.** PE and lender portfolios hold many established businesses, so they do not make a company a startup; PE firms are listed separately from venture investors.
 14. **News deal dates are shown to the month.** A check found collectors often used the publication date as the deal date.
 15. **News rounds with no stated security** ("raised $5M", "in a filing") count as equity, as Form D offerings do, unless debt, grant or tax equity is mentioned.
+16. **Out-of-state investor headquarters** also come from SEC Form ADV, by exact firm-name match against names other sources already use, and only when the matching advisers agree on one location.

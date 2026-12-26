@@ -32,6 +32,8 @@ def load(con):
     if adv.EXTRACT.exists():
         out["adv"] = adv.load(con)
     out["curated"] = curated.load(con)
+    if adv.EXTRACT.exists():
+        out["adv_elsewhere"] = adv.load_elsewhere(con)
     return out
 
 

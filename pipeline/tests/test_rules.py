@@ -152,3 +152,9 @@ def test_investor_names_merge_with_their_profiles():
     assert resolve.score_investor(inv("Apex Ventures", "apex"), inv("Apex Capital", "apex"))[0] < resolve.ACCEPT
     assert resolve.score_investor(inv("Insight Equity", "insight"), inv("Insight Partners", "insight"))[0] < resolve.ACCEPT
     assert resolve.score_investor(inv("Founders Equity Partners", "founders"), inv("Founders Fund", "founders"))[0] < resolve.ACCEPT
+
+
+def test_adviser_names_reduce_to_the_firm():
+    from wildcatter.sources import adv
+    assert adv.firm_key("Lux Capital Management, LLC") == adv.firm_key("Lux Capital") == "luxcapital"
+    assert adv.firm_key("Insight Equity") != adv.firm_key("Insight Partners")

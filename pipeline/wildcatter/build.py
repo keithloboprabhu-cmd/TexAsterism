@@ -322,6 +322,9 @@ def build(con) -> dict:
             prof = next((m for m in ms if m["source"] == "adv"), None)
         x = prof["extra"] if prof else {}
         city, state, country = (prof["city"], prof["state"], prof["country"]) if prof else (None, None, None)
+        filed = next((m for m in ms if m["source"] == "adv" and m["state"]), None)
+        if not state and filed:      # the firm's site names no headquarters; its adviser filing names a main office
+            city, state, country = filed["city"], filed["state"], filed["country"]
         st = (state or "").upper()
         region = geo.region_of(city, st, country) if prof else "Unknown"
         pt, metro = None, None

@@ -325,3 +325,14 @@ h2.sec { font-size: 16px; font-weight: 680; margin: 26px 0 8px; }
 .weights { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 8px 20px; }
 .weights label { display: grid; grid-template-columns: minmax(0, 1fr) 120px 16px; gap: 10px; align-items: center; font-size: 13px; }
 .weights input { accent-color: var(--flare); }
+/* ---------- stories ---------- */
+.kv-list a span { white-space: normal; text-align: right; }
+.scrolly { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 40px; align-items: start; }
+.step { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; opacity: .38; transition: opacity .3s; }
+.step.on, .step:focus-visible { opacity: 1; }
+.step p { font-family: var(--serif); font-stretch: 100%; font-size: 19px; line-height: 1.5; }
+.stage { position: sticky; top: 16px; min-height: 320px; border: 1px solid var(--line); border-radius: var(--r2); background: var(--surface); padding: 20px 22px; }
+figure { margin: 0; } figcaption { color: var(--ink-2); margin: 8px 0 14px; }
+.bignum { font-size: clamp(48px, 7vw, 92px); font-weight: 760; font-stretch: 115%; line-height: 1; color: var(--flare); }
+.inline-fig { display: none; }
+@media (max-width: 1000px) { .scrolly { grid-template-columns: minmax(0, 1fr); } .stage { display: none; } .step { min-height: 0; opacity: 1; margin-bottom: 26px; } .inline-fig { display: block; margin-top: 12px; } }

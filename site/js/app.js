@@ -2,13 +2,15 @@ import { $, el, num, money } from './util.js';
 import { D, load, readFilters, filtered } from './data.js';
 import { mapView } from './views/map.js';
 import { startupsView, investorsView } from './views/directory.js';
+import { coverageView } from './views/coverage.js';
 
 const ICONS = {
   map: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>',
   startups: '<path d="M4 6h16M4 12h16M4 18h10"/>',
   investors: '<path d="M12 3l9 9-9 9-9-9z"/>',
+  coverage: '<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>',
 };
-const VIEWS = [{ key: 'map', label: 'Live map', view: mapView }, { key: 'startups', label: 'Startups', view: startupsView }, { key: 'investors', label: 'Investors', view: investorsView }];
+const VIEWS = [{ key: 'map', label: 'Live map', view: mapView }, { key: 'startups', label: 'Startups', view: startupsView }, { key: 'investors', label: 'Investors', view: investorsView }, { key: 'coverage', label: 'Coverage', view: coverageView }];
 
 export function route() {
   const [path, query = ''] = location.hash.replace(/^#\/?/, '').split('?');

@@ -47,6 +47,9 @@ def check(path: Path, kind: str):
             name_col = want[0] if kind not in ("investors.csv", "programs.csv") else "name"
             if not (row.get(name_col) or "").strip():
                 errors.append(f"{where}: empty {name_col}")
+            if None in row or any(v is None for v in row.values()):
+                errors.append(f"{where}: wrong number of fields")
+                continue
             src = row.get("source_url", "")
             if not src.startswith("http"):
                 errors.append(f"{where}: missing source_url")

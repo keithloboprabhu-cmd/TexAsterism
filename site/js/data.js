@@ -18,6 +18,7 @@ export async function load() {
   D.grants = objects(core.grants);
   D.links = objects(core.links);
   D.exits = objects(core.exits);
+  D.funds = objects(core.funds);
   D.companies.forEach((c, i) => {
     c.i = i;
     const dates = [c.first_seen, c.founded].filter(Boolean);

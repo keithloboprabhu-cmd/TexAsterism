@@ -108,6 +108,27 @@ def score_pair(a: dict, b: dict) -> tuple[float, str, dict]:
     return score, rule, ev
 
 
+SOFT_INVESTOR_WORDS = {"ventures", "venture", "partners", "vc"}
+
+
+def score_investor(a: dict, b: dict) -> tuple[float, str, dict]:
+    """Investors are named consistently and rarely share a name, so an identical name merges even when
+    short ("S3 Ventures"); names that differ only in "ventures/partners" ("Live Oak Venture Partners",
+    "LiveOak Ventures") merge when the distinctive part has seven or more letters."""
+    score, rule, ev = _score(a, b)
+    if score >= ACCEPT or (a["domain"] and b["domain"] and a["domain"] != b["domain"]) or \
+            (a["state"] and b["state"] and a["state"] != b["state"]):
+        return score, rule, ev
+    full_a, full_b = squash(a["norm"]), squash(b["norm"])
+    if full_a == full_b and len(full_a) >= 3:
+        return 0.90, "investor_name_exact", {"name_a": a["name"], "name_b": b["name"]}
+    endings = [r["norm"].split(" ")[len(r["core"].split(" ")):] for r in (a, b)]
+    interchangeable = all(set(e) <= SOFT_INVESTOR_WORDS for e in endings)   # "Capital", "Equity", "Fund" tell firms apart
+    if a["sqcore"] == b["sqcore"] and len(a["sqcore"]) >= 7 and interchangeable:
+        return 0.82, "investor_core_name", {"name_a": a["name"], "name_b": b["name"]}
+    return score, rule, ev
+
+
 def _score(a: dict, b: dict) -> tuple[float, str, dict]:
     ev: dict = {}
     for k in ("duns", "uei", "cik"):
@@ -209,7 +230,7 @@ def drop_shared_domains(recs: list[dict], reserved: set[str]) -> None:
             r["domain"] = None
 
 
-def cluster(recs: list[dict]) -> tuple[list[int], list[dict]]:
+def cluster(recs: list[dict], scorer=None) -> tuple[list[int], list[dict]]:
     """Return (cluster root per record, evidence rows for scored pairs >= REVIEW)."""
     uf = UnionFind(len(recs))
     seen, evidence = set(), []
@@ -220,7 +241,7 @@ def cluster(recs: list[dict]) -> tuple[list[int], list[dict]]:
             if (i, j) in seen:
                 continue
             seen.add((i, j))
-            s, rule, ev = score_pair(recs[i], recs[j])
+            s, rule, ev = (scorer or score_pair)(recs[i], recs[j])
             if s >= REVIEW:
                 evidence.append({"a": recs[i]["id"], "b": recs[j]["id"], "score": s, "rule": rule,
                                  "accepted": s >= ACCEPT, "evidence": json.dumps(ev)})
@@ -277,7 +298,7 @@ def run(con, kind: str = "company") -> dict:
         investor_domains = {r[0] for r in con.execute(
             "SELECT domain FROM clean.mention WHERE source = 'investor_list' AND domain IS NOT NULL").fetchall()}
         drop_shared_domains(recs, investor_domains)
-    roots, evidence = cluster(recs)
+    roots, evidence = cluster(recs, score_investor if kind == "investor" else None)
     groups = defaultdict(list)
     for r, root in zip(recs, roots):
         groups[root].append(r)

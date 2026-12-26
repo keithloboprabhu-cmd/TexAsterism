@@ -286,3 +286,39 @@ body.embed .embed-credit { display: block; position: fixed; right: 8px; bottom: 
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 @media print { .rail, .filters, .top, .ledger { display: none !important; } body { overflow: visible; } .app { display: block; height: auto; } }
+
+/* ---------- analysis views ---------- */
+h2.sec { font-size: 16px; font-weight: 680; margin: 26px 0 8px; }
+.picks { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.scroll-x { overflow-x: auto; }
+.treemap, .arcs, .sankey, .net { width: 100%; height: auto; display: block; }
+.treemap g { cursor: pointer; }
+.treemap rect { fill: var(--surface-3); stroke: var(--line); }
+.treemap g:hover rect, .treemap g.on rect { stroke: var(--flare); stroke-width: 2; fill: color-mix(in srgb, var(--flare) 18%, var(--surface-3)); }
+.treemap text { fill: var(--ink); font-size: 14px; font-weight: 600; }
+.treemap text.n { fill: var(--ink-2); font-weight: 500; }
+.sparks { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-top: 10px; }
+.spark { border: 1px solid var(--line); border-radius: var(--r2); background: var(--surface); padding: 8px 10px; font-size: 12.5px; }
+.spark svg { width: 100%; height: 50px; } .spark path { fill: none; stroke: var(--flare); stroke-width: 2; }
+.arcs { background: var(--map-water); border: 1px solid var(--line); border-radius: var(--r2); }
+.arcs .st { fill: var(--map-land); stroke: var(--map-line); stroke-width: .7; }
+.arcs .tx { fill: color-mix(in srgb, var(--flare) 14%, var(--map-land)); stroke: var(--flare); }
+.arcs .arc { fill: none; stroke: var(--bonnet); opacity: .55; stroke-linecap: round; }
+.arcs .arc:hover { opacity: 1; stroke: var(--flare); }
+.arcs.flow .arc { stroke-dasharray: 10 5; animation: flow 1.4s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -30; } }
+.arcs text { fill: var(--ink-2); font-size: 12px; }
+.sankey { min-width: 760px; font-size: 11.5px; }
+.sankey .band { fill: none; stroke: var(--bonnet); opacity: .22; cursor: pointer; }
+.sankey .band:hover { opacity: .6; }
+.sankey rect { fill: var(--flare); cursor: pointer; }
+.sankey text { fill: var(--ink); pointer-events: none; }
+.sankey text.colh { fill: var(--ink-3); font-weight: 600; }
+.net { min-width: 720px; border: 1px solid var(--line); border-radius: var(--r2); background: var(--surface); }
+.net line { stroke: var(--line); stroke-width: 1; }
+.net .nd { cursor: pointer; }
+.net .nd text { fill: var(--ink-2); font-size: 11px; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+.net .inv rect { fill: var(--bonnet); } .net .co circle { fill: var(--flare); }
+.net .nd.on rect, .net .nd.on circle { stroke: var(--ink); stroke-width: 2; }
+.net .inv text { fill: var(--ink); font-weight: 640; }
+.net.dense .co text { display: none; } .net.dense .co:hover text, .net.dense .co:focus text { display: block; }

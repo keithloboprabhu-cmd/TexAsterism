@@ -138,3 +138,16 @@ def test_undated_and_repeat_reports_do_not_double_count():
     assert len(out) == 1
     out = rounds.reconcile("c", [ev(1, "round", date(2026, 2, 27), 100_000_000, "series-d"), ev(2, "round", date(2026, 4, 20), 100_000_000, "series-d")])
     assert len(out) == 1
+
+
+def test_investor_names_merge_with_their_profiles():
+    from wildcatter import resolve
+    def inv(name, core):
+        r = mention(name)
+        r["core"], r["sqcore"] = core, core.replace(" ", "")
+        return r
+    assert resolve.score_investor(inv("S3 Ventures", "s3"), inv("S3 Ventures", "s3"))[0] >= resolve.ACCEPT
+    assert resolve.score_investor(inv("Live Oak Venture Partners", "live oak"), inv("LiveOak Ventures", "liveoak"))[0] >= resolve.ACCEPT
+    assert resolve.score_investor(inv("Apex Ventures", "apex"), inv("Apex Capital", "apex"))[0] < resolve.ACCEPT
+    assert resolve.score_investor(inv("Insight Equity", "insight"), inv("Insight Partners", "insight"))[0] < resolve.ACCEPT
+    assert resolve.score_investor(inv("Founders Equity Partners", "founders"), inv("Founders Fund", "founders"))[0] < resolve.ACCEPT

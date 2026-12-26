@@ -13,3 +13,4 @@
 11. **Bare names from out-of-state lists** (no city, no domain) merge only on an exact name of 8+ letters. A sample under the looser rule showed about 1 in 10 wrong.
 12. **Robots rules are applied per company, not per host.** The Lightspeed list was dropped: its main domain disallows the page, even though a second domain allows it.
 13. **Private equity is not venture.** PE and lender portfolios hold many established businesses, so they do not make a company a startup; PE firms are listed separately from venture investors.
+14. **News deal dates are shown to the month.** A check found collectors often used the publication date as the deal date.

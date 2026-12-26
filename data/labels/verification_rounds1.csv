@@ -1,0 +1,111 @@
+file,line,company,verdict,field,reason
+data/curated/rounds/news1.csv,3,Mulga,wrong,announced_date,Page says the company announced it Tuesday (2026-11-17); CSV has the roundup publication date 2026-11-20
+data/curated/rounds/news1.csv,8,Homa,wrong,announced_date,Page says announced Thursday (2026-10-15); CSV has the roundup publication date 2026-10-17
+data/curated/rounds/news1.csv,27,Aalo,correct,,
+data/curated/rounds/news1.csv,50,Passage,correct,,Page says this week; article date used
+data/curated/rounds/news1.csv,83,Self Financial,correct,,
+data/curated/rounds/news1.csv,111,TeleVet,correct,,
+data/curated/rounds/news1.csv,119,Shipwell,correct,,
+data/curated/rounds/news1.csv,131,ScaleFactor,correct,,
+data/curated/rounds/news1.csv,140,FloSports,correct,,
+data/curated/rounds/news1.csv,145,Imandra,correct,,
+data/curated/rounds/news1.csv,164,Rollick,correct,,
+data/curated/rounds/news1.csv,185,Slingshot Aerospace,correct,,
+data/curated/rounds/news1.csv,187,Dosh,correct,,
+data/curated/rounds/news1.csv,193,The Zebra,correct,,
+data/curated/rounds/news1.csv,209,Mailgun,correct,,
+data/curated/rounds/news1.csv,234,eyeQ,correct,,
+data/curated/rounds/news1.csv,237,AlertMedia,wrong,announced_date,"Page says announced Tuesday (2016-04-26); CSV has article date 2016-04-27, a Wednesday"
+data/curated/rounds/news1.csv,240,Savara Pharmaceuticals,correct,,
+data/curated/rounds/news1.csv,246,Datical,correct,,
+data/curated/rounds/news1.csv,268,Iconixx,correct,,Page says this week; article date used
+data/curated/rounds/news1.csv,310,Spire,correct,,
+data/curated/rounds/news1.csv,313,Nada,correct,,
+data/curated/rounds/news1.csv,342,Bestow,correct,,
+data/curated/rounds/news1.csv,345,Caban,correct,,
+data/curated/rounds/news1.csv,347,Tapcheck,correct,,
+data/curated/rounds/news1.csv,348,Caris Life Sciences,correct,,
+data/curated/rounds/news1.csv,351,Brother's Bond Bourbon,correct,,
+data/curated/rounds/news1.csv,356,Percipio Health,wrong,amount_usd,"Page gives $20M as total raised to date with the Series A close, not the size of the Series A round"
+data/curated/rounds/news1.csv,367,Illuma Labs,correct,,
+data/curated/rounds/news1.csv,379,StrikeReady,correct,,
+data/curated/rounds/news1.csv,398,La La Land Kind Cafe,wrong,announced_date,Page says the company announced it earlier in July; CSV has article date 2023-07-30 as an exact day
+data/curated/rounds/news1.csv,404,Rosy Wellness,wrong,investors,True Wealth Ventures is named only as lead of previous seed rounds; page does not put it in this bridge round
+data/curated/rounds/news1.csv,416,Inbenta,correct,,
+data/curated/rounds/news1.csv,442,Highline Technologies,correct,,Month precision inferred from roundup date
+data/curated/rounds/news1.csv,443,Renibus Therapeutics,correct,,Month precision inferred from roundup date; SAFE counted as equity
+data/curated/rounds/news1.csv,479,HundredX,correct,,
+data/curated/rounds/news1.csv,484,Integrated Capital Research Partners,correct,,"Note column is off: page shows the $2.3M round was announced at the December (2021) fund launch, not 2022; date field is empty"
+data/curated/rounds/news1.csv,498,Skyven Technologies,correct,,
+data/curated/rounds/news1.csv,514,CollateralEdge,correct,,Stage seed appears only in a related-link headline about the same $3.5M round
+data/curated/rounds/news1.csv,523,Leadr,correct,,
+data/curated/rounds/news1.csv,531,OncoNano Medicine,correct,,
+data/curated/rounds/news1.csv,532,Aiden Technologies,correct,,
+data/curated/rounds/news1.csv,540,You Go Natural,correct,,
+data/curated/rounds/news1.csv,561,Alkami Technology,correct,,
+data/curated/rounds/news1.csv,564,Mercado,correct,,
+data/curated/rounds/news1.csv,588,DoctorLogic,correct,,
+data/curated/rounds/news1.csv,607,Access Physicians,unverifiable,announced_date,"Page gives no date for the deal; month 2019-11 inferred from a roundup dated Nov 7, which also covers late October"
+data/curated/rounds/news1.csv,611,Razberi Technologies,correct,,
+data/curated/rounds/news1.csv,613,Fetch,correct,,
+data/curated/rounds/news1.csv,620,PumpJack Dataworks,unverifiable,announced_date,"Page gives no filing date; month 2019-10 inferred from a roundup dated Oct 3, so the filing was likely in September"
+data/curated/rounds/news1.csv,630,Traxo,correct,,Month precision inferred from roundup date
+data/curated/rounds/news1.csv,631,Critical Start,correct,,
+data/curated/rounds/news1.csv,637,Hypergiant Industries,wrong,announced_date,"Page says announced Tuesday (2019-06-04); CSV has article date 2019-06-05, a Wednesday"
+data/curated/rounds/news1.csv,640,Actuate Therapeutics,correct,,
+data/curated/rounds/news1.csv,678,Gig Wage,correct,,
+data/curated/rounds/news1.csv,679,ModoPayments,correct,,
+data/curated/rounds/news1.csv,684,Alto,correct,,Page says this week; article date used
+data/curated/rounds/news1.csv,703,Hedera Hashgraph,unverifiable,amount_kind,CSV says equity; page only says $100M raised from institutions and individuals for a distributed ledger platform and never says equity
+data/curated/rounds/news1.csv,708,Sidekick Tools,correct,,
+data/curated/rounds/news1.csv,717,Neighborhood Goods,correct,,
+data/curated/rounds/news1.csv,743,Nuvothera,unverifiable,announced_date,"Page gives no filing date; month 2018-03 inferred from a roundup dated March 1, so the filing was almost certainly in February"
+data/curated/rounds/news1.csv,779,Bairitone Health,correct,,
+data/curated/rounds/news1.csv,808,Fervo Energy,correct,,Source page does not state December; the linked InnovationMap story is dated 2024-12-19
+data/curated/rounds/news1.csv,811,Octagos Health,correct,,
+data/curated/rounds/news1.csv,824,Hello Alice,correct,,
+data/curated/rounds/news1.csv,837,P97 Networks,correct,,
+data/curated/rounds/news1.csv,862,Ictero Medical,correct,,
+data/curated/rounds/news1.csv,864,ComboCurve,correct,,
+data/curated/rounds/news1.csv,881,Imubit,wrong,announced_date,Page dates the news release August 16 (2021); CSV has article date 2021-08-23
+data/curated/rounds/news1.csv,898,Hello Alice,correct,,
+data/curated/rounds/news1.csv,920,Topl,correct,,
+data/curated/rounds/news1.csv,925,Iownit Capital and Markets,correct,,Page headline says Series A but body and release say seed
+data/curated/rounds/news1.csv,928,AlloVir,correct,,Roundup gives no announcement day; article date used
+data/curated/rounds/news1.csv,931,Innowatts,correct,,
+data/curated/rounds/news1.csv,933,Innovapptive,correct,,Roundup gives no announcement day; article date used
+data/curated/rounds/news1.csv,982,Syzygy Plasmonics,correct,,
+data/curated/rounds/news1.csv,1010,REX,correct,,
+data/curated/rounds/news1.csv,1011,DISCO,correct,,
+data/curated/rounds/news1.csv,1031,Avid,correct,,
+data/curated/rounds/news1.csv,1036,Axial Shift,correct,,
+data/curated/exits/news1.csv,8,Sirius Computer Solutions,correct,,"Announced agreement, not yet closed at publication"
+data/curated/exits/news1.csv,12,The Karis Group,correct,,
+data/curated/exits/news1.csv,13,Esticom,wrong,exit_date,Page (dated 2020-10-31) says the acquisition was last week; CSV has the article date
+data/curated/exits/news1.csv,19,Texas Beauty Labs,correct,,
+data/curated/exits/news1.csv,27,TrendKite,wrong,exit_date,Page says announced Wednesday (2019-01-23); CSV has article date 2019-01-24
+data/curated/exits/news1.csv,39,Main Street Hub,correct,,
+data/curated/exits/news1.csv,46,Patient IO,correct,,
+data/curated/exits/news1.csv,47,Rackspace,correct,,
+data/curated/exits/news1.csv,51,Click Security,correct,,
+data/curated/exits/news1.csv,57,CrowdTorch,wrong,exit_date,Page says announced Friday (2015-12-11); CSV has article date 2015-12-12
+data/curated/exits/news1.csv,58,StoryPress,correct,,
+data/curated/exits/news1.csv,65,Deep Eddy Vodka,correct,,
+data/curated/exits/news1.csv,84,VitalTech,correct,,
+data/curated/exits/news1.csv,85,Quisitive,correct,,
+data/curated/exits/news1.csv,86,Theatro Labs,correct,,
+data/curated/exits/news1.csv,90,SmartAction,correct,,
+data/curated/exits/news1.csv,96,Paragon Healthcare,correct,,
+data/curated/exits/news1.csv,98,Vector0,correct,,
+data/curated/exits/news1.csv,99,IndyFin,correct,,
+data/curated/exits/news1.csv,105,Zimperium,correct,,
+data/curated/exits/news1.csv,106,Common Desk,correct,,
+data/curated/exits/news1.csv,109,Masergy,correct,,
+data/curated/exits/news1.csv,113,Novo Labs,correct,,
+data/curated/exits/news1.csv,120,Code Authority,correct,,
+data/curated/exits/news1.csv,121,OpTic Gaming,correct,,
+data/curated/exits/news1.csv,131,University Laundry,correct,,
+data/curated/exits/news1.csv,135,Volumetric Biotechnologies,wrong,exit_date|price_usd,"Page says agreed October 27, not 2021-10-29. price_usd 400000000 is the maximum including up to $355M of milestone payments; $45M is paid at closing"
+data/curated/exits/news1.csv,138,2nd.MD,wrong,exit_date,Page (dated 2021-01-19) says announced last week; CSV has the article date
+data/curated/exits/news1.csv,139,Real Simple Energy,wrong,exit_date,Page says the buyer announced it March 17; CSV has article date 2021-03-19
+data/curated/exits/news1.csv,142,Coya Therapeutics,correct,,"IPO closed (not just filed); page says this week, article date used"

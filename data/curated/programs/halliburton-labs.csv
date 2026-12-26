@@ -1,43 +1,33 @@
 company_name,company_url,hq_city,hq_state,cohort,year,description,sector,source_url,retrieved_at,extraction
-360 Energy,https://www.360energyco.com/,Austin,TX,,,Stranded-gas-powered data centers,Circularity & Decarbonization,https://halliburtonlabs.com/companies,2026-12-25,scraper
-Adena Power,https://adenapower.com/,Lewis Center,OH,,,Solid state sodium batteries,Power & Energy,https://halliburtonlabs.com/companies,2026-12-25,scraper
-Aepnus,https://www.aepnus.com/,Emeryville,CA,,,Transforms industrial waste streams into critical chemicals,Circularity & Decarbonization,https://halliburtonlabs.com/companies,2026-12-25,scraper
-Airovation,https://www.airovation-tech.com/,,,,,Low carbon hydrogen from phosphogypsum waste,Circularity & Decarbonization,https://halliburtonlabs.com/companies,2026-12-25,scraper
-Aquafortus,https://aquafortus.net/,,,,,Clean water from high salinity brines,Water,https://halliburtonlabs.com/companies,2026-12-25,scraper
-Ayrton,https://ayrtonenergy.com/,Calgary,AB,,,"Safe, simple hydrogen storage and transport",Power & Energy,https://halliburtonlabs.com/companies,2026-12-25,scraper
-Cache Energy,https://cache-energy.com/,Champaign,IL,,,"Solid state, zero combustion thermal storage",Power & Energy,https://halliburtonlabs.com/companies,2026-12-25,scraper
-Cella,https://www.cellamineralstorage.com/,New York,NY,,,Permanent CO2 removal through mineralization,Circularity & Decarbonization,https://halliburtonlabs.com/companies,2026-12-25,scraper
-Chemergy,https://www.chemergy.co/,Miami,FL,,,Hydrogen from organic and plastic wastes,Circularity & Decarbonization,https://halliburtonlabs.com/companies,2026-12-25,scraper
-CENS,https://censnano.com/,,,,,Carbon nanotubes for enhanced Li-ion battery performance,Power & Energy,https://halliburtonlabs.com/companies,2026-12-25,scraper
-DISA Tech,https://disatech.com/,Casper,WY,,,Critical minerals liberation,Critical Minerals,https://halliburtonlabs.com/companies,2026-12-25,scraper
-DISA Uranium,https://disauranium.com/,Casper,WY,,,Domestic uranium refining,Critical Minerals,https://halliburtonlabs.com/companies,2026-12-25,scraper
-Electroflow,https://www.eflowtech.com/,San Bruno,CA,,,Brine to domestic battery materials,Critical Minerals,https://halliburtonlabs.com/companies,2026-12-25,scraper
-Enexor BioEnergy,https://www.enexor.com/,Franklin,TN,,,On-site waste to bioenergy,Circularity & Decarbonization,https://halliburtonlabs.com/companies,2026-12-25,scraper
-Espiku,https://www.espiku.com/,Bend,OR,,,Efficient thermal wastewater treatment,Water,https://halliburtonlabs.com/companies,2026-12-25,scraper
-Icarus RT,https://icarusrt.com/,San Diego,CA,,,Performance booster for photovoltaic cells,Power & Energy,https://halliburtonlabs.com/companies,2026-12-25,scraper
-Ionada Carbon Solutions,https://ionada.com/,Toronto,ON,,,Membrane based point-source carbon capture,Circularity & Decarbonization,https://halliburtonlabs.com/companies,2026-12-25,scraper
-LiNa Energy,https://www.lina.energy/,,,,,Solid state sodium storage for renewables,Power & Energy,https://halliburtonlabs.com/companies,2026-12-25,scraper
-LowAlt,https://lowalt.com/,,,,,Drone infrastructure and operating systems,Enabling Tech,https://halliburtonlabs.com/companies,2026-12-25,scraper
-Marel Power Solutions,https://marel-power.com/,Plymouth,MI,,,Ultra-compact power conversion blocks,Power & Energy,https://halliburtonlabs.com/companies,2026-12-25,scraper
-Mitico,https://www.mitico.tech/,Los Angeles,CA,,,Sorbent-based carbon capture,Circularity & Decarbonization,https://halliburtonlabs.com/companies,2026-12-25,scraper
-Momentum Technologies,https://momentum.technology/,Dallas,TX,,,Modular processing technology for critical mineral recovery,Critical Minerals,https://halliburtonlabs.com/companies,2026-12-25,scraper
-Nandina Rem,https://www.nandinarem.com/,,,,,Precision engineered carbon fiber composites,Advanced Materials,https://halliburtonlabs.com/companies,2026-12-25,scraper
-Nanotech,https://nanotechmaterials.com/,Houston,TX,,,Novel nanomaterials for insulation and fireproofing,Advanced Materials,https://halliburtonlabs.com/companies,2026-12-25,scraper
-Noon Energy,http://noon.energy/,Mountain View,CA,,,100+ hour ultra-long duration battery storage,Power & Energy,https://halliburtonlabs.com/companies,2026-12-25,scraper
-Novamera,https://novamerainc.com/,Oakville,ON,,,"Small footprint, targeted ore recovery",Critical Minerals,https://halliburtonlabs.com/companies,2026-12-25,scraper
-NuCube,https://www.nucube.energy/,Idaho Falls,ID,,,Modular fission microreactors,Power & Energy,https://halliburtonlabs.com/companies,2026-12-25,scraper
-OCOChem,https://ocochem.com/,Richland,WA,,,Carbon dioxide to formate,Circularity & Decarbonization,https://halliburtonlabs.com/companies,2026-12-25,scraper
-Osmoses,https://osmoses.com/,Boston,MA,,,Molecular filters for industrial gas separation,Power & Energy,https://halliburtonlabs.com/companies,2026-12-25,scraper
-Proof Energy,https://www.proof-energy.com,Fremont,CA,,,Fuel agnostic metallic oxide fuel cells,Power & Energy,https://halliburtonlabs.com/companies,2026-12-25,scraper
-Red Shift,https://www.rsenrg.com/,Corpus Christi,TX,,,Hydrogen from hydrogen sulfide using plasma,Circularity & Decarbonization,https://halliburtonlabs.com/companies,2026-12-25,scraper
-Renkube,https://www.renkube.com/,,,,,Light-tracking solar glass design,Power & Energy,https://halliburtonlabs.com/companies,2026-12-25,scraper
-Rocsole,https://rocsole.com/,,,,,Electrical tomography for industrial processes,Power & Energy,https://halliburtonlabs.com/companies,2026-12-25,scraper
-SiTration,https://www.sitration.com/,Cambridge,MA,,,"Clean, efficient minerals extraction",Critical Minerals,https://halliburtonlabs.com/companies,2026-12-25,scraper
-Solaires,https://www.solaires.net/,Victoria,BC,,,Perovskite ink solar cells,Power & Energy,https://halliburtonlabs.com/companies,2026-12-25,scraper
-SolvCor,https://www.solvcor.com/,Houston,TX,,,Liquid cooling additive,Power & Energy,https://halliburtonlabs.com/companies,2026-12-25,scraper
-Strayos,https://strayos.com/,Buffalo,NY,,,Visual AI solution for mining,Critical Minerals,https://halliburtonlabs.com/companies,2026-12-25,scraper
-Sunchem,https://www.sunchem.io/,Berkeley,CA,,,Precision separation of critical minerals,Critical Minerals,https://halliburtonlabs.com/companies,2026-12-25,scraper
-SunGreen,https://www.sungreenh2.com/,,,,,High performance electrolyzers,Advanced Materials,https://halliburtonlabs.com/companies,2026-12-25,scraper
-SYNCRIS,https://syncris.com/,Minneapolis,MN,,,Grid forming inverters for mission critical environments,Power & Energy,https://halliburtonlabs.com/companies,2026-12-25,scraper
-Tidal Metals,https://tidalmetals.com/,Hamilton,NJ,,,Decarbonized magnesium from just seawater and electricity,Critical Minerals,https://halliburtonlabs.com/companies,2026-12-25,scraper
-XtraLit,https://xtralit.com/,,,,,DLE from low concentration brines,Critical Minerals,https://halliburtonlabs.com/companies,2026-12-25,scraper
+360 Energy,https://www.360energyco.com/,Austin,TX,Joined 2024,2024,Stranded-gas-powered data centers,Circularity & Decarbonization,https://halliburtonlabs.com/companies/,2026-12-25,scraper
+Adena Power,https://adenapower.com/,Lewis Center,OH,Joined 2024,2024,Solid state sodium batteries,Power & Energy,https://halliburtonlabs.com/companies/,2026-12-25,scraper
+Aepnus,https://www.aepnus.com/,Emeryville,CA,Joined 2026,2026,Transforms industrial waste streams into critical chemicals,Circularity & Decarbonization,https://halliburtonlabs.com/companies/,2026-12-25,scraper
+Ayrton,https://ayrtonenergy.com/,Calgary,AB,Joined 2023,2023,"Safe, simple hydrogen storage and transport",Power & Energy,https://halliburtonlabs.com/companies/,2026-12-25,scraper
+Cache Energy,https://cache-energy.com/,Champaign,IL,Joined 2023,2023,"Solid state, zero combustion thermal storage",Power & Energy,https://halliburtonlabs.com/companies/,2026-12-25,scraper
+Cella,https://www.cellamineralstorage.com/,New York,NY,Joined 2024,2024,Permanent CO2 removal through mineralization,Circularity & Decarbonization,https://halliburtonlabs.com/companies/,2026-12-25,scraper
+Chemergy,https://www.chemergy.co/,Miami,FL,,,Hydrogen from organic and plastic wastes,Circularity & Decarbonization,https://halliburtonlabs.com/companies/,2026-12-25,scraper
+DISA Tech,https://disatech.com/,Casper,WY,Joined 2023,2023,Critical minerals liberation,Critical Minerals,https://halliburtonlabs.com/companies/,2026-12-25,scraper
+DISA Uranium,https://disauranium.com/,Casper,WY,Joined 2023,2023,Domestic uranium refining,Critical Minerals,https://halliburtonlabs.com/companies/,2026-12-25,scraper
+Electroflow,https://www.eflowtech.com/,San Bruno,CA,Joined 2026,2026,Brine to domestic battery materials,Critical Minerals,https://halliburtonlabs.com/companies/,2026-12-25,scraper
+Enexor BioEnergy,https://www.enexor.com/,Franklin,TN,Joined 2021,2021,On-site waste to bioenergy,Circularity & Decarbonization,https://halliburtonlabs.com/companies/,2026-12-25,scraper
+Espiku,https://www.espiku.com/,Bend,OR,Joined 2024,2024,Efficient thermal wastewater treatment,Water,https://halliburtonlabs.com/companies/,2026-12-25,scraper
+Icarus RT,https://icarusrt.com/,San Diego,CA,Joined 2021,2021,Performance booster for photovoltaic cells,Power & Energy,https://halliburtonlabs.com/companies/,2026-12-25,scraper
+Ionada Carbon Solutions,https://ionada.com/,Toronto,ON,Joined 2021,2021,Membrane based point-source carbon capture,Circularity & Decarbonization,https://halliburtonlabs.com/companies/,2026-12-25,scraper
+Marel Power Solutions,https://marel-power.com/,Plymouth,MI,Joined 2023,2023,Ultra-compact power conversion blocks,Power & Energy,https://halliburtonlabs.com/companies/,2026-12-25,scraper
+Mitico,https://www.mitico.tech/,Los Angeles,CA,Joined 2024,2024,Sorbent-based carbon capture,Circularity & Decarbonization,https://halliburtonlabs.com/companies/,2026-12-25,scraper
+Momentum Technologies,https://momentum.technology/,Dallas,TX,Joined 2021,2021,Modular processing technology for critical mineral recovery,Critical Minerals,https://halliburtonlabs.com/companies/,2026-12-25,scraper
+Nanotech,https://nanotechmaterials.com/,Houston,TX,Joined 2020,2020,Novel nanomaterials for insulation and fireproofing,Advanced Materials,https://halliburtonlabs.com/companies/,2026-12-25,scraper
+Noon Energy,http://noon.energy/,Mountain View,CA,Joined 2026,2026,100+ hour ultra-long duration battery storage,Power & Energy,https://halliburtonlabs.com/companies/,2026-12-25,scraper
+Novamera,https://novamerainc.com/,Oakville,ON,Joined 2022,2022,"Small footprint, targeted ore recovery",Critical Minerals,https://halliburtonlabs.com/companies/,2026-12-25,scraper
+NuCube,https://www.nucube.energy/,Idaho Falls,ID,Joined 2024,2024,Modular fission microreactors,Power & Energy,https://halliburtonlabs.com/companies/,2026-12-25,scraper
+OCOChem,https://ocochem.com/,Richland,WA,Joined 2021,2021,Carbon dioxide to formate,Circularity & Decarbonization,https://halliburtonlabs.com/companies/,2026-12-25,scraper
+Osmoses,https://osmoses.com/,Boston,MA,Joined 2026,2026,Molecular filters for industrial gas separation,Power & Energy,https://halliburtonlabs.com/companies/,2026-12-25,scraper
+Proof Energy,https://www.proof-energy.com,Fremont,CA,Joined 2025,2025,Fuel agnostic metallic oxide fuel cells,Power & Energy,https://halliburtonlabs.com/companies/,2026-12-25,scraper
+Red Shift,https://www.rsenrg.com/,Corpus Christi,TX,Joined 2022,2022,Hydrogen from hydrogen sulfide using plasma,Circularity & Decarbonization,https://halliburtonlabs.com/companies/,2026-12-25,scraper
+SiTration,https://www.sitration.com/,Cambridge,MA,Joined 2026,2026,"Clean, efficient minerals extraction",Critical Minerals,https://halliburtonlabs.com/companies/,2026-12-25,scraper
+Solaires,https://www.solaires.net/,Victoria,BC,Joined 2023,2023,Perovskite ink solar cells,Power & Energy,https://halliburtonlabs.com/companies/,2026-12-25,scraper
+SolvCor,https://www.solvcor.com/,Houston,TX,Joined 2021,2021,Liquid cooling additive,Power & Energy,https://halliburtonlabs.com/companies/,2026-12-25,scraper
+Strayos,https://strayos.com/,Buffalo,NY,Joined 2021,2021,Visual AI solution for mining,Critical Minerals,https://halliburtonlabs.com/companies/,2026-12-25,scraper
+Sunchem,https://www.sunchem.io/,Berkeley,CA,Joined 2025,2025,Precision separation of critical minerals,Critical Minerals,https://halliburtonlabs.com/companies/,2026-12-25,scraper
+SYNCRIS,https://syncris.com/,Minneapolis,MN,Joined 2022,2022,Grid forming inverters for mission critical environments,Power & Energy,https://halliburtonlabs.com/companies/,2026-12-25,scraper
+Tidal Metals,https://tidalmetals.com/,Hamilton,NJ,Joined 2025,2025,Decarbonized magnesium from just seawater and electricity,Critical Minerals,https://halliburtonlabs.com/companies/,2026-12-25,scraper

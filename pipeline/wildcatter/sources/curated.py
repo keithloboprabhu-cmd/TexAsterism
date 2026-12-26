@@ -155,7 +155,7 @@ def load(con) -> dict:
             eid = f"{src}:{cslug}:{r['announced_date'] or 'nd'}:{n}"
             amt = float(r["amount_usd"]) if r["amount_usd"] else None
             E[eid] = {"event_id": eid, "mention_id": mid, "type": "round", "subtype": r["stage"] or None,
-                      "event_date": _d(r["announced_date"]), "date_precision": "day" if r["announced_date"] else None,
+                      "event_date": _d(r["announced_date"]), "date_precision": "month" if r["announced_date"] else None,
                       "amount": amt, "amount_kind": r["amount_kind"] if amt or r["amount_kind"] != "equity" else "equity",
                       "label": (r["stage"].replace("-", " ").title() if r["stage"] else "Round"),
                       "detail": json.dumps({"investors": split_names(r["investors"]), "leads": split_names(r["lead_investors"]),

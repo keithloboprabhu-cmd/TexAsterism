@@ -49,6 +49,12 @@ def _int(v):
     return int(v) if v is not None else None
 
 
+def _month(d):
+    """Announced deal and exit dates come from news pages and are only reliable to the month."""
+    s = _iso(d)
+    return s[:7] if s else s
+
+
 def _iso(d):
     return d.isoformat() if isinstance(d, (date, datetime)) else d
 
@@ -111,7 +117,7 @@ def export(con) -> dict:
         ridx[r["round_id"]] = len(r_rows)
         invs = sorted({iidx[p["investor_id"]] for p in part_by_round[r["round_id"]] if p["investor_id"] in iidx})
         leads = sorted({iidx[p["investor_id"]] for p in part_by_round[r["round_id"]] if p["relation"] == "round_lead" and p["investor_id"] in iidx})
-        r_rows.append([cidx[r["company_id"]], _iso(r["date"]), r["amount"], r["amount_kind"], r["stage"], r["amount_basis"],
+        r_rows.append([cidx[r["company_id"]], _month(r["date"]) if r["amount_basis"] == "announced" or r["has_announcement"] else _iso(r["date"]), r["amount"], r["amount_kind"], r["stage"], r["amount_basis"],
                        invs, leads, int(bool(r["has_formd"])), int(bool(r["has_announcement"])),
                        next((s["source_url"] for s in srcs if s["type"] == "round"), srcs[0]["source_url"] if srcs else None)])
     # ---- grants ------------------------------------------------------------------------------------
@@ -200,14 +206,14 @@ def export(con) -> dict:
             "current": {"city": c["current_city"], "state": c["current_state"]},
             "locations": [{"city": l["city"], "state": l["state"], "zip": l["zip"], "date": _iso(l["date"]), "dated": bool(l["dated"]),
                            "basis": l["basis"], "source": _src_name(l["source"]), "url": l["source_url"]} for l in _dedupe_locs(loc_by[cid])],
-            "rounds": [{"date": _iso(r["date"]), "amount": r["amount"], "kind": r["amount_kind"], "stage": r["stage"],
-                        "basis": r["amount_basis"], "sources": [{**s, "name": _src_name(s["source"])} for s in json.loads(r["sources"])],
+            "rounds": [{"date": _month(r["date"]) if r["has_announcement"] else _iso(r["date"]), "amount": r["amount"], "kind": r["amount_kind"], "stage": r["stage"],
+                        "basis": r["amount_basis"], "sources": [{**s, "name": _src_name(s["source"]), "date": _month(s["date"]) if s["type"] == "round" else s["date"]} for s in json.loads(r["sources"])],
                         "investors": sorted({(p["investor_id"], inv_name.get(p["investor_id"], p["investor_id"]), p["relation"]) for p in part_by_round[r["round_id"]]})}
                        for r in r_by[cid]],
             "grants": [{"date": _iso(g["date"]), "amount": g["amount"], "label": g["label"], "title": g["title"],
                         "source": _src_name(g["source"]), "url": g["source_url"]} for g in g_by[cid]],
             "programs": [{"label": m["label"], "program": m["program"], "year": m["year"], "url": m["source_url"]} for m in m_by[cid]],
-            "exits": [{"type": x["exit_type"], "date": _iso(x["date"]), "label": x["label"], "amount": x["amount"], "url": x["source_url"]} for x in x_by[cid]],
+            "exits": [{"type": x["exit_type"], "date": _month(x["date"]), "label": x["label"], "amount": x["amount"], "url": x["source_url"]} for x in x_by[cid]],
             "investors": [{"id": p["investor_id"] if p["investor_id"] in iidx else None, "name": inv_name.get(p["investor_id"], p["investor_id"]),
                            "relation": p["relation"], "status": p["status"], "url": p["source_url"], "retrieved_at": _iso(p["retrieved_at"])}
                           for p in sorted(p_by[cid], key=lambda p: (p["investor_id"], p["relation"]))],
@@ -253,7 +259,7 @@ def export(con) -> dict:
         "links": {"cols": ["i", "c", "rel", "round", "year"], "rows": l_rows},
         "memberships": {"cols": ["c", "program", "year"], "rows": [[cidx[m["company_id"]], m["program"], m["year"]] for m in members if m["company_id"] in cidx]},
         "exits": {"cols": ["c", "type", "date", "amount", "label", "url"],
-                  "rows": [[cidx[x["company_id"]], x["exit_type"], _iso(x["date"]), x["amount"], x["label"], x["source_url"]] for x in exits if x["company_id"] in cidx]},
+                  "rows": [[cidx[x["company_id"]], x["exit_type"], _month(x["date"]), x["amount"], x["label"], x["source_url"]] for x in exits if x["company_id"] in cidx]},
     }
     (out / "core.json").write_text(json.dumps(core, separators=(",", ":"), default=str))
     return {"companies": len(c_rows), "investors": len(i_rows), "rounds": len(r_rows), "grants": len(g_rows), "links": len(l_rows),

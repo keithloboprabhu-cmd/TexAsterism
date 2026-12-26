@@ -4,6 +4,7 @@ import { mapView } from './views/map.js';
 import { startupsView, investorsView } from './views/directory.js';
 import { coverageView } from './views/coverage.js';
 import { flowView, networkView, industriesView, metrosView, pulseView } from './views/analysis.js';
+import { momentumView } from './views/momentum.js';
 
 const ICONS = {
   map: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>',
@@ -15,10 +16,11 @@ const ICONS = {
   industries: '<path d="M4 4h9v16H4zM15 4h5v7h-5zM15 13h5v7h-5z"/>',
   metros: '<path d="M5 20V10M12 20V4M19 20v-7"/>',
   pulse: '<path d="M3 12h4l2-6 4 12 2-6h6"/>',
+  momentum: '<path d="M4 18l6-6 4 4 6-8M15 8h5v5"/>',
 };
 const VIEWS = [{ key: 'map', label: 'Live map', view: mapView }, { key: 'flow', label: 'Capital flow', view: flowView }, { key: 'investors', label: 'Investors', view: investorsView },
   { key: 'startups', label: 'Startups', view: startupsView }, { key: 'network', label: 'Network', view: networkView }, { key: 'industries', label: 'Industries', view: industriesView },
-  { key: 'metros', label: 'Metro face-off', view: metrosView }, { key: 'pulse', label: 'The pulse', view: pulseView }, { key: 'coverage', label: 'Coverage', view: coverageView }];
+  { key: 'metros', label: 'Metro face-off', view: metrosView }, { key: 'momentum', label: 'Momentum', view: momentumView }, { key: 'pulse', label: 'The pulse', view: pulseView }, { key: 'coverage', label: 'Coverage', view: coverageView }];
 
 export function route() {
   const [path, query = ''] = location.hash.replace(/^#\/?/, '').split('?');

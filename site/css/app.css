@@ -322,3 +322,6 @@ h2.sec { font-size: 16px; font-weight: 680; margin: 26px 0 8px; }
 .net .nd.on rect, .net .nd.on circle { stroke: var(--ink); stroke-width: 2; }
 .net .inv text { fill: var(--ink); font-weight: 640; }
 .net.dense .co text { display: none; } .net.dense .co:hover text, .net.dense .co:focus text { display: block; }
+.weights { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 8px 20px; }
+.weights label { display: grid; grid-template-columns: minmax(0, 1fr) 120px 16px; gap: 10px; align-items: center; font-size: 13px; }
+.weights input { accent-color: var(--flare); }

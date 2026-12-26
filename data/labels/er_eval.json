@@ -165,7 +165,7 @@
  ],
  "fresh": {
   "pairs": 113,
-  "precision": 0.9775,
+  "precision": 0.9886,
   "recall": 0.9355,
   "errors": [
    {
@@ -195,13 +195,6 @@
     "a": "KEY",
     "b": "Keydotco",
     "score": 0.7
-   },
-   {
-    "n": 77,
-    "error": "wrong merge",
-    "a": "Tango Networks, Inc.",
-    "b": "Tango",
-    "score": 0.8
    },
    {
     "n": 86,

@@ -1,0 +1,38 @@
+name,reason,source
+Living Earth,"Composting business operating since 1985",data/labels/merge_check_round1.csv
+Levelset,"Headquartered in New Orleans; the listing names Austin as a second office",data/labels/merge_check_round1.csv
+Bright Star Solutions,"Electrical maintenance contractor owned by an investment firm",data/labels/merge_check_round1.csv
+Planview,"Founded 1989; private-equity owned",data/labels/merge_check_round1.csv
+Lexicon Pharmaceuticals,"Public company founded 1995",data/labels/merge_check_round1.csv
+Academic Partnerships,"Established firm founded 2007, PE-owned (Vistria, 2019), now Risepoint.",data/labels/added_review
+Allervie Health,PE-backed roll-up of allergy medical practices (formed 2020); medical practices are excluded.,data/labels/added_review
+Apna,Name/geography error: Insight's Apna is the Bengaluru (India) jobs platform; no Texas HQ.,data/labels/added_review
+Arygin,"Only signal is equity crowdfunding of about $95k total, below $250k.",data/labels/added_review
+BMC Software,"Established firm founded 1980, PE-owned.",data/labels/added_review
+Body Machine Fitness,"Local fitness-studio business; news shows only $100k sold on a Form D, below $250k.",data/labels/added_review
+Boxcart,"Only signal is a $245k pre-seed reported from Crunchbase, under the $250k floor.",data/labels/added_review
+Craftwork Coffee,Coffee-shop business known from a Form D; restaurants are excluded.,data/labels/added_review
+Delightree,HQ not Texas: company gives Denver address and its 2026 funding release is datelined San Francisco.,data/labels/added_review
+Drilling Info Holdings,"Founded 1999; PE-owned (Genstar, then Hellman & Friedman); same organisation as Enverus.",data/labels/added_review
+e2open,"Established supply-chain software firm (2000), public then PE/corporate-owned (now WiseTech).",data/labels/added_review
+EmpowerMX,"Founded 1999 (previously in Duluth, Minnesota); fails the age rule.",data/labels/added_review
+enSights,Israeli company (founded 2021); its Series A release says it is only now establishing a US base.,data/labels/added_review
+EnSiteUSA,Established engineering-services firm (reported founded 1989) in PE firm Jumana Capital's portfolio.,data/labels/added_review
+Enverus,"Drillinginfo renamed: founded 1999, PE-owned.",data/labels/added_review
+Fourth,Founded about 1999 and PE-owned (Marlin).,data/labels/added_review
+Frontier Car Group,Berlin-headquartered used-car marketplace; Spring TX is only a Form D address.,data/labels/added_review
+Iconic Air,"Headquartered in Morgantown, West Virginia (2023-24 releases); Austin is only a Form D/founder address.",data/labels/added_review
+Mach Industries,"Now headquartered in Huntington Beach, CA (moved from Austin; Orange County Business Journal, Forbes). Records are one company and it was Austin-based at first raise, so it would qualify only as moved",data/labels/added_review
+Medchart,Toronto company; Coppell is its new US office only (the cited article shows the Toronto headquarters).,data/labels/added_review
+Nexus PMG,"Consulting/engineering firm now headquartered in Greenville, SC (company website says Headquarters Greenville, SC); it was Addison-based at the 2023 $50M round.",data/labels/added_review
+Riversand Holdings,Operating company Riversand Technologies was founded 2001 (its Series A release); first venture signal 2017 is 16 years later. 2014 is only the holding company's year.,data/labels/added_review
+Savara,"Nasdaq-listed company now headquartered in Langhorne, PA. Records are one company and it was an Austin VC-backed startup before 2017, so it would qualify only as public/moved_out.",data/labels/added_review
+Sidekick Tools,No qualifying signal: only a $60k SAFE (the news item restates that Form D). Below the $250k floor.,data/labels/added_review
+Socotra,Headquartered in San Francisco (socotra.com contact page; 2025 releases datelined SF). Described as Austin-based only in a 2023 release; Insight's Austin label is out of date.,data/labels/added_review
+Space Monkey,Name-only match: GV's Space Monkey links to the Utah cloud-storage company; the Texas record is an unrelated Austin LLC ($25k Form D).,data/labels/added_review
+SSE Holdco,Restaurant holding company (Snappy Salads); restaurants are excluded.,data/labels/added_review
+Storable,"Private-equity owned (EQT majority) roll-up formed 2018 from SiteLink (1996), SpareFoot and storEDGE; not a startup. Also duplicates records storable and sparefoot.",data/labels/added_review
+TextureMedia,"Founded 1998 as NaturallyCurly.com, before 2000.",data/labels/added_review
+Three Oaks Hospice,"Private-equity platform formed in 2019 by buying three existing hospices; a healthcare services roll-up, not a startup.",data/labels/added_review
+Tricentis,"Established software firm founded 2007 in Vienna, controlled by private-equity owners Insight and GTCR (2024, $4.5B); HQ moved to Austin later.",data/labels/added_review
+Vision2 Systems,"Only signal is Cypress Growth Capital royalty-based non-dilutive financing (debt-like), not a venture round; company filed Chapter 11 in 2025 and has ceased operating.",data/labels/added_review

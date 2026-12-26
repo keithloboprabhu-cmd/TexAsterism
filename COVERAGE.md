@@ -1,58 +1,58 @@
 # Coverage
 
-Generated 2026-12-25 by `python -m wildcatter coverage`. Counts are tracked startups labelled VERIFIED or LIKELY unless stated.
+Generated 2026-12-26 by `python -m wildcatter coverage`. Counts are tracked startups labelled VERIFIED or LIKELY unless stated.
 
 ## How companies were found
 
 | Route | Companies | Found by this route alone |
 |---|---:|---:|
-| Form D filings | 1,655 | 873 |
-| News of rounds and exits | 793 | 256 |
-| Investor portfolio pages | 442 | 87 |
-| Program and cohort pages | 376 | 61 |
-| Federal and state awards | 898 | 607 |
+| Form D filings | 1,706 | 805 |
+| News of rounds and exits | 1,006 | 285 |
+| Investor portfolio pages | 576 | 81 |
+| Program and cohort pages | 490 | 54 |
+| Federal and state awards | 914 | 567 |
 
 ## How much is probably missing
 
-Among tracked startups that raised equity since 2015, Form D shows 1,541, news shows 703, and 359 appear in both. Capture-recapture puts the total near 3,014 (95% interval 2,824 to 3,205). The two routes are not independent, so treat this as a scale, not a count.
+Among tracked startups that raised equity since 2015, Form D shows 1,583, news shows 884, and 461 appear in both. Capture-recapture puts the total near 3,033 (95% interval 2,872 to 3,194). The two routes are not independent, so treat this as a scale, not a count.
 
 ## By year of round
 
 | Year | Rounds | In Form D | Announced | Both | Investors named |
 |---|---:|---:|---:|---:|---:|
-| 2015 | 307 | 270 | 56 | 19 | 31 |
-| 2016 | 302 | 281 | 41 | 20 | 27 |
-| 2017 | 322 | 283 | 77 | 38 | 51 |
-| 2018 | 380 | 345 | 63 | 28 | 31 |
-| 2019 | 368 | 309 | 89 | 30 | 51 |
-| 2020 | 359 | 290 | 99 | 30 | 65 |
-| 2021 | 448 | 384 | 98 | 34 | 68 |
-| 2022 | 414 | 343 | 108 | 37 | 62 |
-| 2023 | 334 | 290 | 65 | 21 | 41 |
-| 2024 | 315 | 279 | 57 | 21 | 44 |
-| 2025 | 347 | 272 | 97 | 22 | 72 |
-| 2026 | 255 | 170 | 108 | 23 | 84 |
+| 2015 | 324 | 278 | 77 | 31 | 52 |
+| 2016 | 313 | 285 | 58 | 30 | 40 |
+| 2017 | 333 | 284 | 91 | 42 | 65 |
+| 2018 | 401 | 343 | 101 | 43 | 50 |
+| 2019 | 404 | 316 | 134 | 46 | 79 |
+| 2020 | 386 | 300 | 124 | 38 | 85 |
+| 2021 | 493 | 389 | 155 | 51 | 121 |
+| 2022 | 442 | 352 | 144 | 54 | 93 |
+| 2023 | 356 | 300 | 79 | 23 | 53 |
+| 2024 | 341 | 284 | 87 | 30 | 71 |
+| 2025 | 361 | 278 | 106 | 23 | 81 |
+| 2026 | 270 | 174 | 122 | 26 | 98 |
 
 ## By metro
 
 | Metro | Verified | Likely | Unconfirmed |
 |---|---:|---:|---:|
-| austin | 228 | 864 | 1,221 |
-| houston | 143 | 501 | 625 |
-| dfw | 181 | 647 | 354 |
-| san-antonio | 37 | 108 | 53 |
-| rest-of-texas | 0 | 21 | 20 |
+| austin | 302 | 852 | 1,301 |
+| houston | 147 | 507 | 738 |
+| dfw | 237 | 651 | 443 |
+| san-antonio | 38 | 108 | 101 |
+| lubbock | 2 | 15 | 30 |
 | college-station | 8 | 27 | 6 |
-| lubbock | 2 | 14 | 6 |
+| rest-of-texas | 0 | 21 | 19 |
 | el-paso | 1 | 14 | 1 |
 | waco | 0 | 8 | 4 |
-| killeen-temple | 0 | 8 | 1 |
-| corpus-christi | 0 | 5 | 4 |
 | rgv | 0 | 5 | 4 |
-| east-texas | 1 | 2 | 3 |
-| permian | 1 | 0 | 5 |
+| killeen-temple | 0 | 8 | 1 |
+| corpus-christi | 1 | 4 | 4 |
+| permian | 1 | 1 | 5 |
 | amarillo | 0 | 4 | 2 |
 | abilene | 0 | 2 | 3 |
+| east-texas | 0 | 2 | 3 |
 | beaumont | 0 | 0 | 1 |
 | laredo | 0 | 1 | 0 |
 
@@ -60,21 +60,21 @@ Among tracked startups that raised equity since 2015, Form D shows 1,541, news s
 
 | Industry | Companies |
 |---|---:|
-| ai-software | 1,173 |
-| health-bio | 784 |
-| energy-climate | 258 |
-| other | 225 |
+| ai-software | 1,208 |
+| health-bio | 803 |
+| other | 286 |
+| energy-climate | 272 |
 | defense | 221 |
-| robotics-manufacturing | 213 |
-| consumer-cpg | 206 |
-| mobility | 146 |
+| robotics-manufacturing | 218 |
+| consumer-cpg | 216 |
+| mobility | 151 |
 | space | 114 |
-| fintech | 100 |
-| proptech | 73 |
-| cybersecurity | 56 |
-| semiconductors | 54 |
-| agtech | 39 |
-| edtech | 38 |
+| fintech | 110 |
+| proptech | 80 |
+| cybersecurity | 60 |
+| semiconductors | 53 |
+| edtech | 46 |
+| agtech | 43 |
 
 ## Held-out lists
 
@@ -83,4 +83,4 @@ Lists that were never used for collection.
 | List | Companies | Tracked | Unconfirmed | In database, excluded | Missing |
 |---|---:|---:|---:|---:|---:|
 | [MassChallenge Texas Austin accelerator, 2019 cohort (Texas entries)](https://www.siliconhillsnews.com/2019/05/15/masschallenge-texas-selects-74-startups-for-its-austin-accelerator/) | 49 | 5 | 3 | 1 | 40 |
-| [Deloitte Technology Fast 500, 2026 and 2025 (all Texas entries)](https://www.deloitte.com/content/dam/assets-zone3/us/en/docs/services/deloitte-private/2026/us-fast-500-2026-winners-ranking-list.pdf) | 38 | 17 | 0 | 2 | 19 |
+| [Deloitte Technology Fast 500, 2026 and 2025 (all Texas entries)](https://www.deloitte.com/content/dam/assets-zone3/us/en/docs/services/deloitte-private/2026/us-fast-500-2026-winners-ranking-list.pdf) | 38 | 17 | 0 | 5 | 16 |

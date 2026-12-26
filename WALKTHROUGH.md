@@ -34,7 +34,7 @@ To know whether it works, 505 pairs were labelled "same" or "different", and the
 
 Two decisions happen here.
 
-**Is it a startup?** Most Form D filers are real estate deals, oil wells and funds. Four rules sort them out: Texas headquarters, young enough, a real operating company, and at least one sign of growth or venture backing. Of 34,142 organizations examined, 2,833 make the headline.
+**Is it a startup?** Most Form D filers are real estate deals, oil wells and funds. Four rules sort them out: Texas headquarters, young enough, a real operating company, and at least one sign of growth or venture backing. Of 46,241 organizations examined, 2,967 make the headline.
 
 **Is it the same money?** A company files a Form D for $9M in March and announces "$10M" in April. That is one raise. If the dates are within 120 days and the amounts fit, the two become one round with two sources.
 

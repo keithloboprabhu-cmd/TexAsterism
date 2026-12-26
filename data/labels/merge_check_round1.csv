@@ -1,0 +1,101 @@
+list,company,investor,verdict,reason
+new_companies,Beacon Technologies,,correct,"Built In Dallas article matches the record (encrypted video chat, $5M, July 2022). Web search places it in Dallas/Lake Dallas. Reported to be a subsidiary of Mass Luminosity (search summary only)."
+new_companies,Waldo,,wrong,"Merges at least 4 organisations: Waldo Photos (Austin photo app), Waldo Networks (Austin Form D, inc. 2009), Waldo (Dallas AI research tool, June 2026) and Insight's Waldo (New York). Waldo Photos alone qualifies; card gets city Dallas and founded 2009 from the others."
+new_companies,New Knowledge,,correct,"Austin cybersecurity company, $11M Series A (Silicon Hills). Later renamed Yonder, which also exists as a separate UNCONFIRMED record."
+new_companies,Curb,,correct,"All records are CURB, Austin home-energy monitor; acquired 2020."
+new_companies,LOOP,,correct,"Austin car-insurance startup, $21M Series A."
+new_companies,Osano,,correct,"All records are Osano, Austin data-privacy software."
+new_companies,Living Earth,,wrong,Composting and mulch business founded 1985 (web search). Long-established; passes only because no founding year is known.
+new_companies,Levelset,,wrong,"Headquartered in New Orleans; S3 lists 'New Orleans, LA + Austin'."
+new_companies,Emergent Matter,,correct,"Both records are Emergent Matter, Austin."
+new_companies,Halo,,correct,"Plano-based Halo Collar, founded 2018."
+new_companies,Bright Star Solutions,,wrong,"Electrical-distribution maintenance and construction contractor owned by a private investment firm (Jumana). Ordinary business, not a startup."
+new_companies,Savara,,unsure,"Records are one company, founded in Austin and VC-backed, but it is now a Nasdaq company headquartered in Langhorne, PA (10-K address seen in web search). Passes the written rule (Texas at some time since 2015), not a current Texas startup."
+new_companies,Worldspark Studios,,correct,"Farmers Branch game studio, $3M raise."
+new_companies,SmartAction,,correct,Fort Worth conversational-AI company (started near Los Angeles 2009); acquired 2024.
+new_companies,Qount,,correct,"Plano accounting-practice software, $17M raise."
+new_companies,NEXT Renewable Fuels,,correct,"Houston renewable-fuels developer, founded 2016 (Form D extract)."
+new_companies,Appspace Holdings,,wrong,Appspace dates from 2002 (own About page) and took a PE recapitalisation about 16+ years later (Form D 2018). Long-established; Texas HQ may now be partly Tampa.
+new_companies,Real Time App,,correct,"Both are The Real Time App, small Midland real-estate software startup."
+new_companies,AlgoPear,,correct,Dallas/Austin trading-algorithm marketplace.
+new_companies,Dispatch,,wrong,"Three companies: a16z Dispatch (dispatch.ai), Vista Dispatch (Boston field-service software) and CIC's Dispatch (Fort Worth fleet breakdown service, PE-owned). Card takes dispatch.ai domain and 'exited' status from the others."
+new_companies,MedArrive,,unsure,"Same company, but HQ conflicts: Dallas Innovates says Irving; its Nov 2021 release is datelined New York and profiles give a New York address."
+new_companies,Invodo,,correct,"S3 lists Invodo, Austin + Dallas e-commerce video, acquired."
+new_companies,Pedevco,,wrong,"NYSE American oil and gas producer (formerly Blast Energy, moved from Danville CA); signal is a private-equity owner. Not a startup."
+new_companies,Affinegy,,correct,"Austin Wi-Fi software company, acquired by NISC 2019."
+new_companies,Lexicon Pharmaceuticals,,wrong,Nasdaq drug company founded 1995. Long-established; passes because no founding year is known.
+new_companies,HundredX,,correct,"Dallas-headquartered consumer-data company, launched 2012 as Goodsnitch."
+new_companies,Mogul Millennial,,correct,"Dallas media startup, $100k raise."
+new_companies,Balanced,,correct,"Dallas AI gaming startup, $3.5M seed."
+new_companies,Xenex,,correct,"San Antonio germ-killing robot maker, founded 2009."
+new_companies,Outdoor Voices,,correct,Austin apparel brand; Form D and GV listing match.
+new_companies,Specified Air Solutions Holdings,,wrong,"Private-equity holding company of an HVAC maker headquartered in Buffalo, NY (formerly Roberts Gordon Acquisition); Houston address matches the sponsor's area (Sterling Group). Not a Texas startup."
+new_companies,Offers.com,,correct,"Austin deals site, acquired."
+new_companies,Integrated Capital Research Partners,,correct,Arlington investment-research software startup.
+new_companies,Nubrakes,,correct,Austin mobile brake-repair startup.
+new_companies,Sidekick Tools,,correct,Fort Worth software startup; Form D and news match.
+new_companies,Otovo,,correct,Houston home-energy startup launched after Sunnova sale.
+new_companies,Ladder Technologies,,correct,Austin strength-training app.
+new_companies,Momentum Technologies,,correct,Critical-minerals recovery company in Carrollton (Dallas area); all three records match.
+new_companies,Planview,,wrong,"Austin software company founded 1989, private-equity owned. Long-established."
+new_companies,Halcon Resources,,wrong,"Public oil and gas company (renamed from RAM Energy Resources, operating since 1987). Records are one entity but it is not a startup."
+new_links,Molecula,Drive Capital,correct,"Drive lists Molecula, the Austin data company."
+new_links,Lifesize,Escalate Capital Partners,correct,"Escalate lists Lifesize Communications, the Austin video company."
+new_links,Applied System Technologies,LKCM Headwater Investments,correct,LKCM Headwater lists Applied System Technologies (compressed-air piping); name matches the Fort Worth LLC.
+new_links,Bestow,NEA,correct,NEA lists Bestow.
+new_links,Hello Alice,QED Investors,correct,"QED lists Hello Alice, Houston."
+new_links,Cognitops,Chicago Ventures,correct,Chicago Ventures lists CognitOps warehouse software.
+new_links,bitFusion,DCVC,correct,DCVC lists BitFusion (acquired by VMware).
+new_links,Mythic,NEA,correct,NEA lists Mythic.
+new_links,Principal Mineral,Overmatch Ventures,correct,Overmatch lists Principal Mineral.
+new_links,Mach Industries,Khosla Ventures,correct,Khosla lists Mach Industries.
+new_links,ProbablyMonsters,LKCM Headwater Investments,correct,"LKCM Headwater lists ProbablyMonsters. (Its 2021 Form Ds give Bellevue, WA.)"
+new_links,Craftable,Stellus Capital Management,correct,Stellus lists Craftable.
+new_links,Ecm Technologies,iSelect Fund,wrong,"iSelect lists Geltor (San Leandro, CA), not ECM Technologies. TMC's page wrongly links 'Ecm Technologies' to geltor.com and the shared domain merged them."
+new_links,ProPetro Holding,Stellus Capital Management,correct,"Stellus lists ProPetro Services, operating subsidiary of ProPetro Holding."
+new_links,Take Command Health,SJF Ventures,correct,"SJF lists Take Command Health, Dallas."
+new_links,Darkhive,Crosslink Capital,correct,Crosslink lists Darkhive drones.
+new_links,SpyCloud,M12 (Microsoft's Venture Fund),correct,M12 lists SpyCloud (spycloud.com).
+new_links,Savara,NEA,correct,NEA lists Savara (NASDAQ: SVRA).
+new_links,Clairity,Lowercarbon Capital,wrong,"Lowercarbon lists the Los Angeles direct-air-capture Clairity (clairitytech.com). The Austin Form D filer was formerly Boston Health AI, a different company."
+new_links,Axiom Space,Trinity Capital,correct,Trinity lists Axiom Space.
+new_links,Atlantis Industries,Cisco Investments,wrong,"Cisco's Atlantis is the virtual-desktop storage company (bought by Hive-IO), not Atlantis Industries of Boerne."
+new_links,Renibus Therapeutics,Cathexis Ventures,correct,Cathexis lists Renibus.
+new_links,RetailMeNot,Escalate Capital Partners,correct,Escalate lists RetailMeNot.
+new_links,PraxisPro,South Loop Ventures,correct,South Loop lists PraxisPro.
+new_links,Alert Media,JMI Equity,correct,JMI lists AlertMedia.
+new_links,Tricentis,Insight Partners,correct,"Insight lists Tricentis, Austin."
+new_links,Welligence Energy Analytics,Veriten,correct,Veriten lists Welligence (welligence.com).
+new_links,Momentum Technologies,Tailwater Capital,correct,Tailwater lists Momentum Technologies.
+new_links,NuPark,Grotech Ventures,wrong,"Grotech lists Passport (Charlotte), not NuPark. Passport acquired NuPark and other pages link NuPark to passportinc.com, so the domain merged them."
+new_links,Clear Labs,Felicis,wrong,"Felicis lists the California genomics Clear Labs (clearlabs.com), not Clear Labs, LLC of Dallas."
+new_links,Backflip,NEA,wrong,"NEA lists Backflip AI (3D-design AI), not the Dallas real-estate lender Backflip."
+new_links,Osano,TDF Ventures,correct,"TDF lists Osano, Austin."
+new_links,HiddenLayer,M12 (Microsoft's Venture Fund),correct,M12 lists HiddenLayer.
+new_links,Peerless Energy Partners,Battery Ventures,wrong,"Battery lists Peerless Systems Corporation, not Peerless Energy Partners of Frisco."
+new_links,Meta SaaS,Chicago Ventures,correct,Chicago Ventures lists Meta SaaS (acquired by Flexera).
+new_links,Paladin,Cathexis Ventures,correct,Cathexis lists Paladin drones (paladindrones.io).
+new_links,ClearDATA,Norwest Venture Partners,correct,Norwest lists ClearDATA.
+new_links,Slingshot Aerospace,Edison Partners,correct,Edison lists Slingshot Aerospace.
+new_links,data.world,TXV Partners,correct,TXV shows the Data World logo.
+new_links,Restream,Insight Partners,correct,"Insight lists Restream, Austin."
+new_links,Cadence Health,NEA,wrong,"NEA lists Cadence Pharmaceuticals (San Diego, bought by Mallinckrodt), not Cadence Health."
+new_links,Saronic Technologies,Kleiner Perkins,correct,Kleiner Perkins lists Saronic Technologies.
+new_links,OneSource Virtual,TA Associates,correct,TA lists OneSource Virtual.
+new_links,ICON Technology,Norwest Venture Partners,correct,Norwest lists ICON (construction 3D printing).
+new_links,Base Power,Overmatch Ventures,correct,Overmatch lists Base Power.
+new_links,Carrot Labs,Drive Capital,wrong,"Drive's Carrot is Carrot Fertility (employer fertility benefits), not Carrot Labs of Austin."
+new_links,Civitas Learning,Austin Ventures,correct,Austin Ventures lists Civitas Learning.
+new_links,Ideal Power,Battery Ventures,correct,"Battery lists Ideal Power Converters, Ideal Power's former name."
+new_links,Offers.com,Susquehanna Growth Equity,correct,SGE lists Offers.com.
+new_links,Helix Earth Technologies,Veriten,correct,Veriten lists Helix Earth Technologies.
+new_links,Saronic Technologies,Overmatch Ventures,correct,Overmatch lists Saronic.
+new_links,Onebrief,Insight Partners,correct,Insight lists Onebrief.
+new_links,Dispatch,Vista Equity Partners,wrong,"Vista's Dispatch is Boston field-service software, not the Fort Worth Dispatch."
+new_links,ESO Solutions,Vista Equity Partners,correct,Vista lists ESO.
+new_links,Clutch,Susquehanna Growth Equity,wrong,"SGE's Clutch is the B2B ratings site (clutch.co), not the Houston creator/student marketplace."
+new_links,FieldPulse,Fulcrum Equity Partners,correct,Fulcrum lists FieldPulse.
+new_links,Neurolens,Trinity Capital,correct,Trinity lists Neurolens.
+new_links,A Cloud Guru,Summit Partners,correct,Summit lists A Cloud Guru.
+new_links,Biodock,Andreessen Horowitz,correct,a16z lists Biodock (biodock.ai).
+new_links,Pedevco,Juniper Capital,correct,Juniper lists Pedevco.

@@ -229,3 +229,24 @@ def test_standby_equity_lines_are_not_counted_as_raised():
     big = dict(total_sold=3e8, total_offering=3e8, n_investors=2)
     assert collapse_offerings([filing(**big)])[0]["amount"] is None
     assert collapse_offerings([filing(**{**big, "n_investors": 40})])[0]["amount"] == 3e8
+
+
+def test_added_records_without_a_location_are_held_to_a_stricter_match():
+    import pandas as pd
+
+    from wildcatter import resolve
+
+    def rec(name, source, state=None, added=False, remote=False, domain=None):
+        r = resolve.prepare(pd.DataFrame([{"mention_id": name + source, "source": source, "family": "investor_page", "name": name,
+                                           "name_norm": resolve.normalize_name(name), "aliases": None, "state": state, "city": None,
+                                           "zip": None, "domain": domain, "kind": "company"}]))[0]
+        r["added"], r["remote"] = added, remote
+        return r
+
+    def merged(a, b):
+        return resolve.score_pair(a, b)[0] >= resolve.ACCEPT
+    listing = lambda name, **kw: rec(name, "portfolio:x", added=True, **kw)          # noqa: E731
+    assert not merged(listing("Dispatch", remote=True), rec("Dispatch", "sbir", "TX"))
+    assert not merged(listing("Cadence Pharmaceuticals"), rec("Cadence Health", "formd", "TX"))
+    assert not merged(listing("Geltor", domain="geltor.com"), rec("ECM Technologies", "program:y", "TX", domain="geltor.com"))
+    assert merged(listing("Elligo Health Research", remote=True), rec("Elligo Health Research, Inc.", "formd", "TX"))

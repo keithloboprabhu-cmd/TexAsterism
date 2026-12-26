@@ -20,6 +20,7 @@ import pandas as pd
 from . import config, geo
 from .classify import classify
 from .names import normalize_name
+from .resolve import added_sources
 from .rounds import reconcile
 from .startup import evaluate
 
@@ -124,6 +125,16 @@ def _sisters(con) -> dict[str, int]:
 
 
 def build(con) -> dict:
+    added = added_sources()
+    reviewed = set()
+    for f in sorted((config.DATA / "labels").glob("added_review*.csv")):
+        with f.open(newline="", encoding="utf-8") as fh:
+            reviewed |= {normalize_name(r["name"]) for r in csv.DictReader(fh) if r["verdict"] == "correct"}
+    needs_review = []
+    excluded = {}
+    if (config.CURATED / "exclusions.csv").exists():
+        with (config.CURATED / "exclusions.csv").open(newline="", encoding="utf-8") as fh:
+            excluded = {normalize_name(r["name"]): r["reason"] for r in csv.DictReader(fh)}
     mentions = {m["mention_id"]: m for m in _records(con, "SELECT * FROM clean.mention")}
     for m in mentions.values():
         m["extra"] = _js(m.get("extra"))
@@ -149,7 +160,9 @@ def build(con) -> dict:
     programs = {r["slug"]: r for r in _records(con, "SELECT * FROM raw.program_index")}
     scores = defaultdict(lambda: 1.0)
     for r in _records(con, "SELECT a, b, score FROM analytics.match_evidence WHERE accepted"):
-        for x in (r["a"], r["b"]):
+        new = [x for x in (r["a"], r["b"]) if x in mentions and mentions[x]["source"] in added]
+        # a weak match to an added record says nothing about the older record it was matched to
+        for x in (new if len(new) == 1 else (r["a"], r["b"])):
             scores[x] = min(scores[x], r["score"])
 
     companies, conflicts, locations, rounds_out, grants_out, exits_out, memberships = [], [], [], [], [], [], []
@@ -324,8 +337,32 @@ def build(con) -> dict:
             formd_age_over_five=any(e["detail"].get("over_five") for e in events if e["type"] == "formd"),
             formd_revenue=sorted({e["detail"].get("revenue_range") for e in events if e["type"] == "formd" and e["detail"].get("revenue_range")}),
             sister_entities=max((sisters.get(str(m["cik"]), 0) for m in ms if m["cik"]), default=0),
-            min_match_score=min((scores[m["mention_id"]] for m in ms), default=1.0),
+            min_match_score=min((scores[m["mention_id"]] for m in ([x for x in ms if x["source"] not in added] or ms)), default=1.0),
         )
+        counted = lambda v: v["tracked"] and v["label"] != "UNCONFIRMED"              # noqa: E731
+        if counted(verdict) and any(m["source"] in added for m in ms):
+            earlier = [m for m in ms if m["source"] not in added]
+            base = evaluate(
+                name=ent_name[(kind, cid)], families=sorted({m["family"] for m in ms if m["source"] not in added}), tx_families=sorted({o["family"] for o in obs if o["source"] not in added and o["state"] == "TX" and o["eff"] and o["eff"].year >= 2015}),
+                tx_historical=tx_hist, has_any_location=any(o["state"] for o in obs), implied_tx=implied_place is not None,
+                founded_year=founded, first_seen_year=first_seen, first_signal_year=min(sig_dates).year if sig_dates else None,
+                signal_types=sorted({s[0] for s in sig if s[2] not in added}), n_sbir=n_sbir,
+                sbir_span=(sbir_years[-1] - sbir_years[0]) if sbir_years else 0,
+                formd_groups=formd_groups, formd_fund_flag=any(e["detail"].get("pooled_fund") for e in events if e["type"] == "formd"),
+                formd_age_over_five=any(e["detail"].get("over_five") for e in events if e["type"] == "formd"),
+                formd_revenue=sorted({e["detail"].get("revenue_range") for e in events if e["type"] == "formd" and e["detail"].get("revenue_range")}),
+                sister_entities=max((sisters.get(str(m["cik"]), 0) for m in ms if m["cik"]), default=0),
+                min_match_score=min((scores[m["mention_id"]] for m in ([x for x in ms if x["source"] not in added] or ms)), default=1.0),
+            ) if earlier else None
+            if base is None or not counted(base):
+                needs_review.append({"company_id": cid, "name": ent_name[(kind, cid)]})
+                if normalize_name(ent_name[(kind, cid)]) not in reviewed:
+                    verdict = {**verdict, "label": "UNCONFIRMED",
+                               "reasons": verdict["reasons"] + ["Label: UNCONFIRMED because it rests on added records that have not been reviewed"]}
+        why = excluded.get(normalize_name(ent_name[(kind, cid)]))
+        if why:
+            verdict = {**verdict, "tracked": False, "label": "EXCLUDED", "category": "excluded_by_review",
+                       "reasons": verdict["reasons"] + [f"Excluded after review: {why}"]}
         if ex and ex[-1]["subtype"] in ("acquired",):
             status = "acquired"
         elif ex and ex[-1]["subtype"] in ("ipo", "spac", "direct_listing"):
@@ -427,6 +464,9 @@ def build(con) -> dict:
         con.execute(f"CREATE OR REPLACE TABLE analytics.{name} AS SELECT * FROM df")
 
     put("company", companies)
+    con.execute("CREATE OR REPLACE TABLE analytics.needs_review (company_id VARCHAR, name VARCHAR)")
+    if needs_review:
+        con.executemany("INSERT INTO analytics.needs_review VALUES (?, ?)", [[r["company_id"], r["name"]] for r in needs_review])
     put("fund", _funds(con), FUND_COLS)
     put("investor", investors)
     put("round", [{**r, "sources": json.dumps(r["sources"], default=str), "event_ids": json.dumps(r["event_ids"])} for r in rounds_out],

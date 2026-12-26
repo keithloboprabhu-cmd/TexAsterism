@@ -4,7 +4,7 @@ A dashboard of the Texas startup ecosystem, built only from public sources: who 
 
 ![Live map of tracked Texas startups](docs/img/map.jpg)
 
-As of December 25, 2026 it tracks **2,833 startups**, **1,323 investors** (160 based in Texas) and **$57.9B** in equity raised since 2015. "Tracked" means found in public sources. It misses a lot, and the [Coverage page](COVERAGE.md) says how much.
+As of December 26, 2026 it tracks **2,967 startups**, **1,870 investors** (175 based in Texas) and **$62.1B** in equity raised since 2015. "Tracked" means found in public sources. It misses a lot, and the [Coverage page](COVERAGE.md) says how much.
 
 ## See it run
 
@@ -35,10 +35,10 @@ Open http://localhost:8000. Nothing needs installing, because the built data is 
 
 These describe the tracked records. They are not causes, and they are not advice.
 
-- **Most of the money has no named investor.** Rounds worth 65% of tracked equity name nobody, mostly because Form D does not ask.
-- **Bigger rounds bring outside money.** Among rounds with an investor we can place, 64% of those under $5M had someone from outside Texas, against 97% of those of $50M or more.
-- **Austin leads per person by a wide margin:** 43 tracked startups per 100,000 people, against 10 in Dallas–Fort Worth and 8 in Houston. College Station is second at 12.
-- **Money has come back since 2024.** Tracked equity peaked at $10.3B in 2021, fell to $4.0B in 2024, and reached $9.0B so far in 2026, much of it in a few very large rounds.
+- **Most of the money has no named investor.** Rounds worth 59% of tracked equity name nobody, mostly because Form D does not ask.
+- **Bigger rounds bring outside money.** Among rounds with an investor we can place, 61% of those under $5M had someone from outside Texas, against 95% of those of $50M or more.
+- **Austin leads per person by a wide margin:** 45 tracked startups per 100,000 people, against 11 in Dallas–Fort Worth and 8 in Houston. College Station is second at 12.
+- **Money has come back since 2024.** Tracked equity peaked at $11.0B in 2021, fell to $4.7B in 2024, and reached $10.1B so far in 2026, much of it in a few very large rounds.
 - **Nine in ten tracked startups are in three metros.** Outside them, research awards are often the only public record.
 
 ## How it works

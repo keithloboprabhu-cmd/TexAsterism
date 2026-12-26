@@ -58,6 +58,23 @@ def _clean(v):
     return v
 
 
+def investor_states() -> dict[str, str]:
+    """slug -> stated headquarters state ('' when none), across every investor file."""
+    out = {}
+    for f in sorted((config.CURATED / "investors").glob("*.csv")):
+        with f.open(newline="", encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                out.setdefault(r["slug"], r["hq_state"] or "")
+    return out
+
+
+def added_sources() -> set[str]:
+    """Sources merged in from a second collection. They add evidence; they never rename or downgrade a
+    company that the earlier sources already established."""
+    p = config.CURATED / "extras_sources.txt"
+    return set(p.read_text().split()) if p.exists() else set()
+
+
 def load_company_aliases() -> dict[str, str]:
     """Hand-checked renames that no rule could infer (Firefly Research -> Firefly Aerospace)."""
     p = config.CURATED / "company_aliases.csv"
@@ -76,8 +93,9 @@ def prepare(df: pd.DataFrame) -> list[dict]:
         al = r.get("aliases")
         al = [] if al is None else list(al)
         alias_norms = {normalize_name(a) for a in al if a} - {norm, ""}
-        if r.get("kind", "company") == "company" and norm in renames:
-            alias_norms.add(renames[norm])
+        renamed_to = renames.get(norm) if r.get("kind", "company") == "company" else None
+        if renamed_to:
+            alias_norms.add(renamed_to)
         core = core_name(norm)
         recs.append({
             "id": r["mention_id"], "source": r["source"], "family": r["family"], "name": r["name"], "norm": norm,
@@ -85,7 +103,7 @@ def prepare(df: pd.DataFrame) -> list[dict]:
             "domain": r.get("domain") or None, "state": (r.get("state") or None),
             "city": city_key(r.get("city")) if r.get("city") else None, "zip": r.get("zip") or None,
             "duns": r.get("duns") or None, "uei": r.get("uei") or None, "cik": r.get("cik") or None,
-            "dist": _distinctive(core),
+            "dist": _distinctive(core), "renamed_to": renamed_to,
         })
     # A core name is rare when few different company names use its first word: "Kronologic" is, "Branch" is not.
     users = defaultdict(set)
@@ -118,7 +136,28 @@ def blocks(recs: list[dict]) -> dict[str, list[int]]:
 
 
 def score_pair(a: dict, b: dict) -> tuple[float, str, dict]:
-    """Return (score, rule, evidence). Pure function of two prepared mentions."""
+    """Return (score, rule, evidence). Pure function of two prepared mentions.
+
+    Records from the added sources are held to a stricter standard, each rule after a sampled failure:
+    when either side gives no location they need the same full name (not just the same core word), ten letters or more
+    if the list is an out-of-state investor's, and a shared web address counts only when the two names
+    also resemble each other (a listing sometimes links the acquirer's or another firm's site)."""
+    score, rule, ev = _score_pair(a, b)
+    if (a.get("renamed_to") == b["norm"] or b.get("renamed_to") == a["norm"]) and score >= ACCEPT:
+        return max(score, 0.95), rule + "+reviewed_rename", ev     # a person or reviewer checked this pair of names
+    if score < ACCEPT or rule.startswith("shared_") or not (a.get("added") or b.get("added")):
+        return score, rule, ev
+    if rule == "domain+name":
+        alike = (a["sq"] == b["sq"] or a["sqcore"] in b["sq"] or b["sqcore"] in a["sq"]
+                 or fuzz.token_sort_ratio(a["norm"], b["norm"]) >= 72)
+        return (score, rule, ev) if alike else (0.70, rule + "+unlike_names", ev)
+    unplaced = not (a["state"] and b["state"])       # either side gives no location to check the other against
+    if unplaced and (a["sq"] != b["sq"] or ((a.get("remote") or b.get("remote")) and len(a["sq"]) < 10)):
+        return 0.70, rule + "+added_without_location", ev
+    return score, rule, ev
+
+
+def _score_pair(a: dict, b: dict) -> tuple[float, str, dict]:
     ev: dict = {}
     for k in ("duns", "uei", "cik"):
         if a[k] and b[k] and a[k] == b[k]:
@@ -284,6 +323,12 @@ def pretty_name(name: str) -> str:
 def run(con, kind: str = "company") -> dict:
     df = con.execute("SELECT * FROM clean.mention WHERE kind = ?", [kind]).df()
     recs = prepare(df)
+    if kind == "company":
+        added, states = added_sources(), investor_states()
+        for r in recs:
+            r["added"] = r["source"] in added
+            slug = r["source"].split(":", 1)[-1]
+            r["remote"] = r["added"] and slug in states and states[slug] != "TX"
     if kind == "investor":
         for r in recs:  # investors: generic words are different ("X Ventures" vs "X Capital" are the same only by review)
             toks = r["norm"].split(" ")
@@ -304,14 +349,20 @@ def run(con, kind: str = "company") -> dict:
         groups[root].append(r)
     fam = dict(zip(df["mention_id"], df["family"]))
     rows, used = [], {}
-    for root, members in sorted(groups.items(), key=lambda kv: min(m["id"] for m in kv[1])):
+    added = added_sources()
+    core_of = lambda ms: [m for m in ms if m["source"] not in added] or ms          # noqa: E731
+    # earlier companies name themselves first, so their page addresses do not move
+    for root, members in sorted(groups.items(), key=lambda kv: (all(m["source"] in added for m in kv[1]), min(m["id"] for m in core_of(kv[1])))):
+        everyone, members = members, list(core_of(members))
         members.sort(key=lambda m: (SOURCE_NAME_RANK.get(fam[m["id"]], 9), -len(m["name"]), m["id"]))
         # most common normalised form wins; ties go to the best-ranked source's spelling
         counts = defaultdict(int)
         for m in members:
             counts[m["norm"]] += 1
         best_norm = max(counts, key=lambda k: (counts[k], -min(SOURCE_NAME_RANK.get(fam[m["id"]], 9) for m in members if m["norm"] == k)))
-        canon = next(m for m in members if m["norm"] == best_norm)
+        target = next((m["renamed_to"] for m in everyone if m.get("renamed_to")), None)
+        renamed = [m for m in everyone if m["norm"] == target] if target else []
+        canon = renamed[0] if renamed else next(m for m in members if m["norm"] == best_norm)
         display = pretty_name(canon["name"])
         slug = slugify(display)
         if slug in used:
@@ -323,7 +374,7 @@ def run(con, kind: str = "company") -> dict:
                 n += 1
             slug = cand
         used[slug] = True
-        for m in members:
+        for m in everyone:
             rows.append({"mention_id": m["id"], "entity_id": slug, "kind": kind, "display_name": display})
     emap = pd.DataFrame(rows)
     evd = pd.DataFrame(evidence, columns=["a", "b", "score", "rule", "accepted", "evidence"])

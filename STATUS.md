@@ -5,9 +5,10 @@ Updated December 25, 2026. A new session can resume from this file.
 ## Where things stand
 
 - Pipeline, ten views, coverage and about pages, tests and CI all work. The last browser run had 0 problems on desktop and phone.
-- 2,833 headline startups (about 600 verified), 2,313 unconfirmed, 1,323 investors, 7,330 rounds, 3,114 awards, 3,644 investor links.
+- 2,967 headline startups, 2,666 unconfirmed, 1,870 investors, 7,572 rounds, 3,146 awards, 4,888 investor links.
+- Records from a second collection were merged on December 26 (see DECISIONS.md). A company that rests on them counts only if `data/labels/added_review*.csv` marks it correct.
 - Matching: precision 97.7%, recall 96.6% on 505 pairs. Main industry tag reasonable for 84 of 100.
-- Held-out lists: 5 of 49 and 17 of 38 tracked.
+- Held-out lists: see COVERAGE.md.
 
 ## How to work on it
 

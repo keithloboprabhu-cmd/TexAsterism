@@ -1,0 +1,101 @@
+list,company,investor,verdict,reason
+new_companies,Mesa,,correct,"Single news record; Austin-based, $9.2M seed (SiliconHills 2024)."
+new_companies,Sidekick Tools,,wrong,"Fort Worth software company, but no T4 signal: only a $60k SAFE (below the $250k Form D floor; not a priced round). The news item just restates the Form D filing."
+new_companies,Aalo Atomics,,correct,"News, Capital Factory and TANDF award (Aalo Holdings Inc., HQ Austin) are the same company."
+new_companies,Arygin,,unsure,"Dallas company; only signal is $45,100 equity crowdfunding (about $95k total). Far below the $250k floor; unclear it is a priced round."
+new_companies,Boxcart,,correct,"Dallas-based, $245k pre-seed (news cites a third-party database). Thin: just under the $250k Form D floor."
+new_companies,360 Energy,,correct,"Halliburton Labs cohort, Austin; stranded-gas data centre company, also reported as an equity investment. Not a drilling programme."
+new_companies,Fluence Analytics,,correct,Moved New Orleans to Houston 2021 after $7.5M raise; acquired by Yokogawa 2023. Both records match.
+new_companies,BackBox,,correct,HQ moved Israel to Dallas with $32M Series A (2021); Elsewhere portfolio page says Dallas. Same company.
+new_companies,Nitero,,correct,Austin VR chip startup acquired by AMD 2017; ATI alumni list matches.
+new_companies,ReadiVet,,correct,"Dallas mobile vet startup, $2.5M Series A. Note: veterinary practice, near the medical-practice exclusion, but venture backed."
+new_companies,HireLogic,,correct,"Both records are the Dallas AI hiring startup ($4M seed, $6M Series A)."
+new_companies,Delightree,,unsure,Same company (Accel backed). Texas rests on a 2024 Form D address (Austin); the Dec 2025 Form D gives Denver and directories give Denver or San Francisco. No other source says Austin.
+new_companies,Gradient Works,,correct,"Austin SaaS startup, $2M seed (2021)."
+new_companies,Critical Materials Group,,correct,Form D (Talpa TX) and Overmatch listing (Austin) are the same company.
+new_companies,Osano,,correct,Austin data privacy company; all records match.
+new_companies,ZipStored,,correct,"Dallas, $100k seed reported by news (cites a third-party database). Thin: single roundup item."
+new_companies,Corganics,,correct,Dallas company with Series A from Altacrest.
+new_companies,Playful,,correct,McKinney game developer (Playful Corp.); Form D and news match.
+new_companies,First Dollar,,correct,"Austin fintech, founded 2019, acquired by Inspira 2024; all records match."
+new_companies,Lucky Energy,,correct,"Austin energy drink brand, $11.75M Series A."
+new_companies,nVenue,,correct,"Dallas sports analytics startup, $3.5M seed."
+new_companies,Protopia,,correct,"Austin Protopia AI; news, ATX portfolio (protopia.ai) and federal award consistent."
+new_companies,Lender Compliance Technologies,,correct,"Colleyville company founded 2020, $4.15M Series A; Form D says Austin."
+new_companies,CoinTerra,,correct,Austin bitcoin hardware startup; Chapter 7 filing 2015 (status should be shut down).
+new_companies,Twyla,,correct,"Austin online art startup; GV, Form D and news match."
+new_companies,Medchart,,wrong,Toronto-headquartered. The cited article shows the Toronto headquarters; Coppell is only a new US office. Built In also gives Toronto.
+new_companies,BMC Software,,wrong,"BMC Software was founded in Houston in 1980, so fails the age rule (2000 or later). Admitted from an Insight portfolio listing with no founding year."
+new_companies,e2open,,unsure,"e2open (Austin) was founded 2000 but has been public, PE-owned and now acquired; mature company. Passes age only on the 2000 boundary; admitted from an Insight listing alone."
+new_companies,SolvCor,,correct,Houston liquid-cooling additive startup in Halliburton Labs.
+new_companies,Mogul Millennial,,correct,Dallas media startup (city absent from records; other sources say Dallas); $100k is the a16z TxO investment.
+new_companies,SquareDash,,correct,"Fort Worth fintech founded 2022, more than $20M raised."
+new_companies,Ioogo,,correct,Dallas SaaS startup; Form D (formerly KJMV) and news match.
+new_companies,Ownwell,,correct,Moved Santa Monica to Austin 2022; First Round listing matches.
+new_companies,CoinFlip Solutions,,correct,Plano fintech with seed funding; Form D and news match.
+new_companies,InfStones,,correct,Dallas Innovates says HQ moved Palo Alto to Plano in 2021 (moved in). Directories still show Palo Alto.
+new_companies,bitFusion,,correct,Austin startup with $1.45M seed; Geekdom Fund lists it.
+new_companies,Agrellus,,correct,Lubbock ag company; Form D and Texas Tech tenant list match.
+new_companies,Japan Power & Gas,,correct,Plano company founded 2017 to sell retail energy in Japan; raised $2.2M. Thin: single roundup item.
+new_companies,Supply,,correct,"Fort Worth grooming brand; Shark Tank investment, later acquired."
+new_companies,InterGen Data,,correct,"Plano AI software startup, $800k seed."
+new_links,Welligence Energy Analytics,Veriten,correct,veriten.com lists Welligence (welligence.com); Houston company and Series B coverage agree.
+new_links,Handoff,Initialized Capital,correct,"Initialized links handoff.ai, the same domain as the YC Austin company."
+new_links,Macrofab,Cathexis Ventures,correct,"Cathexis lists macrofab.com (electronics manufacturing), Houston company."
+new_links,Howdy.com,Cathexis Ventures,correct,"Cathexis lists howdy.com (nearshore resources), Austin company."
+new_links,HighRadius,Susquehanna Growth Equity,correct,SGE lists HighRadius.
+new_links,Quotapath,Urban Capital Network,correct,Urban Capital links quotapath.com.
+new_links,Emergent Matter,Overmatch Ventures,correct,"Overmatch lists Emergent Matter, Austin."
+new_links,Biodock,Andreessen Horowitz,correct,"a16z links biodock.ai, same as the YC Austin company."
+new_links,Ontic,Village Global,correct,Village Global links ontic.co (protective intelligence).
+new_links,Gardenuity,North Texas Angel Network,correct,North Texas Angel Network links gardenuity.com.
+new_links,Drilling Info Holdings,Battery Ventures,correct,"Battery lists Drillinginfo, Inc."
+new_links,Reata Pharmaceuticals,LH Capital,correct,Lyda Hill / LH Capital page names Reata as a direct investment.
+new_links,Bloomfire,Austin Ventures,correct,Austin Ventures lists Bloomfire.
+new_links,Shiftsmart,Mark Cuban Companies,correct,Mark Cuban site lists ShiftSmart with a matching flexible-work description.
+new_links,Helix Earth Technologies,Veriten,correct,Veriten links helixearth.com.
+new_links,Liongard,TDF Ventures,correct,"TDF lists Liongard, Houston, MSP automation."
+new_links,Method Financial,Andreessen Horowitz,correct,"a16z ""Method"" links methodfi.com, i.e. Method Financial (Method Security is a separate entry)."
+new_links,Preczn,Flyover Capital,correct,"Flyover lists Preczn, Dallas."
+new_links,Academic Partnerships,Insight Partners,correct,"Insight lists Academic Partnerships, Dallas."
+new_links,Driver,GV (Google Ventures),correct,"GV links driver.ai, same as the YC Austin company."
+new_links,Quotapath,Insight Partners,correct,"Insight lists QuotaPath, Austin."
+new_links,Elligo Health Research,Norwest Venture Partners,correct,Norwest links elligohealthresearch.com.
+new_links,Mirna Therapeutics,NEA,correct,"NEA lists Mirna Therapeutics (exited). Note: the merged records include a 2019 Form D of Synlogic, the Cambridge successor, which is not the Texas company."
+new_links,Hertha Metals,Khosla Ventures,correct,Khosla links herthametals.com.
+new_links,Socotra,Insight Partners,correct,"Insight lists Socotra. Link is right, but Insight's ""Austin"" looks wrong: Socotra is based in San Francisco."
+new_links,RetailMeNot,Norwest Venture Partners,correct,Norwest links retailmenot.com.
+new_links,Dreambase,Felicis,correct,"Felicis links dreambase.com, Austin."
+new_links,Calvis,Overmatch Ventures,correct,"Overmatch lists Calvis, Austin."
+new_links,TerraFirma,Kleiner Perkins,correct,Kleiner TerraFirma (construction robotics) matches the Felicis terrafirma.inc Austin company.
+new_links,Twyla,GV (Google Ventures),correct,GV links twyla.com.
+new_links,iSIGHT Security,Bessemer Venture Partners,correct,"Bessemer lists iSIGHT Security (cybersecurity), same name as the Dallas filer."
+new_links,Space Monkey,GV (Google Ventures),wrong,"GV's ""Space Monkey"" links to the Wikipedia page of the Utah cloud-storage company (bought by Vivint 2014). The Texas record is an unrelated Austin LLC (2018 Form D, $25k sold, no revenue). Name-only match."
+new_links,Olea,Insight Partners,correct,"Insight lists Olea, Austin; only record."
+new_links,Civitas Learning,SJF Ventures,correct,"SJF lists Civitas Learning, Austin."
+new_links,Homeward,Norwest Venture Partners,correct,"Norwest links homeward.com (home finance), the Austin company."
+new_links,Renibus Therapeutics,Cathexis Ventures,correct,Cathexis links renibus.com.
+new_links,TerraFirma,Bain Capital Ventures,correct,Bain links terrafirma.inc.
+new_links,EnSiteUSA,Jumana Capital,correct,"Jumana links ensiteusa.com, Houston."
+new_links,Island,Insight Partners,correct,"Insight lists Island, Dallas."
+new_links,FlashParking,Austin Ventures,correct,Austin Ventures lists Flash Parking.
+new_links,Jasper.ai,Insight Partners,correct,"Insight lists Jasper, Austin."
+new_links,Hertha Metals,Pear VC,correct,Pear links herthametals.com.
+new_links,Paladin,Cathexis Ventures,correct,"Cathexis links paladindrones.io, same as the YC Houston company."
+new_links,BigCommerce,Floodgate,correct,Floodgate lists BigCommerce.
+new_links,Darwin Homes,Pear VC,correct,Pear links darwinhomes.com.
+new_links,Eagle Eye Networks,Accel,correct,Accel lists Eagle Eye Networks.
+new_links,SweatPals,Pear VC,correct,Pear links sweatpals.com.
+new_links,Frontier Car Group,NEA,correct,"NEA lists Frontier Car Group, same company as the Spring TX filer. Note: its operating HQ was Berlin, so Texas status is doubtful."
+new_links,Verifiable,Cathexis Ventures,correct,Cathexis links verifiable.com.
+new_links,Base Power,Overmatch Ventures,correct,"Overmatch links basepowercompany.com, Austin."
+new_links,Rhithm,SJF Ventures,correct,"SJF lists Rhithm, Dallas."
+new_links,Routefusion,Initialized Capital,correct,Initialized links routefusion.com.
+new_links,Mach Industries,Khosla Ventures,correct,Khosla links machindustries.com.
+new_links,CrowdStreet,Grotech Ventures,correct,Grotech links crowdstreet.com (listed as Crowd Street).
+new_links,Ontic,Felicis,correct,Felicis links ontic.co.
+new_links,Milkify,South Loop Ventures,correct,South Loop links milkify.me.
+new_links,Amperon Holdings,Veriten,correct,Veriten links amperon.co.
+new_links,Complexmedia,Austin Ventures,correct,"Austin Ventures and S3 both list Complex Media, so the link is right. Note: it is a New York company; S3's ""Austin, TX"" is wrong and the record should not be a Texas startup."
+new_links,Metatheory,Andreessen Horowitz,correct,a16z links metatheory.gg.
+new_links,RVshare,Tritium Partners,correct,Tritium lists RVshare.

@@ -1,0 +1,99 @@
+company_id,name,verdict,reason
+lucky-energy,Lucky Energy,correct,"Austin energy drink brand launched 2023; $11.75M Series A. Note: Form D record lucky-beverage-co (Austin, 2022) looks like the same company - merge."
+lynx-laboratories,Lynx Laboratories,correct,"Austin 3D-scanning startup (ATI alumni, SBIR); acquired by Occipital 2015. All three records match."
+mach-industries,Mach Industries,wrong,"Now headquartered in Huntington Beach, CA (moved from Austin; Orange County Business Journal, Forbes). Records are one company and it was Austin-based at first raise, so it would qualify only as moved_out."
+made-in-cookware,Made In Cookware,correct,Austin cookware brand; $5M seed reported by Dallas Innovates.
+makershub,MakersHub,correct,Austin accounts-payable software founded 2021; $7M seed led by QED and TTV.
+medarrive,MedArrive,unsure,"HQ conflicts: 2023 releases dateline Irving, but the 2021 release and company profiles give New York. No current HQ stated on medarrive.com."
+medchart,Medchart,wrong,Toronto company; Coppell is its new US office only (the cited article shows the Toronto headquarters).
+mesa,Mesa,correct,Austin homeowner membership startup; $7.2M equity seed plus venture debt (2024).
+momentum-technologies,Momentum Technologies,correct,Critical-minerals recovery company in the Dallas area; Form D and Halliburton Labs records match.
+mooala,Mooala,wrong,"DUPLICATE of counted record mooala-brands (Mooala Brands, Dallas, Form D). The company itself qualifies; merge the two instead of adding."
+mulga,Mulga,unsure,Pre-seed announced as a 'US-Australian startup based in Austin and Brisbane'; engineering is on Australia's Sunshine Coast. Cannot establish that Austin is the headquarters rather than a US office.
+narrativedx,NarrativeDx,correct,"Austin healthcare AI founded 2013-14; LiveOak-led raise, CTAN and TMC listings; acquired by Press Ganey 2020 (that page is blocked by robots.txt)."
+new-knowledge,New Knowledge,correct,Austin cybersecurity company; $11M Series A. Later renamed Yonder (record yonder-dallas) - merge.
+next-renewable-fuels,NEXT Renewable Fuels,correct,Houston renewable-fuels developer founded 2016; United Airlines Ventures investment and Form D.
+nexus-pmg,Nexus PMG,wrong,"Consulting/engineering firm now headquartered in Greenville, SC (company website says Headquarters Greenville, SC); it was Addison-based at the 2023 $50M round."
+nitero,Nitero,correct,Austin VR wireless chip startup founded 2009; acquired by AMD 2017; ATI alumni.
+nubrakes,Nubrakes,correct,Austin mobile brake-repair startup; $9M Series A; acquired by Valvoline 2025.
+nvenue,nVenue,correct,Dallas sports prediction platform; $3.5M seed.
+olea,Olea,wrong,DUPLICATE of counted record olea-edge-analytics (Austin; Insight led its 2021 Series C). Merge the Insight link into that record.
+oncobiomix,Oncobiomix,correct,San Antonio microbiome diagnostics spinout founded 2023; UT Health San Antonio startup list and Form D (about $500k).
+onnu,Onnu,correct,Austin fintech (spelled Onuu); $6M seed. Note: record onuu (Capital Factory) is the same company - merge.
+oorja-bio,Oorja Bio,correct,"Houston biotech (company site gives a Texas Medical Center address); $30M Series A from Westlake BioPartners, a16z co-investor."
+osano,Osano,correct,Austin data-privacy software founded 2018; all records match.
+otovo,Otovo,correct,Houston home-energy startup founded 2025 with more than $4M seed. Note: combined into Norway-listed Otovo ASA in Dec 2025 (Otovo USA is now its subsidiary) - set status acquired.
+oureon,Oureon,correct,Austin airspace-coordination startup; Flyover pre-seed (2025).
+outdoor-voices,Outdoor Voices,correct,Austin apparel brand; Form D and GV listing match.
+ownwell,Ownwell,correct,Moved from Santa Monica to Austin 2022; $5.75M seed led by First Round.
+panna,Paññã,correct,Plano AI recruiting startup; $1M seed (two $500k rounds) per Dallas Innovates. Single news item.
+payrix,Payrix,correct,Frisco payments company founded 2015 (its 2020 release says headquartered in Frisco); Series A over $50M; later acquired.
+pickup,Pickup,correct,"Dallas/Plano last-mile delivery; Form D, news and Perot Jain listing match."
+pinnacle-realty-advisors,Pinnacle Realty Advisors,correct,"Dallas tech brokerage (about 2020; combined with Dallas brokerage Archetape, which took the Pinnacle name); $5M seed led by Launchpad and Mucker. Brokerage, not a property vehicle."
+planview,Planview,wrong,Founded 1989 and private-equity owned; already listed in data/curated/exclusions.csv.
+playful,Playful,wrong,"DUPLICATE of counted record playful-studios (McKinney game studio, Paul Bettner). The company itself qualifies; merge instead of adding."
+polte,Polte,correct,"Richardson location-technology company (formerly InvisiTrack, started in Maryland about 2005); $12.5M Series A-2. Founding year is from third-party sources."
+poppi,Poppi,correct,Texas beverage brand (Austin/Dallas); $13M raise 2021; later acquired by PepsiCo.
+praxispro,PraxisPro,correct,Houston sales-training AI founded 2023; Form D (about $7.9M) and South Loop listing match.
+preczn,Preczn,correct,"Flyover lists Preczn, Dallas, seed 2023."
+predictive-fitness,Predictive Fitness,correct,"Southlake maker of TriDot; equity Form Ds and news match. Founder says TriDot started late 2009; some directories say 2003, which would fail the 15-year rule."
+prefix,PreFix,correct,Austin home-maintenance startup founded 2014; $2.7M seed; investor and Capital Factory listings match.
+press-cleaners,Press Cleaners,correct,Austin on-demand laundry startup (Press); $500k seed; Capital Factory listing matches.
+project-ring,Project Ring,unsure,"Only a Form D ($2.2M, Fort Worth) and a news line restating it; no source says what the company does, and the same-named non-profit is unrelated."
+prolucent-health,Prolucent Health,correct,Dallas healthcare workforce software; $11.5M Series A.
+protopia,Protopia,correct,Austin Protopia AI; $6M seed led by ATX Venture Partners; federal award record matches.
+qount,Qount,correct,Plano accounting-practice software founded 2015-16; $17M round led by Savant Growth.
+readivet,ReadiVet,correct,"Dallas mobile veterinary startup founded 2018; $2.5M Series A. Note: veterinary practice, close to the medical-practice exclusion, but venture backed."
+real-time-app,Real Time App,correct,"Midland real-estate workflow software founded 2023; TechFW portfolio and Form D (only $200k sold, so TechFW is the qualifying signal)."
+restore-cryotherapy,Restore Cryotherapy,wrong,"DUPLICATE of counted record restore-hyper-wellness (same Austin company, renamed). It is also a franchise chain, which SPEC 1.1 excludes; check that record too."
+rex,REX,correct,Founded in the Los Angeles area; moved HQ to Austin April 2019; $40M Series C.
+riversand-holdings,Riversand Holdings,wrong,Operating company Riversand Technologies was founded 2001 (its Series A release); first venture signal 2017 is 16 years later. 2014 is only the holding company's year.
+robin-autopilot,Robin Autopilot,unsure,"Dallas robotic lawn-care franchisor with a $1M round (2018). SPEC 1.1 excludes franchises, and it was sold to Ohio-based Fahey Group in 2019; needs a ruling."
+rollkall,RollKall,correct,Irving off-duty police job platform; Form D and news match.
+roofer-com,Roofer.com,correct,Founded 2020; moved HQ from San Francisco to Arlington 2022; $7.5M seed.
+runtitle,RunTitle,correct,Austin mineral-title software founded 2012; $8M Series A led by Founders Fund.
+rvshare,RVshare,correct,Austin RV rental marketplace founded 2013; $100M round led by KKR with Tritium.
+sana,Sana,correct,Austin health-benefits startup (moved from San Francisco); seed rounds. Note: record sana-benefits is the same company - merge.
+savara,Savara,wrong,"Nasdaq-listed company now headquartered in Langhorne, PA. Records are one company and it was an Austin VC-backed startup before 2017, so it would qualify only as public/moved_out."
+sentinel-energy,Sentinel Energy,correct,"Overmatch (Austin) lists Sentinel Energy, Austin. Single investor-page source; no independent corroboration found."
+service-fusion,Service Fusion,correct,Colleyville field-service software founded 2013-14; $10M Series A from Five Elms; acquired by EverCommerce 2020.
+set-fm,Set.fm,correct,Austin music startup founded 2011; ATI; acquired by PledgeMusic 2016.
+sidekick-tools,Sidekick Tools,wrong,No qualifying signal: only a $60k SAFE (the news item restates that Form D). Below the $250k floor.
+sinclair-digital-services,Sinclair Digital Services,correct,Fort Worth smart-building integrator incorporated 2021; $3M Form D from one outside investor (Southwire announced its investment). Founded by a hotel developer's CEO.
+smartaction,SmartAction,correct,"Conversational-AI company started near Los Angeles 2009, now Fort Worth; raised to $38M total; acquired 2024."
+socotra-austin,Socotra,wrong,Headquartered in San Francisco (socotra.com contact page; 2025 releases datelined SF). Described as Austin-based only in a 2023 release; Insight's Austin label is out of date.
+solvcor,SolvCor,correct,Houston liquid-cooling additive startup; Halliburton Labs member.
+space-monkey,Space Monkey,wrong,Name-only match: GV's Space Monkey links to the Utah cloud-storage company; the Texas record is an unrelated Austin LLC ($25k Form D).
+spacetime-studios,Spacetime Studios,correct,Austin mobile game developer founded 2005; Insight investment 2010.
+spire,Spire,correct,Dallas pay-by-bank company (Pay With Spire); $10M Series B. Note: record pay-with-spire is the same company - merge.
+squaredash,SquareDash,correct,Fort Worth contractor payments startup; over $20M raised.
+sse-holdco,SSE Holdco,wrong,Restaurant holding company (Snappy Salads); restaurants are excluded.
+stellios-technologies,Stellios Technologies,correct,Austin directed-energy startup founded 2026; $5M pre-seed.
+storable-austin,Storable,wrong,"Private-equity owned (EQT majority) roll-up formed 2018 from SiteLink (1996), SpareFoot and storEDGE; not a startup. Also duplicates records storable and sparefoot."
+storypress,StoryPress,correct,Austin/Cedar Park storytelling app founded about 2012; seed round; acquired 2015.
+strangeworks,Strangeworks,correct,Austin quantum software founded 2018; $24M round.
+supply,Supply,correct,Fort Worth grooming brand; $300k Shark Tank equity investment; acquired 2022.
+sweatpals,SweatPals,correct,Austin fitness community platform founded 2021; $3M led by a16z speedrun and Pear.
+tabbedout,TabbedOut,correct,Austin mobile payments startup; $21.5M Series C.
+take-command-health,Take Command Health,correct,Dallas HRA benefits platform founded 2014; multiple rounds and investor listings match.
+talkmap,Talkmap,correct,Dallas conversation-analytics startup; $8M Series A.
+terrafirma,TerraFirma,correct,Austin construction robotics startup; investor listings match; $290M Series B Dec 2026.
+texturemedia,TextureMedia,wrong,"Founded 1998 as NaturallyCurly.com, before 2000."
+third-wave-innovations,Third Wave Innovations,unsure,"Frisco security firm spun out around RealCom Solutions (founded 2001); CEO cites 30 years of history while the LLC dates to 2020, so the age rule and independence cannot be established."
+three-oaks-hospice,Three Oaks Hospice,wrong,"Private-equity platform formed in 2019 by buying three existing hospices; a healthcare services roll-up, not a startup."
+tricentis,Tricentis,wrong,"Established software firm founded 2007 in Vienna, controlled by private-equity owners Insight and GTCR (2024, $4.5B); HQ moved to Austin later."
+tripbam,tripBAM,correct,Dallas corporate-travel tech founded 2012-13; Form D; acquired 2023.
+twister-biotech,Twister Biotech,correct,"Houston gene-therapy startup; equity Form Ds and UH Innovation listing (list renders by script, not re-read)."
+twyla,Twyla,correct,"Austin online art startup; GV, Form D and news match."
+umuse,Umuse,correct,Austin email assistant startup; $5M seed.
+vision2-systems,Vision2 Systems,wrong,"Only signal is Cypress Growth Capital royalty-based non-dilutive financing (debt-like), not a venture round; company filed Chapter 11 in 2025 and has ceased operating."
+voyagerportal,Voyagerportal,correct,Houston shipping software (Voyager Portal); $8.4M Series A.
+watter,Watter,correct,Dallas spinout of Hunt Innovative Technologies (2024-25); $5M seed co-led by the parent and 17Shoals.
+wink,Wink,correct,Plano biometric payments startup; $2.85M pre-seed.
+work-shield,Work Shield,correct,Dallas HR compliance startup; $4M Series A.
+worldspark-studios,Worldspark Studios,correct,Farmers Branch game studio; $3M raise.
+xenex,Xenex,wrong,"DUPLICATE of counted record xenex-disinfection-services (San Antonio, VERIFIED). Merge instead of adding."
+you-go-natural,You Go Natural,correct,Dallas hair and beauty company founded 2016 (started in New Jersey); $2M seed.
+zabo,Zabo,correct,Dallas crypto API startup founded 2018; $2.5M raise; acquired by Coinbase.
+ziften-technologies,Ziften Technologies,correct,Austin security software; $24M raise; Form D matches.
+zipstored,ZipStored,unsure,"Only a $100k 'seed' in one roundup item citing Crunchbase, for a company founded that month; instrument and source unknown, below the $250k floor used for small raises."

@@ -27,6 +27,6 @@ def parse(html: str, url: str) -> list[dict]:
         if not m:
             continue
         name = m.group(1).strip()
-        out.append({"company_name": _NAME_FIXES.get(name, name), "cohort": "First cohort", "year": "2020",
+        out.append({"company_name": _NAME_FIXES.get(name, name), "cohort": "First cohort", "year": "",
                     "description": re.sub(r"(?:[;,.]\s*(?:and)?|\s+and)\s*$", "", m.group(2))[:200]})
     return out

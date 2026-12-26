@@ -4,10 +4,11 @@
 Live map, startup directory and profiles, investor list and profiles. Sources: SEC Form D 2015q1-2026q3,
 SEC Form ADV, SBIR awards, investor portfolios, program lists.
 
+## Current build
+3,270 confirmed startups (1,782 unconfirmed excluded), about 1,800 investors (135 Texas venture).
+
 ## In progress
-- Row-by-row audit of news rounds and exits (held in data/quarantine until it passes)
-- Audit of every stated investor headquarters
-- State awards, university spinouts and more cohorts (collector still writing; verify before merging)
+- Audit of rounds rows 1-350 (data/quarantine/rounds-news1.csv); sample before merging
 
 ## Verification so far (data/labels/)
 | Batch | Result |
@@ -15,6 +16,7 @@ SEC Form ADV, SBIR awards, investor portfolios, program lists.
 | Portfolios, programs (batch 1) | 2% and 0% wrong; three files rejected on their own rates |
 | Investor profiles (batches 1, 2) | failed on headquarters chosen from office lists |
 | Rounds, exits (batches 1, 2) | 10%/20%, then 6.7%/10.3% wrong: rejected |
+| Audited rounds 351+, exits, state awards, cohort fixes (batch 3) | 0% except one year error, fixed |
 
 ## Blockers
 GitHub repository not created yet; all commits are local to this session.

@@ -11,6 +11,3 @@ See `data/labels/verification_batch1.csv`. To restore one, fix its parser, re-ru
 | houston-angel-network.csv | names built from file names, about 1 in 8 wrong; one link now serves a gambling site |
 | rounds-news1.csv, exits-news1.csv | 6.7% and 10.3% wrong on a second sample (totals-to-date as round size, article date as deal date, maximum price as price); audited row by row and passed a fresh sample; audited copies are now in data/curated/ |
 
-| Held, not rejected | Why |
-|---|---|
-| state-awards-gov-texas.csv | gov.texas.gov's robots.txt names ClaudeBot and other AI crawlers as blocked. Our fetcher's own agent string is allowed, but an AI did the collecting, so the owner decides whether to use these. |

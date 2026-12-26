@@ -16,3 +16,4 @@
 14. **News deal dates are shown to the month.** A check found collectors often used the publication date as the deal date.
 15. **News rounds with no stated security** ("raised $5M", "in a filing") count as equity, as Form D offerings do, unless debt, grant or tax equity is mentioned.
 16. **Out-of-state investor headquarters** also come from SEC Form ADV, by exact firm-name match against names other sources already use, and only when the matching advisers agree on one location.
+17. **gov.texas.gov awards are used** by the owner's decision (6 Semiconductor Innovation Fund rows). The site blocks AI crawlers by name in robots.txt, though it allows our fetcher's own agent string; future collection from it needs the same judgment.

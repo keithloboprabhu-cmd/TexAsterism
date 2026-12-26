@@ -60,8 +60,8 @@ The matcher treated them as one company, which produced a profile with 2,391 gra
 and a test.
 
 **6. How accurate is the data?** Collected batches were sampled against their sources by separate AI agents;
-over 5% wrong meant rejection. Several batches failed first time and were fixed. Matching accuracy is in
-`METHODOLOGY.md`.
+over 5% wrong meant rejection. Several batches failed first time and were fixed. Matching measured 93.9% precision and 70.9%
+recall on 597 AI-labelled pairs.
 
 **7. What did the failed batches teach you?** Collectors guessed: a headquarters from a list of offices, the
 article's date as the deal date, a company's lifetime total as one round.

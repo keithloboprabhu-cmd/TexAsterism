@@ -44,7 +44,7 @@ as SEC fair-access rules require. It is never written to the repository.
 ## Limits
 Counts are what is *tracked*. Form D does not name investors and many raises are never filed. A company known
 only from a filing is labelled LIKELY, not VERIFIED. Collected batches were sample-checked by AI agents, not
-people. Patents, federal contracts and several state and city sources are not loaded. See `METHODOLOGY.md`.
+people. Name matching measured 93.9% precision and 70.9% recall on 597 AI-labelled pairs. Patents, federal contracts and several state and city sources are not loaded. See `METHODOLOGY.md`.
 
 ## Docs
 `SPEC.md` definitions · `METHODOLOGY.md` · `WALKTHROUGH.md` · `DECISIONS.md` · `BACKLOG.md` · `STATUS.md`

@@ -27,8 +27,24 @@ is stored with the rule that fired. Guards, each added after a real failure:
 * numbered vehicles ("Fund II", "Fund III") never merge on similarity;
 * a bare name from an out-of-state investor's list merges only when exact and at least eight letters long.
 
-**Precision and recall have not been measured yet.** The planned evaluation uses 500 or more labelled pairs,
-with the labelling done by AI and disclosed as such.
+### Measured accuracy
+597 labelled pairs, **labelled by an AI agent, not a person** (`data/labels/er_pairs.csv`; 3 more were left
+unsure). Pairs were drawn from three strata (merged, near miss, rejected) and weighted back to their size; the
+labeller did not see scores.
+
+| Measure | Value |
+|---|---|
+| Precision (merged pairs that are the same organisation) | **93.9%** |
+| Recall (same-organisation candidate pairs that were merged) | **70.9%** |
+
+* Recall counts only pairs the matcher compares at all, so true recall is lower.
+* Most misses are the deliberate rule that a bare name from an out-of-state list needs eight letters.
+* About one merge in sixteen is wrong. Causes seen: lettered and numbered vehicles, holding-company or
+  spin-off names, and identical short names from two portfolio lists with no location.
+* After this measurement, lettered vehicles ("#2B" and "#2C") were stopped from merging. That change has not
+  been re-measured on a fresh sample.
+* The labeller judged most pairs from names and locations without opening sources, so treat the figures as
+  indicative.
 
 ## Money
 Equity, debt, grants and fund raises are never added together. A Form D and an announcement within 120 days

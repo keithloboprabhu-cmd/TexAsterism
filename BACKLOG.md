@@ -34,7 +34,7 @@
 27. [x] Round reconciliation tests
 28. [x] Independent sample checks with rejection at 5%
 29. [x] No contact details in committed data (test)
-30. [ ] Matching precision and recall on 500+ labelled pairs
+30. [x] Matching precision and recall on 500+ labelled pairs
 31. [ ] Classifier evaluation on a labelled sample
 32. [ ] Held-out lists and miss investigation
 33. [ ] Human review of a sample of AI labels

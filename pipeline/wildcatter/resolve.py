@@ -86,7 +86,7 @@ def blocks(recs: list[dict]) -> dict[str, list[int]]:
     return b
 
 
-_ROMAN = re.compile(r"^(?:\d+|[ivx]{1,5})$")
+_ROMAN = re.compile(r"^(?:[ivx]{1,5}|[a-z]*\d+[a-z0-9]*)$")     # II, 4, 2b, 15a, bastrop3
 
 
 def _series_numbers(norm: str) -> tuple:

@@ -158,3 +158,9 @@ def test_adviser_names_reduce_to_the_firm():
     from wildcatter.sources import adv
     assert adv.firm_key("Lux Capital Management, LLC") == adv.firm_key("Lux Capital") == "luxcapital"
     assert adv.firm_key("Insight Equity") != adv.firm_key("Insight Partners")
+
+
+def test_lettered_vehicles_are_different():
+    from wildcatter import resolve
+    a, b = mention("DW BBX Eagle Ford #2B", "formd", "TX"), mention("DW BBX Eagle Ford #2C", "formd", "TX")
+    assert resolve.score_pair(a, b)[0] == 0.0

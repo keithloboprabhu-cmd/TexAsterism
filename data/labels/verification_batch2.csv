@@ -1,0 +1,111 @@
+file,name,verdict,reason
+investors/outstate.csv,Andreessen Horowitz,ok,
+investors/outstate.csv,Argentum,ok,
+investors/outstate.csv,Baird Capital,wrong,"HQ Chicago: contact page lists offices in Chicago and London, neither called headquarters"
+investors/outstate.csv,Bessemer Venture Partners,ok,
+investors/outstate.csv,Cisco Investments,wrong,"HQ San Francisco: page lists 8 offices (incl. San Jose and San Francisco), none called headquarters; note 'single address' is false"
+investors/outstate.csv,DCVC,ok,
+investors/outstate.csv,Edison Partners,ok,Only visible address is Nashville; contact-page meta description still names a Princeton office
+investors/outstate.csv,Engine Ventures,ok,
+investors/outstate.csv,First Round Capital,ok,
+investors/outstate.csv,Five Elms Capital,ok,
+investors/outstate.csv,Floodgate,ok,
+investors/outstate.csv,Frontier Growth,ok,
+investors/outstate.csv,FTV Capital,ok,
+investors/outstate.csv,GV (Google Ventures),ok,
+investors/outstate.csv,Hercules Capital,ok,"Not counted: notes field says no headquarters stated, but contact page labels San Mateo, Boston and New York 'HEADQUARTERS'"
+investors/outstate.csv,Initialized Capital,ok,
+investors/outstate.csv,Insight Partners,ok,
+investors/outstate.csv,iSelect Fund,ok,
+investors/outstate.csv,Khosla Ventures,ok,
+investors/outstate.csv,Mainsail Partners,ok,
+investors/outstate.csv,QED Investors,ok,
+investors/outstate.csv,Runway Growth Capital,ok,
+investors/outstate.csv,SaaS Capital,ok,Not counted: a lender typed growth_pe (the type list has no lender option)
+investors/outstate.csv,Sapphire,ok,
+investors/outstate.csv,Silversmith Capital Partners,ok,
+investors/outstate.csv,Summit Partners,ok,
+investors/outstate.csv,TA Associates,ok,
+investors/outstate.csv,TDF Ventures,wrong,HQ Chevy Chase: site says 'offices in Washington DC and Silicon Valley'; none called headquarters (only street address shown is Chevy Chase)
+investors/outstate.csv,Unusual Ventures,ok,
+investors/outstate.csv,Updata Partners,ok,
+investors/tx2.csv,Trinity Hunt Partners,ok,
+investors/tx2.csv,Tritium Partners,ok,
+investors/tx2.csv,CenterGate Capital,ok,
+investors/tx2.csv,SCF Partners,wrong,"HQ Houston: lists Houston, Aberdeen and Adelaide offices; none called headquarters"
+investors/tx2.csv,EnCap Investments,wrong,HQ Houston: lists Houston and San Antonio addresses; none called headquarters
+investors/tx2.csv,Mark Cuban Companies,ok,"Weak: HQ rests on site tagline 'Entrepreneur - Dallas, Texas'; page does not say family office"
+investors/tx2.csv,Cathexis Ventures,ok,
+investors/tx2.csv,Satori Capital,wrong,"HQ Dallas: lists Dallas and Fort Worth offices; neither called headquarters. sectors 'private equity' is a strategy, not a sector"
+investors/tx2.csv,Halliburton Labs,ok,
+investors/tx2.csv,Tailwater Capital,ok,
+investors/tx2.csv,White Deer Energy,wrong,HQ Houston: lists Houston and New York offices; neither called headquarters
+investors/tx2.csv,CIC Partners,ok,
+investors/tx2.csv,Gauge Capital,ok,
+investors/tx2.csv,Stellus Capital Management,ok,
+investors/tx2.csv,Juniper Capital,ok,
+investors/tx2.csv,Capital Southwest,ok,Not counted: 'private credit' is not the firm's wording ('credit-focused BDC')
+investors/tx2.csv,Blossom Street Ventures,ok,
+investors/tx2.csv,Overmatch Ventures,ok,
+investors/tx2.csv,South Loop Ventures,ok,
+investors/tx2.csv,LKCM Headwater Investments,ok,
+investors/tx2.csv,North Texas Angel Network,ok,
+investors/tx2.csv,Bayou City Energy,ok,
+investors/tx2.csv,Voyager Interests,ok,
+investors/tx2.csv,Vortus Investments,ok,
+investors/tx2.csv,Silver Ventures,ok,
+investors/tx2.csv,Santé Ventures,wrong,"HQ Austin: release says 'offices in Austin, TX and Boston, MA'; none called headquarters (Austin only in dateline). website santeventures.com is not in the cited source, which gives www.sante.com"
+investors/tx2.csv,Pickering Energy Partners,ok,
+investors/tx2.csv,Strattam Capital,wrong,HQ Austin: site says 'based in Austin and San Francisco'; no headquarters named
+investors/tx2.csv,Elda River Capital,ok,
+investors/tx2.csv,UT Dallas Venture Capital Seed Fund,ok,
+portfolio/houston-angel-network.csv,Exum,ok,
+portfolio/houston-angel-network.csv,Milkify,ok,
+portfolio/houston-angel-network.csv,RadioClash,ok,
+portfolio/houston-angel-network.csv,Feel Therapeutics,ok,
+portfolio/houston-angel-network.csv,VKTRY Gear,ok,
+portfolio/houston-angel-network.csv,Swoovy,ok,
+portfolio/houston-angel-network.csv,Strike Brewing Co,ok,Name not checkable on company site (robots.txt)
+portfolio/houston-angel-network.csv,Smiley Transportation,ok,
+portfolio/houston-angel-network.csv,ScribeRule,ok,"Not counted (link is on the HAN page), but company_url now serves an Indonesian gambling site: remove the link"
+portfolio/houston-angel-network.csv,SafePass,ok,
+portfolio/houston-angel-network.csv,RockMyRun,ok,
+portfolio/houston-angel-network.csv,Personal Wine,ok,
+portfolio/houston-angel-network.csv,Somnair,ok,
+portfolio/houston-angel-network.csv,Pranathoracic,ok,Company site returned HTTP 409; name checked against HAN page only
+portfolio/houston-angel-network.csv,Sieraai,ok,Borderline: company writes 'SIERA.AI'; differs only by punctuation and capitals
+portfolio/houston-angel-network.csv,Knowledge Experts,ok,
+portfolio/houston-angel-network.csv,Grease,wrong,Company writes 'GreaseBook'
+portfolio/houston-angel-network.csv,Gecko Robotics,ok,
+portfolio/houston-angel-network.csv,DeepImaging,ok,No company link; name matches logo file only
+portfolio/houston-angel-network.csv,UnyTag,ok,
+portfolio/houston-angel-network.csv,Nuvothera,ok,
+portfolio/houston-angel-network.csv,23andme,ok,
+portfolio/houston-angel-network.csv,Drill docs,wrong,Company (and the HAN caption) writes 'DrillDocs' (spacing only)
+portfolio/houston-angel-network.csv,CaseCTRL,ok,
+portfolio/houston-angel-network.csv,Plan street,wrong,Company (and the HAN caption) writes 'PlanStreet' (spacing only)
+portfolio/central-texas-angel-network.csv,Adbm,ok,
+portfolio/central-texas-angel-network.csv,Altis,ok,
+portfolio/central-texas-angel-network.csv,Clearblade,ok,
+portfolio/central-texas-angel-network.csv,Cmfirst,wrong,Company writes 'CM First' (CM First Group) (spacing only)
+portfolio/central-texas-angel-network.csv,Delta Development,ok,
+portfolio/central-texas-angel-network.csv,Enlyton,ok,"Matches the CTAN page; company site unavailable or none listed, so spelling not confirmed there"
+portfolio/central-texas-angel-network.csv,ESO Solutions,ok,
+portfolio/central-texas-angel-network.csv,Fantasy Sales Team,ok,"Matches the CTAN page; company site unavailable or none listed, so spelling not confirmed there"
+portfolio/central-texas-angel-network.csv,Fila Manila,ok,
+portfolio/central-texas-angel-network.csv,Floafers,ok,
+portfolio/central-texas-angel-network.csv,Haxiot,ok,"Matches the CTAN page; company site unavailable or none listed, so spelling not confirmed there"
+portfolio/central-texas-angel-network.csv,Guns And Oil,ok,"Matches the CTAN page; company site unavailable or none listed, so spelling not confirmed there"
+portfolio/central-texas-angel-network.csv,Huvr,ok,
+portfolio/central-texas-angel-network.csv,Joule Case,ok,"Matches the CTAN page; company site unavailable or none listed, so spelling not confirmed there"
+portfolio/central-texas-angel-network.csv,Laurent Pharmaceuticals,ok,"Matches the CTAN page; company site unavailable or none listed, so spelling not confirmed there"
+portfolio/central-texas-angel-network.csv,Nanomedical Systems,ok,
+portfolio/central-texas-angel-network.csv,NanoRacks,ok,"Matches the CTAN page; company site unavailable or none listed, so spelling not confirmed there"
+portfolio/central-texas-angel-network.csv,Netsurion,ok,"Matches the CTAN page; company site unavailable or none listed, so spelling not confirmed there"
+portfolio/central-texas-angel-network.csv,Pixion Batteries,ok,"Matches the CTAN page; company site unavailable or none listed, so spelling not confirmed there"
+portfolio/central-texas-angel-network.csv,Student Loan Genius,ok,
+portfolio/central-texas-angel-network.csv,Televero,ok,
+portfolio/central-texas-angel-network.csv,Tevido Biodevices,ok,"Matches the CTAN page; company site unavailable or none listed, so spelling not confirmed there"
+portfolio/central-texas-angel-network.csv,TextureMedia,ok,"Matches the CTAN page; company site unavailable or none listed, so spelling not confirmed there"
+portfolio/central-texas-angel-network.csv,Vertify,ok,
+portfolio/central-texas-angel-network.csv,Zirconia,ok,"Matches the CTAN page; company site unavailable or none listed, so spelling not confirmed there"

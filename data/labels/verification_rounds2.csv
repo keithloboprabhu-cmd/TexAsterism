@@ -1,0 +1,91 @@
+file,line,company,verdict,field,reason
+data/curated/rounds/news1.csv,10,RapidCanvas,correct,,
+data/curated/rounds/news1.csv,51,Cart.com,correct,,
+data/curated/rounds/news1.csv,57,Gradient Works,correct,,"investors list is partial (Valley Oak Investments, New York Technology Capital Partners omitted)"
+data/curated/rounds/news1.csv,60,LOOP,correct,,
+data/curated/rounds/news1.csv,127,CyberFortress,correct,,
+data/curated/rounds/news1.csv,163,Living Security,correct,,"investors list is partial (Cathexis Ventures, Capital Factory omitted)"
+data/curated/rounds/news1.csv,174,Pingboard,correct,,
+data/curated/rounds/news1.csv,209,Mailgun,correct,,
+data/curated/rounds/news1.csv,216,Twyla,wrong,amount_usd,"Source says Twyla ""has raised over $19 million"" at launch: a total-to-date, not one round (row note admits ""Total raised at launch"")"
+data/curated/rounds/news1.csv,247,Silvercar,correct,,"investors list is partial (Austin Ventures, Eduardo Saverin omitted)"
+data/curated/rounds/news1.csv,250,TabbedOut,wrong,investors|lead_investors,"The $2M in this extension came from Aeterna Capital only; Wellington, NEA and Morgan Creek are earlier Series C investors. Aeterna is missing"
+data/curated/rounds/news1.csv,261,InforcePro,correct,,
+data/curated/rounds/news1.csv,271,Ziften,correct,,
+data/curated/rounds/news1.csv,292,Triplemoon,correct,,
+data/curated/rounds/news1.csv,321,Janta Power,correct,,
+data/curated/rounds/news1.csv,324,Nerveli,correct,,
+data/curated/rounds/news1.csv,342,Bestow,correct,,Body says the $50M credit facility is in addition to equity; subtitle says the round includes it
+data/curated/rounds/news1.csv,344,Spark Biomedical,correct,,
+data/curated/rounds/news1.csv,345,Caban,correct,,
+data/curated/rounds/news1.csv,346,Tapcheck,correct,,
+data/curated/rounds/news1.csv,353,ACT-ion Battery Technologies,correct,,
+data/curated/rounds/news1.csv,370,Osteal Therapeutics,wrong,announced_date,"Page says Osteal announced the Series D ""In June"" 2024; row says July (article date). Also: Zimmer Biomet, which led the round, is missing from investors/lead_investors"
+data/curated/rounds/news1.csv,380,Blockhouse Digital,correct,,
+data/curated/rounds/news1.csv,460,Calaxy,correct,,
+data/curated/rounds/news1.csv,470,Wink,correct,,
+data/curated/rounds/news1.csv,480,Island,correct,,
+data/curated/rounds/news1.csv,488,Worldspark Studios,correct,,
+data/curated/rounds/news1.csv,527,Alto,correct,,
+data/curated/rounds/news1.csv,550,Preciate,correct,,
+data/curated/rounds/news1.csv,563,Taysha Gene Therapies,correct,,
+data/curated/rounds/news1.csv,565,On the Road Garage,correct,,"Page says ""seed funding"" from a foundation; equity vs grant not stated"
+data/curated/rounds/news1.csv,570,Taysha Gene Therapies,correct,,
+data/curated/rounds/news1.csv,578,FlyLine,unsupported,announced_date,"Roundup dated 2020-02-13 says only ""reported earlier this year"" (company founded January); February is not stated, could be January"
+data/curated/rounds/news1.csv,630,Traxo,correct,,
+data/curated/rounds/news1.csv,655,RealTime Laboratories,correct,,"Page gives $140,100; row has the headline figure 140000"
+data/curated/rounds/news1.csv,659,EnTouch Controls,correct,,
+data/curated/rounds/news1.csv,690,Integrity Bio-Chem,correct,,
+data/curated/rounds/news1.csv,691,OneDine,wrong,announced_date,"Page calls it ""one we just noticed from earlier this year""; September 2018 is only the roundup date"
+data/curated/rounds/news1.csv,707,Selery Fulfillment,correct,,
+data/curated/rounds/news1.csv,730,ROKA Sports,correct,,
+data/curated/rounds/news1.csv,775,Peloton Therapeutics,correct,,
+data/curated/rounds/news1.csv,778,Bairitone Health,correct,,
+data/curated/rounds/news1.csv,801,Collide,correct,,
+data/curated/rounds/news1.csv,809,Fervo Energy,unsupported,announced_date,"Source is dated 2024-03-04 and says ""this week""; February is not on it. Outside check (Business Wire release dated 2024-02-29) shows February is in fact right: fix source_url or note"
+data/curated/rounds/news1.csv,828,CardioOne,correct,,
+data/curated/rounds/news1.csv,853,Fervo Energy,correct,,
+data/curated/rounds/news1.csv,883,Cemvita Factory,correct,,
+data/curated/rounds/news1.csv,904,HighRadius,correct,,"Page says ""started out 2020 strong""; outside check (Business Wire 2020-01-07) confirms January"
+data/curated/rounds/news1.csv,914,GoExpedi,correct,,
+data/curated/rounds/news1.csv,917,Fannin Partners,correct,,
+data/curated/rounds/news1.csv,957,Indapta Therapeutics,correct,,
+data/curated/rounds/news1.csv,962,Allterum Therapeutics,correct,,
+data/curated/rounds/news1.csv,968,SmartAC.com,correct,,
+data/curated/rounds/news1.csv,977,Data Gumbo,correct,,
+data/curated/rounds/news1.csv,981,Rivalry Tech,correct,,
+data/curated/rounds/news1.csv,986,Psychedelic Games,correct,,
+data/curated/rounds/news1.csv,995,Backflip,correct,,
+data/curated/rounds/news1.csv,1012,Opcity,unsupported,announced_date,"Source gives only ""in 2017"" (the ""May of 2017"" on the page is a podcast). Outside check (Forbes URL dated 2017/05/10) shows May is in fact right: cite that source"
+data/curated/rounds/news1.csv,1014,Chilligence,correct,,
+data/curated/rounds/news1.csv,1037,Kickfin,correct,,
+data/curated/exits/news1.csv,8,Sirius Computer Solutions,correct,,
+data/curated/exits/news1.csv,9,Bandit,unsupported,exit_date,Editor's note on page: acquirer GoPuff says the deal took place in 2020; a Bandit PR firm says July 2021. Date is disputed
+data/curated/exits/news1.csv,17,RealSavvy,correct,,
+data/curated/exits/news1.csv,23,Affinegy,correct,,
+data/curated/exits/news1.csv,32,Conversable,correct,,
+data/curated/exits/news1.csv,34,Opcity,correct,,
+data/curated/exits/news1.csv,35,Malauzai,correct,,
+data/curated/exits/news1.csv,38,Favor,correct,,
+data/curated/exits/news1.csv,41,Experiment Engine,correct,,
+data/curated/exits/news1.csv,42,Nitero,correct,,
+data/curated/exits/news1.csv,48,ShippingEasy,correct,,
+data/curated/exits/news1.csv,49,Accruent,correct,,
+data/curated/exits/news1.csv,72,Forte Biosciences,correct,,Acquirer Argenx is named on the page but left empty; deal was expected to close Q3 2026
+data/curated/exits/news1.csv,74,LiquidStack,correct,,
+data/curated/exits/news1.csv,84,VitalTech,correct,,
+data/curated/exits/news1.csv,87,Stellar Blu Solutions,wrong,price_usd,$245M is the maximum: deal is $98M cash plus up to $147M contingent on milestones
+data/curated/exits/news1.csv,88,Micropac Industries,correct,,
+data/curated/exits/news1.csv,90,SmartAction,correct,,
+data/curated/exits/news1.csv,93,Tuned In Grading,wrong,acquirer,"Acquirer is Audio Media Grading (AMG), a company founded by Steve Aoki, not Steve Aoki personally"
+data/curated/exits/news1.csv,99,IndyFin,correct,,
+data/curated/exits/news1.csv,101,DimeTyd,correct,,
+data/curated/exits/news1.csv,108,Antuit.ai,correct,,
+data/curated/exits/news1.csv,112,MediBookr,correct,,
+data/curated/exits/news1.csv,122,Fixd Repair,correct,,
+data/curated/exits/news1.csv,123,ValuD,correct,,
+data/curated/exits/news1.csv,128,Volumetric,wrong,price_usd,"$400M is the maximum: $45M at closing plus up to $355M in milestones. Also duplicates line 135 (same deal, listed as ""Volumetric Biotechnologies"")"
+data/curated/exits/news1.csv,131,University Laundry,correct,,
+data/curated/exits/news1.csv,133,Fervo Energy,skipped,,Filing/planned listing; notes match the loader's pending-listing filter
+data/curated/exits/news1.csv,135,Volumetric Biotechnologies,correct,,Fields correct; same deal as line 128 under another name
+data/curated/exits/news1.csv,140,LaserStream,correct,,

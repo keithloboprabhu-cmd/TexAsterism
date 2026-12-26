@@ -1,0 +1,201 @@
+file,name,verdict,reason
+data/curated/state/awards1.csv,1st Detect Corporation,ok,
+data/curated/state/awards1.csv,"2cimple, Inc.",ok,
+data/curated/state/awards1.csv,"Admittance Technologies, Inc.",ok,
+data/curated/state/awards1.csv,"Apaxis Medical, Inc.",ok,
+data/curated/state/awards1.csv,"AuricX Pharmaceuticals, Inc.",ok,
+data/curated/state/awards1.csv,"BetaBatt, Inc.",ok,
+data/curated/state/awards1.csv,"Bi02 Medical, Inc.",wrong,"name: row has 'Bi02' (zero), copied from the report; the company writes 'BiO2 Medical' (confirmed by web search of press coverage)"
+data/curated/state/awards1.csv,Cormedics Corporation,ok,
+data/curated/state/awards1.csv,"DeviceFidelity, Inc.",ok,
+data/curated/state/awards1.csv,"Diabetica Solutions, Inc.",ok,
+data/curated/state/awards1.csv,"DNAtrix, Inc.",ok,
+data/curated/state/awards1.csv,"Ensyce Biosciences, Inc.",wrong,name: row has 'Ensyce' (typo in the report's table); the same report's project description and the company write 'Ensysce Biosciences'
+data/curated/state/awards1.csv,"HeatGenie, Inc.",ok,
+data/curated/state/awards1.csv,"iLearning Gateway, Inc.",ok,
+data/curated/state/awards1.csv,"Interoperate.biz, Inc.",ok,
+data/curated/state/awards1.csv,InView Technology Corporation,ok,
+data/curated/state/awards1.csv,"KLD Energy Technologies, Inc.",ok,
+data/curated/state/awards1.csv,"Laser Tissue Welding, Inc.",ok,
+data/curated/state/awards1.csv,"MicroZap, Inc.",ok,
+data/curated/state/awards1.csv,"Minimus Spine, Inc.",ok,
+data/curated/state/awards1.csv,"Mystic Pharmaceuticals, Inc.",ok,
+data/curated/state/awards1.csv,Patton Surgical Corporation,ok,table says purchased by Stryker; the narrative says Stryker bought only the Trocar line (June 2012)
+data/curated/state/awards1.csv,"PLx Pharma, LLC",ok,
+data/curated/state/awards1.csv,"Procyrion, Inc.",ok,
+data/curated/state/awards1.csv,Pronucleotein Biotechnologies Corporation,ok,
+data/curated/state/awards1.csv,"Qcue, Inc.",ok,
+data/curated/state/awards1.csv,"Rebellion Photonics, Inc.",ok,
+data/curated/state/awards1.csv,"Salient Pharmaceuticals, Inc.",ok,
+data/curated/state/awards1.csv,"Solarno, Inc.",ok,
+data/curated/state/awards1.csv,"Sunrise Ridge Algae, Inc.",ok,
+data/curated/state/awards1.csv,"Targazyme, Inc. (fka America Stem Cell, Inc.)",ok,
+data/curated/state/awards1.csv,"TXL Group, Inc.",ok,
+data/curated/state/awards1.csv,"Vapogenix, Inc.",ok,
+data/curated/state/awards1.csv,ViroXis Corporation,ok,
+data/curated/state/awards1.csv,"Yasakawa Innovation, Inc. (fka Agile Planet, Inc., Merger with Yaskawa America, Inc.)",wrong,"name: row has 'Yasakawa' (typo in the report's table); the report's project description writes 'Yaskawa Innovation, Inc.'"
+data/curated/state/awards1.csv,Firefly Aerospace,wrong,"purpose not supported: the source_url release lists only company, city and amount; no project description"
+data/curated/state/awards1.csv,Starlab Space,wrong,"purpose not supported: the source_url release lists only company, city and amount; no project description; notes 'joint venture' also not on the page"
+data/curated/state/awards1.csv,Interlune Corporation,wrong,"purpose not supported: the source_url release lists only company, city and amount; no project description"
+data/curated/state/awards1.csv,Venus Aerospace Corporation,wrong,"purpose not supported: the source_url release lists only company, city and amount; no project description"
+data/curated/state/awards1.csv,"Axiom Space, Inc.",wrong,"purpose not supported: the source_url release lists only company, city and amount; no project description"
+data/curated/state/awards1.csv,CesiumAstro Inc.,wrong,"purpose not supported: the source_url release lists only company, city and amount; no project description"
+data/curated/state/awards1.csv,ILC Astrospace LLC,wrong,"purpose not supported: the source_url release lists only company, city and amount; no project description"
+data/curated/state/awards1.csv,"Molecular Templates, Inc.",ok,
+data/curated/state/awards1.csv,"Mirna Therapeutics, Inc.",ok,
+data/curated/state/awards1.csv,"Pulmotect, Inc.",ok,
+data/curated/state/awards1.csv,Rules-Based Medicine,ok,
+data/curated/state/awards1.csv,"Visualase, Inc.",wrong,"program 'CPRIT Product Development Research' contradicted: SAO table puts the 2,151,776 under Research Grants, commercialization 0; purpose 'product development' likewise"
+data/curated/state/awards1.csv,"Gradalis, Inc.",wrong,"program 'CPRIT Product Development Research' contradicted: SAO table puts the 748,905 (MIRA sub-award) under Research Grants, commercialization 0; purpose 'product development' likewise"
+data/curated/state/awards1.csv,Emtora Biosciences,ok,source does not itself say 'Product Development Research'; inferred from CPRIT company award (not counted)
+data/curated/state/awards1.csv,Curtana Pharmaceuticals,ok,
+data/curated/state/awards1.csv,OncoNano Medicine,wrong,purpose 'STING agonist oncology candidate' wrong: the 15.4M Aug 2019 grant was for ONM-500; the source calls ONM-501 the STING agonist and does not say that of ONM-500
+data/curated/state/awards1.csv,Barricade Therapeutics Corp.,wrong,purpose says 'Seed award'; the source says 'product development grants' and never says seed
+data/curated/state/awards1.csv,"Plus Therapeutics, Inc.",ok,
+data/curated/state/awards1.csv,InformAI,wrong,"purpose 'Supplemental ... radiation therapy planning software' not in source, which gives only 'InformAI, $465,188' under product development research"
+data/curated/state/awards1.csv,OncoResponse,wrong,award_date 2023-05-01 not supported: article is dated 13 Jun 2023 and says only 'this spring'; May appears nowhere
+data/curated/state/awards1.csv,7 Hills Pharma,wrong,award_date 2023-05-01 not supported: article is dated 13 Jun 2023 and says only 'this spring'; May appears nowhere
+data/curated/state/awards1.csv,Cell Therapy Manufacturing Center (CTMC),wrong,award_date 2023-05-01 not supported: article is dated 13 Jun 2023 and says only 'this spring'; May appears nowhere
+data/curated/state/awards1.csv,March Biosciences,ok,source does not itself say 'Product Development Research'; inferred from CPRIT company award (not counted)
+data/curated/state/awards1.csv,Indapta Therapeutics,ok,source does not itself say 'Product Development Research'; inferred from CPRIT company award (not counted)
+data/curated/state/awards1.csv,Pulmotect,ok,source does not itself say 'Product Development Research'; inferred from CPRIT company award (not counted)
+data/curated/exits/etf_fy2014.csv,1st Detect Corporation,wrong,notes 'no exit date given' is false: the report gives 2014 (merged into Astrotech); name and exit_type supported
+data/curated/exits/etf_fy2014.csv,"21-Century Silicon, Inc.",ok,
+data/curated/exits/etf_fy2014.csv,"ActaCell, Inc.",wrong,"notes 'no exit date given' is false: the report gives June 2012 merger, 2014 bankruptcy; name and exit_type supported"
+data/curated/exits/etf_fy2014.csv,"Advanced Receiver Technologies, Inc.",ok,
+data/curated/exits/etf_fy2014.csv,"Advitech, Inc.",ok,
+data/curated/exits/etf_fy2014.csv,"Bauhaus Software, Inc.",wrong,notes 'no exit date given' is false: the report gives web site closed 2009; name and exit_type supported
+data/curated/exits/etf_fy2014.csv,"Bellicum Pharmaceuticals, Inc.",wrong,notes 'no exit date given' is false: the report gives 18 Dec 2014 IPO (after the Aug 2014 status date the note cites); name and exit_type supported
+data/curated/exits/etf_fy2014.csv,"BetaBatt, Inc.",ok,
+data/curated/exits/etf_fy2014.csv,"Calxeda, Inc. (fka Smooth-Stone, Inc.)",ok,
+data/curated/exits/etf_fy2014.csv,"CardioSpectra, Inc.",wrong,notes 'no exit date given' is false: the report gives acquired 2007; name and exit_type supported
+data/curated/exits/etf_fy2014.csv,"Diabetica Solutions, Inc.",ok,
+data/curated/exits/etf_fy2014.csv,"Falcon International, Inc.",ok,
+data/curated/exits/etf_fy2014.csv,"Faradox Energy Storage, Inc.",wrong,notes 'no exit date given' is false: the report gives ceased operations 2012; name and exit_type supported
+data/curated/exits/etf_fy2014.csv,"Firefly LED Lighting, Inc.",wrong,notes 'no exit date given' is false: the report gives early 2014; name and exit_type supported
+data/curated/exits/etf_fy2014.csv,"Ideal Power Converters, Inc.",wrong,notes 'no exit date given' is false: the report gives IPO November 2013; name and exit_type supported
+data/curated/exits/etf_fy2014.csv,"Leonardo Biosystems, Inc.",ok,
+data/curated/exits/etf_fy2014.csv,"Molecular Imprints, Inc.",wrong,notes 'no exit date given' is false: the report gives 2014; name and exit_type supported
+data/curated/exits/etf_fy2014.csv,"NanoComposites, Inc.",wrong,notes 'no exit date given' is false: the report gives resources exhausted as of 10 Aug 2012; name and exit_type supported
+data/curated/exits/etf_fy2014.csv,"NanoCoolers, Inc.",ok,
+data/curated/exits/etf_fy2014.csv,"NanoTailor, Inc.",wrong,notes 'no exit date given' is false: the report gives Chapter 7 May 2012; name and exit_type supported
+data/curated/exits/etf_fy2014.csv,"Net Watch Solutions, Inc.",wrong,notes 'no exit date given' is false: the report gives dissolution notified December 2011; name and exit_type supported
+data/curated/exits/etf_fy2014.csv,"Net.Orange, Inc.",wrong,notes 'no exit date given' is false: the report gives 2014; name and exit_type supported
+data/curated/exits/etf_fy2014.csv,"OptiSense Network, LLC",wrong,notes 'no exit date given' is false: the report gives Chapter 7 in 2014; name and exit_type supported
+data/curated/exits/etf_fy2014.csv,Patton Surgical Corporation,wrong,exit_type 'acquired' doubtful: table says purchased by Stryker but narrative says Stryker bought only the Trocar line; notes 'no exit date given' false (June 2012)
+data/curated/exits/etf_fy2014.csv,SeprOx Corporation,ok,
+data/curated/exits/etf_fy2014.csv,SNRLabs Corporation,wrong,notes 'no exit date given' is false: the report gives February 2013; name and exit_type supported
+data/curated/exits/etf_fy2014.csv,"SolarBridge Technologies, Inc.",ok,
+data/curated/exits/etf_fy2014.csv,"Speer Medical Devices, Inc.",ok,
+data/curated/exits/etf_fy2014.csv,"StarVision Technologies, Inc.",wrong,notes 'no exit date given' is false: the report gives bankruptcy October 2010; name and exit_type supported
+data/curated/exits/etf_fy2014.csv,"Sunrise Ridge Algae, Inc.",ok,
+data/curated/exits/etf_fy2014.csv,"Terrabon, Inc.",wrong,notes 'no exit date given' is false: the report gives bankruptcy late 2012; name and exit_type supported
+data/curated/exits/etf_fy2014.csv,"ThromboVision, Inc.",wrong,notes 'no exit date given' is false: the report gives bankruptcy September 2010; name and exit_type supported
+data/curated/exits/etf_fy2014.csv,"Turbo Trac USA, Inc.",wrong,notes 'no exit date given' is false: the report gives bankruptcy 2014; name and exit_type supported
+data/curated/exits/etf_fy2014.csv,"Visualase, Inc.",wrong,notes 'no exit date given' is false: the report gives July 2014; name and exit_type supported
+data/curated/exits/etf_fy2014.csv,"Xtreme Power, Inc.",wrong,"notes 'no exit date given' false (early 2014); also report says Xtreme was purchased by Younicos in Chapter 11 while footnote says ceased operations, so 'shutdown' is debatable"
+data/curated/exits/etf_fy2014.csv,"ZS Pharma, Inc.",wrong,notes 'no exit date given' is false: the report gives IPO 18 June 2014; name and exit_type supported
+data/curated/programs/ati.csv,EGP Eco,ok,
+data/curated/programs/ati.csv,EQO,ok,
+data/curated/programs/ati.csv,Helical Solar,ok,
+data/curated/programs/ati.csv,AdBm Technologies,ok,
+data/curated/programs/ati.csv,B2G Source,ok,
+data/curated/programs/ati.csv,Evity,ok,
+data/curated/programs/ati.csv,ARM Automation,ok,
+data/curated/programs/ati.csv,Encore Orthopedics,ok,
+data/curated/programs/health-wildcatters.csv,Atomistic Insights,ok,"sector 'Health' is from the accelerator's focus, not stated per company (not counted)"
+data/curated/programs/health-wildcatters.csv,Dpath,ok,"sector 'Health' is from the accelerator's focus, not stated per company (not counted)"
+data/curated/programs/health-wildcatters.csv,NursingFullTime,wrong,name 'NursingFullTime' was made from the domain; page shows only a logo; the company's site calls itself 'Full Time Nursing' / 'Full Time Nurse Staffing Inc.'
+data/curated/programs/health-wildcatters.csv,Oral Genome,ok,"sector 'Health' is from the accelerator's focus, not stated per company (not counted)"
+data/curated/programs/health-wildcatters.csv,LoopDX,ok,"sector 'Health' is from the accelerator's focus, not stated per company (not counted)"
+data/curated/programs/health-wildcatters.csv,Buck Brush,ok,"sector 'Health' is from the accelerator's focus, not stated per company (not counted)"
+data/curated/programs/health-wildcatters.csv,Optologix,ok,"sector 'Health' is from the accelerator's focus, not stated per company (not counted)"
+data/curated/programs/health-wildcatters.csv,DUALAMS,ok,"sector 'Health' is from the accelerator's focus, not stated per company (not counted)"
+data/curated/programs/techfw.csv,Allbodies Collective,ok,
+data/curated/programs/techfw.csv,HYPE Math,ok,
+data/curated/programs/techfw.csv,Jollitot,ok,
+data/curated/programs/techfw.csv,Joytonomy,wrong,"company_url is another company's: legacyoflove.app belongs to the next entry, Legacy of Love; Joytonomy has no link"
+data/curated/programs/techfw.csv,Lilac,wrong,"company_url is another company's: linearlabsinc.com belongs to the next entry, Linear Labs; Lilac has no link"
+data/curated/programs/techfw.csv,Resonant Sensors Inc. (RSI),ok,
+data/curated/programs/techfw.csv,Body Spring,ok,
+data/curated/programs/techfw.csv,Southside Plants,ok,
+data/curated/programs/uh-innovation.csv,Awarely,ok,
+data/curated/programs/uh-innovation.csv,AGRO Bioresearch,ok,
+data/curated/programs/uh-innovation.csv,EndoBiome,wrong,"description is the page's intro paragraph about UH, not EndoBiome's text"
+data/curated/programs/uh-innovation.csv,Metox,wrong,"description is MammoSculpt's; sector has stray 'Read Story'; company_url is a uh.edu news story, company site on the card is metoxtech.com"
+data/curated/programs/uh-innovation.csv,Reimmerse,wrong,description is RNAfrnd's; company_url and sector are ReVolt Battery Technologies'; Reimmerse's card has no link or industry
+data/curated/programs/uh-innovation.csv,Seismonics,ok,
+data/curated/programs/uh-innovation.csv,Sesarc Inc,ok,
+data/curated/programs/uh-innovation.csv,Upwavy,ok,
+data/curated/programs/uthscsa-startups.csv,Cerebral Eidetics,ok,
+data/curated/programs/uthscsa-startups.csv,"GuadiumRX, LLC",ok,
+data/curated/programs/uthscsa-startups.csv,Exprimon,ok,
+data/curated/programs/uthscsa-startups.csv,Protectum Oncology,ok,
+data/curated/programs/uthscsa-startups.csv,Pneumocyte LLC,ok,
+data/curated/programs/uthscsa-startups.csv,"TD Pharma, LLC",ok,
+data/curated/programs/uthscsa-startups.csv,Keraceuticals,ok,
+data/curated/programs/uthscsa-startups.csv,Phage Refinery,ok,
+data/curated/programs/gener8tor-texas.csv,Meander (FareUpThere),ok,
+data/curated/programs/gener8tor-texas.csv,Parking Pin,ok,
+data/curated/programs/gener8tor-texas.csv,ScalaMed,ok,
+data/curated/programs/gener8tor-texas.csv,Cynomys,ok,
+data/curated/programs/gener8tor-texas.csv,Adaptagym,ok,
+data/curated/programs/gener8tor-texas.csv,The Us Space,ok,
+data/curated/programs/gener8tor-texas.csv,NoExperienceJobs,ok,
+data/curated/programs/gener8tor-texas.csv,YUYO.love,ok,
+data/curated/programs/rbpc-texas.csv,CystoPilot Technologies,ok,
+data/curated/programs/rbpc-texas.csv,Routora,ok,
+data/curated/programs/rbpc-texas.csv,Pattern Materials,ok,
+data/curated/programs/rbpc-texas.csv,Sancorda Medical,ok,
+data/curated/programs/rbpc-texas.csv,Side Coach Sports,ok,
+data/curated/programs/rbpc-texas.csv,Sygne Solutions,ok,
+data/curated/programs/rbpc-texas.csv,Locus Lock,ok,
+data/curated/programs/rbpc-texas.csv,AI POW,ok,
+data/curated/programs/halliburton-labs.csv,Aepnus,ok,
+data/curated/programs/halliburton-labs.csv,Cache Energy,ok,
+data/curated/programs/halliburton-labs.csv,DISA Uranium,ok,
+data/curated/programs/halliburton-labs.csv,Espiku,ok,
+data/curated/programs/halliburton-labs.csv,Marel Power Solutions,ok,
+data/curated/programs/halliburton-labs.csv,Mitico,ok,
+data/curated/programs/halliburton-labs.csv,Noon Energy,ok,
+data/curated/programs/halliburton-labs.csv,SYNCRIS,ok,
+data/curated/programs/ttu-innovation-hub.csv,"Agrellus, Inc.",ok,
+data/curated/programs/ttu-innovation-hub.csv,Erevna Games,ok,
+data/curated/programs/ttu-innovation-hub.csv,MicroZap,ok,
+data/curated/programs/ttu-innovation-hub.csv,NaMi Diagnostics,ok,
+data/curated/programs/ttu-innovation-hub.csv,PillMed,ok,
+data/curated/programs/ttu-innovation-hub.csv,Sergi Labs Supplies,ok,
+data/curated/programs/ttu-innovation-hub.csv,Tumbleweed Bees,ok,
+data/curated/programs/ttu-innovation-hub.csv,YourSpeak,ok,
+data/curated/programs/ttu-accelerator.csv,AEOLUS Analytics,ok,
+data/curated/programs/ttu-accelerator.csv,BarnBook,ok,
+data/curated/programs/ttu-accelerator.csv,ElevatED Insights,ok,
+data/curated/programs/ttu-accelerator.csv,MelodiaSync,ok,
+data/curated/programs/ttu-accelerator.csv,RARE Lighting Systems,ok,
+data/curated/programs/ttu-accelerator.csv,Cardio Intelligent Systems,ok,
+data/curated/programs/ttu-accelerator.csv,MobilityZ Health,ok,
+data/curated/programs/ttu-accelerator.csv,Moveris,ok,
+data/curated/programs/ut-dallas-vdc.csv,ClearNano,ok,
+data/curated/programs/ut-dallas-vdc.csv,Data Security Technologies,ok,
+data/curated/programs/ut-dallas-vdc.csv,Emtec Solution,wrong,name 'Emtec Solution' copies a typo in the page heading; its description and URL write 'Emtech Solution'
+data/curated/programs/ut-dallas-vdc.csv,MedCognetics,ok,
+data/curated/programs/ut-dallas-vdc.csv,OnPoynt,ok,
+data/curated/programs/ut-dallas-vdc.csv,pSolv,ok,
+data/curated/programs/ut-dallas-vdc.csv,Qualia,ok,
+data/curated/programs/ut-dallas-vdc.csv,SNAP Energy Ventures,ok,
+data/curated/programs/ut-austin-startups.csv,Alafair Biosciences,ok,
+data/curated/programs/ut-austin-startups.csv,Aloviam Inc,ok,
+data/curated/programs/ut-austin-startups.csv,ARTS Surgical Inc.,ok,
+data/curated/programs/ut-austin-startups.csv,Atom Mines,ok,
+data/curated/programs/ut-austin-startups.csv,BluDepth,ok,
+data/curated/programs/ut-austin-startups.csv,Celadyne Technologies,ok,
+data/curated/programs/ut-austin-startups.csv,CloXero Therapeutics,ok,
+data/curated/programs/ut-austin-startups.csv,Contoro,ok,
+data/curated/programs/technovum.csv,Atomic Therapeutics,ok,"description truncated: 'leukemi' (source: leukemia); cosmetic, not counted"
+data/curated/programs/technovum.csv,Protectum Oncology,ok,
+data/curated/programs/technovum.csv,EmergenceMed,ok,
+data/curated/programs/technovum.csv,"CereNovum, Inc.",ok,
+data/curated/programs/technovum.csv,"Diabetic Innovaitons, Inc.",wrong,"name 'Diabetic Innovaitons, Inc.' copies a typo on the page; should be 'Innovations'"
+data/curated/programs/technovum.csv,Pulse Strip,ok,
+data/curated/programs/technovum.csv,AI+ Health,ok,
+data/curated/programs/technovum.csv,Dencision,ok,

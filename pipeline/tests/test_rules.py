@@ -131,3 +131,10 @@ def test_private_equity_holding_is_not_a_startup():
     assert not verdict(signal_types=["formd_equity", "pe_holding"])["tracked"]
     assert not verdict(families=["investor_page"], tx_families=["investor_page"], signal_types=["pe_holding"])["tracked"]
     assert verdict(signal_types=["formd_equity", "pe_holding", "sbir"])["tracked"]
+
+
+def test_undated_and_repeat_reports_do_not_double_count():
+    out = rounds.reconcile("c", [ev(1, "round", date(2024, 3, 1), 10_000_000, "seed"), ev(2, "round", None, 10_000_000)])
+    assert len(out) == 1
+    out = rounds.reconcile("c", [ev(1, "round", date(2026, 2, 27), 100_000_000, "series-d"), ev(2, "round", date(2026, 4, 20), 100_000_000, "series-d")])
+    assert len(out) == 1

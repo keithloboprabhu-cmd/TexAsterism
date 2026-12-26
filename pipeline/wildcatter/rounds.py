@@ -6,8 +6,9 @@ Inputs are a company's raw money events:
 Rules
   1. Form D amendments of the same offering (same accession family / same offering id) collapse
      to one filing-level event before this step (done in the Form D source).
-  2. Two announcements are the same round when they are within 45 days and their amounts agree
-     within 10% (or one is undisclosed) and their stated stages do not contradict.
+  2. Two announcements are the same round when their stated stages do not contradict and either they
+     are within 45 days with amounts agreeing within 10% (or one undisclosed), or they repeat the same
+     amount and stage within 120 days, or one is undated and repeats an amount already seen.
   3. A Form D and an announcement are the same money when they are within 120 days and the Form D
      amount is not more than 1.25x the announced amount (or either amount is missing).
   4. The displayed amount is the announced amount when there is one (median if several sources),
@@ -37,7 +38,7 @@ def _stage_ok(a: str | None, b: str | None) -> bool:
 
 def reconcile(company_id: str, events: list[dict]) -> list[dict]:
     ann = sorted([e for e in events if e["type"] == "round" and e["amount_kind"] in EQUITY_LIKE],
-                 key=lambda e: (e["event_date"] or date(1900, 1, 1), e["event_id"]))
+                 key=lambda e: (e["event_date"] or date(9999, 1, 1), e["event_id"]))  # undated reports are placed last
     fd = sorted([e for e in events if e["type"] == "formd" and e["amount_kind"] == "equity"],
                 key=lambda e: (e["event_date"] or date(1900, 1, 1), e["event_id"]))
     other = [e for e in events if e["type"] in ("round", "formd") and e not in ann and e not in fd]
@@ -46,8 +47,12 @@ def reconcile(company_id: str, events: list[dict]) -> list[dict]:
         home = None
         for g in groups:
             d0 = g["date"]
-            if e["event_date"] and d0 and abs((e["event_date"] - d0).days) <= ANNOUNCE_WINDOW_DAYS \
-                    and _compatible(e["amount"], g["amount"], 0.10) and _stage_ok(e["subtype"], g["stage"]):
+            gap = abs((e["event_date"] - d0).days) if e["event_date"] and d0 else None
+            same_amount = bool(e["amount"]) and e["amount"] == g["amount"]
+            close = gap is not None and gap <= ANNOUNCE_WINDOW_DAYS and _compatible(e["amount"], g["amount"], 0.10)
+            repeat = same_amount and gap is not None and gap <= FORMD_WINDOW_DAYS and e["subtype"] == g["stage"] and e["subtype"]
+            undated = e["event_date"] is None and same_amount      # a report with no date of an amount already seen
+            if (close or repeat or undated) and _stage_ok(e["subtype"], g["stage"]):
                 home = g
                 break
         if home is None:
@@ -57,7 +62,7 @@ def reconcile(company_id: str, events: list[dict]) -> list[dict]:
             amts = [x["amount"] for x in home["ann"] if x["amount"]]
             home["amount"] = median(amts) if amts else None
             home["stage"] = home["stage"] or e["subtype"]
-            home["date"] = min(x["event_date"] for x in home["ann"] if x["event_date"])
+            home["date"] = min((x["event_date"] for x in home["ann"] if x["event_date"]), default=None)
     for f in fd:
         best, best_gap = None, None
         for g in groups:

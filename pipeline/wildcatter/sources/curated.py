@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from datetime import date
 from pathlib import Path
 
@@ -16,6 +17,7 @@ from .. import config
 from ..names import clean_display_name, normalize_domain, normalize_name, slugify
 
 CUR = config.CURATED
+PENDING_LISTING = re.compile(r"\b(fil(ed|es|ing)|plan\w*|announc\w+|prepar\w+|intend\w*|aims?|expect\w*|will)\b", re.I)
 
 
 def _rows(path: Path) -> list[dict]:
@@ -173,6 +175,8 @@ def load(con) -> dict:
     for f in sorted((CUR / "exits").glob("*.csv")):
         src = f"exits:{f.stem}"
         for n, r in enumerate(_rows(f)):
+            if r["exit_type"] in ("ipo", "spac", "direct_listing") and PENDING_LISTING.search(r["notes"]):
+                continue  # a filing or a plan to list is not a completed exit
             cslug = slugify(r["company_name"])
             mid = f"{src}:{cslug}"
             add_m(_mention(mid, src, "news", "company", r["company_name"], website=r["company_url"], city=r["hq_city"],

@@ -84,7 +84,7 @@ The answers are a starting point. Put the reasons in your own words before you u
 12. **Why a static site?** It is free, fast and has nothing to hack or keep running. The cost is that data updates in batches.
 13. **How is it fast?** The browser loads one compact file for all views and fetches a profile only when you open it. In the browser test on a local server the first view took under a second.
 14. **Why DuckDB?** It handles analytical queries on one machine with no server, and its whole database is one file.
-15. **What did you do about privacy?** Street addresses are dropped before storage, map points sit at ZIP or city centers, and no contact details are published. A test fails the build if an email or phone number appears.
+15. **What did you do about privacy?** The map uses a street address only when it reads as a business address. Home, mailbox and care-of addresses are dropped before storage, so those organisations sit at a ZIP or city centre. No personal contact details are published. A test fails the build if an email or phone number appears.
 16. **Is the scraping legal and polite?** It obeys robots.txt, goes slowly, identifies itself to the SEC and stores facts and links, not article text. Crunchbase, PitchBook and LinkedIn are blocked in code.
 17. **What did AI do, and what did you do?** Claude Code wrote the code, read the news and labelled the test data, following a detailed brief I wrote. The brief set the questions, the definitions to settle, the rules against made-up numbers and the tests it had to pass.
 18. **How do you know the AI did not make things up?** Every fact carries a link. A separate AI agent checked random rows against their sources, and batches over 5% wrong were rejected. One batch failed and was checked in full.

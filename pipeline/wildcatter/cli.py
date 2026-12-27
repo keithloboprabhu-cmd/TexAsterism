@@ -8,6 +8,7 @@ Stages (run in this order by `all`):
   resolve   entity resolution
   build     analytics layer (definitions, labels, reconciliation)
   export    write site/data
+  places    street-level business addresses from filings and websites (network; run after fetch)
 `build-db` = load + resolve + build + export (no network; what CI runs).
 """
 from __future__ import annotations
@@ -57,6 +58,12 @@ def main(argv=None) -> int:
                 failed += 1
                 print(f"{name}: FAILED {type(e).__name__}: {e}")
         return 1 if failed else 0
+    if stage == "places":
+        from . import places, places_web
+        places.build()
+        places_web.build()
+        places.build_curated()
+        return 0
     if stage == "sites":
         from .sources import sites
         return sites.main(argv[1:] or ["--all"])

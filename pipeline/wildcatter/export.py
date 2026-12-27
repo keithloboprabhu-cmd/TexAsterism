@@ -15,6 +15,7 @@ import shutil
 from collections import Counter, defaultdict
 from datetime import date, datetime, timezone
 
+from .places import Places, address_line
 from . import config, geo
 from .build import _records
 from .classify import TAXONOMY
@@ -165,23 +166,39 @@ def export(con) -> dict:
     # ---- companies -----------------------------------------------------------------------------------
     c_cols = ["id", "name", "city", "metro", "lat", "lon", "prec", "label", "status", "inds", "founded", "first_seen",
               "last", "equity", "grants", "n_rounds", "n_grants", "signals", "families", "moved_in", "moved_out",
-              "desc", "domain", "investors"]
+              "desc", "domain", "investors", "addr", "addr_src", "addr_url", "was"]
     c_rows = []
+    spots, ev_of = Places(), _group(evidence, "company_id")
+
+    def street(row, cik=None):
+        if not row:
+            return ["", "", ""]
+        url = row["source_url"]
+        if row["kind"] == "cik":
+            url = f"https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={row['key']}&type=D"
+        return [address_line(row), row["source"], url]
+
     for c in comps:
-        lat, lon = _jit(c["company_id"], c["lat"], c["lon"])
         d = c["description"] or ""
+        at = None if c["moved_out"] else spots.company(c, ev_of.get(c["company_id"], []))
+        lat, lon = (at["lat"], at["lon"]) if at else _jit(c["company_id"], c["lat"], c["lon"])
+        old = None if at or c["moved_out"] else spots.company(c, ev_of.get(c["company_id"], []), older=True)
+        was = 0
+        if old:
+            line, src, url = street(old)
+            was = [old["lat"], old["lon"], line, f"{src}, {str(old['as_of'])[:4]}", url]
         c_rows.append([
             c["company_id"], c["name"], c["hq_city"], metro_keys.index(c["metro"]), lat, lon,
-            {"zip": 0, "city": 1, "implied": 2}.get(c["loc_precision"], 1), LABELS.index(c["label"]),
+            3 if at else {"zip": 0, "city": 1, "implied": 2}.get(c["loc_precision"], 1), LABELS.index(c["label"]),
             STATUSES.index(c["status"]), [ind_keys.index(t) for t in c["industries"]], _int(c["founded_year"]),
             _int(c["first_seen_year"]), _iso(c["last_activity"]), round(c["equity_total"] or 0), round(c["grant_total"] or 0),
             c["n_rounds"], c["n_grants"], _mask(c["signals"], SIGNALS), _mask(c["families"], FAMILIES),
             int(bool(c["moved_in"])), int(bool(c["moved_out"])), (d[:157] + "…") if len(d) > 160 else d, c["domain"],
-            sorted(inv_of_company[cidx[c["company_id"]]]),
+            sorted(inv_of_company[cidx[c["company_id"]]]), *street(at), was,
         ])
     # ---- investor rows + detail -----------------------------------------------------------------------
     i_cols = ["id", "name", "type", "city", "state", "country", "region", "tx", "metro", "lat", "lon", "stages",
-              "sectors", "website", "profiled", "n_listed", "n_located", "n_tx", "desc"]
+              "sectors", "website", "profiled", "n_listed", "n_located", "n_tx", "desc", "addr", "addr_src", "addr_url"]
     i_rows = []
     parts_by_inv = defaultdict(list)
     inv_shards = defaultdict(dict)
@@ -192,10 +209,11 @@ def export(con) -> dict:
         listed = {p["company_id"] for p in ps}
         located = {c for c in listed if all_by_id[c]["current_state"] or all_by_id[c]["hq_city"]}
         tx = {c for c in listed if c in cidx and comps[cidx[c]]["label"] != "UNCONFIRMED"}
+        at = spots.investor(inv)
         i_rows.append([inv["investor_id"], inv["name"], INVESTOR_TYPES.index(inv["type"] if inv["type"] in INVESTOR_TYPES else "unknown"),
                        inv["hq_city"], inv["hq_state"], inv["hq_country"], inv["region"], int(bool(inv["tx_based"])),
-                       metro_keys.index(inv["metro"]) if inv["metro"] else -1, inv["lat"], inv["lon"], inv["stages"], inv["sectors"],
-                       inv["website"], int(bool(inv["profiled"])), len(listed), len(located), len(tx), inv["description"]])
+                       metro_keys.index(inv["metro"]) if inv["metro"] else -1, at["lat"] if at else inv["lat"], at["lon"] if at else inv["lon"], inv["stages"], inv["sectors"],
+                       inv["website"], int(bool(inv["profiled"])), len(listed), len(located), len(tx), inv["description"], *street(at)])
         portfolio = []
         for cid in sorted(listed, key=lambda x: all_by_id[x]["name"].lower()):
             c = all_by_id[cid]

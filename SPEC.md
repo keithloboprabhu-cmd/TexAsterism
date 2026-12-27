@@ -68,10 +68,18 @@ the same offering update that round instead of creating a new one. A filing of $
 is treated as a standby equity line: listed, not counted.
 
 ### 1.6 Location and privacy
-* Only city, ZIP, county and metro are stored for display. Street addresses are dropped at ingest.
-* Map position is the ZIP-area centroid (or city centroid) with a small fixed jitter — never a
-  geocoded street address. This is ZIP-level by construction, so a residential filing address is
-  never shown more precisely than its ZIP.
+* The map shows an organisation at its real street address when a public source gives one that reads as a
+  business address: the organisation's own website, a SEC Form ADV filing, or a cited page.
+  Addresses are geocoded with the U.S. Census Bureau batch geocoder (`pipeline/wildcatter/places.py`).
+* **Home addresses are never stored or shown.** Dropped: apartment, lot and P.O. box lines; `#` or `Unit` lines
+  without a suite; lines with no suite, floor or commercial word unless three or more separate organisations use the
+  building; anything Form ADV flags as a private residence. Website addresses without a suite are dropped when the
+  street is a residential type (Drive, Lane, Court and the like), except for investment firms.
+* A Form D or SBIR address is never shown as current. It appears only in the "Filed addresses" layer (off by
+  default) as where the organisation filed from.
+* An address is used only if it agrees with the recorded city or lies within 30 km of it, and never for a company
+  that has moved out of Texas.
+* Everyone else sits at a ZIP-area or city centre with a small fixed jitter, drawn hollow when zoomed in.
 * A filing address is not accepted as HQ on its own for the VERIFIED label (see 1.8).
 * People: public professional roles only. No emails, phones, home addresses.
 

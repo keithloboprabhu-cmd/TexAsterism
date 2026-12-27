@@ -1,0 +1,170 @@
+entity,id,name,street,city,zip,source_url,retrieved_at,found_by
+investor,capital-factory,Capital Factory,701 Brazos St,Austin,78701,https://www.sec.gov/Archives/edgar/data/2151039/000215103926000003/primary_doc.xml,2026-12-27,AI research agent
+investor,atx-venture-partners,ATX Venture Partners,"500 W 2nd St, Suite 1900",Austin,78701,https://www.sec.gov/Archives/edgar/data/1884989/000188498921000001/primary_doc.xml,2026-12-27,AI research agent
+investor,goose-capital,GOOSE Capital,"4201 Main St, Suite 325",Houston,77002,https://iondistrict.com/?p=44274,2026-12-27,AI research agent
+investor,bios-partners,Bios Partners,"1751 River Run, Suite 400",Fort Worth,76107,https://www.sec.gov/Archives/edgar/data/2116906/000211690626000001/primary_doc.xml,2026-12-27,AI research agent
+investor,scaleworks,Scaleworks,"122 E Houston St, Suite 105",San Antonio,78205,https://www.scaleworks.com/get-in-touch,2026-12-27,AI research agent
+investor,carnrite-ventures,Carnrite Ventures,"1885 Saint James Place, Suite 1330",Houston,77056,https://www.sec.gov/Archives/edgar/data/2092870/000209287026000001/primary_doc.xml,2026-12-27,AI research agent
+investor,fannin-partners,Fannin Partners,"3900 Essex Lane, Suite 1200",Houston,77027,https://www.sec.gov/Archives/edgar/data/2135571/000213557126000001/primary_doc.xml,2026-12-27,AI research agent
+investor,the-softeq-venture-studio,The Softeq Venture Studio,"1155 Dairy Ashford Rd, Suite 125",Houston,77079,https://www.sec.gov/Archives/edgar/data/1936215/000193621522000001/primary_doc.xml,2026-12-27,AI research agent
+investor,amnis-ventures,Amnis Ventures,"6671 Southwest Freeway, Suite 315",Houston,77074,http://amnis-ventures.com/,2026-12-27,AI research agent
+investor,broadway-bank,Broadway Bank,1177 NE Loop 410,San Antonio,78209,"https://api.fdic.gov/banks/institutions?filters=CERT%3A15797&fields=NAME,ADDRESS,CITY,STNAME,ZIP,WEBADDR&format=json",2026-12-27,AI research agent
+investor,cresta-fund-management,Cresta Fund Management,"2950 N. Harwood Street, Suite 2200",Dallas,75201,https://www.crestafunds.com/,2026-12-27,AI research agent
+investor,essex-woodlands,Essex Woodlands,"21 Waterway Avenue, Suite 150",The Woodlands,77380,https://www.sec.gov/Archives/edgar/data/1652285/000119312526128987/ownership.xml,2026-12-27,AI research agent
+investor,hewlett-packard-enterprise,Hewlett Packard Enterprise,1701 East Mossy Oaks Road,Spring,77389,https://www.sec.gov/Archives/edgar/data/1645590/000164559026000100/hpe-20261031.htm,2026-12-27,AI research agent
+investor,houston-ventures,Houston Ventures,"600 Travis Street, Suite 3550",Houston,77002,https://www.sec.gov/Archives/edgar/data/1721334/000172133418000001/primary_doc.xml,2026-12-27,AI research agent
+investor,ptv-healthcare-capital,PTV Healthcare Capital,"3600 N Capital of Texas Hwy, Suite B180",Austin,78746,https://www.sec.gov/Archives/edgar/data/1815712/000120919120041634/primary_doc.xml,2026-12-27,AI research agent
+investor,skylar-capital,Skylar Capital,"5847 San Felipe Street, Suite 4450",Houston,77057,https://www.sec.gov/Archives/edgar/data/1559753/000101297526000674/primary_doc.xml,2026-12-27,AI research agent
+investor,disruptive,Disruptive,"200 Crescent Ct, Suite 1175",Dallas,75201,https://www.sec.gov/Archives/edgar/data/2154304/000215430426000002/primary_doc.xml,2026-12-27,AI research agent
+investor,first-bight-ventures,First Bight Ventures,"520 Post Oak Blvd, Suite 825",Houston,77027,https://www.sec.gov/Archives/edgar/data/2041458/000149315226011241/primary_doc.xml,2026-12-27,AI research agent
+investor,goldcrest-capital,Goldcrest Capital,"5956 Sherry Lane, Suite 1818",Dallas,75225,https://www.sec.gov/Archives/edgar/data/2113253/000211325326000001/primary_doc.xml,2026-12-27,AI research agent
+investor,pharos-capital-partners,Pharos Capital Partners,"3889 Maple Avenue, Suite 400",Dallas,75219,https://www.sec.gov/Archives/edgar/data/1734482/000173448222000001/primary_doc.xml,2026-12-27,AI research agent
+investor,s3-ventures,S3 Ventures,"6300 Bridge Point Pkwy, Building One, Suite 405",Austin,78730,https://www.s3vc.com/,2026-12-27,AI research agent
+investor,cowtown-angels,Cowtown Angels,1120 South Fwy,Fort Worth,76104,https://www.techfortworth.org/,2026-12-27,AI research agent
+investor,active-capital,Active Capital,"110 E. Houston Street, 3rd Floor #205",San Antonio,78205,https://reports.adviserinfo.sec.gov/reports/ADV/294383/PDF/294383.pdf,2026-12-27,AI research agent
+investor,perot-jain,Perot Jain,"4300 Alpha Road, Suite 200",Dallas,75244,https://perotjain.com/privacy-policy/,2026-12-27,AI research agent
+investor,ironspring-ventures,Ironspring Ventures,411 W Monroe St,Austin,78704,https://ironspring.com/connect/,2026-12-27,AI research agent
+investor,cottonwood-venture-partners,Cottonwood Venture Partners,"4306 Yoakum Boulevard, Suite 300",Houston,77006,https://reports.adviserinfo.sec.gov/reports/ADV/289504/PDF/289504.pdf,2026-12-27,AI research agent
+investor,cubit-capital,Cubit Capital,"8111 Westchester Dr, Suite 900",Dallas,75225,https://cubit.capital/terms-conditions,2026-12-27,AI research agent
+investor,south-loop-ventures,South Loop Ventures,"3737 Buffalo Speedway, Suite 1750",Houston,77098,https://reports.adviserinfo.sec.gov/reports/ADV/331484/PDF/331484.pdf,2026-12-27,AI research agent
+investor,centaurus-capital,Centaurus Capital,"1717 West Loop South, Suite 1800",Houston,77027,https://www.sec.gov/Archives/edgar/data/1853868/000101143826000617/primary_doc.xml,2026-12-27,AI research agent
+investor,tmc-venture-fund,TMC Venture Fund,"2450 Holcombe Blvd, Suite X",Houston,77021,https://www.tmc.edu/innovation/contact/,2026-12-27,AI research agent
+investor,actium,Actium,"3963 Maple Avenue, Suite 250",Dallas,75219,https://www.actiuminvest.com/about.html,2026-12-27,AI research agent
+investor,buildgroup,BuildGroup,"111 Sandra Muraida Way, Suite 100",Austin,78703,https://reports.adviserinfo.sec.gov/reports/ADV/289150/PDF/289150.pdf,2026-12-27,AI research agent
+investor,ensemble-vc,Ensemble VC,"6420 Bee Cave Road, Suite 203",Austin,78746,https://reports.adviserinfo.sec.gov/reports/ADV/317056/PDF/317056.pdf,2026-12-27,AI research agent
+investor,nabors-industries,Nabors Industries,"515 West Greens Rd, Ste 1200",Houston,77067,https://www.nabors.com/privacy-policy/,2026-12-27,AI research agent
+investor,revtech-ventures,RevTech Ventures,"6510 Abrams Road, Suite 125",Dallas,75231,https://reports.adviserinfo.sec.gov/reports/ADV/311907/PDF/311907.pdf,2026-12-27,AI research agent
+investor,targeted-technology-fund,Targeted Technology Fund,"4725 College Park, Suite 200",San Antonio,78249,https://www.targetedtech.com/contact.html,2026-12-27,AI research agent
+investor,align-capital,Align Capital,"607 West 3rd Street, Suite 2500",Austin,78701,https://www.sec.gov/Archives/edgar/data/1971203/000197120323000001/primary_doc.xml,2026-12-27,AI research agent
+investor,ashford-group-of-companies,Ashford Group of Companies,"14185 Dallas Parkway, Suite 1200",Dallas,75254,https://www.ashfordinc.com/,2026-12-27,AI research agent
+investor,charles-schwab,Charles Schwab,3000 Schwab Way,Westlake,76262,https://data.sec.gov/submissions/CIK0000316709.json,2026-12-27,AI research agent
+investor,colt-ventures,Colt Ventures,"3838 Oak Lawn Ave, Suite 850",Dallas,75201,https://www.coltventures.com/,2026-12-27,AI research agent
+investor,curate-capital,Curate Capital,"2220 Westcreek Lane, Suite 209",Houston,77027,https://reports.adviserinfo.sec.gov/reports/ADV/318939/PDF/318939.pdf,2026-12-27,AI research agent
+investor,healthquest-capital,HealthQuest Capital,"805 Las Cimas Parkway, Suite 245",Austin,78746,https://www.healthquestcapital.com/contact,2026-12-27,AI research agent
+investor,impact-ventures,Impact Ventures,"4621 Ross Ave, Suite 210",Dallas,75204,https://www.impact-ventures.co/contact-us,2026-12-27,AI research agent
+investor,scientific-health-development-partners,Scientific Health Development Partners,"8144 Walnut Hill Ln, Suite 905",Dallas,75231,https://shdpartners.com/contact/,2026-12-27,AI research agent
+investor,anchor-capital-gp,Anchor Capital GP,"5910 North Central Expressway, Suite 1380",Dallas,75206,https://reports.adviserinfo.sec.gov/reports/ADV/315872/PDF/315872.pdf,2026-12-27,AI research agent
+investor,clutch,Clutch,"1717 W. 6th St, Suite 212",Austin,78701,https://www.sec.gov/Archives/edgar/data/1919673/000191967322000001/primary_doc.xml,2026-12-27,AI research agent
+investor,fitz-gate-ventures,Fitz Gate Ventures,"2368A Rice Blvd, Suite 207",Houston,77005,https://reports.adviserinfo.sec.gov/reports/ADV/285267/PDF/285267.pdf,2026-12-27,AI research agent
+investor,mirasol-capital,Mirasol Capital,"4143 Maple Avenue, Suite 400",Dallas,75219,https://www.sec.gov/Archives/edgar/data/276283/000110465920022795/a20-9351_2sc13d.htm,2026-12-27,AI research agent
+startup,island,Island,"3200 Olympus Blvd, Suite 200",Dallas,75019,https://www.island.io/legal/privacy,2026-12-27,AI research agent
+startup,axiom-space,Axiom Space,600 Gemini St,Houston,77058,https://www.axiomspace.com/privacy-policy,2026-12-27,AI research agent
+startup,solugen,Solugen,14549 Minetta St,Houston,77035,https://solugen.com/contact,2026-12-27,AI research agent
+startup,otto,Otto,"7600 Burnet Rd, Suite 560",Austin,78757,https://otto.vet/privacy-policy/,2026-12-27,AI research agent
+startup,arrive-logistics,Arrive Logistics,"7701 Metropolis Dr, Building 15",Austin,78744,https://www.arrivelogistics.com/about/,2026-12-27,AI research agent
+startup,shiftkey,ShiftKey,"5221 N O'Connor Blvd, Suite 1400",Irving,75039,https://www.shiftkey.com/,2026-12-27,AI research agent
+startup,yesway,Yesway,2301 Eagle Parkway,Fort Worth,76177,https://www.sec.gov/Archives/edgar/data/1859836/000110465921117942/tm2114709-10_s1.htm,2026-12-27,AI research agent
+startup,venus-aerospace,Venus Aerospace,12577 Blume Avenue,Houston,77034,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&company=venus+aerospace&type=&owner=include&count=40,2026-12-27,AI research agent
+startup,onconano-medicine,OncoNano Medicine,"3060 Pegasus Park Dr, Building 6",Dallas,75247,https://www.onconano.com/privacy,2026-12-27,AI research agent
+startup,perry-weather,Perry Weather,"3102 Oak Lawn Ave, Suite 202",Dallas,75219,https://perryweather.com/legal-terms/,2026-12-27,AI research agent
+startup,syzygy-plasmonics,Syzygy Plasmonics,3250 S Sam Houston Pkwy E,Houston,77047,https://www.plasmonics.tech/contact,2026-12-27,AI research agent
+startup,wellaware,WellAware,"3424 Paesanos Parkway, Suite 200",San Antonio,78231,https://wellaware.us/privacy-policy,2026-12-27,AI research agent
+startup,union,Union,2323 McDaniel Drive,Carrollton,75006,https://union.tech/terms-and-conditions/,2026-12-27,AI research agent
+startup,fermi-america,Fermi America,"1845 Woodall Rodgers Freeway, Suite 1100",Dallas,75201,https://fermiamerica.com/contact/,2026-12-27,AI research agent
+startup,baicells-technologies,Baicells Technologies,"5700 Tennyson Parkway, Suite 300",Plano,75024,https://www.baicells.com/contact-us,2026-12-27,AI research agent
+startup,recuro-health,Recuro Health,"450 N Freeport Parkway, Suite 1200",Coppell,75019,https://recurohealth.com/privacy-policy/,2026-12-27,AI research agent
+startup,wander,Wander,"200 Academy Drive, Suite 200",Austin,78704,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001874698&type=&owner=include&count=40,2026-12-27,AI research agent
+startup,literati,Literati,1145 W 5th Street,Austin,78703,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&company=literati&State=TX&type=&owner=include&count=40,2026-12-27,AI research agent
+startup,aerones,Aerones,1800 Shady Oaks Dr,Denton,76205,https://aerones.com/our-contacts/,2026-12-27,AI research agent
+startup,fetch,Fetch,"1705 Guadalupe Street, Suite 300",Austin,78701,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&company=fetch+package&type=&owner=include&count=10,2026-12-27,AI research agent
+startup,checksammy,CheckSammy,"1717 McKinney Ave, Suite 700",Dallas,75202,https://checksammy.com/privacy,2026-12-27,AI research agent
+startup,forward-lending,Forward Lending,11801 Domain Blvd,Austin,78758,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&company=forward+lending&type=&owner=include&count=40,2026-12-27,AI research agent
+startup,quali,Quali,"9430 Research Blvd, Echelon I, Suite 100",Austin,78759,https://www.quali.com/about/,2026-12-27,AI research agent
+startup,mailgun,Mailgun,"112 E Pecan St, #1135",San Antonio,78205,https://www.mailgun.com/contact/,2026-12-27,AI research agent
+startup,upequity,UpEquity,"1645 E 6th St, #100",Austin,78702,https://www.upequity.com/,2026-12-27,AI research agent
+startup,smartac-com,SmartAC.com,5302 Egbert St,Houston,77007,https://www.smartac.com/terms,2026-12-27,AI research agent
+startup,othram,Othram,"2829 Technology Forest Blvd, Suite 100",The Woodlands,77381,https://othram.com/terms,2026-12-27,AI research agent
+startup,nanotech-materials,NanoTech Materials,"21401 Park Row Blvd, Suite 360",Katy,77449,https://nanotechmaterials.com/contact-us,2026-12-27,AI research agent
+startup,fleetzero,Fleetzero,1805 Brittmoore Rd,Houston,77043,https://fleetzero.com/privacy-policy,2026-12-27,AI research agent
+startup,elligo-health-research,Elligo Health Research,"11612 Bee Cave Road, Building 1, Suite 150",Austin,78738,https://www.elligo.com/privacy-policy,2026-12-27,AI research agent
+startup,vaulted-deep,Vaulted Deep,"10111 Richmond Ave, Suite 200",Houston,77042,https://vaulteddeep.com/privacy-cookie-policy/,2026-12-27,AI research agent
+startup,amplifai,AmplifAI,"500 N Central Expy, Suite 500",Plano,75074,https://www.amplifai.com/about,2026-12-27,AI research agent
+startup,d6,D6,201 Commercial Services Dr,Sulphur Springs,75482,https://www.d6inc.com/terms-of-use,2026-12-27,AI research agent
+startup,m-files,M-Files,"500 W 2nd Street, 19th Floor",Austin,78701,https://www.m-files.com/about/,2026-12-27,AI research agent
+startup,resman,ResMan,"2901 Dallas Parkway, Suite 200",Plano,75093,https://www.myresman.com/contact-us/,2026-12-27,AI research agent
+startup,medix-infusion,Medix Infusion,"15301 Spectrum Dr, Suite 330",Addison,75001,https://medixinfusion.com/,2026-12-27,AI research agent
+startup,ordermygear,OrderMyGear,141 Manufacturing St,Dallas,75207,https://www.ordermygear.com/about/,2026-12-27,AI research agent
+startup,urban-mining-co,Urban Mining Co,1550 Clovis Barker Road,San Marcos,78666,https://noveon.co/,2026-12-27,AI research agent
+startup,autonomize,Autonomize,"10801 N Mopac Expy, Bldg 2, Suite 200",Austin,78759,https://autonomize.ai/,2026-12-27,AI research agent
+startup,imubit,Imubit,"2 Riverway Drive, Suite 1730",Houston,77056,https://imubit.com/contact,2026-12-27,AI research agent
+startup,oorja-bio,Oorja Bio,"2450 Holcombe Blvd, Suite 1.320",Houston,77021,https://oorjabio.com/,2026-12-27,AI research agent
+startup,kizen,Kizen,"11601 Alterra Pkwy, Suite 100",Austin,78758,https://kizen.com/privacy-policy,2026-12-27,AI research agent
+startup,virdee,Virdee,"2120 W Braker Lane, Suite D",Austin,78758,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&company=virdee&type=&owner=include&count=10,2026-12-27,AI research agent
+startup,quidnet,Quidnet,"2901 W Sam Houston Pkwy N, Suite B-200",Houston,77043,https://quidnetenergy.com/contact/,2026-12-27,AI research agent
+startup,strangeworks,Strangeworks,2922 E Cesar Chavez St,Austin,78702,https://strangeworks.com/terms,2026-12-27,AI research agent
+startup,cariloop,Cariloop,"2100 N Greenville Ave, Suite 620",Richardson,75082,https://cariloop.com/terms-of-service,2026-12-27,AI research agent
+startup,brius-technologies,BRIUS Technologies,"2611 Westgrove Dr, Suite 109",Carrollton,75006,https://bravabraces.com/privacy-policy/,2026-12-27,AI research agent
+startup,stirista,Stirista,"777 E Sonterra Blvd, Suite 225",San Antonio,78258,https://www.stirista.com/company/locations/,2026-12-27,AI research agent
+startup,vitaltech,VitalTech,"4100 Midway Road, Suite 1075",Carrollton,75007,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001890714&type=&owner=include&count=10,2026-12-27,AI research agent
+startup,arundo-analytics,Arundo Analytics,"14133 Memorial Drive, Suite 1",Houston,77079,https://arundo.com/contact,2026-12-27,AI research agent
+startup,gotransverse,Gotransverse,"816 Congress Ave, Suite 1530",Austin,78701,https://gotransverse.com/contact,2026-12-27,AI research agent
+startup,parkhub,ParkHub,"3102 Oak Lawn Ave, Suite 700",Dallas,75219,https://www.justpark.com/privacy-policy,2026-12-27,AI research agent
+startup,nuclein,Nuclein,8305 Cross Park Drive,Austin,78754,https://www.nuclein.com/contact-us/,2026-12-27,AI research agent
+startup,zeta-energy,Zeta Energy,"1315 W Sam Houston Pkwy N, Suite 180",Houston,77043,https://zetaenergy.com/about,2026-12-27,AI research agent
+startup,loop-austin,LOOP,2810 S 1st Street,Austin,78704,https://www.ridewithloop.com/,2026-12-27,AI research agent
+startup,lithos-industries-element3-resources,Lithos Industries (Element3 Resources),3432 W 7th Street,Fort Worth,76107,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&company=lithos+industries&type=&owner=include&count=10,2026-12-27,AI research agent
+startup,allganize,Allganize,"2700 Post Oak Blvd, Floor 21",Houston,77056,https://www.allganize.ai/en/contact-us,2026-12-27,AI research agent
+startup,houston-mechatronics,Houston Mechatronics,"17146 Feathercraft Lane, Suite 450",Webster,77598,https://nauticusrobotics.com/contact/,2026-12-27,AI research agent
+startup,meritize,Meritize,"2770 Main St, Suite 152",Frisco,75033,https://www.meritize.com/,2026-12-27,AI research agent
+startup,music-audience-exchange,Music Audience Exchange,"2595 Dallas Parkway, Suite 440",Frisco,75034,https://www.max.live/terms-of-use,2026-12-27,AI research agent
+startup,qount,Qount,"7924 Preston Rd, Suite 350",Plano,75024,https://qount.io/terms-of-service/,2026-12-27,AI research agent
+startup,stryve-biltong,Stryve Biltong,"5801 Tennyson Parkway, Suite 275",Plano,75024,https://stryve.com/legal/privacy,2026-12-27,AI research agent
+startup,dowley-security-systems,Dowley Security Systems,10780 Kempwood Drive,Houston,77043,https://dowley.com/,2026-12-27,AI research agent
+startup,strike-photonics,Strike Photonics,600 Millennium Dr,Allen,75013,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&company=strike+photonics&type=&owner=include&count=10,2026-12-27,AI research agent
+startup,ranchbot,Ranchbot,"1701 River Run, Suite 1109",Fort Worth,76107,https://ranch-bot.com/,2026-12-27,AI research agent
+startup,voltagrid,VoltaGrid,10800 Telge Road,Houston,77095,https://voltagrid.com/contact/,2026-12-27,AI research agent
+startup,caris-life-sciences,Caris Life Sciences,"750 West John Carpenter Freeway, Suite 800",Irving,75039,https://investor.carislifesciences.com/shareholder-services/faqs,2026-12-27,AI research agent
+startup,invicti-security,Invicti Security,"7171 Southwest Parkway, Bldg 300, Suite 475",Austin,78735,https://invicti.com/contact,2026-12-27,AI research agent
+startup,cloverleaf-infrastructure,Cloverleaf Infrastructure,"712 Main Street, Suite 3100",Houston,77002,https://cloverleafinfra.com/contact-us,2026-12-27,AI research agent
+startup,verily,Verily,"2999 Olympus Blvd, Ste 1000",Dallas,75019,https://verily.com/contact,2026-12-27,AI research agent
+startup,critical-start,Critical Start,"6100 Tennyson Parkway, Suite 200",Plano,75024,https://www.criticalstart.com/privacy-policy,2026-12-27,AI research agent
+startup,shattuck-labs,Shattuck Labs,"500 W. 5th Street, Suite 1200",Austin,78701,https://shattucklabs.com/contact/,2026-12-27,AI research agent
+startup,sigmasense,SigmaSense,2408 Rutland Drive #125,Austin,78758,https://sigmasense.com/contact/,2026-12-27,AI research agent
+startup,ast-science,AST & Science,"2901 Enterprise Lane, Midland Intl. Air & Space Port",Midland,79706,https://www.sec.gov/Archives/edgar/data/1780312/000095017022005212/asts-20211231.htm,2026-12-27,AI research agent
+startup,activtrak,ActivTrak,"901 South MoPac Expressway, Bldg 2, Suite 130",Austin,78746,https://www.activtrak.com/contact/,2026-12-27,AI research agent
+startup,gameto,Gameto,"12117 Bee Caves Rd, Suite 160",Bee Cave,78738,https://www.gametogen.com/privacy-policy,2026-12-27,AI research agent
+startup,uptiq,Uptiq,"10900 Stonelake Blvd, Bldg II, Ste 100",Austin,78759,https://uptiq.ai/contact,2026-12-27,AI research agent
+startup,timelymd,TimelyMD,1315 South Adams Street,Fort Worth,76104,https://timelycare.com/privacy-policy/,2026-12-27,AI research agent
+startup,agora-data,Agora Data,700 West Arkansas Lane,Arlington,76013,https://www.agoradata.com/privacy-policy/,2026-12-27,AI research agent
+startup,closinglock,Closinglock,"100 Congress Ave., Suite 300",Austin,78701,https://www.closinglock.com/privacy-policy,2026-12-27,AI research agent
+startup,rapidcanvas,RapidCanvas,801 Barton Springs Rd,Austin,78704,https://www.rapidcanvas.ai/company,2026-12-27,AI research agent
+startup,zilliant,Zilliant,"3800 North Lamar Blvd., Suite 200",Austin,78756,https://www.zilliant.com/contact,2026-12-27,AI research agent
+startup,interplay-learning,Interplay Learning,"1717 W. 6th St, Ste 405",Austin,78703,https://www.interplaylearning.com/privacy-policy/,2026-12-27,AI research agent
+startup,braincheck,BrainCheck,"5209 Burnet Rd, Suite 200",Austin,78756,https://www.braincheck.com/privacy-policy/,2026-12-27,AI research agent
+startup,smartmoving,SmartMoving,"12377 Merit Drive, Suite 1530",Dallas,75251,https://www.smartmoving.com/contact,2026-12-27,AI research agent
+startup,inbenta,Inbenta,"950 W. Bethany Drive, Suite 400",Allen,75013,https://www.inbenta.com/contact/,2026-12-27,AI research agent
+startup,ace-green-recycling,Ace Green Recycling,"1001 West Loop South, Ste. 635",Houston,77027,https://acegreenrecycling.com/contact/,2026-12-27,AI research agent
+startup,oneday,OneDay,"5910 N. Central Expy, Suite 1310",Dallas,75206,https://www.oneday.com/privacy-policy,2026-12-27,AI research agent
+startup,march-biosciences,March Biosciences,"7255 Helix Park Ave, Suite 300",Houston,77030,https://www.march.bio/contact,2026-12-27,AI research agent
+startup,siepe,Siepe,"5440 Harvest Hill Road, Suite 100",Dallas,75230,https://siepe.com/contact/,2026-12-27,AI research agent
+startup,hearth,Hearth,5812 Trade Center Dr #100,Austin,78744,https://www.gethearth.com/privacy-policy,2026-12-27,AI research agent
+startup,baxter-planning-systems,Baxter Planning Systems,"7801 N. Capital of TX Hwy, Suite 250",Austin,78731,https://baxterplanning.com/about-us-service-parts-planning-solutions/contact-us/,2026-12-27,AI research agent
+startup,floatme,FloatMe,"110 E Houston St., 7th Floor",San Antonio,78205,https://www.floatme.com/privacy-policy,2026-12-27,AI research agent
+startup,liquidstack,LiquidStack,1628 W. Crosby Road,Carrollton,75006,https://dallasinnovates.com/liquidstack-opens-new-u-s-hq-and-manufacturing-facility-in-north-texas/,2026-12-27,AI research agent
+startup,service-fusion,Service Fusion,"901 W Walnut Hill Ln, Suite 130 B",Irving,75038,https://www.servicefusion.com/llm-info,2026-12-27,AI research agent
+startup,helix-earth-technologies,Helix Earth Technologies,"6961 Brookhollow West Dr, Suite 190",Houston,77040,https://www.helixearth.com/contact,2026-12-27,AI research agent
+startup,kanin-energy,Kanin Energy,4200 San Jacinto St.,Houston,77004,https://www.kaninenergy.com/contact,2026-12-27,AI research agent
+startup,applied-carbon,Applied Carbon,9110 Taub Road,Houston,77064,https://retirements.puro.earth/website/listing/audit_pdf/144,2026-12-27,AI research agent
+startup,alto-experience,Alto Experience,141 Manufacturing St,Dallas,75207,https://www.ridealto.com/privacy-policy,2026-12-27,AI research agent
+startup,sitepro,SitePro,9502 US Highway 87,Lubbock,79423,https://www.sitepro.com/contact,2026-12-27,AI research agent
+startup,halo-body-cameras,HALO Body Cameras,"4400 State Highway 121, Suite 300",Lewisville,75056,https://halosbodycams.com/about-us,2026-12-27,AI research agent
+startup,backflip,Backflip,"13413 Galleria Circle, Suite Q-130",Bee Cave,78738,https://backflip.com/privacy,2026-12-27,AI research agent
+startup,hari-mari,Hari Mari,2616 Main Street,Dallas,75226,https://dallasinnovates.com/dallas-flip-flop-brand-hari-mari-steps-into-new-deep-ellum-hq,2026-12-27,AI research agent
+startup,iterion-therapeutics,Iterion Therapeutics,7255 Helix Park Avenue,Houston,77030,https://iteriontherapeutics.com/,2026-12-27,AI research agent
+startup,firstclose,FirstClose,13785 Research Blvd #125,Austin,78750,https://www.firstclose.com/contact/,2026-12-27,AI research agent
+startup,firehawk-aerospace-dallas,Firehawk Aerospace,4550 Excel Parkway,Addison,,https://agendas.addisontx.gov/docs/2022/CM/20221213_6965/4564%5F1870%2DZ%5FLetter%5Fof%5FIntent%2Epdf,2026-12-27,AI research agent
+startup,firehawk-aerospace,Firehawk Aerospace,4550 Excel Parkway,Addison,,https://agendas.addisontx.gov/docs/2022/CM/20221213_6965/4564%5F1870%2DZ%5FLetter%5Fof%5FIntent%2Epdf,2026-12-27,AI research agent
+startup,linear-labs,Linear Labs,"2600 NE Loop 820, Suite 100",Fort Worth,76137,https://www.linearlabsinc.com/,2026-12-27,AI research agent
+startup,envy-gaming,Envy Gaming,3030 Olive St,Dallas,,https://rebusinessonline.com/?p=244614,2026-12-27,AI research agent
+startup,ninjaone,NinjaOne,"301 Congress Ave, 4th Floor",Austin,78701,https://www.ninjaone.com/contact/,2026-12-27,AI research agent
+startup,favor,Favor,2416 E. 6th Street,Austin,78702,https://www.favordelivery.com/terms,2026-12-27,AI research agent
+startup,quaise-energy,Quaise Energy,9302 Lambright Road,Houston,77075,https://lda.gov/filings/public/filing/be941742-16fc-4645-9ed0-1d759382c22c/print/,2026-12-27,AI research agent
+startup,vrgl,VRGL,"1560 E Southlake Blvd., Suite 100",Southlake,76092,https://www.vrglwealth.com/privacy-policy,2026-12-27,AI research agent
+startup,cedar-build,Cedar Build,"804 Congress Ave, Ste 500",Austin,78701,https://cedar.build/,2026-12-27,AI research agent
+startup,saronic-technologies,Saronic Technologies,1312 Dalton Lane,Austin,78742,https://www.sec.gov/Archives/edgar/data/2033142/000089183626000030/primary_doc.xml,2026-12-27,AI verification agent
+startup,yotta-energy,Yotta Energy,"3100 Alvin Devane Blvd, Building A, Suite 200",Austin,78741,http://www.yottaenergy.com/,2026-12-27,AI verification agent
+startup,smartvault,SmartVault,"600 N Shepherd Dr, Suite 305",Houston,77007,https://www.smartvault.com/contact/,2026-12-27,AI verification agent
+startup,nada,Nada,1315 Manufacturing St,Dallas,75207,https://www.sec.gov/Archives/edgar/data/1801613/000180161325000001/primary_doc.xml,2026-12-27,AI verification agent
+startup,oaklin-lane,Oaklin Lane,"8610 Greenville Ave, Suite 200",Dallas,75243,https://oaklinlane.com,2026-12-27,AI verification agent
+investor,dallas-venture-capital,Dallas Venture Capital,"508 Silicon Dr, Suite 100",Southlake,76092,https://www.dallasvc.com/contact,2026-12-27,AI verification agent
+startup,harbor-health-team,Harbor Health Team,"4009 Marathon Blvd, Suite 300",Austin,78756,https://harborhealth.com/terms-of-use,2026-12-27,AI verification agent

@@ -60,6 +60,22 @@ Two tests, and the first matters more.
 
 Coverage is uneven. Portfolio pages are read where they can be fetched (55 from Texas firms, 28 from firms elsewhere and 37 with no stated headquarters, on December 26), so the share of out-of-state investors is indicative only. About a quarter of investor links go to firms whose headquarters we could not source.
 
+
+## Where the dots are
+
+A solid dot is a street address from the organisation's own website, its SEC Form ADV (investment firms), or a page an AI research agent read and recorded (`data/curated/addresses.csv`, one source link per row). The U.S. Census Bureau geocoder turns it into a point, and it must agree with the city on record or lie within 30 km. Addresses known only from SEC Form D or SBIR award records form a "Filed addresses" layer, off by default. Everyone else sits at a ZIP or city centre. Homes, rented mailboxes, virtual offices and care-of lines are screened out by pattern, which is not perfect. Companies found closed, renamed, acquired or moved are listed in `data/curated/address_withheld.csv`.
+
+### How accurate the pins are
+Three random samples were checked by separate AI agents on December 27, 2026. Each asked whether the organisation is at that address now.
+
+| Check | Rules in force | Correct |
+|---|---|---|
+| 1 | every address source, any date | 37 of 60 |
+| 2 | filings from 2025 on only | 51 of 60 |
+| 3 | plus mailbox and house screens | 35 of 40 |
+
+In check 3 no street, city or ZIP was wrong. Three misses were companies since renamed or bought, and two were virtual offices taken from filings. Filing addresses failed 7 of 29 across checks 2 and 3, so they were moved out of the default map. Sources other than filings scored 31 of 34 in check 3. That is still short of this project's limit of 5% errors per batch, and the rules changed after check 3 without a new sample.
+
 ## Momentum
 
 A 0 to 100 score from five parts: recency of the last raise, amount in 24 months, growth over the 24 months before, awards, and named investors. The weights can be changed on the page. It was tested at four past year-ends using only facts dated before each one. Of the 100 top-scored startups, 32 to 40 raised again within two years, against 11% to 18% overall. Sorting by the most recent raise did as well. The score is for browsing. It is not a forecast or advice.

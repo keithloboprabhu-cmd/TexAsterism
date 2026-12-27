@@ -36,15 +36,16 @@ async function renderAtlas(main) {
   const fill = () => {
     const m = map.current(), last = map.last; if (!last) return;
     const b = m?.getBounds?.();
-    const here = last.cos.filter(c => !b || b.contains([c.lon, c.lat])).sort((x, y) => y.equity - x.equity || y.grants - x.grants || x.name.localeCompare(y.name));
+    const here = last.cos.filter(c => !b || b.contains(map.posOf(c))).sort((x, y) => y.equity - x.equity || y.grants - x.grants || x.name.localeCompare(y.name));
     list.querySelector('h2').textContent = `${num(here.length)} in view`;
     list.querySelector('p').textContent = `${usd(sum(here, c => c.equity))} raised, all years. Pan or zoom the map and this list follows.`;
-    list.querySelector('ol').innerHTML = here.slice(0, 60).map(c => `<li data-i="${c.i}"><span>${coLink(c)}<small>${esc(c.city || 'Texas')}, ${esc(indName(c.inds[0]))}</small></span><b>${c.equity ? usd(c.equity) : ''}</b></li>`).join('')
+    list.querySelector('ol').innerHTML = here.slice(0, 60).map(c => `<li data-i="${c.i}"><span>${coLink(c)}<small>${c.addr ? esc(c.addr) : esc(c.city || 'Texas') + (c.was ? ' (only a filed address)' : ' (no public street address)')}</small><small>${esc(indName(c.inds[0]))}</small></span><b>${c.equity ? usd(c.equity) : ''}${c.addr ? `<button class="linkbtn" data-go aria-label="Show ${esc(c.name)} on the map">Locate</button>` : ''}</b></li>`).join('')
       + (here.length > 60 ? `<li class="more"><button class="linkbtn" data-all>See all ${num(here.length)} in view</button></li>` : '') || '<li class="more muted">Nothing tracked in this part of the map.</li>';
     list.querySelector('[data-all]')?.addEventListener('click', () => openLedger('companies', here, 'Startups in this part of the map'));
   };
   list.addEventListener('pointerover', e => { const li = e.target.closest('[data-i]'); if (li) map.spot(D.companies[+li.dataset.i]); });
   list.addEventListener('pointerleave', () => map.spot(null));
+  list.addEventListener('click', e => { const li = e.target.closest('[data-i]'); if (!li || !e.target.closest('[data-go]')) return; const c = D.companies[+li.dataset.i]; map.current()?.jumpTo({ center: map.posOf(c), zoom: 16 }); map.spot(c); });
   list.addEventListener('focusin', e => { const li = e.target.closest('[data-i]'); if (li) map.spot(D.companies[+li.dataset.i]); });
   on('caprock:paint', fill); on('caprock:view', fill);
   await map.render(main.querySelector('.home-map')); fill();

@@ -46,15 +46,15 @@ Among tracked startups that raised equity since 2015, Form D shows 1,583, news s
 | rest-of-texas | 0 | 21 | 19 |
 | el-paso | 1 | 14 | 1 |
 | waco | 0 | 8 | 4 |
-| corpus-christi | 1 | 4 | 4 |
 | rgv | 0 | 5 | 4 |
+| corpus-christi | 1 | 4 | 4 |
 | killeen-temple | 0 | 8 | 1 |
 | permian | 1 | 1 | 5 |
 | amarillo | 0 | 4 | 2 |
-| abilene | 0 | 2 | 3 |
 | east-texas | 0 | 2 | 3 |
-| laredo | 0 | 1 | 0 |
+| abilene | 0 | 2 | 3 |
 | beaumont | 0 | 0 | 1 |
+| laredo | 0 | 1 | 0 |
 
 ## By industry (a company can carry up to three tags)
 

@@ -58,7 +58,7 @@ Two tests, and the first matters more.
 1. **Lists we never collect from.** MassChallenge Austin 2019: 5 of 49 Texas names tracked. Deloitte Technology Fast 500 (2025 and 2026): 17 of 38. The misses are mostly very young companies that never filed or made the news, and mature companies that grew without venture money, which the definition leaves out. Each miss is listed on the Coverage page.
 2. **Overlap of two routes.** Among startups that raised equity since 2015, Form D and news overlap enough to imply that roughly 60% are seen, if the two routes were independent. They are not, since companies that file also get covered. Treat that as a ceiling.
 
-Coverage is uneven. About 40 Texas portfolio pages are read in full and very few elsewhere, so the share of out-of-state investors is understated. About a quarter of investor links go to firms whose headquarters we could not source.
+Coverage is uneven. Portfolio pages are read where they can be fetched (55 from Texas firms, 28 from firms elsewhere and 37 with no stated headquarters, on December 26), so the share of out-of-state investors is indicative only. About a quarter of investor links go to firms whose headquarters we could not source.
 
 ## Momentum
 

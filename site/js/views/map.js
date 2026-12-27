@@ -2,7 +2,11 @@
 import { D, F, css, esc, group, href, inYears, metroName, num, sel, still, sum, usd, indName, badge, typeLabel } from '../core.js';
 import { openLedger, opener } from '../ui.js';
 
-let map, el, timer, year, markers = [], geoP, layers = { co: true, inv: true }, mlP;
+let map, el, timer, year, markers = [], geoP, layers = { co: true, inv: true }, mlP, halo;
+export let last = null;                                  // what the map is showing, for the views beside it
+export const current = () => map;
+const tell = name => dispatchEvent(new CustomEvent(name, { detail: last }));
+export function spot(c) { halo?.remove(); halo = null; if (!c || !map) return; const d = document.createElement('div'); d.className = 'halo'; halo = new maplibregl.Marker({ element: d }).setLngLat([c.lon, c.lat]).addTo(map); }
 const script = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
 const ml = () => mlP ||= (document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="vendor/maplibre-gl.css">'), script('vendor/maplibre-gl.js'));
 const fc = f => ({ type: 'FeatureCollection', features: f });
@@ -68,6 +72,7 @@ function paint() {
   el.querySelectorAll('.scrub-bars i').forEach(b => b.classList.toggle('on', +b.dataset.y <= year));
   const yrE = sum(f.equity.filter(r => r.year === year), r => r.amount), fresh = f.cos.filter(c => c.first_seen === year).length;
   el.querySelector('.ct').textContent = `${num(fresh)} startups first seen, ${usd(yrE)} raised${year === D.maxYear ? ' so far' : ''}`;
+  last = { cos: f.cos, year }; tell('caprock:paint');
 }
 function open(k) {
   const f = el._f;
@@ -115,10 +120,18 @@ export async function render(main) {
       map.on('mouseenter', id, () => { map.getCanvas().style.cursor = 'pointer'; }); map.on('mouseleave', id, () => { map.getCanvas().style.cursor = ''; });
     }
     map.on('click', e => { const r = 5, hit = map.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers: ['iv', 'co'].filter(l => map.getLayoutProperty(l, 'visibility') !== 'none') })[0]; if (!hit) return; const i = hit.properties.i; popup(hit.geometry.coordinates, hit.layer.id === 'co' ? coCard(D.companies[i]) : invCard(D.investors[i])); });
-    vis(); paint(); addTiles(); el.dataset.ready = 1;
+    map.on('moveend', () => tell('caprock:view'));
+    vis(); paint(); addTiles(); el.dataset.ready = 1; tell('caprock:view');
   });
 }
-const pad = () => innerWidth <= 820 ? { top: 96, bottom: 130, left: 14, right: 14 } : { top: 30, bottom: 150, left: 330, right: 60 };
+// Room left for the headline and the year control, by layout and by the size of the box the map is in.
+function pad() {
+  const l = document.body.dataset.layout, w = el?.clientWidth || innerWidth;
+  if (innerWidth <= 820) return { top: 90, bottom: l === 'horizon' ? 24 : 110, left: 14, right: 14 };
+  if (l === 'console') return { top: 62, bottom: 104, left: 16, right: 16 };
+  if (l === 'atlas') return { top: 110, bottom: 130, left: 30, right: 30 };
+  return { top: 24, bottom: 24, left: Math.min(340, w * .28), right: 60 };
+}
 const vis = () => { if (!map?.getLayer('co')) return; for (const [k, ids] of [['co', ['co', 'heat']], ['inv', ['iv']]]) ids.forEach(i => map.setLayoutProperty(i, 'visibility', layers[k] ? 'visible' : 'none')); };
 function barsUp() {
   const by = group(sel().equity, r => r.year), ys = []; for (let y = F.y0; y <= F.y1; y++) ys.push([y, sum(by.get(y) || [], r => r.amount)]);
@@ -130,4 +143,4 @@ export function update() {
   stop(); year = F.y1; const r = el.querySelector('.scrub input'); r.min = F.y0; r.max = F.y1; const ax = el.querySelectorAll('.scrub-axis span'); ax[0].textContent = F.y0; ax[2].textContent = F.y1; barsUp(); paint();
   if (map && F.metros.size) { const ms = D.metros.filter(m => F.metros.has(m.key) && m.lat); if (ms.length) { const xs = ms.map(m => m.lon), ys = ms.map(m => m.lat); map.fitBounds([[Math.min(...xs) - .35, Math.min(...ys) - .3], [Math.max(...xs) + .35, Math.max(...ys) + .3]], { padding: pad(), animate: !still() }); } }
 }
-export function leave() { stop(); map?.remove(); map = null; markers = []; }
+export function leave() { stop(); spot(null); map?.remove(); map = null; markers = []; }

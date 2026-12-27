@@ -1,13 +1,25 @@
 // Shell: router, filter bar, search, theme.
 import { CONF, D, F, HASH, REPO, esc, filterParams, filtersOn, href, inYears, indName, invalidate, load, metroName, num, readFilters, sel, day, stageName, typeLabel } from './core.js';
 import { closeLedger, icon } from './ui.js';
+import { palette } from './palette.js';
 
 const $ = s => document.querySelector(s);
 const VIEWS = [['map', 'Live map'], ['flow', 'Capital flow'], ['investors', 'Investors'], ['startups', 'Startups'], ['network', 'Network'], ['industries', 'Industries'], ['metros', 'Metro face-off'], ['momentum', 'Momentum'], ['pulse', 'The Pulse'], ['stories', 'Stories'], null, ['coverage', 'Coverage'], ['about', 'About']];
-const FILE = { startup: 'profile', investor: 'profile', startups: 'directory', investors: 'directory', story: 'stories' };
+const LAYOUTS = [['horizon', 'Horizon'], ['console', 'Console'], ['atlas', 'Atlas']];
+const FILE = { map: 'home', startup: 'profile', investor: 'profile', startups: 'directory', investors: 'directory', story: 'stories' };
 const NAV = { startup: 'startups', investor: 'investors', story: 'stories' };
 let current = null, token = 0;
 
+function setLayout(name, go = true) {
+  if (!LAYOUTS.some(l => l[0] === name)) name = 'horizon';
+  document.body.dataset.layout = name;
+  try { localStorage.setItem('caprock-layout', name); } catch { /* sandboxed or private */ }
+  document.querySelectorAll('[data-layout-pick]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.layoutPick === name)));
+  $('#layout-select').value = name;
+  if (!go) return;
+  if (HASH().path.split('/')[0] === 'map') { current?.mod.leave?.(); current = null; route(); } else location.hash = href('map');
+}
+function toggleTheme() { $('#theme').click(); }
 function rail(active) {
   $('#rail').innerHTML = VIEWS.map(v => v ? `<a href="${href(v[0])}" ${v[0] === active ? 'aria-current="page"' : ''}><svg viewBox="0 0 20 20" aria-hidden="true">${icon[v[0]]}</svg>${v[1]}</a>` : '<div class="sep"></div>').join('');
   const a = $('#rail [aria-current]'); if (a && innerWidth <= 820) a.scrollIntoView({ inline: 'center', block: 'nearest' });
@@ -16,6 +28,7 @@ async function route() {
   const { path, q } = HASH(); const [view, id] = path.split('/'); const me = ++token;
   readFilters(q); invalidate();
   document.body.classList.toggle('embed', q.get('embed') === '1');
+  document.body.dataset.view = NAV[view] || view || 'map';
   const known = VIEWS.some(v => v && v[0] === view) || NAV[view];
   const name = known ? view : 'map';
   rail(NAV[name] || name); filterBar(NAV[name] || name);
@@ -27,7 +40,7 @@ async function route() {
   current?.mod.leave?.(); closeLedger();
   const same = current?.key === key, y = main.scrollTop;
   current = { key, mod }; main.innerHTML = ''; main.className = 'v-' + name;
-  document.title = `${VIEWS.find(v => v && v[0] === (NAV[name] || name))[1]} · Wildcatter`;
+  document.title = `${VIEWS.find(v => v && v[0] === (NAV[name] || name))[1]} · Caprock`;
   await mod.render(main, id, q);
   main.scrollTop = same ? y : 0;
   const only = q.get('chart'); if (only) { const c = document.getElementById('chart-' + only); if (c) { main.replaceChildren(c); c.classList.add('solo'); } }
@@ -108,4 +121,14 @@ q.onblur = () => setTimeout(() => { list.hidden = true; }, 120);
 document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); } if (e.key === 'Escape') { if (openPop) closePop(); else closeLedger(); } });
 $('#theme').onclick = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.setItem('wc-theme', t); } catch { /* private mode */ } current = null; route(); };
 
-load().then(() => { addEventListener('hashchange', route); document.body.classList.add('ready'); return route(); }).catch(e => { console.error(e); $('#main').innerHTML = '<div class="empty">The data did not load. Reload the page, or check that <code>data/core.json</code> is being served.</div>'; });
+$('#layouts').onclick = e => { const b = e.target.closest('[data-layout-pick]'); if (b) setLayout(b.dataset.layoutPick); };
+$('#layout-select').onchange = e => setLayout(e.target.value);
+let saved = null; try { saved = localStorage.getItem('caprock-layout'); } catch { /* sandboxed or private */ }
+setLayout(HASH().q.get('l') || saved || 'horizon', false);
+const ready = load();
+ready.then(() => {
+  const open = palette({ views: VIEWS, layouts: LAYOUTS, setLayout, toggleTheme });
+  $('#commands').onclick = open;
+  document.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); open(); } });
+}).catch(() => {});
+ready.then(() => { addEventListener('hashchange', route); document.body.classList.add('ready'); return route(); }).catch(e => { console.error(e); $('#main').innerHTML = '<div class="empty">The data did not load. Reload the page, or check that <code>data/core.json</code> is being served.</div>'; });

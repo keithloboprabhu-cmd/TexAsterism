@@ -1,6 +1,6 @@
-# Wildcatter — specification
+# Caprock — specification
 
-Wildcatter is a public, static dashboard of the Texas startup ecosystem built only from public
+Caprock is a public, static dashboard of the Texas startup ecosystem built only from public
 sources. It answers: who is building what and where; who funds Texas startups, from where and at
 what stage; how money moves between investors, metros, industries and companies; what is growing,
 cooling or overlooked; and how Texas metros compare.

@@ -251,7 +251,7 @@ def export(con) -> dict:
     as_of = max((s["retrieved_at"] for s in src_rows if s["retrieved_at"]), default=None)
     headline = [c for c in comps if c["label"] != "UNCONFIRMED"]
     meta = {
-        "name": "Wildcatter", "as_of": _iso(as_of), "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
+        "name": "Caprock", "as_of": _iso(as_of), "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
         "start_year": config.START_YEAR,
         "counts": {"companies_tracked": len(headline), "companies_unconfirmed": len(comps) - len(headline),
                    "investors": len(investors), "investors_tx": sum(1 for i in investors if i["tx_based"]),

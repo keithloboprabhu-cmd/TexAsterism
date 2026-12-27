@@ -17,7 +17,7 @@ export async function render(main) {
     + kpis(open, [{ n: known.length ? pct(out.length / known.length) : 'n/a', l: 'of known investor links come from outside Texas', s: `${num(out.length)} of ${num(known.length)} links`, open: () => openLedger('links', out, 'Links from out-of-state investors') },
       { n: num(tx.length), l: 'links from Texas investors', open: () => openLedger('links', tx, 'Links from Texas investors') }, { n: usd(sum(named, r => r.amount)), l: 'in rounds that name an investor', s: `${num(named.length)} rounds, full size`, open: () => openLedger('rounds', named, 'Rounds with a named investor') },
       { n: usd(sum(un, r => r.amount)), l: 'in rounds that name none', s: `${num(un.length)} rounds, mostly Form D`, open: () => openLedger('rounds', un, 'Rounds with no investor named', 'Form D never lists the investors') }])
-    + '<p class="note-box"><b>Read this first.</b> Arcs and bands count links, not dollars. We read the portfolio pages of about 40 Texas investors and almost none from other states, so Texas investors are easier for us to see. The out-of-state share is likely higher than shown.</p><div data-c class="stack"></div>';
+    + '<p class="note-box"><b>Read this first.</b> Arcs and bands count links, not dollars. Portfolio pages are read where they can be fetched, not chosen at random, and many investors named in the news have no sourced headquarters. Treat the out-of-state share as indicative.</p><div data-c class="stack"></div>';
   const box = page.querySelector('[data-c]');
   if (!known.length) { box.innerHTML = '<div class="empty">No sourced investor links match these filters.</div>'; return; }
   const loc = known.filter(l => l.inv.lat && l.co.metroKey), arcs = [...group(loc, l => `${l.inv.tx ? l.inv.metroKey : l.inv.region}|${l.co.metroKey}`)].map(([k, ls]) => { const [a, b] = k.split('|'); return { a, b, ls, tx: ls[0].inv.tx, lon: d3.mean(ls, l => l.inv.lon), lat: d3.mean(ls, l => l.inv.lat) }; }).filter(x => x.a !== x.b).sort((x, y) => y.ls.length - x.ls.length);
@@ -31,13 +31,13 @@ export async function render(main) {
 }
 // Alaska and Hawaii sit where Texas arcs need room, and no tracked investor is based there.
 const inset = r => { const x = d3.mean(r, p => p[0]), y = d3.mean(r, p => p[1]); return x < 380 && y > 470; };
-function lower48(us) {
+export function lower48(us) {
   const g = o => o.type === 'FeatureCollection' ? { ...o, features: o.features.map(g) } : o.type === 'Feature' ? { ...o, geometry: g(o.geometry) } : o.type === 'GeometryCollection' ? { ...o, geometries: o.geometries.map(g) }
     : o.type === 'MultiPolygon' ? { ...o, coordinates: o.coordinates.filter(p => !inset(p[0])) } : o.type === 'MultiLineString' ? { ...o, coordinates: o.coordinates.filter(l => !inset(l)) } : o;
   return { ...us, nation: g(us.nation), states: g(us.states) };
 }
 const sv = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p?.append(e); return e; };
-function drawArcs(f, us, arcs) {
+export function drawArcs(f, us, arcs) {
   const fs = Math.max(11, Math.min(26, 11 * 960 / (f.clientWidth || 960))), s = sv('svg', { viewBox: '8 0 960 604', style: `--fs:${fs}px`, role: 'img', 'aria-label': 'Arcs from investor regions into Texas metros', class: 'arcs' }, f), gp = d3.geoPath(), pr = d3.geoAlbersUsa().scale(1300).translate([487.5, 305]);
   sv('path', { d: gp(us.nation), class: 'us' }, s); sv('path', { d: gp(us.tx), class: 'us-tx' }, s); sv('path', { d: gp(us.states), class: 'us-l' }, s);
   const mx = Math.max(...arcs.map(a => a.ls.length)), w = d3.scaleSqrt([0, mx], [.4, 13]), mpos = k => { const m = D.metros.find(x => x.key === k); return m && m.lat ? pr([m.lon, m.lat]) : null; }, g = sv('g', {}, s), tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; f.append(tip);

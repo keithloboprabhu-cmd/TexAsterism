@@ -1,0 +1,53 @@
+company_name,company_url,hq_city,hq_state,status,description,sector,first_investment_year,source_url,retrieved_at,extraction
+83bar,https://www.83bar.com/,,,active,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Ajax Health,https://www.ajaxhealth.com/,,,active,Listed under both Active Investments and Exited Investments on the page.,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Alcresta Therapeutics,https://www.alcresta.com/,,,active,Listed under both Active Investments and Exited Investments on the page.,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Alpheus Medical,https://www.alpheusmedical.com/,,,active,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+American Oncology Network,https://www.aoncology.com/,,,active,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+AnswersNow,https://www.getanswersnow.com/,,,active,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Care Connectors,https://myccmg.com/,,,active,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Cellipont,https://cellipont.com/,,,active,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Clean Slate,https://www.cleanslatecenters.com/,,,active,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Clearsense,https://clearsense.com/,,,active,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Connie Health,https://www.conniehealth.com/,,,active,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+CopilotIQ,https://copilotiq.com/,,,active,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Diana Health,https://heydianahealth.com/,,,active,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+ENT Specialty Partners,https://entsp.com/,,,active,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Endpoint,https://www.endpointclinical.com/,,,active,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Etairos Health,https://www.etairoshealth.com/,,,active,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Everly Health,https://www.everlywell.com/,,,active,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Eyconis,,,,active,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+HelloCare,https://hellocare.ai/,,,active,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Histosonics,https://histosonics.com/,,,active,Listed under both Active Investments and Exited Investments on the page.,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Magnolia Medical Technologies,https://magnolia-medical.com/,,,active,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Metro Vein,https://www.metroveincenters.com/,,,active,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Neovance,https://www.neovance.com/,,,active,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Nomad,https://nomadhealth.com/,,,active,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Perspectum,https://www.perspectum.com/,,,active,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+PlumonX,https://pulmonx.com/,,,active,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Rarecyte,https://rarecyte.com/,,,active,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Remedy Meds,https://remedymeds.com/,,,active,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Royal Health,https://info.royalsolutionsgroup.com/,,,active,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Scribe America,https://www.scribeamerica.com/?origin=hc,,,active,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Somatus,https://somatus.com/,,,active,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Thyme Care,https://www.thymecare.com/,,,active,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Tiger Connect,https://tigerconnect.com/,,,active,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Trice Medical,https://tricemedical.com/,,,active,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Venus,https://www.venus.ai/,,,active,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Amwell,https://business.amwell.com/,,,exited,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Avedro,,,,exited,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Avizia,,,,exited,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+BardyDx,,,,exited,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Bio Theranostics,,,,exited,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+BioIQ,,,,exited,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+CareMetx,,,,exited,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Castle Biosciences,,,,exited,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Cortex,,,,exited,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Inbound Health,https://www.inboundhealth.com/,,,exited,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Inmediata,https://portal.inmediata.com/,,,exited,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Lineagen,,,,exited,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Lunit,https://www.lunit.io/en/company/news/ai-based-cancer-solution-pioneer-lunit-makes-market-debut,,,exited,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Organox,https://www.organox.com/,,,exited,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Spirox,,,,exited,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Springbuk,https://www.springbuk.com/,,,exited,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted
+Thirty Madison,https://thirtymadison.com/,,,exited,,,,https://www.healthquestcapital.com/portfolio,2026-12-28,ai_extracted

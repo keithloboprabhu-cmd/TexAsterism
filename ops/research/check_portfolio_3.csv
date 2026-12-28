@@ -1,0 +1,78 @@
+file,company_name,verdict,note
+sapphire.csv,Clay,ok,"name, description, link and stage tag (none=Private, IPO/M&A=exited) match the card on the page"
+sapphire.csv,ExactTarget,ok,"card present with IPO and M&A tags (exited); no link on card, company_url empty"
+sapphire.csv,PubNub,ok,"name, description, link and stage tag (none=Private, IPO/M&A=exited) match the card on the page"
+sapphire.csv,Return Path,ok,"name, description, link and stage tag (none=Private, IPO/M&A=exited) match the card on the page"
+multicoin-capital.csv,MobileCoin,ok,"name, description and Website link match the rendered page; page gives no status or HQ"
+multicoin-capital.csv,Seed Club Ventures,ok,"name, description and Website link match the rendered page; page gives no status or HQ"
+multicoin-capital.csv,UXD Protocol,ok,"name, description and Website link match the rendered page; page gives no status or HQ"
+multicoin-capital.csv,zkMe,ok,"name, description and Website link match the rendered page; page gives no status or HQ"
+health-wildcatters.csv,Equishift,ok,logo card present under the recorded year heading; name matches logo alt/file name and link domain
+health-wildcatters.csv,Pumpinheart,ok,logo card present under the recorded year heading; name matches logo alt/file name and link domain
+health-wildcatters.csv,Oncoswab,ok,logo card present under the recorded year heading; name matches logo alt/file name and link domain
+health-wildcatters.csv,VenoVision,ok,logo card present under the recorded year heading; name matches logo alt/file name and link domain
+health-wildcatters.csv,Sympal,ok,logo alt Sympal.png under 2021; card links symtray.com as recorded
+health-wildcatters.csv,LoopDX,ok,logo card present under the recorded year heading; name matches logo alt/file name and link domain
+health-wildcatters.csv,MediBookr,ok,logo card present under the recorded year heading; name matches logo alt/file name and link domain
+health-wildcatters.csv,INRFOOD,ok,logo card present under the recorded year heading; name matches logo alt/file name and link domain
+health-wildcatters.csv,Invertex,ok,"logo present under 2014, alt Invertex.png; card has no link, company_url empty"
+cubit-capital.csv,Firestorm,ok,"detail page title and heading match; Learn More link matches; no Acquired tag, so active is an inference"
+cubit-capital.csv,Hadrian,ok,"detail page title and heading match; Learn More link matches; no Acquired tag, so active is an inference"
+cubit-capital.csv,Reframe Systems,ok,"detail page title and heading match; Learn More link matches; no Acquired tag, so active is an inference"
+cubit-capital.csv,Stellios Technologies,ok,"detail page title and heading match; Learn More link matches; no Acquired tag, so active is an inference"
+healthquest-capital.csv,83bar,ok,listed under the matching Active/Exited section of the rendered page; link matches
+healthquest-capital.csv,Perspectum,ok,listed under the matching Active/Exited section of the rendered page; link matches
+healthquest-capital.csv,Castle Biosciences,wrong_field,"listed under Exited Investments as recorded, but company_url is a businesswire.com press release (the card links it), not the company site; 11 of 52 rows in this file carry third-party press-release URLs as company_url"
+healthquest-capital.csv,Lunit,ok,"listed under Exited Investments; company_url is a news article on the company own domain lunit.io (deep link, not home page)"
+atx-seed-ventures.csv,Autonomize,ok,"card with this link and description present; page is logo-only (empty alt), name inferred from link domain/logo file and is the real company name; Exit badge state matches status"
+atx-seed-ventures.csv,Pensa Systems,ok,"card with this link and description present; page is logo-only (empty alt), name inferred from link domain/logo file and is the real company name; Exit badge state matches status"
+atx-seed-ventures.csv,ZenBusiness,ok,"card with this link and description present; page is logo-only (empty alt), name inferred from link domain/logo file and is the real company name; Exit badge state matches status"
+atx-seed-ventures.csv,Cherry Circle Software,ok,"card links cherrycirclesoftware.com with this description; card has no logo, name inferred from domain only; linked site brands itself QbDVision - low-confidence name"
+atx-seed-ventures.csv,Otonomi,ok,"card with this link and description present; page is logo-only (empty alt), name inferred from link domain/logo file and is the real company name; Exit badge state matches status"
+atx-seed-ventures.csv,Setpoint,ok,"card with this link and description present; page is logo-only (empty alt), name inferred from link domain/logo file and is the real company name; Exit badge state matches status"
+atx-seed-ventures.csv,Uplinq,ok,"card with this link and description present; page is logo-only (empty alt), name inferred from link domain/logo file and is the real company name; Exit badge state matches status"
+atx-seed-ventures.csv,Luxus,ok,"card with this link and description present; page is logo-only (empty alt), name inferred from link domain/logo file and is the real company name; Exit badge state matches status"
+atx-seed-ventures.csv,AlertMedia,ok,card present with Exit badge (exited); logo file AlertMedia.svg
+quantum-energy-partners.csv,Recurve,ok,"listed on page under Quantum Innovation Fund (a sister vehicle of Quantum Energy Partners), as the description says"
+quantum-energy-partners.csv,RigUp,ok,"listed on page under Quantum Innovation Fund (a sister vehicle of Quantum Energy Partners), as the description says"
+quantum-energy-partners.csv,Rockcliff Energy,ok,name listed on page under the vehicle named in the description
+quantum-energy-partners.csv,Western Basin Energy,ok,name listed on page under the vehicle named in the description
+texas-ventures.csv,BlockApps,ok,"logo link present in the recorded section(s); page shows no name text (empty alt, hashed file names); name confirmed from the linked site title"
+texas-ventures.csv,Chisos,ok,"logo link present in the recorded section(s); page shows no name text (empty alt, hashed file names); name confirmed from the linked site title"
+texas-ventures.csv,data.world,ok,"logo link present in the recorded section(s); page shows no name text (empty alt, hashed file names); name confirmed from the linked site title"
+texas-ventures.csv,ESG Solutions,ok,"logo link present in the recorded section(s); page shows no name text (empty alt, hashed file names); name confirmed from the linked site title"
+texas-ventures.csv,Leapfin,ok,"logo link present in the recorded section(s); page shows no name text (empty alt, hashed file names); name confirmed from the linked site title"
+texas-ventures.csv,Olenox,ok,"logo link present in the recorded section(s); page shows no name text (empty alt, hashed file names); name confirmed from the linked site title"
+texas-ventures.csv,NextSeed,ok,"logo link present in the recorded section(s); page shows no name text (empty alt, hashed file names); name confirmed from the linked site title"
+texas-ventures.csv,Anduril,ok,"logo link present in the recorded section(s); page shows no name text (empty alt, hashed file names); name confirmed from the linked site title"
+texas-ventures.csv,SalvageSale,ok,"logo link present in the recorded section(s); page shows no name text (empty alt, hashed file names); name confirmed from the linked site title"
+scientific-health-development-partners.csv,Arctx Medical,ok,card present in matching Active/Realized section with this caption; name matches the card aria-label
+scientific-health-development-partners.csv,AlgoMedica,ok,card present in matching Active/Realized section with this caption; name matches the card aria-label
+scientific-health-development-partners.csv,CereVu,ok,card present in matching Active/Realized section with this caption; name matches the card aria-label
+scientific-health-development-partners.csv,Eirion,ok,"card under Active Investments, aria-label Eirion, links eirionthera.com whose title is Eirion"
+scientific-health-development-partners.csv,Handl,ok,"card under Active Investments, caption matches; no company link; name is the card aria-label / logo file stem and could be a shortened form (logo image not readable by the tool)"
+scientific-health-development-partners.csv,CardioSpectra,ok,"card under Realized Investments (Acquired), caption matches; name from aria-label / logo file stem; no link"
+scientific-health-development-partners.csv,Loma,ok,"card under Realized Investments (Acquired), caption matches; no company link; name is the card aria-label / logo file stem and is probably a shortened company name (logo image not readable by the tool) - low-confidence name"
+scientific-health-development-partners.csv,Anterios,ok,"card under Realized Investments (Acquired), caption matches; name from aria-label / logo file stem; no link"
+scientific-health-development-partners.csv,LiveProcess,ok,"card under Realized Investments (Acquired), caption matches; aria-label is Liveprocess; no link"
+pharos-capital-partners.csv,Tribal Health,ok,"detail page states this name, status, year, location and sector"
+pharos-capital-partners.csv,Sanderling Renal Services,ok,"detail page states this name, status, year, location and sector"
+pharos-capital-partners.csv,"Atherotech, Inc.",ok,"detail page states this name, status, year, location and sector"
+pharos-capital-partners.csv,TechLab,ok,"detail page states this name, status, year, location and sector"
+targeted-technology-fund.csv,CytoBioscience (formerly Cytocentrics),ok,"name, Partnered year and website match the page; active = no Acquired/Closed milestone (inference; page copyright 2020)"
+targeted-technology-fund.csv,Innovative Trauma Care,ok,"name, Partnered year and website match the page; active = no Acquired/Closed milestone (inference; page copyright 2020)"
+targeted-technology-fund.csv,"Roxy's Remedies, Inc.",ok,"name, Partnered 2015 and website match; page says Closed November 2018, recorded as exited (no closed value in the vocabulary; description says closed)"
+targeted-technology-fund.csv,3D Medical,ok,"name, Partnered year and website match the page; active = no Acquired/Closed milestone (inference; page copyright 2020)"
+curate-capital.csv,Another Tomorrow,ok,"detail page title matches; visit link is a bit.ly shortener whose text reads anothertomorrow.co, recorded as that domain"
+curate-capital.csv,Live Tinted,ok,detail page title matches the name; visit link matches company_url
+curate-capital.csv,Sweater Ventures,ok,detail page title matches the name; visit link matches company_url
+curate-capital.csv,TO THE MARKET,ok,detail page title matches the name; visit link matches company_url
+knightsgate-ventures.csv,Culina Health,ok,"card with this link, sector and description present; logo-only, name inferred from link domain and matches logo file name"
+knightsgate-ventures.csv,Blacktag,ok,"card with this link, sector and description present; logo-only, name inferred from link domain and matches logo file name"
+knightsgate-ventures.csv,Orchestra Macro,ok,"card links orchestramacro.ai; logo file name Orchestra Macro (company site itself disallows robots, not needed)"
+knightsgate-ventures.csv,DriveItAway,ok,card links driveitaway.com with this sector and description; logo file is misnamed (Copy of Ilumivu) but linked site title is DriveItAway
+knightsgate-ventures.csv,Realworld,ok,"card with this link, sector and description present; logo-only, name inferred from link domain and matches logo file name"
+knightsgate-ventures.csv,Lightyear,ok,"card with this link, sector and description present; logo-only, name inferred from link domain and matches logo file name"
+knightsgate-ventures.csv,Lalo,ok,card links meetlalo.com (tracking parameters dropped in company_url); linked site title is Lalo
+knightsgate-ventures.csv,To The Market,ok,card links tothemarket.com; logo file untitled; linked site title is TO THE MARKET
+knightsgate-ventures.csv,Voyager,ok,"card with this link, sector and description present; logo-only, name inferred from link domain and matches logo file name"

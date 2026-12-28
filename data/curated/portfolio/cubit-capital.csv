@@ -1,0 +1,55 @@
+company_name,company_url,hq_city,hq_state,status,description,sector,first_investment_year,source_url,retrieved_at,extraction
+Albedo,https://albedo.com/,,,active,,,,https://cubit.capital/portfolio/albedo,2026-12-28,ai_extracted
+Arena Hall,https://www.arenahall.com/,,,active,,,,https://cubit.capital/portfolio/arena-hall,2026-12-28,ai_extracted
+Chaos,https://www.chaosinc.com/,,,active,,,,https://cubit.capital/portfolio/chaos,2026-12-28,ai_extracted
+Chariot,https://www.chariotdefense.com/,,,active,,,,https://cubit.capital/portfolio/chariot,2026-12-28,ai_extracted
+Coda,https://coda.io/,,,exited,,,,https://cubit.capital/portfolio/coda,2026-12-28,ai_extracted
+Element3,https://www.element3.io/,,,active,,,,https://cubit.capital/portfolio/element3,2026-12-28,ai_extracted
+Elroy Air,https://elroyair.com/,,,active,,,,https://cubit.capital/portfolio/elroy-air,2026-12-28,ai_extracted
+Ethos,https://www.ethossystems.com/,,,active,,,,https://cubit.capital/portfolio/ethos,2026-12-28,ai_extracted
+Firehawk,https://firehawkdefense.com/,,,active,,,,https://cubit.capital/portfolio/firehawk,2026-12-28,ai_extracted
+Firestorm,https://launchfirestorm.com/,,,active,,,,https://cubit.capital/portfolio/firestorm,2026-12-28,ai_extracted
+FluxCo,https://fluxco.com/,,,active,,,,https://cubit.capital/portfolio/fluxco,2026-12-28,ai_extracted
+Forte,https://www.getforte.com/,,,active,,,,https://cubit.capital/portfolio/forte,2026-12-28,ai_extracted
+Gecko Robotics,https://www.geckorobotics.com/,,,active,,,,https://cubit.capital/portfolio/gecko-robotics,2026-12-28,ai_extracted
+H3X Technologies,https://www.h3x.tech/,,,active,,,,https://cubit.capital/portfolio/h3x-technologies,2026-12-28,ai_extracted
+Hadrian,https://www.hadrian.co/,,,active,,,,https://cubit.capital/portfolio/hadrian,2026-12-28,ai_extracted
+Harbor Health,https://harborhealth.com/,,,active,,,,https://cubit.capital/portfolio/harbor-health,2026-12-28,ai_extracted
+Icon,https://www.iconbuild.com/,,,active,,,,https://cubit.capital/portfolio/icon,2026-12-28,ai_extracted
+Infinite Giving,https://www.infinitegiving.com/,,,active,,,,https://cubit.capital/portfolio/infinite-giving,2026-12-28,ai_extracted
+Kadence,https://kadence.co/,,,active,,,,https://cubit.capital/portfolio/kadence,2026-12-28,ai_extracted
+Kepler,https://keplercompute.com/,,,active,,,,https://cubit.capital/portfolio/kepler,2026-12-28,ai_extracted
+Kibu,https://www.trustkibu.com/,,,active,,,,https://cubit.capital/portfolio/kibu,2026-12-28,ai_extracted
+Leadr,https://www.leadr.com/,,,active,,,,https://cubit.capital/portfolio/leadr,2026-12-28,ai_extracted
+Lucid Bots,https://www.lucidbots.com/,,,active,,,,https://cubit.capital/portfolio/lucid-bots,2026-12-28,ai_extracted
+Lux Aeterna,https://www.luxaeterna.com/,,,active,,,,https://cubit.capital/portfolio/lux-aeterna,2026-12-28,ai_extracted
+Matter Intelligence,https://www.matter.com/,,,active,,,,https://cubit.capital/portfolio/matter-intelligence,2026-12-28,ai_extracted
+Minno,https://gominno.com/,,,active,,,,https://cubit.capital/portfolio/minno,2026-12-28,ai_extracted
+Noveon,https://noveon.co/,,,active,,,,https://cubit.capital/portfolio/noveon,2026-12-28,ai_extracted
+Nurture,https://www.nurture.io/,,,exited,,,,https://cubit.capital/portfolio/nurture,2026-12-28,ai_extracted
+Odyssey,https://withodyssey.com/en,,,active,,,,https://cubit.capital/portfolio/odyssey,2026-12-28,ai_extracted
+Overland AI,https://www.overland.ai/,,,active,,,,https://cubit.capital/portfolio/overland-ai,2026-12-28,ai_extracted
+Primer,https://primer.com/,,,active,,,,https://cubit.capital/portfolio/primer,2026-12-28,ai_extracted
+Procure Impact,https://www.procureimpact.us/,,,active,,,,https://cubit.capital/portfolio/procure-impact,2026-12-28,ai_extracted
+Proto-Town,https://www.proto.town/,,,active,,,,https://cubit.capital/portfolio/proto-town,2026-12-28,ai_extracted
+Reframe Systems,https://www.reframe.systems/,,,active,,,,https://cubit.capital/portfolio/reframe-systems,2026-12-28,ai_extracted
+Resolute Grid,https://www.resolutegrid.com/,,,active,,,,https://cubit.capital/portfolio/resolute-grid,2026-12-28,ai_extracted
+Sage Geosystems,https://www.sagegeosystems.com/,,,active,,,,https://cubit.capital/portfolio/sage-geo-systems,2026-12-28,ai_extracted
+Salt,https://www.be-salt.com/,,,active,,,,https://cubit.capital/portfolio/salt,2026-12-28,ai_extracted
+Saronic,https://www.saronic.com/,,,active,,,,https://cubit.capital/portfolio/saronic,2026-12-28,ai_extracted
+Seurat,https://www.seurat.com/,,,active,,,,https://cubit.capital/portfolio/seurat,2026-12-28,ai_extracted
+Sprout AI Studio,https://www.sproutai.com/,,,active,,,,https://cubit.capital/portfolio/sprout-ai-studio,2026-12-28,ai_extracted
+Stellios Technologies,https://www.stellios.io/,,,active,,,,https://cubit.capital/portfolio/stellios-technologies,2026-12-28,ai_extracted
+Streamline Innovations,https://streamlineinnovations.com/,,,active,,,,https://cubit.capital/portfolio/streamline,2026-12-28,ai_extracted
+Switched Source,https://www.switchedsource.com/,,,active,,,,https://cubit.capital/portfolio/switched-source,2026-12-28,ai_extracted
+TAP,https://www.tap3d.com/,,,active,,,,https://cubit.capital/portfolio/tap,2026-12-28,ai_extracted
+Tektones,https://tektones.com/,,,active,,,,https://cubit.capital/portfolio/tektones,2026-12-28,ai_extracted
+True Anomaly,https://www.trueanomaly.space/,,,active,,,,https://cubit.capital/portfolio/true-anomaly,2026-12-28,ai_extracted
+UpSmith,https://www.upsmith.com/,,,active,,,,https://cubit.capital/portfolio/upsmith,2026-12-28,ai_extracted
+Vantage Robotics,https://vantagerobotics.com/,,,active,,,,https://cubit.capital/portfolio/vantage,2026-12-28,ai_extracted
+Vatn Systems,https://www.vatnsystems.com/,,,active,,,,https://cubit.capital/portfolio/vatn-systems,2026-12-28,ai_extracted
+Venus Aerospace,https://www.venusaero.com/,,,active,,,,https://cubit.capital/portfolio/venus-aerospace,2026-12-28,ai_extracted
+Vulcan Technologies,https://vulcan.ai/,,,active,,,,https://cubit.capital/portfolio/vulcan-technologies,2026-12-28,ai_extracted
+Wilder Systems,https://wsrobots.com/,,,active,,,,https://cubit.capital/portfolio/wilder-systems,2026-12-28,ai_extracted
+Wonder Project,https://www.thewonderproject.com/,,,active,,,,https://cubit.capital/portfolio/wonder-project,2026-12-28,ai_extracted
+The Worship Initiative,https://www.theworshipinitiative.com/,,,active,,,,https://cubit.capital/portfolio/worship-initiative,2026-12-28,ai_extracted

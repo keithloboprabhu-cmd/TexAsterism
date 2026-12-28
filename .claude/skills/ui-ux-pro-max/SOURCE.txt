@@ -1,0 +1,2 @@
+Source: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill (commit 336a501, 2026-12-28). MIT licence, see LICENSE.
+The test fixtures were left out. Nothing here is loaded by the site or the pipeline.

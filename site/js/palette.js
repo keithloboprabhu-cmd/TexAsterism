@@ -1,14 +1,13 @@
-// Command bar (Ctrl or Cmd + K): jump to a view, a startup or an investor, switch layout, or set a filter.
+// Command bar (Ctrl or Cmd + K): jump to a view, a startup or an investor, or set a filter.
 import { D, F, esc, href, indName } from './core.js';
 
-export function palette({ views, layouts, setLayout, toggleTheme }) {
+export function palette({ views, toggleTheme }) {
   const box = document.createElement('dialog'); box.className = 'palette'; box.setAttribute('aria-label', 'Command bar');
   box.innerHTML = '<input type="text" placeholder="Go to a view, a company, an investor, a metro…" aria-label="Command" role="combobox" aria-expanded="true" aria-controls="pal-list"><ul id="pal-list" role="listbox"></ul><p>Arrows to move, Enter to run, Esc to close</p>';
   document.body.append(box);
   const input = box.querySelector('input'), list = box.querySelector('ul'); let items = [], at = 0;
   const all = () => [
     ...views.filter(Boolean).map(([k, l]) => ({ t: l, k: 'View', run: () => { location.hash = href(k); } })),
-    ...layouts.map(([k, l]) => ({ t: `${l} layout`, k: 'Layout', run: () => setLayout(k) })),
     { t: 'Switch day or night', k: 'Theme', run: toggleTheme },
     { t: 'Clear filters', k: 'Filter', run: () => window.wc.setFilters(f => { f.y0 = D.minYear; f.y1 = D.maxYear; f.metros.clear(); f.inds.clear(); f.stages.clear(); f.investor = null; f.conf = 'std'; }) },
     ...D.metros.map(m => ({ t: `${F.metros.has(m.key) ? 'Remove' : 'Show only'} ${m.name}`, k: 'Metro', run: () => window.wc.setFilters(f => { const had = f.metros.has(m.key); f.metros.clear(); if (!had) f.metros.add(m.key); }) })),

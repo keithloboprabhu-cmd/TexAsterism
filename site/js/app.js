@@ -1,34 +1,24 @@
 // Shell: router, filter bar, search, theme.
 import { CONF, D, F, HASH, REPO, esc, filterParams, filtersOn, href, inYears, indName, invalidate, load, metroName, num, readFilters, sel, day, stageName, typeLabel } from './core.js';
-import { closeLedger, icon } from './ui.js';
+import { closeLedger, foldNotes, icon } from './ui.js';
 import { palette } from './palette.js';
 
 const $ = s => document.querySelector(s);
-const VIEWS = [['map', 'Live map'], ['flow', 'Capital flow'], ['investors', 'Investors'], ['startups', 'Startups'], ['network', 'Network'], ['industries', 'Industries'], ['metros', 'Metro face-off'], ['momentum', 'Momentum'], ['pulse', 'The Pulse'], ['stories', 'Stories'], null, ['coverage', 'Coverage'], ['about', 'About']];
-const LAYOUTS = [['horizon', 'Horizon'], ['console', 'Console'], ['atlas', 'Atlas']];
-const PRIMARY = ['map', 'flow', 'investors', 'startups']; // the phone bar shows these; the rest sit behind More
-const FILE = { map: 'home', startup: 'profile', investor: 'profile', startups: 'directory', investors: 'directory', story: 'stories' };
+const VIEWS = [['map', 'Map'], ['overview', 'Overview'], null, ['startups', 'Startups'], ['investors', 'Investors'], null, ['flow', 'Capital flow'], ['network', 'Network'], ['industries', 'Industries'], ['metros', 'Metro face-off'], ['momentum', 'Momentum'], null, ['pulse', 'The Pulse'], ['stories', 'Stories'], null, ['coverage', 'Coverage'], ['about', 'About']];
+const PRIMARY = ['map', 'startups', 'investors', 'flow']; // the phone bar shows these; the rest sit behind More
+const FILE = { map: 'home', overview: 'home', startup: 'profile', investor: 'profile', startups: 'directory', investors: 'directory', story: 'stories' };
 const NAV = { startup: 'startups', investor: 'investors', story: 'stories' };
 let current = null, token = 0;
 
-function setLayout(name, go = true) {
-  if (!LAYOUTS.some(l => l[0] === name)) name = 'horizon';
-  document.body.dataset.layout = name;
-  try { localStorage.setItem('caprock-layout', name); } catch { /* sandboxed or private */ }
-  document.querySelectorAll('[data-layout-pick]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.layoutPick === name)));
-  $('#layout-select').value = name;
-  if (!go) return;
-  if (HASH().path.split('/')[0] === 'map') { current?.mod.leave?.(); current = null; route(); } else location.hash = href('map');
-}
 function toggleTheme() { $('#theme').click(); }
 function rail(active) {
   openMore(false);
-  $('#rail').innerHTML = VIEWS.map(v => v ? `<a href="${href(v[0])}" class="${PRIMARY.includes(v[0]) ? '' : 'sec'}" ${v[0] === active ? 'aria-current="page"' : ''}><svg viewBox="0 0 20 20" aria-hidden="true">${icon[v[0]]}</svg>${v[1]}</a>` : '<div class="sep"></div>').join('')
-    + `<button class="more ${PRIMARY.includes(active) ? '' : 'here'}" aria-expanded="false" aria-controls="rail"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h.01M10 10h.01M16 10h.01"/></svg><span>More</span></button>`;
+  $('#rail').innerHTML = VIEWS.map(v => v ? `<a href="${href(v[0])}" class="${PRIMARY.includes(v[0]) ? '' : 'sec'}" title="${v[1]}" ${v[0] === active ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${icon[v[0]]}</svg><span>${v[1]}</span></a>` : '<div class="sep"></div>').join('')
+    + `<button class="more ${PRIMARY.includes(active) ? '' : 'here'}" aria-expanded="false" aria-controls="rail"><svg viewBox="0 0 24 24" aria-hidden="true">${icon.more}</svg><span>More</span></button>`;
 }
 function openMore(open) {
   const r = $('#rail'), b = r.querySelector('.more'); r.classList.toggle('open', open);
-  if (b) { b.setAttribute('aria-expanded', String(open)); b.querySelector('span').textContent = open ? 'Close' : 'More'; }
+  if (b) { b.setAttribute('aria-expanded', String(open)); b.lastElementChild.textContent = open ? 'Close' : 'More'; }
 }
 $('#rail').onclick = e => { if (e.target.closest('.more')) openMore(!$('#rail').classList.contains('open')); else if (e.target.closest('a')) openMore(false); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#rail').classList.contains('open')) { openMore(false); $('#rail .more').focus(); } });
@@ -73,7 +63,7 @@ function filterBar(view) {
     ['i', 'Industry', nm(F.inds, k => D.industries.find(x => x.key === k)?.label, 'any'), F.inds.size], ['s', 'Stage', nm(F.stages, stageName, 'any'), F.stages.size],
     ['v', 'Investor', F.investor ? D.invById.get(F.investor).name : 'any', !!F.investor], ['c', 'Confidence', CONF[F.conf], F.conf !== 'std']];
   bar.innerHTML = chips.map(([k, l, v, on]) => `<div class="f"><button class="chip ${on ? 'on' : ''}" data-f="${k}" aria-expanded="false">${l} <span class="v">${esc(v)}</span><span class="caret"></span></button></div>`).join('')
-    + (filtersOn() ? '<button class="linkbtn" data-clear>Clear filters</button>' : '') + `<span class="spacer"></span><span class="asof">Data as of ${day(D.meta.as_of)}</span>`;
+    + (filtersOn() ? '<button class="linkbtn" data-clear>Clear filters</button>' : '');
   if (openPop) { const b = bar.querySelector(`[data-f="${openPop}"]`); if (b) pop(b, openPop); }
 }
 function counts(kind) {
@@ -110,6 +100,7 @@ document.addEventListener('click', e => {
 });
 $('#filters-toggle').onclick = e => { const o = $('#filters').classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', o); };
 $('#scrim').onclick = closeLedger;
+new MutationObserver(() => foldNotes($('#main'))).observe($('#main'), { childList: true, subtree: true });
 
 // ---- search ----------------------------------------------------------------------------------------
 const q = $('#q'), list = $('#q-results'); let hits = [], at = -1;
@@ -124,19 +115,17 @@ function search() {
 const drawHits = () => { list.innerHTML = hits.map((h, i) => `<li role="option" id="qr${i}" aria-selected="${i === at}" data-i="${i}"><span>${esc(h.n)}</span><span class="k">${esc(h.k)}</span></li>`).join('') || '<li class="k">No tracked startup or investor by that name</li>'; q.setAttribute('aria-activedescendant', at >= 0 ? 'qr' + at : ''); };
 const go = i => { if (!hits[i]) return; location.hash = href(hits[i].h); list.hidden = true; q.value = ''; q.blur(); };
 q.oninput = search; q.onfocus = search;
+const hint = () => { q.placeholder = innerWidth <= 820 ? 'Search' : 'Search startups and investors'; }; hint(); addEventListener('resize', hint);
 q.onkeydown = e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); at = (at + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length; drawHits(); } else if (e.key === 'Enter') go(at); else if (e.key === 'Escape') { list.hidden = true; q.blur(); } };
 list.onmousedown = e => { const li = e.target.closest('[data-i]'); if (li) { e.preventDefault(); go(+li.dataset.i); } };
 q.onblur = () => setTimeout(() => { list.hidden = true; }, 120);
 document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); } if (e.key === 'Escape') { if (openPop) closePop(); else closeLedger(); } });
 $('#theme').onclick = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.setItem('wc-theme', t); } catch { /* private mode */ } current = null; route(); };
 
-$('#layouts').onclick = e => { const b = e.target.closest('[data-layout-pick]'); if (b) setLayout(b.dataset.layoutPick); };
-$('#layout-select').onchange = e => setLayout(e.target.value);
-let saved = null; try { saved = localStorage.getItem('caprock-layout'); } catch { /* sandboxed or private */ }
-setLayout(HASH().q.get('l') || saved || 'horizon', false);
 const ready = load();
 ready.then(() => {
-  const open = palette({ views: VIEWS, layouts: LAYOUTS, setLayout, toggleTheme });
+  const open = palette({ views: VIEWS, toggleTheme });
+  $('#asof').innerHTML = `<b>Data as of ${day(D.meta.as_of)}</b>Public sources only. “Tracked” is not “all”.`;
   $('#commands').onclick = open;
   document.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); open(); } });
 }).catch(() => {});

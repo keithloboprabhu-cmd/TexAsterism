@@ -16,32 +16,30 @@ export function skyline(el, onPick) {
     const W = el.clientWidth, H = el.clientHeight; if (!W || !H) return;
     const dpr = Math.min(2, devicePixelRatio || 1); canvas.width = W * dpr; canvas.height = H * dpr;
     const g = canvas.getContext('2d'); g.scale(dpr, dpr);
-    const base = H - 38, scale = Math.min(1, H / 170);
+    const base = H - 40, scale = Math.min(1, H / 170);
     const live = cos.filter(c => (c.first_seen ?? 0) <= year);
     const by = new Map(); for (const c of live) if (c.metroKey && c.metroKey !== 'rest-of-texas') (by.get(c.metroKey) || by.set(c.metroKey, []).get(c.metroKey)).push(c);
     const shown = D.metros.filter(m => by.has(m.key) || F.metros.has(m.key)).sort((a, b) => (by.get(b.key)?.length || 0) - (by.get(a.key)?.length || 0))
       .slice(0, W < 520 ? 5 : W < 900 ? 7 : 10).sort((a, b) => a.lon - b.lon);
     const weight = shown.map(m => 1 + Math.sqrt(by.get(m.key)?.length || 0) / 16), total = weight.reduce((a, b) => a + b, 0);
     let at = 0; const xs = weight.map(w => { const x = (at + w / 2) / total; at += w; return x; });
-    const flare = css('--flare'), hot = css('--flare-hot'), rock = css('--rock');
-    const field = rand(7); g.fillStyle = css('--ink');
-    for (let i = 0; i < W * H / 900; i++) { g.globalAlpha = .06 + field() * .2; g.fillRect(field() * W, field() * (base - 36), 1, 1); }
+    const flare = css('--star'), hot = css('--flare-hot'), rock = css('--rock');
     shown.forEach((m, i) => {
-      const list = by.get(m.key) || [], x = xs[i] * W, y = base - ground(xs[i]) * scale, r = 14 + Math.sqrt(list.length) * 3.4 * scale;
-      const glow = g.createRadialGradient(x, y, 0, x, y, r); glow.addColorStop(0, hot); glow.addColorStop(.3, flare); glow.addColorStop(1, 'transparent');
-      g.globalAlpha = F.metros.size && !F.metros.has(m.key) ? .18 : .62; g.fillStyle = glow; g.save(); g.beginPath(); g.rect(0, 0, W, y); g.clip(); g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.restore();
-      const rnd = rand(31 + m.lon * -100 | 0), spread = 6 + Math.sqrt(list.length) * 1.7 * scale, room = Math.max(10, y - 8); g.fillStyle = hot;
+      const list = by.get(m.key) || [], x = xs[i] * W, y = base - ground(xs[i]) * scale, col = weight[i] / total * W, r = Math.min(col * .55, 10 + Math.sqrt(list.length) * 2.6 * scale);
+      const glow = g.createRadialGradient(x, y, 0, x, y, r); glow.addColorStop(0, flare); glow.addColorStop(1, 'transparent');
+      g.globalAlpha = F.metros.size && !F.metros.has(m.key) ? .08 : .3; g.fillStyle = glow; g.save(); g.beginPath(); g.rect(0, 0, W, y); g.clip(); g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.restore();
+      const rnd = rand(31 + m.lon * -100 | 0), spread = Math.min(col * .19, 3 + Math.sqrt(list.length) * 1.15 * scale), room = Math.max(10, y - 16); g.fillStyle = flare; const off = F.metros.size && !F.metros.has(m.key);
       for (let k = 0; k < list.length; k++) {
         const u = Math.sqrt(-2 * Math.log(rnd() + 1e-9)), v = 2 * Math.PI * rnd();
-        const px = x + u * Math.cos(v) * spread * 1.15, up = Math.abs(u * Math.sin(v)) * spread * 1.6 + rnd() * 6;
+        const px = x + u * Math.cos(v) * spread, up = Math.abs(u * Math.sin(v)) * spread * 1.6 + rnd() * 6;
         const rise = room * (1 - Math.exp(-up / (room * .62)));             // eases toward the top, never piles up on it
-        g.globalAlpha = .35 + rnd() * .6; g.fillRect(px, y - 3 - rise, 1.4, 1.4);
+        g.globalAlpha = (off ? .25 : 1) * (.35 + rnd() * .6); g.beginPath(); g.arc(px, y - 3 - rise, .75, 0, 7); g.fill();
       }
     });
     g.globalAlpha = 1;
     g.beginPath(); g.moveTo(0, H); for (const [x, h] of PROFILE) g.lineTo(x * W, base - h * scale); g.lineTo(W, H); g.closePath();
     g.fillStyle = css('--mesa'); g.fill();
-    g.beginPath(); PROFILE.forEach(([x, h], i) => g[i ? 'lineTo' : 'moveTo'](x * W, base - h * scale)); g.strokeStyle = rock; g.lineWidth = 1.5; g.stroke();
+    g.beginPath(); PROFILE.forEach(([x, h], i) => g[i ? 'lineTo' : 'moveTo'](x * W, base - h * scale)); g.strokeStyle = rock; g.lineWidth = 1; g.stroke();
     const sig = shown.map(m => `${m.key}:${by.get(m.key)?.length || 0}:${F.metros.has(m.key)}`).join() + W;
     if (sig === seen) return; seen = sig;
     const short = m => W / Math.max(1, shown.length) < 92 ? m.short || m.name : m.name;

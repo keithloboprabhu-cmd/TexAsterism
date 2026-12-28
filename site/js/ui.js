@@ -110,7 +110,7 @@ export function dataTable(el, { cols, rows, sort = 0, desc = true, page = 50, na
     const sorted = [...rows].sort((a, b) => { const x = val(c, a), y = val(c, b); const r = x == null ? 1 : y == null ? -1 : typeof x === 'number' ? x - y : String(x).localeCompare(String(y)); return (x == null || y == null) ? r : d ? -r : r; });
     const pages = Math.max(1, Math.ceil(rows.length / page)); n = Math.min(n, pages - 1);
     wrap.innerHTML = `<div class="tbl-wrap"><table class="tbl"><thead><tr>${cols.map((k, i) => `<th class="${k.num ? 'num' : ''} ${k.hide ? 'hide-phone' : ''}" ${i === s ? `aria-sort="${d ? 'descending' : 'ascending'}"` : ''}><button data-s="${i}">${esc(k.label)}</button></th>`).join('')}</tr></thead>
-      <tbody>${sorted.slice(n * page, (n + 1) * page).map(r => `<tr>${cols.map(k => `<td class="${k.num ? 'num' : ''} ${k.hide ? 'hide-phone' : ''}">${k.html ? k.html(r) : esc(k.val(r) ?? '')}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${cols.length}"><div class="empty">Nothing matches these filters.</div></td></tr>`}</tbody></table></div>
+      <tbody>${sorted.slice(n * page, (n + 1) * page).map(r => `<tr>${cols.map(k => `<td class="${k.num ? 'num' : ''} ${k.hide ? 'hide-phone' : ''} ${k.nw ? 'nw' : ''}">${k.html ? k.html(r) : esc(k.val(r) ?? '')}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${cols.length}"><div class="empty">Nothing matches these filters.</div></td></tr>`}</tbody></table></div>
       <div class="pager"><button class="linkbtn" data-csv>Download CSV</button><span style="flex:1"></span><button class="btn small" data-p="-1" ${n ? '' : 'disabled'}>Previous</button><span>${num(Math.min(rows.length, n * page + 1))} to ${num(Math.min(rows.length, (n + 1) * page))} of ${num(rows.length)}</span><button class="btn small" data-p="1" ${n < pages - 1 ? '' : 'disabled'}>Next</button></div>`;
   };
   wrap.onclick = e => {
@@ -121,10 +121,30 @@ export function dataTable(el, { cols, rows, sort = 0, desc = true, page = 50, na
   };
   paint();
 }
+// A method note shows its lead and first sentence; the rest opens on demand. Coverage keeps its note open.
+export function foldNotes(root) {
+  root.querySelectorAll('.note-box:not(details)').forEach(p => {
+    if (p.closest('.v-coverage')) return; const b = p.querySelector('b'), html = p.innerHTML; if (!b) return;
+    const rest = html.slice(html.indexOf('</b>') + 4).trim(), cut = rest.search(/\.\s/); if (cut < 0) return;
+    const d = document.createElement('details'); d.className = 'note-box';
+    d.innerHTML = `<summary>${b.outerHTML} ${rest.slice(0, cut + 1)}</summary><p>${rest.slice(cut + 1).trim()}</p>`; p.replaceWith(d);
+  });
+}
 export const head = (title, lede, tools = '') => `<div class="page-head"><div><h1>${title}</h1><p class="lede">${lede}</p></div><div class="tools">${tools}</div></div>`;
+// Lucide icons (ISC licence), 24px grid.
 export const icon = {
-  map: '<path d="M3 5l5-2 5 2 5-2v13l-5 2-5-2-5 2zM8 3v13M13 5v13"/>', flow: '<path d="M2 5c7 0 8 10 16 10M2 15c7 0 8-7 16-7"/>', investors: '<path d="M10 2l8 8-8 8-8-8z"/>',
-  startups: '<circle cx="10" cy="10" r="3"/><path d="M10 2v3M10 15v3M2 10h3M15 10h3M4.5 4.5l2 2M13.5 13.5l2 2M15.5 4.5l-2 2M6.5 13.5l-2 2"/>', network: '<circle cx="5" cy="5" r="2"/><circle cx="15" cy="7" r="2"/><circle cx="8" cy="15" r="2"/><path d="M7 5.5l6 1M6 7l1.5 6M13.5 8.5L9.5 13.5"/>',
-  industries: '<path d="M2 3h16v14H2zM11 3v14M11 10h7M2 11h9"/>', metros: '<path d="M4 17V8M8 17V4M12 17v-6M16 17V6"/>', momentum: '<path d="M2 15l5-5 3 3 8-9M13 4h5v5"/>', pulse: '<path d="M2 10h4l2-6 4 12 2-6h4"/>',
-  stories: '<path d="M4 3h12v14H4zM7 7h6M7 10h6M7 13h4"/>', coverage: '<circle cx="10" cy="10" r="8"/><path d="M10 2v8l6 5"/>', about: '<circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6v.5"/>',
+  map: '<path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /><path d="M15 5.764v15" /><path d="M9 3.236v15" />',
+  overview: '<rect width="7" height="9" x="3" y="3" rx="1" /><rect width="7" height="5" x="14" y="3" rx="1" /><rect width="7" height="9" x="14" y="12" rx="1" /><rect width="7" height="5" x="3" y="16" rx="1" />',
+  flow: '<path d="m18 14 4 4-4 4" /><path d="m18 2 4 4-4 4" /><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22" /><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" /><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" />',
+  investors: '<path d="M2.7 10.3a2.41 2.41 0 0 0 0 3.41l7.59 7.59a2.41 2.41 0 0 0 3.41 0l7.59-7.59a2.41 2.41 0 0 0 0-3.41L13.7 2.71a2.41 2.41 0 0 0-3.41 0Z" />',
+  startups: '<path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />',
+  network: '<path d="m10.586 5.414-5.172 5.172" /><path d="m18.586 13.414-5.172 5.172" /><path d="M6 12h12" /><circle cx="12" cy="20" r="2" /><circle cx="12" cy="4" r="2" /><circle cx="20" cy="12" r="2" /><circle cx="4" cy="12" r="2" />',
+  industries: '<path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z" /><rect x="3" y="14" width="7" height="7" rx="1" /><circle cx="17.5" cy="17.5" r="3.5" />',
+  metros: '<path d="M10 12h4" /><path d="M10 8h4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" />',
+  momentum: '<path d="M16 7h6v6" /><path d="m22 7-8.5 8.5-5-5L2 17" />',
+  pulse: '<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />',
+  stories: '<path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />',
+  coverage: '<path d="M19.07 4.93A10 10 0 0 0 6.99 3.34" /><path d="M4 6h.01" /><path d="M2.29 9.62a10 10 0 1 0 19.02-1.27" /><path d="M16.24 7.76a6 6 0 1 0-8.01 8.91" /><path d="M12 18h.01" /><path d="M17.99 11.66a6 6 0 0 1-2.22 5.01" /><circle cx="12" cy="12" r="2" /><path d="m13.41 10.59 5.66-5.66" />',
+  about: '<circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" />',
+  more: '<circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" />',
 };

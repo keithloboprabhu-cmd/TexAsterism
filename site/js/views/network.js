@@ -8,7 +8,7 @@ export async function render(main, id) {
   const shared = v => { let n = 0; new Set((byInv.get(v) || []).map(l => l.co)).forEach(c => { if (new Set(byCo.get(c).map(l => l.inv)).size > 1) n++; }); return n; };
   const ranked = [...byInv.keys()].map(v => [v, shared(v)]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
   const start = D.invById.get(id) || D.byId.get(id) || ranked[0]?.[0];
-  page.innerHTML = head('Network', 'Who backs the same companies. Start with one investor, then open any circle or diamond to bring in its links.', `<select id="pick" aria-label="Start from an investor">${ranked.slice(0, 60).map(([v, n]) => `<option value="${esc(v.id)}" ${v === start ? 'selected' : ''}>${esc(v.name)} (${n})</option>`).join('')}</select><button class="btn" id="reset">Start over</button>`)
+  page.innerHTML = head('Network', 'Who backs the same companies. Start with one investor, then open any circle or diamond to bring in its links.', `<select id="pick" aria-label="Start from an investor">${ranked.slice(0, 60).map(([v, n]) => `<option value="${esc(v.id)}" ${v === start ? 'selected' : ''}>${esc(v.name)} · ${n} shared</option>`).join('')}</select><button class="btn" id="reset">Start over</button>`)
     + '<div class="netbox"><div class="netfig"></div><aside class="side-card netside" aria-live="polite"></aside></div>';
   if (!start) { page.querySelector('.netbox').innerHTML = '<div class="empty">No linked investors match these filters.</div>'; return; }
   const fig = page.querySelector('.netfig'), side = page.querySelector('.netside');
@@ -48,7 +48,7 @@ export async function render(main, id) {
     nn.append('text').attr('x', n => r(n) + 4).attr('y', 4).attr('class', n => 'nl' + (big.has(n) || opened.has(n.k) ? '' : ' faint')).text(n => n.name.length > 26 ? n.name.slice(0, 25) + '…' : n.name);
     const lab = nn.select('text');
     const place = () => { N.forEach(n => { n.x = Math.max(14, Math.min(w - 20, n.x)); n.y = Math.max(14, Math.min(H - 14, n.y)); }); ln.attr('x1', l => l.source.x).attr('y1', l => l.source.y).attr('x2', l => l.target.x).attr('y2', l => l.target.y); nn.attr('transform', n => `translate(${n.x},${n.y})`); lab.attr('text-anchor', n => n.x > w - 130 ? 'end' : 'start').attr('x', n => (r(n) + 4) * (n.x > w - 130 ? -1 : 1)); };
-    sim = d3.forceSimulation(N).force('l', d3.forceLink(L).distance(62).strength(.5)).force('c', d3.forceManyBody().strength(-190)).force('x', d3.forceX(w / 2).strength(.045)).force('y', d3.forceY(H / 2).strength(.07)).force('k', d3.forceCollide(n => r(n) + 9)).on('tick', place);
+    sim = d3.forceSimulation(N).force('l', d3.forceLink(L).distance(w < 600 ? 62 : 92).strength(.45)).force('c', d3.forceManyBody().strength(w < 600 ? -190 : -420)).force('x', d3.forceX(w / 2).strength(.03)).force('y', d3.forceY(H / 2).strength(.05)).force('k', d3.forceCollide(n => r(n) + (w < 600 ? 9 : 18))).on('tick', place);
     sim.stop(); sim.tick(still() ? 260 : 130); place(); if (!still()) sim.alpha(.25).restart();
   }
   boot();

@@ -2,7 +2,7 @@
 import { D, F, HASH, esc, group, href, indName, metroName, num, sel, sum, uniq, usd, pct, filterParams } from '../core.js';
 import { bars, head, openLedger, opener, panel } from '../ui.js';
 import { lines } from '../charts.js';
-const CO = ['--flare', '--bonnet', '--sage', '--oxide', '--violet'], DEF = ['austin', 'dfw', 'houston', 'san-antonio']; let per = false;
+const CO = ['--flare', '--bonnet', '--sage', '--violet', '--oxide'], DEF = ['austin', 'dfw', 'houston', 'san-antonio']; let per = false;
 export function render(main) {
   const keep = new Set(F.metros); F.metros.clear(); // the picker below decides the metros, so the state totals stay whole
   const q = HASH().q.get('vs'), pick = (q ? q.split(',') : keep.size > 1 ? [...keep] : DEF).filter(k => D.metros.some(m => m.key === k)).slice(0, 5);
@@ -10,7 +10,7 @@ export function render(main) {
   const page = document.createElement('div'); page.className = 'page'; main.append(page);
   const M = pick.map((k, n) => { const m = D.metros.find(x => x.key === k), is = c => c.metroKey === k, cos = s.companies.filter(is), eq = s.equity.filter(r => is(r.co)), gr = s.grants.filter(r => is(r.co)), ln = uniq(s.links).filter(l => is(l.co) && l.inv.region !== 'Unknown'); return { m, k, color: CO[n], cos, eq, gr, ln, inv: D.investors.filter(v => v.tx && v.metroKey === k), ex: s.exits.filter(x => is(x.co)) }; });
   page.innerHTML = head('Metro face-off', 'Compare any two to five Texas metros.', `<div class="seg" role="group" aria-label="Units"><button data-p="0" aria-pressed="${!per}">Totals</button><button data-p="1" aria-pressed="${per}">Per 100,000 people</button></div>`)
-    + `<div class="picks">${D.metros.map(m => `<button class="chip ${pick.includes(m.key) ? 'on' : ''}" data-m="${m.key}" aria-pressed="${pick.includes(m.key)}">${esc(m.name)}</button>`).join('')}</div><div class="stack"></div>`;
+    + `<div class="picks">${D.metros.map(m => `<button class="chip ${pick.includes(m.key) ? 'on' : ''}" data-m="${m.key}" aria-pressed="${pick.includes(m.key)}">${pick.includes(m.key) ? `<i class="dot" style="background:var(${CO[pick.indexOf(m.key)]})"></i>` : ''}${esc(m.name)}</button>`).join('')}</div><div class="stack"></div>`;
   page.querySelector('.seg').onclick = e => { const b = e.target.closest('[data-p]'); if (b) { per = b.dataset.p === '1'; main.innerHTML = ''; render(main); } };
   page.querySelector('.picks').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; const k = b.dataset.m, n = pick.includes(k) ? pick.filter(x => x !== k) : [...pick, k].slice(-5); if (n.length < 2) return; history.replaceState(null, '', href('metros', { vs: n.join(',') })); main.innerHTML = ''; render(main); };
   const box = page.querySelector('.stack'), u = (v, m) => per ? v / m.m.population * 1e5 : v, f1 = v => per && v < 100 ? v.toFixed(1) : num(v);

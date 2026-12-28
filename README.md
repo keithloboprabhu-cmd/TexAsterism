@@ -4,7 +4,7 @@ A dashboard of the Texas startup ecosystem, built only from public sources: who 
 
 ![Live map of tracked Texas startups](docs/img/map.jpg)
 
-Caprock (formerly Wildcatter; the repository and Python package keep the old name). Three layouts: Horizon (the map over a metro skyline), Console (every instrument at once) and Atlas (the map beside a list that follows it), with a command bar on Ctrl or Cmd K.
+Caprock (formerly Wildcatter; the repository and Python package keep the old name). The front door is a map over a metro horizon, beside a list of the startups and investors in view. An Overview page shows every instrument at once, and a command bar opens on Ctrl or Cmd K. The interface follows [DESIGN.md](DESIGN.md).
 
 As of December 26, 2026 it tracks **2,967 startups**, **1,870 investors** (175 based in Texas) and **$62.1B** in equity raised since 2015. "Tracked" means found in public sources. It misses a lot, and the [Coverage page](COVERAGE.md) says how much.
 
@@ -83,4 +83,4 @@ To refresh the sources, put a command such as `fetch formd` in `ops/request.txt`
 
 Read more: [METHODOLOGY](METHODOLOGY.md), [DECISIONS](DECISIONS.md), [WALKTHROUGH](WALKTHROUGH.md), [SPEC](SPEC.md), [STATUS](STATUS.md), [BACKLOG](BACKLOG.md).
 
-Built with [Claude Code](https://claude.com/claude-code). Map data © OpenStreetMap contributors, tiles by OpenFreeMap. Fonts: Archivo and Source Serif 4 (SIL OFL).
+Built with [Claude Code](https://claude.com/claude-code). Map data © OpenStreetMap contributors, tiles by OpenFreeMap. Fonts: IBM Plex Sans and Source Serif 4 (SIL OFL). Icons: Lucide (ISC). Design checked with the UI/UX Pro Max skill (MIT), kept in `.claude/skills`.

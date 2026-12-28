@@ -3,18 +3,19 @@
 //   up          equity raised so far, on a log scale
 //   brightness  how recently it has a dated fact
 //   ring        acquired, public, closed or moved away
-// An investor's tracked portfolio draws as a constellation. The year control replays the sky filling in.
-import { D, F, HASH, badge, css, day, esc, group, href, indName, num, sel, still, sum, typeLabel, uniq, usd } from '../core.js';
+// An investor's tracked portfolio draws as a constellation. So does what the filters leave, when there are few enough
+// stars to read: a figure for each industry or metro picked. The year control replays the sky filling in.
+import { D, F, HASH, badge, css, day, esc, group, href, indName, metroName, num, sel, still, sum, typeLabel, uniq, usd } from '../core.js';
 import { openLedger } from '../ui.js';
 
 const PROFILE = [[0, 30], [.2, 30], [.215, 20], [.27, 20], [.285, 11], [.5, 11], [.512, 6], [.74, 6], [.752, 2], [1, 2]];   // the caprock, stepping down to the coast
 const ground = u => { for (let i = 1; i < PROFILE.length; i++) if (u <= PROFILE[i][0]) { const [a, b] = PROFILE[i - 1], [c, d] = PROFILE[i]; return b + (d - b) * (u - a) / (c - a || 1); } return 2; };
-const SERIES = ['--bonnet', '--sage', '--violet'], LO = 5, GONE = new Set(['acquired', 'public', 'shut_down', 'moved_out', 'exited']);
+const SERIES = ['--bonnet', '--sage', '--violet'], FIGURE = ['--flare', '--sage', '--violet'], LO = 5, GONE = new Set(['acquired', 'public', 'shut_down', 'moved_out', 'exited']);
 const frac = x => x - Math.floor(x), rnd = (i, k) => frac(Math.sin(i * 12.9898 + k * 78.233) * 43758.5453);
 const gauss = (i, k) => Math.sqrt(-2 * Math.log(rnd(i, k) + 1e-9)) * Math.cos(2 * Math.PI * rnd(i, k + 1));
 
 let root, canvas, g, W = 0, H = 0, year, timer, raf, ro, S, stars = [], byI = new Map(), cols = [], members = new Map();
-let hover = null, picked = null, pins = [], peek = null, tab = 'con', find = '', played = false, geo = {};
+let hover = null, picked = null, pins = [], peek = null, tab = 'con', find = '', played = false, geo = {}, figs = [], crowd = [], born = 0;
 
 // ---- data ------------------------------------------------------------------------------------------
 // Where every star sits. Shared by the full sky and the small skies on other pages.
@@ -62,6 +63,27 @@ function aim(animate) {
   if (moving) { const step = () => { let far = 0; for (const s of stars) { s.y += (s.ty - s.y) * .2; s.a += (s.ta - s.a) * .22; far = Math.max(far, Math.abs(s.ty - s.y), Math.abs(s.ta - s.a) * 20); } draw(); if (far > .4) raf = requestAnimationFrame(step); else { for (const s of stars) { s.y = s.ty; s.a = s.ta; } draw(); } }; raf = requestAnimationFrame(step); }
   else draw();
 }
+// The figures the filters draw. Whether they are readable is judged on the final year, so a replay never starts a
+// figure it would have to abandon.
+function figures() {
+  figs = []; crowd = []; const inv = F.investor && D.invById.get(F.investor); if (!W || !(inv || F.inds.size || F.metros.size || F.stages.size)) return;
+  const at = s => { const e = s.cum.at(-1)?.[1] || 0; return e > 0 && { s, x: geo.x(s.u), y: geo.y(Math.max(1e5, e)) }; }, all = stars.map(at).filter(Boolean);
+  const inds = D.industries.map((d, i) => ({ d, i })).filter(x => F.inds.has(x.d.key)), mets = D.metros.filter(m => F.metros.has(m.key)), where = mets.length && mets.length < 3 ? ` in ${mets.map(m => metroName(m.key)).join(' and ')}` : '';
+  const sets = inv ? [[inv.name, () => true]] : inds.length ? inds.map(x => [indName(x.i) + where, s => s.c.inds.includes(x.i)]) : mets.length ? mets.map(m => [metroName(m.key), s => s.c.metroKey === m.key]) : [['Startups in these filters', () => true]];
+  if (sets.length > 3) { crowd = [['these filters', all.length]]; return; }
+  const got = sets.map(([name, f], k) => ({ name, col: inv ? '--bonnet' : FIGURE[k], pts: all.filter(p => f(p.s)) })).filter(x => x.pts.length > 2);
+  const small = W < 600, cap = small ? 40 : 64, fits = x => { if (x.pts.length > cap) return false; const d = tree(x.pts).map(([a, b]) => Math.hypot(a.x - b.x, a.y - b.y)).sort((a, b) => a - b); return d[d.length >> 1] >= (small ? 7 : 12); };
+  let used = 0; const ok = new Set([...got].sort((a, b) => a.pts.length - b.pts.length).filter(x => fits(x) && (used += x.pts.length) <= cap * 1.5));
+  figs = got.filter(x => ok.has(x)).map(x => ({ ...x, pts: x.pts.map(p => p.s) })); crowd = got.filter(x => !ok.has(x)).map(x => [x.name, x.pts.length]);
+}
+function legend() {
+  const say = []; if (figs.length) say.push(`Lines join ${F.investor ? 'the tracked startups of ' : 'tracked startups in '}${figs.map(f => f.name).join(', ')} with a known raise. ${F.investor ? '' : 'They show a match, not a partnership.'}`);
+  if (crowd.length) say.push(`${crowd.map(([n, k]) => `${n === 'these filters' ? 'These filters leave' : n + ' has'} ${num(k)} stars`).join(', ')}: too many to join. Add a filter to draw ${crowd.length > 1 ? 'them' : 'it'}.`);
+  root.querySelector('.night-note').textContent = say.join(' ') || 'Choose up to three investors, or filter by industry or metro, to join startups as constellations.';
+}
+function reveal() {                            // a new figure draws itself once, star to star
+  born = still() ? 0 : performance.now(); if (!figs.length || !born) return; const step = () => { if (!root?.isConnected) return; draw(); if (performance.now() - born < 900) requestAnimationFrame(step); }; requestAnimationFrame(step);
+}
 
 // ---- drawing ---------------------------------------------------------------------------------------
 function tree(pts) {                           // shortest set of lines joining a portfolio's stars, like a constellation figure
@@ -70,10 +92,20 @@ function tree(pts) {                           // shortest set of lines joining 
   while (inT.size < pts.length) { let b = -1; d.forEach((v, j) => { if (!inT.has(j) && (b < 0 || v < d[b])) b = j; }); inT.add(b); out.push([pts[from[b]], pts[b]]); upd(b); }
   return out;
 }
+// The tree, plus the short links that close a loop: two stars join when no third star is nearer to both. This is what
+// gives a figure its shape. Large sets keep the plain tree.
+function figure(pts) {
+  if (pts.length > 64 || pts.length < 3) return tree(pts); const out = [], d = (a, b) => (a.x - b.x) ** 2 + (a.y - b.y) ** 2;
+  for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) { const q = d(pts[i], pts[j]); if (!pts.some((r, k) => k !== i && k !== j && d(pts[i], r) < q && d(pts[j], r) < q)) out.push([pts[i], pts[j]]); }
+  return out;
+}
+function lines(g, pts, grow = 1, gap = 3.5) {  // lines stop short of each star, as on a printed chart
+  g.beginPath(); for (const [a, b] of figure(pts)) { const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy), s = a.r + gap, e = d - b.r - gap; if (e - s < 2) continue; const t = s + (e - s) * grow; g.moveTo(a.x + dx * s / d, a.y + dy * s / d); g.lineTo(a.x + dx * t / d, a.y + dy * t / d); } g.stroke();
+}
 function draw() {
   if (!g || !W) return; const v = css, dpr = Math.min(2, devicePixelRatio || 1);
   g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-  const ink3 = v('--ink-3'), ink2 = v('--ink-2'), ink = v('--ink'), star = v('--star'), hot = v('--flare-hot'), line = v('--line'), sans = 'Inter, system-ui, sans-serif';
+  const ink3 = v('--ink-3'), ink2 = v('--ink-2'), ink = v('--ink'), star = v('--star'), hot = v('--flare-hot'), line = v('--line'), bg = v('--bg'), sans = 'Inter, system-ui, sans-serif';
   // altitude lines
   g.font = `12px ${sans}`; g.textBaseline = 'middle'; g.lineWidth = 1;
   for (const a of [1e5, 1e6, 1e7, 1e8, 1e9, 1e10]) { const y = Math.round(geo.y(a)) + .5; if (y < geo.top - 2) break; g.strokeStyle = line; g.beginPath(); g.moveTo(geo.l, y); g.lineTo(W - geo.r, y); g.stroke(); g.fillStyle = ink3; g.textAlign = 'right'; g.fillText(usd(a), geo.l - 10, y); }
@@ -82,9 +114,14 @@ function draw() {
   const shown = [...pins, ...(peek != null && !pins.includes(peek) ? [peek] : [])], member = new Set();
   shown.forEach(i => {
     const col = v(pins.includes(i) ? SERIES[pins.indexOf(i) % 3] : '--ink-2'), pts = [...(members.get(i) || [])].map(k => byI.get(k)).filter(s => s && s.a > .05);
-    g.strokeStyle = col; g.globalAlpha = .7; g.lineWidth = 1; g.beginPath(); tree(pts.filter(s => s.e > 0)).forEach(([a, b]) => { g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); }); g.stroke();
+    g.strokeStyle = col; g.globalAlpha = .75; g.lineWidth = 1; lines(g, pts.filter(s => s.e > 0), 1, 5);
     g.globalAlpha = 1; pts.forEach(s => { member.add(s); g.beginPath(); g.arc(s.x, s.y, s.r + 3.2, 0, 7); g.stroke(); });
     if (pts.length) { const t = pts.reduce((a, b) => b.y < a.y ? b : a), name = D.investors[i].name; g.font = `600 12.5px ${sans}`; g.fillStyle = col; g.textAlign = t.x > W - 160 ? 'right' : 'left'; g.textBaseline = 'alphabetic'; g.fillText(name, t.x + (t.x > W - 160 ? -8 : 8), t.y - 12); }
+  });
+  const boxes = [];
+  if (!shown.length) figs.forEach(f => {
+    const pts = f.pts.filter(s => s.a > .05 && s.e > 0); if (pts.length < 2) return; const col = v(f.col), p = Math.min(1, (performance.now() - born) / 900), grow = 1 - (1 - p) ** 3;
+    g.strokeStyle = col; g.globalAlpha = .8; g.lineWidth = W < 600 ? .9 : 1.1; lines(g, pts, grow, W < 600 ? 2 : 3.5); g.globalAlpha = 1; f.live = pts;
   });
   // stars: quiet ones first, so the bright ones sit on top
   const dim = shown.length > 0;
@@ -95,11 +132,17 @@ function draw() {
   }
   g.globalAlpha = 1;
   // the highest stars carry their names
-  g.font = `12.5px ${sans}`; g.textBaseline = 'middle'; const boxes = [], cap = W < 600 ? 5 : 12;
+  g.font = `12.5px ${sans}`; g.textBaseline = 'middle'; const cap = W < 600 ? 5 : 12;
   [...stars].filter(s => s.a > .05 && s.e > 0 && (!dim || member.has(s))).sort((a, b) => b.e - a.e).slice(0, 60).some(s => {
     const w = g.measureText(s.c.name).width, left = s.x + s.r + 7 + w > W - geo.r, bx = left ? s.x - s.r - 7 - w : s.x + s.r + 7, b = [bx - 3, s.y - 9, bx + w + 3, s.y + 9];
     if (bx < geo.l || boxes.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])) return false;
-    boxes.push(b); g.fillStyle = member.has(s) ? ink : ink2; g.textAlign = 'left'; g.fillText(s.c.name, bx, s.y); return boxes.length >= cap;
+    boxes.push(b); g.textAlign = 'left'; if (dim || figs.length) { g.strokeStyle = bg; g.lineWidth = 5; g.lineJoin = 'round'; g.strokeText(s.c.name, bx, s.y); } g.fillStyle = member.has(s) ? ink : ink2; g.fillText(s.c.name, bx, s.y); return boxes.length >= cap;
+  });
+  // each figure is named beside its highest star, clear of the names already there
+  if (!shown.length) figs.forEach(f => {
+    const t = (f.live || []).reduce((a, b) => !a || b.y < a.y ? b : a, null); if (!t) return; g.font = `600 13px ${sans}`; const w = g.measureText(f.name).width; let x = Math.max(geo.l + 4, Math.min(W - geo.r - w, t.x - w / 2)), y = t.y - 20;
+    for (let k = 0; k < 6 && boxes.some(o => x - 4 < o[2] && x + w + 4 > o[0] && y - 9 < o[3] && y + 9 > o[1]); k++) y -= 16;
+    boxes.push([x - 3, y - 9, x + w + 3, y + 9]); g.fillStyle = v(f.col === '--flare' ? '--flare-hot' : f.col); g.textAlign = 'left'; g.strokeStyle = bg; g.lineWidth = 5; g.strokeText(f.name, x, y); g.fillText(f.name, x, y);
   });
   // the ground
   g.beginPath(); g.moveTo(0, H); g.lineTo(0, geo.base - PROFILE[0][1] * geo.sc); for (const [u, h] of PROFILE) g.lineTo(geo.x(u), geo.base - h * geo.sc); g.lineTo(W, geo.base - 2 * geo.sc); g.lineTo(W, H); g.closePath(); g.fillStyle = v('--bg'); g.fill();
@@ -109,7 +152,7 @@ function draw() {
 }
 function size() {
   const b = canvas.parentElement.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); W = Math.round(b.width); H = Math.round(b.height); if (!W || !H) return;
-  canvas.width = W * dpr; canvas.height = H * dpr; aim(false); axis(); card();
+  canvas.width = W * dpr; canvas.height = H * dpr; aim(false); figures(); legend(); draw(); axis(); card();
 }
 
 // ---- the parts around the sky ----------------------------------------------------------------------
@@ -135,7 +178,7 @@ function readout() {
 function dock() {
   const list = root.querySelector('.night-list'), q = find.trim().toLowerCase();
   root.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tab === tab)));
-  root.querySelector('.night-find').hidden = root.querySelector('.night-note').hidden = tab !== 'con';
+  root.querySelector('.night-find').hidden = tab !== 'con'; root.querySelector('.night-note').hidden = tab !== 'con' && !figs.length && !crowd.length;
   if (tab === 'con') {
     const rows = [...members].map(([i, set]) => ({ v: D.investors[i], n: set.size })).filter(x => !q || x.v.name.toLowerCase().includes(q)).sort((a, b) => b.n - a.n || a.v.name.localeCompare(b.v.name)).slice(0, 60);
     list.innerHTML = rows.map(({ v, n }) => { const k = pins.indexOf(v.i); return `<li><button class="row" data-v="${v.i}" aria-pressed="${k >= 0}">${k >= 0 ? `<i style="background:var(${SERIES[k % 3]})"></i>` : ''}<span><b>${esc(v.name)}</b><small>${esc([typeLabel[v.typeName], v.tx ? v.city || 'Texas' : v.region !== 'Unknown' ? v.region : ''].filter(Boolean).join(', '))}</small></span><em>${num(n)}</em></button></li>`; }).join('') || '<li class="muted none">No investor by that name has a link in these filters.</li>';
@@ -175,7 +218,7 @@ export async function render(main) {
       <div class="scrub"><div class="scrub-top"><span class="yr"></span><span class="ct" aria-live="polite"></span><button class="btn small play">Play</button></div><div class="scrub-bars" aria-hidden="true"></div><input type="range" aria-label="Year" min="${F.y0}" max="${F.y1}" step="1"><div class="scrub-axis"><span>${F.y0}</span><span>Equity raised by year</span><span>${F.y1}</span></div></div>
       <div class="seg" role="group" aria-label="List"><button data-tab="con">Constellations</button><button data-tab="raise">Latest raises</button></div>
       <input class="find night-find" type="search" placeholder="Find an investor" aria-label="Find an investor">
-      <p class="night-note">Choose up to three investors to join their tracked Texas startups as constellations.</p></div>
+      <p class="night-note" aria-live="polite"></p></div>
       <ol class="dock-list night-list"></ol></aside></div>`;
   root = main.firstElementChild; canvas = root.querySelector('canvas'); g = canvas.getContext('2d'); stars.forEach(s => { s.y = null; });
   pins = (HASH().q.get('pin') || '').split(',').map(id => D.invById.get(id)?.i).filter(i => i != null).slice(0, 3);
@@ -207,7 +250,7 @@ function bars() {
 export function update() {
   stop(); const old = new Map(stars.map(s => [s.c.i, s])); build(); stars.forEach(s => { const o = old.get(s.c.i); if (o) { s.y = o.y; s.a = o.a; } });
   year = F.y1; const r = root.querySelector('.scrub input'); r.min = F.y0; r.max = F.y1; const ax = root.querySelectorAll('.scrub-axis span'); ax[0].textContent = F.y0; ax[2].textContent = F.y1;
-  bars(); aim(!still()); axis(); readout(); dock(); card();
+  bars(); aim(!still()); figures(); legend(); reveal(); axis(); readout(); dock(); card();
 }
 export function leave() { stop(); cancelAnimationFrame(raf); ro?.disconnect(); root = null; g = null; stars.forEach(s => { s.y = null; }); }
 
@@ -224,7 +267,7 @@ export function miniSky(el, { investors = [], company = null, h = 190 } = {}) {
   g.globalAlpha = 1; g.strokeStyle = css('--line'); g.lineWidth = 1; g.beginPath(); g.moveTo(0, base + .5); g.lineTo(W, base + .5); g.stroke();
   investors.forEach((v, k) => {
     const mine = [...(P.members.get(v.i) || [])].map(i => pts.get(i)).filter(Boolean), col = css(SERIES[k % 3]);
-    g.strokeStyle = col; g.globalAlpha = .8; g.beginPath(); tree(mine.filter(p => p.e > 0)).forEach(([a, b]) => { g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); }); g.stroke();
+    g.strokeStyle = col; g.globalAlpha = .8; lines(g, mine.filter(p => p.e > 0), 1, 2);
     g.globalAlpha = 1; g.fillStyle = star; mine.forEach(p => { g.beginPath(); g.arc(p.x, p.y, p.r + .5, 0, 7); g.fill(); });
   });
   const me = company && pts.get(company.i);

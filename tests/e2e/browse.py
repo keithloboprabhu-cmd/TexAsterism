@@ -201,6 +201,12 @@ with sync_playwright() as p:
     page.click('.sky-metros [data-m="houston"]')
     page.wait_for_timeout(500)
     check("m=houston" in page.url, "picking a metro on the horizon does not filter")
+    # filters that leave a readable number of stars draw a figure; larger sets say why they do not
+    page.goto(BASE + "#/sky?i=space"); page.wait_for_selector(".night-note")
+    check("Lines join tracked startups in Space" in page.inner_text(".night-note"), "the sky does not draw a figure for a small industry")
+    page.goto(BASE + "#/sky?i=ai-software"); page.wait_for_function("document.querySelector('.night-note')?.textContent.includes('too many to join')")
+    page.goto(BASE + "#/sky?i=energy-climate&m=dallas-fort-worth&v=central-texas-angel-network&y=2018-2024"); page.wait_for_selector("[data-clear]")
+    check(page.evaluate("document.querySelector('[data-clear]').getBoundingClientRect().right <= document.querySelector('#theme').getBoundingClientRect().left"), "the filter bar runs under the theme button")
     page.goto(BASE + "#/insights")
     page.wait_for_selector(".insight")
     check(page.locator(".insight").count() >= 8, "the briefing has few statements")

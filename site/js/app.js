@@ -59,14 +59,14 @@ const noFilters = new Set(['stories', 'coverage', 'about', 'momentum']);
 function filterBar(view) {
   const bar = $('#filters'); bar.classList.toggle('none', noFilters.has(view)); $('#filters-toggle').hidden = noFilters.has(view);
   if (noFilters.has(view)) { bar.innerHTML = ''; return; }
-  const nm = (set, f, none) => set.size === 0 ? none : set.size === 1 ? f([...set][0]) : `${set.size} chosen`;
+  const nm = (set, f, none, many) => set.size === 0 ? none : set.size === 1 ? f([...set][0]) : `${set.size} ${many}`;
   const chips = [
-    ['y', 'Years', `${F.y0}–${F.y1}`, F.y0 !== D.minYear || F.y1 !== D.maxYear], ['m', 'Metro', nm(F.metros, metroName, 'any'), F.metros.size],
-    ['i', 'Industry', nm(F.inds, k => D.industries.find(x => x.key === k)?.label, 'any'), F.inds.size], ['s', 'Stage', nm(F.stages, stageName, 'any'), F.stages.size],
+    ['y', 'Years', `${F.y0}–${F.y1}`, F.y0 !== D.minYear || F.y1 !== D.maxYear], ['m', 'Metro', nm(F.metros, metroName, 'any', 'metros'), F.metros.size],
+    ['i', 'Industry', nm(F.inds, k => D.industries.find(x => x.key === k)?.label, 'any', 'industries'), F.inds.size], ['s', 'Stage', nm(F.stages, stageName, 'any', 'stages'), F.stages.size],
     ['v', 'Investor', F.investor ? D.invById.get(F.investor).name : 'any', !!F.investor], ['c', 'Confidence', CONF[F.conf], F.conf !== 'std']];
-  // a filter shows only its name until it is set; the years always show
-  bar.innerHTML = chips.map(([k, l, v, on]) => `<div class="f"><button class="chip ${on ? 'on' : ''}" data-f="${k}" aria-expanded="false" aria-label="${l}: ${esc(v)}">${on || k === 'y' ? `${k === 'y' ? '' : l + ' '}<span class="v">${esc(v)}</span>` : l}<span class="caret"></span></button></div>`).join('')
-    + (filtersOn() ? '<button class="linkbtn" data-clear>Clear filters</button>' : '');
+  // a filter shows its name until it is set, then its value; the years always show
+  bar.innerHTML = chips.map(([k, l, v, on]) => `<div class="f"><button class="chip ${on ? 'on' : ''}" data-f="${k}" aria-expanded="false" aria-label="${l}: ${esc(v)}">${on || k === 'y' ? `<span class="v" title="${l}: ${esc(v)}">${esc(v)}</span>` : l}<span class="caret"></span></button></div>`).join('')
+    + (filtersOn() ? '<button class="linkbtn" data-clear aria-label="Clear filters">Clear</button>' : '');
   if (openPop) { const b = bar.querySelector(`[data-f="${openPop}"]`); if (b) pop(b, openPop); }
 }
 function counts(kind) {

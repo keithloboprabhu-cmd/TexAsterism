@@ -24,7 +24,7 @@ import math
 import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field, replace
-from datetime import date
+from datetime import date, timedelta
 from statistics import median
 from typing import Callable
 
@@ -335,7 +335,7 @@ def after_corrections(c: Candidate, m: Measure, want: int) -> tuple[bool | None,
     budget, drop = CORRECTION_BUDGET, set()
     if c.correction == "median":
         mid = median(side.amounts) if side.amounts else 0
-        pool = sorted((r for r in side.rows if r[2] and r[2] > mid), key=lambda r: r[2])
+        pool = sorted((r for r in side.rows if r[2] and r[2] >= mid), key=lambda r: r[2])     # the rounds holding the median up, cheapest first
     else:                                   # flagged: rows that carry the share, smallest first
         pool = sorted((r for r in side.rows if r[3] and r[2]), key=lambda r: r[2])
     for r in pool:
@@ -1174,3 +1174,86 @@ def run(con) -> dict:
         w.writerows(sorted(res["rejected"], key=lambda r: r["id"]))
     return {**{k: v for k, v in res["counts"].items() if not isinstance(v, dict)}, "stopped_by": res["counts"]["rejected_by_first_failed_gate"],
             "bytes": (config.SITE_DATA / "insights.json").stat().st_size}
+
+
+# ---- the shuffle test ---------------------------------------------------------------------------------
+def shuffled(data: Data, mode: str, seed: int) -> Data:
+    """A copy of the data with one kind of label made meaningless.
+
+    period  every Form D offering and fund filing in the 48 months the windows cover gets a random date in
+            that span, keeping its own filing lag and amendment history. No period then differs from another
+            except by chance.
+    group   metro and sector are dealt out again at random among startups (and metro among funds), so no
+            group differs from the rest except by chance.
+    """
+    g = np.random.default_rng([st.SEED, seed, len(mode)])
+    if mode == "period":
+        start = months_before(data.cutoff, 2 * max(WINDOWS))
+        span = (data.cutoff - start).days
+
+        def move(d, lag=0):
+            return start + timedelta(days=1 + int(g.integers(0, max(1, span - max(lag, 0)))))
+        offerings = []
+        for o in data.offerings:
+            if start < o["date"] <= data.cutoff:
+                delta = move(o["date"], (o["filed"] - o["date"]).days) - o["date"]
+                o = {**o, "date": o["date"] + delta, "filed": o["filed"] + delta, "history": [(f + delta, a) for f, a in o["history"]]}
+            offerings.append(o)
+        funds = sorted(({**f, "date": move(f["date"])} if start < f["date"] <= data.cutoff else f for f in data.funds), key=lambda f: (f["date"], f["cik"]))
+        return replace(data, offerings=offerings, funds=funds)
+    if mode == "group":
+        comps = dict(data.companies)
+        for flag in (True, False):
+            ids = sorted(k for k, c in comps.items() if c["headline"] == flag)
+            order = g.permutation(len(ids))
+            labels = [(comps[ids[j]]["metro"], comps[ids[j]]["sector"]) for j in order]
+            for k, (metro, sector) in zip(ids, labels):
+                comps[k] = {**comps[k], "metro": metro, "sector": sector}
+        order = g.permutation(len(data.funds))
+        funds = [{**f, "metro": data.funds[j]["metro"]} for f, j in zip(data.funds, order)]
+        return replace(data, companies=comps, funds=funds)
+    raise ValueError(mode)
+
+
+def shuffle_test(data: Data, runs: int = 20) -> dict:
+    """Run the whole engine on shuffled data and count the comparisons that still ship. Single facts list records
+    and test nothing, so a shuffle cannot speak to them; they are left out of the count."""
+    real = run_engine(data)
+    kinds = {"period": lambda c: c.period, "group": lambda c: c.group}
+
+    def shipped(res, is_kind):
+        return [i["id"] for i in res["insights"] if i["kind"] == "comparison" and is_kind(res["candidates"][i["id"]])]
+    out = {"runs": runs, "modes": {}}
+    for mode, is_kind in kinds.items():
+        per_run, ids = [], Counter()
+        for seed in range(runs):
+            got = shipped(run_engine(shuffled(data, mode, seed), draws_final=10000), is_kind)
+            per_run.append(len(got))
+            ids.update(got)
+        tried = sum(1 for c in real["candidates"].values() if c.kind != "fact" and is_kind(c))
+        out["modes"][mode] = {"comparisons_tried_per_run": tried, "shipped_on_real_data": len(shipped(real, is_kind)), "shipped_per_shuffled_run": per_run,
+                              "total_shipped_in_shuffled_runs": sum(per_run), "runs_with_any": sum(1 for n in per_run if n),
+                              "which": dict(ids.most_common())}
+    return out
+
+
+def write_shuffle(con, runs: int = 20) -> dict:
+    data = load(con)
+    res = shuffle_test(data, runs)
+    lines = ["# Shuffle test", "",
+             f"Run on the build of {data.as_of.isoformat()} (Form D through {data.cutoff.isoformat()}), method version {METHOD_VERSION}, {runs} shuffled runs of each kind.",
+             "To repeat: `PYTHONPATH=pipeline python3 -m wildcatter insights-shuffle`.", "",
+             "The engine is run from start to finish on data in which one kind of label has been made meaningless, and the comparisons that still ship are counted.",
+             "A sound engine ships almost none. Single facts list records and test nothing, so they are not part of this count.", "",
+             "| Labels shuffled | Comparisons tried per run | Shipped on the real data | Shipped across all shuffled runs | Shuffled runs with any |", "|---|---|---|---|---|"]
+    names = {"period": "Period (each filing gets a random date in the 48 months the windows cover)", "group": "Group (metro and sector dealt out again at random)"}
+    for mode, r in res["modes"].items():
+        lines.append(f"| {names[mode]} | {r['comparisons_tried_per_run']} | {r['shipped_on_real_data']} | {r['total_shipped_in_shuffled_runs']} | {r['runs_with_any']} of {runs} |")
+    lines += [""]
+    for mode, r in res["modes"].items():
+        lines.append(f"- {mode}: shipped per shuffled run: {r['shipped_per_shuffled_run']}" + (f"; which: {r['which']}" if r["which"] else ""))
+    lines += ["", "What each shuffle can and cannot show: the period shuffle tests comparisons between periods and leaves comparisons between groups as they are; "
+              "the group shuffle does the reverse. A change that is true statewide would still appear inside a randomly drawn group, so only the matching kind is counted for each shuffle.", ""]
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    (OUT_DIR / "shuffle.md").write_text("\n".join(lines))
+    return res

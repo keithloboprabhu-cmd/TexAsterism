@@ -104,70 +104,90 @@ def proportion_diff(x1: int, n1: int, x2: int, n2: int, level: float = 0.95, sal
 
 
 # ---- medians and totals (resampling) ---------------------------------------------------------------
-def _perm_p(stat, a: np.ndarray, b: np.ndarray, coin: bool, g, draws: int) -> float:
-    """Chance, under shuffled labels, of a log-ratio at least as far from zero as the one seen.
-    `coin` gives each record a fair coin for its side (so the number on each side varies too);
-    otherwise the sizes of the two sides are kept."""
-    pool = np.concatenate([a, b])
-    seen = abs(stat(a, b))
-    hits, done, step = 0, 0, max(1, min(draws, 4_000_000 // max(1, len(pool))))
+CHUNK = 2_000_000      # numbers held in memory at once while resampling
+
+
+def _chunks(draws: int, width: int):
+    step = max(1, min(draws, CHUNK // max(1, width)))
+    done = 0
     while done < draws:
         m = min(step, draws - done)
-        if coin:
-            mask = g.random((m, len(pool))) < len(a) / len(pool)
-        else:
-            order = np.argsort(g.random((m, len(pool))), axis=1)
-            mask = order < len(a)
-        for row in mask:
-            x, y = pool[row], pool[~row]
-            if len(x) and len(y) and abs(stat(x, y)) >= seen - 1e-12:
-                hits += 1
-            elif not (len(x) and len(y)):
-                hits += 1
+        yield m
         done += m
+
+
+def _perm_median(a: np.ndarray, b: np.ndarray, g, draws: int) -> float:
+    """Shuffle which side each record is on, keeping the two sizes. p = share of shuffles at least as far from equal."""
+    pool = np.concatenate([a, b])
+    seen = abs(math.log(np.median(a) / np.median(b)))
+    hits = 0
+    for m in _chunks(draws, len(pool)):
+        mixed = pool[np.argsort(g.random((m, len(pool))), axis=1)]
+        stat = np.abs(np.log(np.median(mixed[:, :len(a)], axis=1) / np.median(mixed[:, len(a):], axis=1)))
+        hits += int((stat >= seen - 1e-12).sum())
     return (hits + 1) / (draws + 1)
 
 
-def _boot(stat, a: np.ndarray, b: np.ndarray, poisson: bool, level: float, g, draws: int) -> tuple[float, float]:
-    out = np.empty(draws)
-    for i in range(draws):
-        na = g.poisson(len(a)) if poisson else len(a)
-        nb = g.poisson(len(b)) if poisson else len(b)
-        x, y = a[g.integers(0, len(a), max(na, 1))], b[g.integers(0, len(b), max(nb, 1))]
-        out[i] = stat(x, y)
+def _perm_sum(a: np.ndarray, b: np.ndarray, g, draws: int) -> float:
+    """Give each record a fair coin for its side. The two sides cover equal exposure (two windows of the same
+    length), so with no real difference a record is as likely to fall in one as the other; the number on each
+    side then varies as well as the amounts."""
+    pool = np.concatenate([a, b])
+    seen = abs(math.log(a.sum() / b.sum()))
+    hits = 0
+    for m in _chunks(draws, len(pool)):
+        mask = g.random((m, len(pool))) < 0.5
+        x = mask @ pool
+        y = pool.sum() - x
+        with np.errstate(divide="ignore", invalid="ignore"):
+            stat = np.abs(np.log(x / y))
+        hits += int((~np.isfinite(stat) | (stat >= seen - 1e-12)).sum())
+    return (hits + 1) / (draws + 1)
+
+
+def _boot_median(a: np.ndarray, b: np.ndarray, level: float, g, draws: int) -> tuple[float, float]:
+    out = []
+    for m in _chunks(draws, len(a) + len(b)):
+        x = np.median(a[g.integers(0, len(a), (m, len(a)))], axis=1)
+        y = np.median(b[g.integers(0, len(b), (m, len(b)))], axis=1)
+        out.append(np.log(x / y))
     q = (1 - level) / 2
-    lo, hi = np.quantile(out, [q, 1 - q])
+    lo, hi = np.quantile(np.concatenate(out), [q, 1 - q])
     return float(lo), float(hi)
 
 
-def _log_median_ratio(x, y):
-    return math.log(np.median(x) / np.median(y))
+def _boot_sum(a: np.ndarray, b: np.ndarray, level: float, g, draws: int) -> tuple[float, float]:
+    """Each record is redrawn a Poisson(1) number of times, so each side's size varies as it would in a new sample."""
+    out = []
+    for m in _chunks(draws, len(a) + len(b)):
+        x, y = g.poisson(1.0, (m, len(a))) @ a, g.poisson(1.0, (m, len(b))) @ b
+        ok = (x > 0) & (y > 0)
+        out.append(np.log(x[ok] / y[ok]))
+    q = (1 - level) / 2
+    lo, hi = np.quantile(np.concatenate(out), [q, 1 - q])
+    return float(lo), float(hi)
 
 
-def _log_sum_ratio(x, y):
-    return math.log(x.sum() / y.sum())
-
-
-def median_ratio(a, b, level: float = 0.95, salt="", draws: int = 5000, with_p: bool = True) -> dict:
+def median_ratio(a, b, level: float = 0.95, salt="", draws: int = 10000, with_p: bool = True) -> dict:
     """Ratio of two medians (positive values). Permutation p-value with side sizes kept; bootstrap interval."""
     a, b = np.asarray(a, float), np.asarray(b, float)
     if not len(a) or not len(b):
         return {"effect": float("nan"), "low": float("nan"), "high": float("nan"), "p": 1.0, "null": 1.0}
     g = rng("median", salt, len(a), len(b))
-    lo, hi = _boot(_log_median_ratio, a, b, False, level, g, draws)
-    p = _perm_p(_log_median_ratio, a, b, False, g, draws) if with_p else 1.0
+    lo, hi = _boot_median(a, b, level, g, draws)
+    p = _perm_median(a, b, g, draws) if with_p else 1.0
     return {"effect": float(np.median(a) / np.median(b)), "low": math.exp(lo), "high": math.exp(hi), "p": p, "null": 1.0}
 
 
-def sum_ratio(a, b, level: float = 0.95, salt="", draws: int = 5000, with_p: bool = True) -> dict:
+def sum_ratio(a, b, level: float = 0.95, salt="", draws: int = 10000, with_p: bool = True) -> dict:
     """Ratio of two dollar totals over equal exposure. The number of records on each side is part of the
     total, so the shuffle gives each record a coin and the bootstrap redraws each side's size."""
     a, b = np.asarray(a, float), np.asarray(b, float)
     if not len(a) or not len(b) or not a.sum() or not b.sum():
         return {"effect": float("nan"), "low": float("nan"), "high": float("nan"), "p": 1.0, "null": 1.0}
     g = rng("sum", salt, len(a), len(b))
-    lo, hi = _boot(_log_sum_ratio, a, b, True, level, g, draws)
-    p = _perm_p(_log_sum_ratio, a, b, True, g, draws) if with_p else 1.0
+    lo, hi = _boot_sum(a, b, level, g, draws)
+    p = _perm_sum(a, b, g, draws) if with_p else 1.0
     return {"effect": float(a.sum() / b.sum()), "low": math.exp(lo), "high": math.exp(hi), "p": p, "null": 1.0}
 
 

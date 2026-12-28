@@ -16,11 +16,15 @@ and its accessibility, layout and chart checklists.
    Boxes are for things that float: map controls, popovers, the command bar, the records drawer.
 3. **Quiet numbers.** Totals sit in a strip at 20 to 26px in the ink colour, with a label under each.
    Every number is a button that opens its records.
-4. **One voice for the tool, one for reading.** IBM Plex Sans for everything you operate. Source Serif 4
-   only where you read: stories, the About page, company descriptions.
-5. **The map is the showpiece.** Points are small lights; the horizon under the map shows each metro's
-   startups as lights above the caprock, west to east. Nothing else on the page competes with it.
-6. **Say what is not known.** Method notes stay next to the numbers they qualify, in plain small text.
+4. **Two voices.** Source Serif 4 is the display voice: page titles, the big figures, names on the sky, and
+   everything you read at length. IBM Plex Sans is the working voice: controls, tables, captions.
+5. **The sky is the signature.** The front page is a chart no other tool has: each startup a star above
+   the Texas horizon. Across is metro, west to east. Up is equity raised, on a log scale. Brightness is how
+   recently it has a dated fact. A ring is an exit. An investor's portfolio is a constellation: the shortest
+   set of lines joining its stars. Every mark encodes something; nothing on it is decoration.
+6. **The caprock recurs.** The escarpment, stepping down from the high plains to the coast, is the ground
+   of the sky, the horizon under the map, and the rule under every page title.
+7. **Say what is not known.** Method notes stay next to the numbers they qualify, in plain small text.
 
 ## Tokens (`site/css/app.css`)
 
@@ -45,7 +49,7 @@ chroma and 3:1 contrast checks of the palette validator on their own surface.
 
 `--star` (`#f0ad5c` at night) is the brighter warm used for lights on the map and the horizon.
 
-Type scale: 11.5, 12.5, 13.5 (body), 15, 18, 24px, then the serif display sizes for stories. Weights
+Type scale: 11.5, 12.5, 13.5 (body), 15, 18px in the sans; 24 to 40px and up in the serif display. Weights
 400, 500 and 600 only. Figures are tabular everywhere except running prose.
 
 Spacing follows a 4px grid. Radii: 4px small marks, 6px controls, 10px floating panels. One shadow, used
@@ -56,9 +60,10 @@ only by things that float.
 - **Shell.** A 216px sidebar with every view, a 52px top bar with search and the command bar (Ctrl or
   Cmd K), and a filter row. Between 821 and 1180px the sidebar folds to icons. On phones it becomes a
   bottom bar of four views and a More sheet, with 48px targets.
+- **Night sky.** The star chart with its totals and key, and a dock holding the year control, the
+  constellation picker and the latest raises. It replays once per visit, never under reduced motion.
 - **Map.** The map, the totals strip, the layer control, the year control and metro horizon under it,
   and a list of the startups or Texas investors in view that follows the map.
-- **Overview.** The same filters across every instrument at once.
 - **Pages.** A title, a stats strip, an optional method note, then sections divided by a hairline. Charts
   are not boxed. Each chart has a caption and a table twin.
 

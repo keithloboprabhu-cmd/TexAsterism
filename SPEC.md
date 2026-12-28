@@ -133,7 +133,7 @@ similarity, domain, ZIP/city, people, identifiers; evidence stored per merged pa
 Not built yet, though the schema allows for them: patents, procurement contracts and people (see `BACKLOG.md`).
 
 ## 3. Product
-Static site (`site/`), no server. Views: Map (home), Overview, Capital Flow, Investors, Startups,
+Static site (`site/`), no server. Views: Night Sky (home), Map, Capital Flow, Investors, Startups,
 Network, Industries, Metro Face-off, Momentum, The Pulse, Stories, Coverage, About/Methodology.
 Shared filters (time, metro, industry, stage, investor, confidence) live in the URL. Every number
 opens its records and sources. Global search, CSV export, embeddable chart mode, corrections via

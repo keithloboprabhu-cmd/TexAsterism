@@ -52,7 +52,7 @@ cols = core["companies"]["cols"]
 big = max(core["companies"]["rows"], key=lambda r: r[cols.index("equity")] if r[cols.index("label")] == 0 else 0)
 icols = core["investors"]["cols"]
 top_inv = max(core["investors"]["rows"], key=lambda r: r[icols.index("n_tx")])
-VIEWS = ["map", "overview", "flow", "investors", "startups", "network", "industries", "metros", "momentum", "pulse", "stories", "story/outside-money", "story/defense-and-space",
+VIEWS = ["sky", "map", "flow", "investors", "startups", "network", "industries", "metros", "momentum", "pulse", "stories", "story/outside-money", "story/defense-and-space",
          "story/semiconductors", "story/three-metros", "story/overlooked-regions", "coverage", "about", f"startup/{big[0]}", f"investor/{top_inv[0]}"]
 problems, notes = [], {}
 
@@ -76,13 +76,16 @@ with sync_playwright() as p:
         page = ctx.new_page()
         where = {"v": ""}
         watch(page, dev)
-        for v in VIEWS if dev != "light" else ["map", "flow", "industries", "metros", f"startup/{big[0]}"]:
+        for v in VIEWS if dev != "light" else ["sky", "map", "flow", "industries", "metros", f"startup/{big[0]}"]:
             t = time.time()
             page.goto(BASE + "#/" + v)
             page.wait_for_selector("body.ready", timeout=30000)
             page.wait_for_function("document.querySelector('#main').children.length > 0", timeout=30000)
-            if v == "map":
+            if v == "sky":
                 notes[f"{dev}_first_view_s"] = round(time.time() - t, 2)
+                page.wait_for_selector(f'.night[data-year="{core["meta"]["as_of"][:4]}"]', timeout=30000)   # the opening replay has finished
+                page.wait_for_timeout(900)
+            if v == "map":
                 page.wait_for_selector(".mapwrap[data-ready]", timeout=40000)
                 # Software rendering can be slow on a cold start, so wait for the state to be drawn, then insist on it.
                 w, h = size
@@ -120,9 +123,32 @@ with sync_playwright() as p:
     page = ctx.new_page()
     watch(page, "use")
     page.goto(BASE)
+    YEAR = core["meta"]["as_of"][:4]
+    page.wait_for_selector(f'.night[data-year="{YEAR}"]', timeout=40000)
+    page.wait_for_timeout(600)
+    want = sum(1 for r in core["companies"]["rows"] if r[cols.index("label")] < 2)
+    stars = int(page.inner_text('.night .stats [data-o="c"] b').replace(",", ""))
+    check(stars == want, f"the sky shows {stars} startups, the data has {want} verified and likely")
+    page.click('.night .stats [data-o="c"]')
+    page.wait_for_selector(".ledger .rec")
+    check(int(page.inner_text(".ledger-tools span").split()[0].replace(",", "")) == stars, "the sky's table twin has a different count")
+    page.keyboard.press("Escape")
+    check(page.locator(".night-list [data-v]").count() > 5, "the sky lists few constellations")
+    page.click(".night-list [data-v] >> nth=0")
+    check(page.get_attribute(".night-list [data-v] >> nth=0", "aria-pressed") == "true", "choosing a constellation does not pin it")
+    if OUT:
+        page.wait_for_timeout(400)
+        page.screenshot(path=str(OUT / "constellation.jpg"), type="jpeg", quality=78)
+    page.click('.night [data-tab="raise"]')
+    check(page.locator(".night-list [data-c]").count() > 3, "the sky shows no latest raises")
+    page.click(".night-list [data-c] >> nth=0")
+    check(page.is_visible(".night-card a.primary"), "opening a raise does not show the startup's card")
+    page.click(".night .play")
+    page.wait_for_timeout(1700)
+    check(page.inner_text(".night .yr") != YEAR, "Play does not replay the sky")
+    page.goto(BASE + "#/map")
     page.wait_for_selector(".mapwrap[data-ready]", timeout=40000)
     shown = int(page.inner_text('.map-readout [data-o="c"]').split()[0].replace(",", ""))
-    want = sum(1 for r in core["companies"]["rows"] if r[cols.index("label")] < 2)
     check(shown == want, f"map headline {shown} is not the {want} verified and likely startups in the data")
     page.click('.map-readout [data-o="c"]')
     page.wait_for_selector(".ledger .rec")
@@ -182,11 +208,6 @@ with sync_playwright() as p:
         pg.wait_for_selector(".sky-metros [data-m]")
         inside = pg.evaluate("(() => { const h = document.querySelector('.horizon').getBoundingClientRect(); return [...document.querySelectorAll('.sky-metros button')].every(b => b.getBoundingClientRect().bottom <= h.bottom + 1); })()")
         check(inside, f"{label}: skyline labels run off the horizon band")
-    page.goto(BASE + "#/overview")
-    page.wait_for_selector(".console .fig4")
-    page.wait_for_selector(".t-flow svg")
-    check(page.locator(".console .tile").count() == 7, "overview does not show its seven panels")
-    check(page.locator(".t-raise .ticker li").count() > 3, "overview shows no latest raises")
     page.goto(BASE + "#/map")
     page.wait_for_selector(".atlas-list li[data-i]", timeout=30000)
     page.wait_for_selector(".mapwrap[data-ready]")
@@ -215,7 +236,7 @@ with sync_playwright() as p:
     # a mid-width window folds the sidebar to icons
     mid = b.new_context(viewport={"width": 1100, "height": 760}).new_page()
     watch(mid, "mid")
-    for v in ("map", "startups", "overview"):
+    for v in ("map", "startups", "sky"):
         mid.goto(BASE + "#/" + v)
         mid.wait_for_selector("body.ready")
         mid.wait_for_timeout(1500)
@@ -248,7 +269,7 @@ with sync_playwright() as p:
     fr.goto(BASE + "__framed")
     inner = fr.frame_locator("iframe")
     try:
-        inner.locator(".mapwrap[data-ready]").wait_for(timeout=30000)
+        inner.locator(".night-list [data-v]").first.wait_for(timeout=30000)
         inner.locator('a[href*="startups"]').first.click()
         inner.locator(".tbl tbody tr a.name").first.click()
         inner.locator(".profile h1").wait_for(timeout=15000)

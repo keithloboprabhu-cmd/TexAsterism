@@ -4,9 +4,9 @@ import { closeLedger, foldNotes, icon } from './ui.js';
 import { palette } from './palette.js';
 
 const $ = s => document.querySelector(s);
-const VIEWS = [['map', 'Map'], ['overview', 'Overview'], null, ['startups', 'Startups'], ['investors', 'Investors'], null, ['flow', 'Capital flow'], ['network', 'Network'], ['industries', 'Industries'], ['metros', 'Metro face-off'], ['momentum', 'Momentum'], null, ['pulse', 'The Pulse'], ['stories', 'Stories'], null, ['coverage', 'Coverage'], ['about', 'About']];
-const PRIMARY = ['map', 'startups', 'investors', 'flow']; // the phone bar shows these; the rest sit behind More
-const FILE = { map: 'home', overview: 'home', startup: 'profile', investor: 'profile', startups: 'directory', investors: 'directory', story: 'stories' };
+const VIEWS = [['sky', 'Night sky'], ['map', 'Map'], null, ['startups', 'Startups'], ['investors', 'Investors'], null, ['flow', 'Capital flow'], ['network', 'Network'], ['industries', 'Industries'], ['metros', 'Metro face-off'], ['momentum', 'Momentum'], null, ['pulse', 'The Pulse'], ['stories', 'Stories'], null, ['coverage', 'Coverage'], ['about', 'About']];
+const PRIMARY = ['sky', 'map', 'startups', 'investors']; // the phone bar shows these; the rest sit behind More
+const FILE = { map: 'home', startup: 'profile', investor: 'profile', startups: 'directory', investors: 'directory', story: 'stories' };
 const NAV = { startup: 'startups', investor: 'investors', story: 'stories' };
 let current = null, token = 0;
 
@@ -24,12 +24,12 @@ $('#rail').onclick = e => { if (e.target.closest('.more')) openMore(!$('#rail').
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#rail').classList.contains('open')) { openMore(false); $('#rail .more').focus(); } });
 document.addEventListener('pointerdown', e => { if (!e.target.closest('#rail')) openMore(false); });
 async function route() {
-  const { path, q } = HASH(); const [view, id] = path.split('/'); const me = ++token;
+  const { path, q } = HASH(); let [view, id] = path.split('/'); const me = ++token; if (view === 'overview') view = 'sky';   // the old dashboard's address
   readFilters(q); invalidate();
   document.body.classList.toggle('embed', q.get('embed') === '1');
-  document.body.dataset.view = NAV[view] || view || 'map';
+  document.body.dataset.view = NAV[view] || view || 'sky';
   const known = VIEWS.some(v => v && v[0] === view) || NAV[view];
-  const name = known ? view : 'map';
+  const name = known ? view : 'sky';
   rail(NAV[name] || name); filterBar(NAV[name] || name);
   const key = name + '/' + (id || '');
   const mod = await import(`./views/${FILE[name] || name}.js`);

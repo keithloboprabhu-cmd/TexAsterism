@@ -174,8 +174,7 @@ export async function render(main) {
 }
 // Room left for the totals and the year control, by page and by the size of the box the map is in.
 function pad() {
-  if (innerWidth <= 820) return { top: document.body.dataset.view === 'overview' ? 16 : 112, bottom: 64, left: 10, right: 10 };
-  if (document.body.dataset.view === 'overview') return { top: 24, bottom: 150, left: 16, right: 16 };
+  if (innerWidth <= 820) return { top: 112, bottom: 64, left: 10, right: 10 };
   return { top: 96, bottom: 20, left: 24, right: 24 };
 }
 const vis = () => { if (!map?.getLayer('co')) return; tags(); for (const [k, ids] of [['co', ['co', 'heat']], ['inv', ['iv']]]) ids.forEach(i => map.setLayoutProperty(i, 'visibility', layers[k] ? 'visible' : 'none')); };

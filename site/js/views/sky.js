@@ -1,0 +1,207 @@
+// The night sky: every tracked startup is a star above the Texas horizon.
+//   across      metros, west to east
+//   up          equity raised so far, on a log scale
+//   brightness  how recently it has a dated fact
+//   ring        acquired, public, closed or moved away
+// An investor's tracked portfolio draws as a constellation. The year control replays the sky filling in.
+import { D, F, badge, css, day, esc, group, href, indName, num, sel, still, sum, typeLabel, uniq, usd } from '../core.js';
+import { openLedger } from '../ui.js';
+
+const PROFILE = [[0, 30], [.2, 30], [.215, 20], [.27, 20], [.285, 11], [.5, 11], [.512, 6], [.74, 6], [.752, 2], [1, 2]];   // the caprock, stepping down to the coast
+const ground = u => { for (let i = 1; i < PROFILE.length; i++) if (u <= PROFILE[i][0]) { const [a, b] = PROFILE[i - 1], [c, d] = PROFILE[i]; return b + (d - b) * (u - a) / (c - a || 1); } return 2; };
+const SERIES = ['--bonnet', '--sage', '--violet'], LO = 5, GONE = new Set(['acquired', 'public', 'shut_down', 'moved_out', 'exited']);
+const frac = x => x - Math.floor(x), rnd = (i, k) => frac(Math.sin(i * 12.9898 + k * 78.233) * 43758.5453);
+const gauss = (i, k) => Math.sqrt(-2 * Math.log(rnd(i, k) + 1e-9)) * Math.cos(2 * Math.PI * rnd(i, k + 1));
+
+let root, canvas, g, W = 0, H = 0, year, timer, raf, ro, S, stars = [], byI = new Map(), cols = [], members = new Map();
+let hover = null, picked = null, pins = [], peek = null, tab = 'con', find = '', played = false, geo = {};
+
+// ---- data ------------------------------------------------------------------------------------------
+function build() {
+  S = sel();
+  const eq = group(S.equity, r => r.co.i), n = new Map(); S.companies.forEach(c => n.set(c.metroKey, (n.get(c.metroKey) || 0) + 1));
+  const shown = D.metros.filter(m => m.key !== 'rest-of-texas' && m.lon != null && n.get(m.key)).sort((a, b) => a.lon - b.lon);
+  const wt = shown.map(m => 1 + Math.sqrt(n.get(m.key)) / 7), tot = wt.reduce((a, b) => a + b, 0) || 1;
+  let at = 0; cols = shown.map((m, i) => { const w = wt[i] / tot, c = { m, n: n.get(m.key), x: at + w / 2, w }; at += w; return c; });
+  const colOf = new Map(cols.map(c => [c.m.key, c]));
+  const lonX = lon => {                       // startups outside a metro sit between their neighbours, by longitude
+    if (lon <= cols[0].m.lon) return cols[0].x - cols[0].w * .4; const z = cols.at(-1); if (lon >= z.m.lon) return z.x + z.w * .4;
+    for (let i = 1; i < cols.length; i++) if (lon <= cols[i].m.lon) { const a = cols[i - 1], b = cols[i]; return a.x + (b.x - a.x) * (lon - a.m.lon) / (b.m.lon - a.m.lon || 1); }
+    return z.x;
+  };
+  stars = !cols.length ? [] : S.companies.map(c => {
+    const col = colOf.get(c.metroKey); let u;
+    if (col) u = col.x + Math.max(-.47, Math.min(.47, gauss(c.i, 1) * .215)) * col.w; else if (c.lon != null) u = lonX(c.lon) + gauss(c.i, 1) * .005; else return null;
+    let t = 0; const cum = (eq.get(c.i) || []).slice().sort((a, b) => a.year - b.year).map(r => [r.year, t += r.amount]);
+    const yrs = c._yrs ||= [...new Set([...c.rounds, ...c.grantRows].map(x => x.year).filter(Boolean))].sort((a, b) => a - b);
+    return { c, u: Math.max(.004, Math.min(.996, u)), cum, yrs, haze: rnd(c.i, 5), y: null, a: 0 };
+  }).filter(Boolean);
+  byI = new Map(stars.map(s => [s.c.i, s]));
+  members = new Map(); uniq(S.links).forEach(l => { if (!byI.has(l.co.i)) return; if (!members.has(l.inv.i)) members.set(l.inv.i, new Set()); members.get(l.inv.i).add(l.co.i); });
+  pins = pins.filter(i => members.has(i)); if (picked && !byI.has(picked.c.i)) picked = null; else if (picked) picked = byI.get(picked.c.i); hover = null;
+}
+const eqAt = s => { let v = 0; for (const [y, t] of s.cum) { if (y > year) break; v = t; } return v; };
+function aim(animate) {
+  const top = Math.log10(Math.max(1e9, ...stars.map(s => s.cum.at(-1)?.[1] || 0)) * 2.2), sc = Math.min(1, H / 520);
+  geo = { l: W < 600 ? 50 : 58, r: 16, top: W < 600 ? 92 : 104, base: H - 44, sc, lg: top }; geo.floor = geo.base - 30 * sc - 26; geo.span = geo.floor - geo.top;
+  geo.x = u => geo.l + u * (W - geo.l - geo.r); geo.y = v => geo.floor - (Math.log10(v) - LO) / (top - LO) * geo.span; geo.g = u => geo.base - ground(u) * sc;
+  let moving = false;
+  for (const s of stars) {
+    const c = s.c, on = (c.first_seen ?? 0) <= year, e = on ? eqAt(s) : 0, gy = geo.g(s.u); let last = 0; for (const y of s.yrs) { if (y > year) break; last = y; }
+    const age = last ? year - last : 99;
+    s.x = geo.x(s.u); s.e = e; s.on = on; s.ty = e > 0 ? geo.y(Math.max(1e5, e)) : gy - 5 - s.haze * 15; s.ta = !on ? 0 : age <= 1 ? 1 : age <= 3 ? .62 : .34;
+    s.r = (e > 0 ? .9 + (Math.log10(Math.max(1e5, e)) - LO) * .46 : .8) * (W < 600 ? .7 : 1); s.hot = age <= 1 && e >= 1e8;
+    s.gone = on && GONE.has(c.statusName) && (!c.exits.some(x => x.year) || c.exits.some(x => x.year && x.year <= year));
+    if (s.y == null || !animate) { s.y = s.ty; s.a = s.ta; } else { if (s.a < .02 && s.ta > 0) s.y = gy - 3; moving = true; }
+  }
+  cancelAnimationFrame(raf);
+  if (moving) { const step = () => { let far = 0; for (const s of stars) { s.y += (s.ty - s.y) * .2; s.a += (s.ta - s.a) * .22; far = Math.max(far, Math.abs(s.ty - s.y), Math.abs(s.ta - s.a) * 20); } draw(); if (far > .4) raf = requestAnimationFrame(step); else { for (const s of stars) { s.y = s.ty; s.a = s.ta; } draw(); } }; raf = requestAnimationFrame(step); }
+  else draw();
+}
+
+// ---- drawing ---------------------------------------------------------------------------------------
+function tree(pts) {                           // shortest set of lines joining a portfolio's stars, like a constellation figure
+  if (pts.length < 2) return []; const inT = new Set([0]), d = pts.map(() => Infinity), from = pts.map(() => 0), out = [];
+  const upd = k => pts.forEach((p, j) => { if (inT.has(j)) return; const q = (p.x - pts[k].x) ** 2 + (p.y - pts[k].y) ** 2; if (q < d[j]) { d[j] = q; from[j] = k; } }); upd(0);
+  while (inT.size < pts.length) { let b = -1; d.forEach((v, j) => { if (!inT.has(j) && (b < 0 || v < d[b])) b = j; }); inT.add(b); out.push([pts[from[b]], pts[b]]); upd(b); }
+  return out;
+}
+function draw() {
+  if (!g || !W) return; const v = css, dpr = Math.min(2, devicePixelRatio || 1);
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const ink3 = v('--ink-3'), ink2 = v('--ink-2'), ink = v('--ink'), star = v('--star'), hot = v('--flare-hot'), line = v('--line'), serif = '"Source Serif 4", Georgia, serif', sans = '"IBM Plex Sans", Arial, sans-serif';
+  // last light along the horizon
+  const glow = g.createLinearGradient(0, geo.floor - 40, 0, geo.base); glow.addColorStop(0, 'transparent'); glow.addColorStop(1, star); g.globalAlpha = .07; g.fillStyle = glow; g.fillRect(0, geo.floor - 40, W, geo.base - geo.floor + 40); g.globalAlpha = 1;
+  // altitude lines
+  g.font = `italic 11.5px ${serif}`; g.textBaseline = 'middle'; g.lineWidth = 1;
+  for (const a of [1e5, 1e6, 1e7, 1e8, 1e9, 1e10]) { const y = Math.round(geo.y(a)) + .5; if (y < geo.top - 2) break; g.strokeStyle = line; g.beginPath(); g.moveTo(geo.l, y); g.lineTo(W - geo.r, y); g.stroke(); g.fillStyle = ink3; g.textAlign = 'right'; g.fillText(usd(a), geo.l - 8, y); }
+  g.textAlign = 'right'; g.fillStyle = ink3; g.fillText('none', geo.l - 8, geo.floor + 16); g.textAlign = 'left'; g.fillText('equity raised', geo.l, geo.top - 12);
+  // constellations
+  const shown = [...pins, ...(peek != null && !pins.includes(peek) ? [peek] : [])], member = new Set();
+  shown.forEach(i => {
+    const col = v(pins.includes(i) ? SERIES[pins.indexOf(i) % 3] : '--ink-2'), pts = [...(members.get(i) || [])].map(k => byI.get(k)).filter(s => s && s.a > .05);
+    g.strokeStyle = col; g.globalAlpha = .75; g.lineWidth = 1; g.beginPath(); tree(pts).forEach(([a, b]) => { g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); }); g.stroke();
+    g.globalAlpha = 1; pts.forEach(s => { member.add(s); g.beginPath(); g.arc(s.x, s.y, s.r + 3.2, 0, 7); g.stroke(); });
+    if (pts.length) { const t = pts.reduce((a, b) => b.y < a.y ? b : a), name = D.investors[i].name.toUpperCase(); g.font = `500 10.5px ${sans}`; try { g.letterSpacing = '1.2px'; } catch { /* older browsers */ } g.fillStyle = col; g.textAlign = t.x > W - 160 ? 'right' : 'left'; g.textBaseline = 'alphabetic'; g.fillText(name, t.x + (t.x > W - 160 ? -8 : 8), t.y - 9); try { g.letterSpacing = '0px'; } catch { /* same */ } }
+  });
+  // stars: quiet ones first, so the bright ones sit on top
+  const dim = shown.length > 0;
+  for (const pass of [0, 1]) for (const s of stars) {
+    if (s.a < .02 || (s.a >= .9) !== !!pass) continue;
+    g.globalAlpha = s.a * (dim && !member.has(s) ? .28 : 1); g.fillStyle = g.strokeStyle = s.hot ? hot : star;
+    if (s.hot) { g.shadowColor = star; g.shadowBlur = 9; }
+    g.beginPath(); g.arc(s.x, s.y, s.gone ? s.r + .7 : s.r, 0, 7); if (s.gone) { g.lineWidth = 1; g.stroke(); } else g.fill(); g.shadowBlur = 0;
+  }
+  g.globalAlpha = 1;
+  // the highest stars carry their names
+  g.font = `italic 12.5px ${serif}`; g.textBaseline = 'middle'; const boxes = [], cap = W < 600 ? 6 : 16;
+  [...stars].filter(s => s.a > .05 && s.e > 0 && (!dim || member.has(s))).sort((a, b) => b.e - a.e).slice(0, 60).some(s => {
+    const w = g.measureText(s.c.name).width, left = s.x + s.r + 7 + w > W - geo.r, bx = left ? s.x - s.r - 7 - w : s.x + s.r + 7, b = [bx - 3, s.y - 9, bx + w + 3, s.y + 9];
+    if (bx < geo.l || boxes.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])) return false;
+    boxes.push(b); g.fillStyle = member.has(s) ? ink : ink2; g.textAlign = 'left'; g.fillText(s.c.name, bx, s.y); return boxes.length >= cap;
+  });
+  // the ground
+  g.beginPath(); g.moveTo(0, H); g.lineTo(0, geo.base - PROFILE[0][1] * geo.sc); for (const [u, h] of PROFILE) g.lineTo(geo.x(u), geo.base - h * geo.sc); g.lineTo(W, geo.base - 2 * geo.sc); g.lineTo(W, H); g.closePath(); g.fillStyle = v('--mesa'); g.fill();
+  g.beginPath(); g.moveTo(0, geo.base - PROFILE[0][1] * geo.sc); for (const [u, h] of PROFILE) g.lineTo(geo.x(u), geo.base - h * geo.sc); g.lineTo(W, geo.base - 2 * geo.sc); g.strokeStyle = v('--rock'); g.lineWidth = 1; g.stroke();
+  // reticle on the star under the pointer or the one opened
+  for (const s of [picked, hover]) if (s && s.a > .02) { const r = s.r + 7; g.strokeStyle = ink; g.lineWidth = 1; g.beginPath(); g.arc(s.x, s.y, r, 0, 7); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { g.moveTo(s.x + dx * (r + 2), s.y + dy * (r + 2)); g.lineTo(s.x + dx * (r + 7), s.y + dy * (r + 7)); } g.stroke(); }
+}
+function size() {
+  const b = canvas.parentElement.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); W = Math.round(b.width); H = Math.round(b.height); if (!W || !H) return;
+  canvas.width = W * dpr; canvas.height = H * dpr; aim(false); axis(); card();
+}
+
+// ---- the parts around the sky ----------------------------------------------------------------------
+function axis() {
+  const px = W - geo.l - geo.r;
+  // a small metro keeps its stars but gives up its label when there is no room for the name
+  root.querySelector('.sky-metros').innerHTML = cols.map(c => { const room = c.w * px, fits = room >= c.m.name.length * 6 + 6; if (!fits && c.n < 10) return ''; const name = fits ? c.m.name : c.m.short || c.m.name;
+    return `<button style="left:${(geo.l + c.x * px).toFixed(1)}px" data-m="${c.m.key}" aria-pressed="${F.metros.has(c.m.key)}" aria-label="${esc(c.m.name)}: ${num(c.n)} startups. Select to filter" title="${esc(c.m.name)}"><b>${esc(name)}</b><span>${num(c.n)}</span></button>`; }).join('');
+}
+function readout() {
+  const vis = stars.filter(s => s.on), rs = S.equity.filter(r => r.year <= year && byI.has(r.co.i)), inv = [...members.keys()];
+  root.dataset.year = year;
+  root.querySelector('.stats').innerHTML = `<button data-o="c"><b>${num(vis.length)}</b><span>tracked startups${year < F.y1 ? ` by ${year}` : ''}</span></button><button data-o="r"><b>${usd(sum(rs, r => r.amount))}</b><span>equity raised, ${F.y0} to ${year}</span></button><button data-o="i"><b>${num(inv.length)}</b><span>investors linked to them</span></button>`;
+  root.querySelector('.yr').textContent = year; root.querySelector('.scrub input').value = year;
+  root.querySelectorAll('.scrub-bars i').forEach(b => b.classList.toggle('on', +b.dataset.y <= year));
+  const fresh = vis.filter(s => s.c.first_seen === year).length;
+  root.querySelector('.ct').textContent = `${num(fresh)} first seen, ${usd(sum(rs.filter(r => r.year === year), r => r.amount))} raised${year === D.maxYear ? ' so far' : ''}`;
+  root._open = { c: () => openLedger('companies', vis.map(s => s.c), 'Tracked startups in the sky', year < F.y1 ? `First seen by ${year}` : 'The same records as the stars'), r: () => openLedger('rounds', rs, 'Equity raised'), i: () => openLedger('investors', inv.map(i => D.investors[i]), 'Investors linked to these startups') };
+}
+function dock() {
+  const list = root.querySelector('.night-list'), q = find.trim().toLowerCase();
+  root.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tab === tab)));
+  root.querySelector('.night-find').hidden = tab !== 'con';
+  if (tab === 'con') {
+    const rows = [...members].map(([i, set]) => ({ v: D.investors[i], n: set.size })).filter(x => !q || x.v.name.toLowerCase().includes(q)).sort((a, b) => b.n - a.n || a.v.name.localeCompare(b.v.name)).slice(0, 60);
+    list.innerHTML = rows.map(({ v, n }) => { const k = pins.indexOf(v.i); return `<li><button data-v="${v.i}" aria-pressed="${k >= 0}">${k >= 0 ? `<i style="background:var(${SERIES[k % 3]})"></i>` : ''}<span><b>${esc(v.name)}</b><small>${esc([typeLabel[v.typeName], v.tx ? v.city || 'Texas' : v.region !== 'Unknown' ? v.region : ''].filter(Boolean).join(', '))}</small></span><em>${num(n)}</em></button></li>`; }).join('') || '<li class="muted none">No investor by that name has a link in these filters.</li>';
+  } else {
+    const rs = S.equity.filter(r => r.date && r.date <= D.meta.as_of && r.year <= year && byI.has(r.co.i)).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 40);
+    list.innerHTML = rs.map(r => `<li><button data-c="${r.co.i}"><span><b>${esc(r.co.name)}</b><small>${day(r.date)}</small></span><em>${usd(r.amount)}</em></button></li>`).join('') || '<li class="muted none">No dated raises in these filters.</li>';
+  }
+}
+function card() {
+  const el = root.querySelector('.night-card'), s = picked; if (!s || s.a < .02) { el.hidden = true; return; }
+  const c = s.c, backers = [...new Set(c.links.map(l => l.inv))].filter(v => members.has(v.i)).sort((a, b) => members.get(b.i).size - members.get(a.i).size).slice(0, 6);
+  el.innerHTML = `<div class="pc"><button class="x" aria-label="Close">×</button><h4>${esc(c.name)}</h4><div class="w">${esc([c.city, indName(c.inds[0])].filter(Boolean).join(', '))} ${c.label ? badge(c) : ''}</div>
+    <div>${s.e ? `<b>${usd(s.e)}</b> raised by ${year}` : `No equity found by ${year}`}${s.gone ? ` · ${esc({ acquired: 'acquired', public: 'went public', shut_down: 'shut down', moved_out: 'left Texas', exited: 'exited' }[c.statusName])}` : ''}</div>
+    ${backers.length ? `<div class="backers"><small>Draw a backer’s constellation</small>${backers.map(v => `<button class="linkbtn" data-v="${v.i}">${esc(v.name)}</button>`).join('')}</div>` : ''}
+    <div class="go"><a class="btn small primary" href="${href('startup/' + c.id)}">Open profile</a><a class="btn small" href="${href('map', { at: c.id })}">Show on map</a></div></div>`;
+  el.hidden = false; const w = el.offsetWidth, h = el.offsetHeight; el.style.left = Math.max(8, Math.min(W - w - 8, s.x + 16)) + 'px'; el.style.top = Math.max(8, Math.min(H - h - 52, s.y - h / 2)) + 'px';
+}
+function tip() {
+  const el = root.querySelector('.night-tip'), s = hover; if (!s || s === picked) { el.hidden = true; return; }
+  el.innerHTML = `<b>${esc(s.c.name)}</b> ${s.e ? usd(s.e) : 'no equity found'}<br><span>${esc([s.c.city, indName(s.c.inds[0])].filter(Boolean).join(', '))}</span>`; el.hidden = false;
+  el.style.left = Math.max(4, Math.min(W - el.offsetWidth - 4, s.x + 14)) + 'px'; el.style.top = Math.max(4, s.y - el.offsetHeight - 10) + 'px';
+}
+const near = e => { const b = canvas.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; let best = null, d = (e.pointerType === 'touch' ? 22 : 13) ** 2; for (const s of stars) { if (s.a < .02) continue; const q = (s.x - x) ** 2 + (s.y - y) ** 2; if (q < d) { d = q; best = s; } } return best; };
+function pin(i) { const k = pins.indexOf(i); if (k >= 0) pins.splice(k, 1); else { pins.push(i); if (pins.length > 3) pins.shift(); } peek = null; dock(); draw(); }
+const stop = () => { clearInterval(timer); timer = null; const b = root?.querySelector('.play'); if (b) b.textContent = 'Play'; };
+function setYear(y, animate = true) { year = y; aim(animate && !still()); readout(); if (tab === 'raise') dock(); card(); }
+function play() { if (year >= F.y1) setYear(F.y0, false); root.querySelector('.play').textContent = 'Pause'; timer = setInterval(() => { if (year >= F.y1) return stop(); setYear(year + 1); }, still() ? 1500 : 650); }
+
+export async function render(main) {
+  main.innerHTML = `<div class="night"><h1 class="sr">Night sky: tracked Texas startups by metro, equity raised and recent activity</h1>
+    <div class="night-sky"><canvas role="img" aria-label="Chart: each tracked startup as a point. Left to right are metros from west to east; higher points have raised more equity; brighter points were active more recently. The first total above opens the same records as a table."></canvas>
+      <div class="sky-metros" role="group" aria-label="Metros, west to east. Select one to filter"></div>
+      <div class="map-readout"><div class="stats" role="group" aria-label="Totals. Open any number to see its records"></div></div>
+      <ul class="night-key"><li><i class="k1"></i>Higher: more equity raised</li><li><i class="k2"></i>Brighter: active more recently</li><li><i class="k3"></i>Ring: acquired, public, closed or moved</li></ul>
+      <div class="night-tip tip" hidden></div><div class="night-card" hidden></div></div>
+    <aside class="night-dock" aria-label="Year, constellations and latest raises">
+      <div class="scrub"><div class="scrub-top"><span class="yr"></span><span class="ct" aria-live="polite"></span><button class="btn small play">Play</button></div><div class="scrub-bars" aria-hidden="true"></div><input type="range" aria-label="Year" min="${F.y0}" max="${F.y1}" step="1"><div class="scrub-axis"><span>${F.y0}</span><span>Equity raised by year</span><span>${F.y1}</span></div></div>
+      <div class="seg" role="group" aria-label="List"><button data-tab="con">Constellations</button><button data-tab="raise">Latest raises</button></div>
+      <input class="find night-find" type="search" placeholder="Find an investor" aria-label="Find an investor">
+      <p class="night-note">An investor’s tracked Texas startups, joined as a constellation. Choose up to three.</p>
+      <ol class="night-list"></ol></aside></div>`;
+  root = main.firstElementChild; canvas = root.querySelector('canvas'); g = canvas.getContext('2d'); stars.forEach(s => { s.y = null; });
+  build(); year = F.y1; bars();
+  canvas.onpointermove = e => { const s = near(e); if (s !== hover) { hover = s; canvas.style.cursor = s ? 'pointer' : ''; draw(); tip(); } };
+  canvas.onpointerleave = () => { hover = null; draw(); tip(); };
+  canvas.onclick = e => { picked = near(e); hover = null; tip(); card(); draw(); };
+  root.querySelector('.night-card').onclick = e => { if (e.target.closest('.x')) { picked = null; card(); draw(); } const b = e.target.closest('[data-v]'); if (b) { tab = 'con'; pin(+b.dataset.v); } };
+  root.querySelector('.stats').onclick = e => { const b = e.target.closest('[data-o]'); if (b) root._open[b.dataset.o](); };
+  root.querySelector('.sky-metros').onclick = e => { const b = e.target.closest('[data-m]'); if (b) window.wc.setFilters(f => { f.metros.has(b.dataset.m) ? f.metros.delete(b.dataset.m) : f.metros.add(b.dataset.m); }); };
+  const rng = root.querySelector('.scrub input'); rng.oninput = () => { stop(); setYear(+rng.value); };
+  root.querySelector('.play').onclick = () => timer ? stop() : play();
+  root.querySelector('.seg').onclick = e => { const b = e.target.closest('[data-tab]'); if (b) { tab = b.dataset.tab; dock(); } };
+  root.querySelector('.night-find').oninput = e => { find = e.target.value; dock(); };
+  const list = root.querySelector('.night-list');
+  list.onclick = e => { const v = e.target.closest('[data-v]'), c = e.target.closest('[data-c]'); if (v) pin(+v.dataset.v); if (c) { picked = byI.get(+c.dataset.c) || null; card(); draw(); } };
+  list.onpointerover = e => { const v = e.target.closest('[data-v]'), c = e.target.closest('[data-c]'); if (v && peek !== +v.dataset.v) { peek = +v.dataset.v; draw(); } if (c) { hover = byI.get(+c.dataset.c) || null; draw(); tip(); } };
+  list.onpointerleave = () => { peek = null; hover = null; draw(); tip(); };
+  list.onfocusin = e => { const v = e.target.closest('[data-v]'); if (v) { peek = +v.dataset.v; draw(); } };
+  ro = new ResizeObserver(size); ro.observe(canvas.parentElement); size(); readout(); dock();
+  document.fonts?.ready.then(() => root?.isConnected && draw());
+  // once per visit, replay the sky filling in
+  if (!played && !still() && F.y1 > F.y0 && !new URLSearchParams(location.hash.split('?')[1] || '').has('y')) { played = true; setYear(F.y0, false); setTimeout(() => root?.isConnected && !timer && year === F.y0 && play(), 500); }
+}
+function bars() {
+  const by = group(S.equity, r => r.year), ys = []; for (let y = F.y0; y <= F.y1; y++) ys.push([y, sum(by.get(y) || [], r => r.amount)]);
+  const mx = Math.max(1, ...ys.map(y => y[1])); root.querySelector('.scrub-bars').innerHTML = ys.map(([y, v]) => `<i data-y="${y}" style="height:${100 * v / mx}%" title="${y}: ${usd(v)}"></i>`).join('');
+}
+export function update() {
+  stop(); const old = new Map(stars.map(s => [s.c.i, s])); build(); stars.forEach(s => { const o = old.get(s.c.i); if (o) { s.y = o.y; s.a = o.a; } });
+  year = F.y1; const r = root.querySelector('.scrub input'); r.min = F.y0; r.max = F.y1; const ax = root.querySelectorAll('.scrub-axis span'); ax[0].textContent = F.y0; ax[2].textContent = F.y1;
+  bars(); aim(!still()); axis(); readout(); dock(); card();
+}
+export function leave() { stop(); cancelAnimationFrame(raf); ro?.disconnect(); root = null; g = null; stars.forEach(s => { s.y = null; }); }

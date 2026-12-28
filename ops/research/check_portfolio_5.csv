@@ -1,0 +1,73 @@
+file,company_name,verdict,note
+morrison-seger-venture-capital-partners.csv,Miracle Mama,ok,"logo has empty alt; name derived from link domain; linked site title reads ""Miracle Mama"", so the name is real. Logo image not viewable (robots.txt), so the page's asterisk for pre-firm personal investments could not be checked"
+morrison-seger-venture-capital-partners.csv,Scooter's Coffee,ok,"logo with alt text ""Scooter's Coffee"" linking to the recorded URL"
+morrison-seger-venture-capital-partners.csv,BirdDog,ok,"logo with alt text ""BirdDog"" linking to the recorded URL"
+morrison-seger-venture-capital-partners.csv,Virtuous,ok,"logo has empty alt; name derived from link domain; linked site title reads ""Virtuous Software"", so the name is real. Logo image not viewable (robots.txt), so the page's asterisk for pre-firm personal investments could not be checked"
+breyer-capital.csv,Citizen,ok,named in page text with description; linked URL matches
+breyer-capital.csv,NeuraLight,ok,named in page text with description; linked URL matches
+breyer-capital.csv,Dynamic,ok,named in page text with description; linked URL matches
+breyer-capital.csv,Marvel,ok,named in page text with description; linked URL matches; page says acquired by Disney in 2009
+quake-capital-partners.csv,ToMarket,ok,page title and heading show this name; URL field on page matches; page does not state status
+quake-capital-partners.csv,SleepSpace,ok,page title and heading show this name; URL field on page matches; page does not state status
+quake-capital-partners.csv,Recoup Fitness,ok,page title and heading show this name; URL field on page matches; page does not state status; page slug (randian) differs from the name but the page itself shows this name
+quake-capital-partners.csv,Good Boy Studios,ok,page title and heading show this name; URL field on page matches; page does not state status; page slug (frenzy-ai) differs from the name but the page itself shows this name
+charles-potomac-capital.csv,Yendo,ok,"logo under ""Current Portfolio"" with alt text ""Yendo"""
+charles-potomac-capital.csv,Fannin,ok,"logo under ""Current Portfolio"" with alt text ""Fannin"""
+charles-potomac-capital.csv,Mobia Medical,ok,"logo under ""Current Portfolio"" with alt text ""Mobia Medical"""
+charles-potomac-capital.csv,Qwick,ok,"logo under ""Current Portfolio"" with alt text ""Qwick"""
+essex-woodlands.csv,Boiron,ok,"listed by name under ""Selected Portfolio Companies"" (site is EW Healthcare Partners, footer names Essex Woodlands)"
+essex-woodlands.csv,MiMedx Group,ok,"listed by name under ""Selected Portfolio Companies"" (site is EW Healthcare Partners, footer names Essex Woodlands)"
+essex-woodlands.csv,EUSA Pharma,ok,"listed by name under ""Selected Portfolio Companies"" (site is EW Healthcare Partners, footer names Essex Woodlands)"
+essex-woodlands.csv,"Serene, LLC",ok,"listed by name under ""Selected Portfolio Companies"" (site is EW Healthcare Partners, footer names Essex Woodlands)"
+mgv-capital-group.csv,STORYBOOK,ok,listed under Portfolio in capitals with description; linked URL matches; no EXIT tag
+mgv-capital-group.csv,CLOUTDESK,ok,listed under Portfolio in capitals with description; linked URL matches; no EXIT tag
+mgv-capital-group.csv,MINU,ok,listed under Portfolio in capitals with description; linked URL matches; no EXIT tag
+mgv-capital-group.csv,DELTA PROTECT,ok,listed under Portfolio in capitals with description; linked URL matches; no EXIT tag
+ensemble-vc.csv,Principal Mineral,ok,"company page on ensemble.vc titled ""Principal Mineral Investment""; Visit Website link matches"
+ensemble-vc.csv,Rain,ok,"company page on ensemble.vc titled ""Rain Investment""; Visit Website link matches"
+ensemble-vc.csv,Chariot Defense,ok,"company page on ensemble.vc titled ""Chariot Defense Investment""; Visit Website link matches"
+ensemble-vc.csv,General Flash,ok,"company page on ensemble.vc titled ""General Flash Investment""; Visit Website link matches"
+seaside-ventures.csv,Leilo,ok,investment page shows Company: Leilo; Visit website link matches
+seaside-ventures.csv,Pangea Bio,ok,investment page shows Company: Pangea Bio; Visit website link matches
+seaside-ventures.csv,Rorra,ok,investment page shows Company: Rorra; Visit website link matches
+seaside-ventures.csv,Strive,ok,investment page shows Company: Strive; Visit website link matches
+colt-ventures.csv,BlossomHill,ok,"logo alt text ""BlossomHill""; card Biotech / Public / NASDAQ: BLSM, data-status active"
+colt-ventures.csv,Rocket,ok,"logo alt ""Rocket""; Biotech card Exited, NASDAQ: RCKT. Same logo also appears under Public Markets marked Active, so status is ambiguous on the page, not contradicted"
+colt-ventures.csv,Euroseas,ok,"alt is ""Portfolio company""; name from file euroseas.jpg; logo image fetched and reads ""EUROSEAS LTD""; card Infrastructure / Private, active"
+colt-ventures.csv,ReCode Therapeutics,ok,"alt is ""Portfolio company""; name from file recodetx2.jpg; logo image fetched and reads ""ReCode Therapeutics""; card Biotech / Private, active"
+aristos-ventures.csv,Nesh,ok,named in page text under Current Investments; linked URL matches
+aristos-ventures.csv,Avata Intelligence,ok,named in page text under Current Investments; linked URL matches; page says acquired by Procore
+aristos-ventures.csv,Theatro,ok,named in page text under Current Investments; linked URL matches
+aristos-ventures.csv,Traxo,ok,named in page text under Current Investments; linked URL matches
+clutch.csv,Reflex,ok,"listed by name; page shows Austin, TX and the same domain"
+clutch.csv,CollBox,ok,"listed by name; page shows Austin, TX and the same domain"
+clutch.csv,Allstacks,ok,"listed by name; page shows Raleigh, NC and the same domain"
+clutch.csv,Mavvrik,ok,"listed by name; page shows Austin, TX and the same domain"
+first-bight-ventures.csv,Visolis,ok,fetch tool refused (robots.txt disallows); checked with the WebFetch fallback: listed by name with the same URL
+first-bight-ventures.csv,Industrial Microbes,ok,fetch tool refused (robots.txt disallows); checked with the WebFetch fallback: listed by name with the same URL
+first-bight-ventures.csv,Persephone Biosciences,ok,fetch tool refused (robots.txt disallows); checked with the WebFetch fallback: listed by name with the same URL
+first-bight-ventures.csv,DMC Biotechnologies,ok,fetch tool refused (robots.txt disallows); checked with the WebFetch fallback: listed by name with the same URL
+mirasol-capital.csv,PlayOn,ok,listed by name with description; linked URL matches
+mirasol-capital.csv,Circle South,ok,listed by name with description; linked URL matches
+mirasol-capital.csv,Real Page,ok,listed by name with description; linked URL matches
+mirasol-capital.csv,Mirasol Springs,ok,listed by name with description; linked URL matches
+view-ventures.csv,Rivermark,ok,"Portfolio section link text ""Visit Rivermark's website"" to the same URL"
+view-ventures.csv,Spirair,ok,"Portfolio section link text ""Visit Spirair's website"" to the same URL"
+view-ventures.csv,Brius,ok,"Portfolio section link text ""Visit Brius's website"" to the same URL"
+view-ventures.csv,Versa Vascular,ok,"Portfolio section link text ""Visit Versa Vascular's website"" to the same URL"
+sporos-bioventures.csv,Tvardi Therapeutics,ok,page text says Sporos owns equity in Tvardi Therapeutics and Sporos BioDiscovery; linked URL matches
+sporos-bioventures.csv,Sporos BioDiscovery,ok,page text says Sporos owns equity in Tvardi Therapeutics and Sporos BioDiscovery; linked URL matches
+morrison-seger-venture-capital-partners.csv,Blue Collar Software,ok,"logo has empty alt; name derived from link domain; linked site title reads ""Blue Collar Software"", so the name is real. Logo image not viewable (robots.txt), so the page's asterisk for pre-firm personal investments could not be checked"
+morrison-seger-venture-capital-partners.csv,Glotrition,ok,"logo with alt text ""Glotrition"" linking to the recorded URL"
+morrison-seger-venture-capital-partners.csv,Heist,ok,"logo has empty alt; name derived from link domain; linked site title reads ""Heist"", so the name is real. Logo image not viewable (robots.txt), so the page's asterisk for pre-firm personal investments could not be checked"
+morrison-seger-venture-capital-partners.csv,Super Quick Question,ok,"logo has empty alt; name derived from link domain; linked site title reads ""Super Quick Question"", so the name is real. Logo image not viewable (robots.txt), so the page's asterisk for pre-firm personal investments could not be checked"
+morrison-seger-venture-capital-partners.csv,Magic Spoon,ok,"logo with alt text ""Magic Spoon"" linking to the recorded URL"
+morrison-seger-venture-capital-partners.csv,Sendero,ok,"logo has empty alt; name derived from link domain; linked site title reads ""Sendero Provisions Co."", so the name is real. Logo image not viewable (robots.txt), so the page's asterisk for pre-firm personal investments could not be checked"
+morrison-seger-venture-capital-partners.csv,GOAT Fuel,ok,"logo has empty alt; name derived from link domain; linked site title reads ""G.O.A.T. Fuel"", so the name is real. Logo image not viewable (robots.txt), so the page's asterisk for pre-firm personal investments could not be checked"
+morrison-seger-venture-capital-partners.csv,Dogdrop,ok,"logo has empty alt; name derived from link domain; linked site title reads ""Dogdrop"", so the name is real. Logo image not viewable (robots.txt), so the page's asterisk for pre-firm personal investments could not be checked"
+colt-ventures.csv,Highlands Bank,ok,"alt is ""Portfolio company""; name from file highlandsbank.jpg; logo image fetched and reads ""Highlands Bank""; card Finance / Private, active"
+colt-ventures.csv,Black Diamond,ok,"logo alt ""Black Diamond""; Public Markets / Exited / NASDAQ: BDTX"
+colt-ventures.csv,EBY,ok,"alt is ""Portfolio company""; name from file EBY.jpg; logo image fetched and reads ""EBY""; card E-Commerce / Private, active"
+colt-ventures.csv,Erasca,ok,"logo alt ""Erasca""; Biotech / Public / NASDAQ: ERAS, active"
+colt-ventures.csv,Alterome,ok,"logo alt ""Alterome""; Biotech / Private, active"
+colt-ventures.csv,ARS Pharma,ok,"logo alt ""ARS Pharma""; Biotech card Exited, NASDAQ: SPRY. Same logo also under Public Markets marked Active, so status is ambiguous on the page, not contradicted"

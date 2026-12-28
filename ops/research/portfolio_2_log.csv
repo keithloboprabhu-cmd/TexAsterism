@@ -1,0 +1,26 @@
+id,status,portfolio_url,rows,notes
+alamo-ventures,ok,https://alamoventures.vc/success-stories/,24,Logo grid without alt text: names taken from link domains; ICON and Braustin Homes from carousel caption/image filename. One unlinked logo and a 'yana' logo skipped. Site is the rebranded Alamo Angels (alamo-angels.csv already exists).
+bp-energy-partners,ok,https://bpcapital.com/portfolio,16,Active and Realized tabs both read. Thigpen and Blue Roads link to the merged successor's site so company_url left empty.
+gigafund,ok,https://gigafund.com,13,Portfolio is a section of the home page; no company links or status shown.
+ecliptic-capital,ok,https://www.ecliptic.capital/portfolio,18,JS-rendered page. 'Legacy Investments' category kept as sector; page gives no active/exited signal so status unknown.
+hall-group,no_portfolio_page,https://hallgroup.com/our-business,0,"Site lists only real estate, hotel and wine projects; no company investment portfolio."
+chevron-technology-ventures,blocked,https://www.chevron.com/what-we-do/technology-and-innovation/technology-ventures,0,"Project fetcher refused: chevron.com robots.txt is not readable by bots (HTTP 403), which the fetcher treats as stay out. Not collected."
+tmc-venture-fund,ok,https://tmcventurefund.com/portfolio/,32,Fund has its own site tmcventurefund.com. Three acquired companies marked exited; acquirer links not used as company_url.
+chesapeake-energy,no_portfolio_page,https://www.expandenergy.com,0,Expand Energy (formerly Chesapeake) is an operating gas producer; site has no venture or investment portfolio.
+rio-grande-valley-angel-network,no_portfolio_page,https://www.rgvan.org,0,"Home page has a Portfolio Companies logo strip but logos have no names (alt text is 1.png..6.png, no links); nothing extractable."
+goldcrest-capital,no_portfolio_page,https://www.goldcrest.com,0,Single-page site with one sentence and an investor portal link; no portfolio listed.
+impact-ventures,no_portfolio_page,https://impact-ventures.co,0,Site describes loan and financing products and programs; no list of funded companies found.
+ambassadors-impact-network,ok,https://www.ambassadorsimpact.com/portfolio,44,"44 cards on the portfolio page, each detail page read for website, industry, first funding year and HQ where stated. List includes funds (e.g. 11 Tribes, Eagle Venture Fund) as well as companies. No status signal."
+international-accelerator,ok,https://www.internationalaccelerator.com/our-portfolio,25,"14 'Current Portfolio Companies' marked active; 11 'Notable Graduated' marked unknown (graduated from program, not an exit). Page says 52 startups supported but names only these 25. No company links on the page."
+palm-venture-studios,ok,https://www.palmventurestudios.com,3,No portfolio page. Only the three companies named under 'Success stories from our portfolio' on the home page; the firm claims more platform companies than it names.
+the-friedkin-group,ok,https://www.friedkin.com/companies/,19,"Page lists the group's own operating companies (dealerships, clubs, hotels, studios), not startup investments. TFGI's individual investments appear only as news items and were not collected."
+texas-atlantic-capital,site_down,http://ta.capital,0,Project fetcher hung three times; one WebFetch attempt returned HTTP 503.
+align-capital,no_portfolio_page,https://www.aligncapital.com,0,Site found by name (Austin phone area code); shows team and investor portal only.
+new-climate-ventures,ok,https://www.newclimateventures.com/portfolio,30,"Website found by name. Logo-only grid: names from image alt text, or from the link domain where alt is empty (Copernic Catalysts, Ecolectro, Gradient Comfort, Nxlite, Osmoses, Piq Energy, Rheom). Atmos marked exited from its alt text."
+virgo-capital,ok,https://www.virgocapital.com,12,Website found by name. Portfolio is a 12-logo strip on the home page with no alt text; names from logo filenames and link domains. Exits taken from news headlines and a team bio on the same page.
+montrose-lane,no_portfolio_page,https://www.montroselane.com,0,Website found by name. Single-page site for a GP-led secondaries investor; no companies named.
+cresta-fund-management,ok,https://www.crestafunds.com/portfolio-companies/,8,Website found by name (Dallas HQ shown). Needs JS rendering to show all 8 cards. No status signal.
+sammi-fund,ok,https://biomedsa.org/?p=2113,4,"Fund's own page (sanantonio.gov/EDD/SAMMIFund) refused by the fetcher (robots.txt). Rows come from a 2021 BioMedSA call-for-applications page naming four previous recipients; partial list, third-party source."
+caz-investments,no_portfolio_page,https://www.cazinvestments.com,0,Website found by name. Fund-of-funds / GP-stakes manager; site describes strategies and funds but names no portfolio companies.
+state-of-texas,no_portfolio_page,,0,"No website given and no single public portfolio page identified; state awards to companies belong in data/curated/state, not collected here."
+digitech-venture-capital-fund,blocked,https://digitechvcfund.com,0,Domain found via web search. Project fetcher refused (robots.txt could not be read); site appears to be down (HTTP 503).

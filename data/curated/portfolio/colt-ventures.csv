@@ -1,0 +1,22 @@
+company_name,company_url,hq_city,hq_state,status,description,sector,first_investment_year,source_url,retrieved_at,extraction
+BlossomHill,,,,active,Public; NASDAQ: BLSM,Biotech,,https://coltventures.com/portfolio.html,2026-12-28,ai_extracted
+Alterome,,,,active,Private,Biotech,,https://coltventures.com/portfolio.html,2026-12-28,ai_extracted
+Odyssey,,,,active,Public; NASDAQ: ODTX,Biotech,,https://coltventures.com/portfolio.html,2026-12-28,ai_extracted
+Erasca,,,,active,Public; NASDAQ: ERAS,Biotech,,https://coltventures.com/portfolio.html,2026-12-28,ai_extracted
+Protos,,,,active,Private,Biotech,,https://coltventures.com/portfolio.html,2026-12-28,ai_extracted
+ReCode Therapeutics,,,,active,Private; name derived from logo file name (recodetx2),Biotech,,https://coltventures.com/portfolio.html,2026-12-28,ai_extracted
+Rocket,,,,exited,Exited; NASDAQ: RCKT,Biotech,,https://coltventures.com/portfolio.html,2026-12-28,ai_extracted
+ARS Pharma,,,,exited,Exited; NASDAQ: SPRY · FKA Silverback (SBTX,Biotech,,https://coltventures.com/portfolio.html,2026-12-28,ai_extracted
+Rumble,,,,exited,Exited; NASDAQ: RUM; name derived from logo file name (runble),Technology,,https://coltventures.com/portfolio.html,2026-12-28,ai_extracted
+Eloqua,,,,exited,Exited; name derived from logo file name (eloqua),Technology,,https://coltventures.com/portfolio.html,2026-12-28,ai_extracted
+Opstech,,,,exited,Exited; name derived from logo file name (opstech),Technology,,https://coltventures.com/portfolio.html,2026-12-28,ai_extracted
+Paetec,,,,exited,Exited; name derived from logo file name (paetec),Technology,,https://coltventures.com/portfolio.html,2026-12-28,ai_extracted
+ServiceNow,,,,exited,Exited; name derived from logo file name (servicenow),Technology,,https://coltventures.com/portfolio.html,2026-12-28,ai_extracted
+Trulogica,,,,exited,Exited; name derived from logo file name (Trulogica),Technology,,https://coltventures.com/portfolio.html,2026-12-28,ai_extracted
+EBY,,,,active,Private; name derived from logo file name (EBY),E-Commerce,,https://coltventures.com/portfolio.html,2026-12-28,ai_extracted
+Deliveroo,,,,exited,Exited; name derived from logo file name (deliveroo),E-Commerce,,https://coltventures.com/portfolio.html,2026-12-28,ai_extracted
+Alamito,,,,exited,Exited; name derived from logo file name (Alamito),Oil & Gas,,https://coltventures.com/portfolio.html,2026-12-28,ai_extracted
+Vizsense,,,,active,Private; name derived from logo file name (vizsense),Professional Services,,https://coltventures.com/portfolio.html,2026-12-28,ai_extracted
+Highlands Bank,,,,active,Private; name derived from logo file name (highlandsbank),Finance,,https://coltventures.com/portfolio.html,2026-12-28,ai_extracted
+Euroseas,,,,active,Private; name derived from logo file name (euroseas),Infrastructure,,https://coltventures.com/portfolio.html,2026-12-28,ai_extracted
+Black Diamond,,,,exited,Exited; NASDAQ: BDTX,Public Markets,,https://coltventures.com/portfolio.html,2026-12-28,ai_extracted

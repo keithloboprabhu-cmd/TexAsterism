@@ -79,3 +79,13 @@ shared code (`fetch.py`, the runner, the validator) — report what you need ins
 End with: files written, row counts, sources that blocked you (URL + reason), anything you were
 unsure about, and 5 rows you would like a verifier to double-check.
 Validate before you finish: `python tools/validate_curated.py` must pass for your files.
+
+## Held-out lists: never collect these
+
+Coverage is tested against outside lists that must never be used for collection, **from any source that reports the
+same cohort or ranking**, not only the URL in `data/labels/heldout_*.csv`:
+
+- MassChallenge Texas, Austin, 2019 cohort (including finalist and winner news)
+- Deloitte Technology Fast 500, any year
+
+`tools/validate_curated.py` fails if a program file holds a cohort listed in `HELD_OUT`.

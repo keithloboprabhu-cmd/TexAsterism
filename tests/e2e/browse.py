@@ -52,7 +52,7 @@ cols = core["companies"]["cols"]
 big = max(core["companies"]["rows"], key=lambda r: r[cols.index("equity")] if r[cols.index("label")] == 0 else 0)
 icols = core["investors"]["cols"]
 top_inv = max(core["investors"]["rows"], key=lambda r: r[icols.index("n_tx")])
-VIEWS = ["sky", "map", "flow", "investors", "startups", "network", "industries", "metros", "momentum", "pulse", "stories", "story/outside-money", "story/defense-and-space",
+VIEWS = ["sky", "map", "insights", "flow", "investors", "startups", "network", "industries", "metros", "momentum", "pulse", "stories", "story/outside-money", "story/defense-and-space",
          "story/semiconductors", "story/three-metros", "story/overlooked-regions", "coverage", "about", f"startup/{big[0]}", f"investor/{top_inv[0]}"]
 problems, notes = [], {}
 
@@ -201,6 +201,14 @@ with sync_playwright() as p:
     page.click('.sky-metros [data-m="houston"]')
     page.wait_for_timeout(500)
     check("m=houston" in page.url, "picking a metro on the horizon does not filter")
+    page.goto(BASE + "#/insights")
+    page.wait_for_selector(".insight")
+    check(page.locator(".insight").count() >= 8, "the briefing has few statements")
+    page.click(".insight footer .linkbtn >> nth=0")
+    page.wait_for_selector(".ledger .rec")
+    said = int(page.inner_text(".insight footer .linkbtn >> nth=0").split()[2].replace(",", ""))
+    check(int(page.inner_text(".ledger-tools span").split()[0].replace(",", "")) == said, "a briefing statement opens a different number of records than it says")
+    page.keyboard.press("Escape")
     page.goto(BASE + "#/network")
     page.wait_for_selector(".tbl tbody tr .share")
     check(page.locator(".tbl tbody tr").count() > 5, "co-investors lists few investors")
@@ -249,7 +257,7 @@ with sync_playwright() as p:
     phone.wait_for_selector(".atlas-list li[data-i]", timeout=30000)
     check(phone.locator(".rail a:visible").count() == 4, "phone: the bar should show four views and More")
     phone.click(".rail .more")
-    check(phone.locator(".rail a:visible").count() == 13, "phone: More does not show every view")
+    check(phone.locator(".rail a:visible").count() == 14, "phone: More does not show every view")
     if OUT:
         phone.screenshot(path=str(OUT / "phone-more.jpg"), type="jpeg", quality=70)
     phone.keyboard.press("Escape")

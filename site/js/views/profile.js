@@ -1,5 +1,7 @@
 // Startup and investor profiles.
 import { miniSky } from './sky.js';
+import { companyFacts, investorFacts } from '../insights.js';
+const context = fs => fs.length ? `<section class="context"><h2>In context</h2><ul>${fs.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>` : '';
 import { D, HASH, REPO, badge, coLink, day, detail, esc, group, href, indName, invLink, metroName, num, safeUrl, signalLabel, stageName, statusLabel, sum, typeLabel, usd } from '../core.js';
 import { bars, dataTable, openLedger, opener } from '../ui.js';
 
@@ -30,6 +32,7 @@ export async function render(main, id) {
     <h1>${esc(c.name)}</h1><div class="where">${c.addr ? `${esc(c.addr)} <a href="#/map?at=${c.id}">Show on map</a> <span class="src">(${src(c.addr_url, c.addr_src)})</span>` : esc([c.city, 'Texas'].filter(Boolean).join(', '))}${!c.addr && c.was ? ` <span class="src">Last filed from ${esc(c.was[2])} (${src(c.was[4], c.was[3])}). <a href="#/map?at=${c.id}">Show on map</a></span>` : ''} ${badge(c)} ${c.status ? `<span class="tag">${esc(statusLabel[c.statusName])}</span>` : ''}${c.moved_in ? '<span class="tag">Moved to Texas</span>' : ''}</div>
     ${d.description ? `<p class="desc">${esc(tidy(d.description))}</p><div class="src">${d.description_family === 'federal_awards' ? 'Title of a federal award' : 'As described on'} ${src(d.description_source, d.description_family === 'federal_awards' ? 'see award data' : 'this page')}</div>` : '<p class="src" style="margin-top:12px">No public description found yet.</p>'}
     <div style="margin-top:10px">${c.inds.map(i => `<a class="tag" href="${href('industries', { i: D.industries[i].key })}">${esc(indName(i))}</a>`).join('')}</div>
+    ${context(companyFacts(c))}
     <figure class="minisky" hidden><div data-sky></div><figcaption>Where it sits among tracked startups: metros west to east, higher for more equity raised. <a href="${href('sky')}">Open the night sky</a></figcaption></figure>
     <section><h2>Timeline <span class="c">${ev.length} dated facts</span></h2><ol class="tl">${ev.map(e => `<li><span class="when">${e.yearOnly && e.date ? e.date.slice(0, 4) : day(e.date)}</span><span class="mk ${e.k}"></span><span class="what"><b>${esc(e.t)}</b><span class="sub"> ${e.s.filter(Boolean).join(' · ')}</span></span><span class="amt">${esc(e.amt || '')}</span></li>`).join('') || '<li><span></span><span></span><span class="what">No dated events in the sources read so far.</span></li>'}</ol></section>
     ${d.investors.length ? `<section><h2>Investors and programs <span class="c">${kind.size}</span></h2><div class="kv-list">${[...kind].map(([i, xs]) => `<a href="${href('investor/' + i)}"><b>${esc(xs[0].name)}</b><span>${[...new Set(xs.map(x => REL[x.relation]))].join(', ')}</span></a>`).join('')}</div></section>` : ''}
@@ -63,6 +66,7 @@ async function investor(page, id) {
   page.innerHTML = `<div class="crumbs"><a href="${href('investors')}">Investors</a> / ${esc(v.tx ? metroName(v.metroKey) : v.region === 'Unknown' ? 'Headquarters not known' : v.region)}</div>
   <div class="profile"><div><h1>${esc(v.name)}</h1><div class="where">${esc(typeLabel[v.typeName])}${v.addr ? ` · ${esc(v.addr)} <a href="#/map?at=${v.id}">Show on map</a> <span class="src">(${src(v.addr_url, v.addr_src)})</span>` : v.city ? ` · ${esc([v.city, v.state || v.country].filter(Boolean).join(', '))}` : ''} ${d.hq_url ? `<span class="src">(${src(d.hq_url, d.hq_basis === 'form_adv' ? 'SEC Form ADV' : 'own site')})</span>` : ''}</div>
     ${v.desc ? `<p class="desc">${esc(v.desc)}</p>` : ''}
+    ${context(investorFacts(v))}
     <figure class="minisky" hidden><div data-sky></div><figcaption>Its tracked Texas startups, joined as a constellation: metros west to east, higher for more equity raised. <a href="${href('sky', { pin: v.id })}">Open in the night sky</a></figcaption></figure>
     <section><h2>Tracked Texas startups <span class="c">${cos.length}</span></h2><div data-t></div></section>
     ${rounds.length ? `<section><h2>Dated rounds <span class="c">${rounds.length}</span></h2><ol class="tl">${rounds.slice(0, 20).map(r => `<li><span class="when">${day(r.date)}</span><span class="mk equity"></span><span class="what"><b>${coLink(r.co)}</b><span class="sub"> ${r.stage === 'unstated' ? '' : esc(stageName(r.stage)) + ' · '}${r.leads.includes(v.i) ? 'led' : 'joined'} · ${src(r.url)}</span></span><span class="amt">${usd(r.amount)}</span></li>`).join('')}</ol><p class="src">Amounts are the size of the whole round, not this investor’s part.</p></section>` : ''}

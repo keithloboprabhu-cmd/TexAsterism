@@ -5,7 +5,7 @@ import { palette } from './palette.js';
 
 const $ = s => document.querySelector(s);
 // a string starts a group in the sidebar
-const VIEWS = ['Explore', ['sky', 'Night sky'], ['map', 'Map'], 'Directory', ['startups', 'Startups'], ['investors', 'Investors'], 'Analysis', ['flow', 'Capital flow'], ['network', 'Co-investors'], ['industries', 'Industries'], ['metros', 'Metro face-off'], ['momentum', 'Momentum'], 'Updates', ['pulse', 'The Pulse'], ['stories', 'Stories'], 'About the data', ['coverage', 'Coverage'], ['about', 'About']];
+const VIEWS = ['Explore', ['sky', 'Night sky'], ['map', 'Map'], ['insights', 'Briefing'], 'Directory', ['startups', 'Startups'], ['investors', 'Investors'], 'Analysis', ['flow', 'Capital flow'], ['network', 'Co-investors'], ['industries', 'Industries'], ['metros', 'Metro face-off'], ['momentum', 'Momentum'], 'Updates', ['pulse', 'The Pulse'], ['stories', 'Stories'], 'About the data', ['coverage', 'Coverage'], ['about', 'About']];
 const PAGES = VIEWS.filter(Array.isArray);
 const PRIMARY = ['sky', 'map', 'startups', 'investors']; // the phone bar shows these; the rest sit behind More
 const FILE = { map: 'home', startup: 'profile', investor: 'profile', startups: 'directory', investors: 'directory', story: 'stories' };

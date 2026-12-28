@@ -1,10 +1,10 @@
 # Walkthrough
 
-How Caprock works, for someone who does not write code for a living. Read it once and you can explain the project. The last part has 25 questions an interviewer might ask, with answers.
+How Asterism works, for someone who does not write code for a living. Read it once and you can explain the project. The last part has 25 questions an interviewer might ask, with answers.
 
 ## The idea in one minute
 
-Nobody publishes a full list of Texas startups. But startups leave traces. They file a form with the SEC when they raise money. They win federal research awards. Their investors list them. Reporters write about them. Caprock collects those traces, works out which ones belong to the same company, decides which companies count as startups, and draws the result.
+Nobody publishes a full list of Texas startups. But startups leave traces. They file a form with the SEC when they raise money. They win federal research awards. Their investors list them. Reporters write about them. Asterism collects those traces, works out which ones belong to the same company, decides which companies count as startups, and draws the result.
 
 It is an assembly line with five stations.
 

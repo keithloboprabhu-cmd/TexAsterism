@@ -1,4 +1,4 @@
-/* Caprock design system: minimal. See DESIGN.md.
+/* Asterism design system: minimal. See DESIGN.md.
    Built on the tokens and rules of the minimal-design-system skill (shadcn-style neutrals, Inter, generous
    whitespace, borders before shadows), written as plain CSS because the site ships with no outside requests.
    Colour is reserved for data: investors are blue, and charts with several series use the validated set. */
@@ -274,6 +274,7 @@ input[type="range"]:focus-visible { outline: none; } input[type="range"]:focus-v
 .mlabel.maplibregl-marker-anchor-left { text-align: left; } .mlabel.maplibregl-marker-anchor-right { text-align: right; }
 .ptag { font-size: 12px; font-weight: 500; color: var(--ink); text-shadow: 0 0 3px var(--map-land), 0 0 6px var(--map-land), 0 0 2px var(--map-land); white-space: nowrap; max-width: 190px; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
 .ptag.inv { color: var(--bonnet); }
+.ctag { font-size: 11.5px; font-weight: 600; color: var(--star); pointer-events: none; text-shadow: 0 0 3px var(--map-land), 0 0 2px var(--map-land); }
 .halo { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--ink); pointer-events: none; }
 .maplibregl-popup-content { background: var(--pop) !important; color: var(--ink) !important; border: 1px solid var(--line); border-radius: var(--r3) !important; box-shadow: var(--shadow) !important; padding: 16px !important; font: 14px/1.5 var(--sans); max-width: 300px; }
 .maplibregl-popup-tip { border-top-color: var(--line) !important; border-bottom-color: var(--line) !important; }

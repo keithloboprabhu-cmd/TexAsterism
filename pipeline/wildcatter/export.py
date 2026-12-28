@@ -62,14 +62,6 @@ def stage_bucket(s: str | None) -> str:
     return "other"
 
 
-def _jit(cid: str, lat: float, lon: float) -> tuple[float, float]:
-    """Deterministic ~<=700 m offset so companies sharing a ZIP centroid do not stack exactly."""
-    h = hashlib.sha1(cid.encode()).digest()
-    ang = (h[0] * 256 + h[1]) / 65536 * 2 * math.pi
-    rad = 0.0008 + (h[2] / 255) * 0.0055
-    return round(lat + rad * math.sin(ang), 5), round(lon + rad * math.cos(ang) / math.cos(math.radians(lat)), 5)
-
-
 def _int(v):
     return int(v) if v is not None else None
 
@@ -181,7 +173,7 @@ def export(con) -> dict:
     for c in comps:
         d = c["description"] or ""
         at = None if c["moved_out"] else spots.company(c, ev_of.get(c["company_id"], []))
-        lat, lon = (at["lat"], at["lon"]) if at else _jit(c["company_id"], c["lat"], c["lon"])
+        lat, lon = (at["lat"], at["lon"]) if at else (round(c["lat"], 5), round(c["lon"], 5))   # a ZIP or city centre, never nudged to look exact
         old = None if at or c["moved_out"] else spots.company(c, ev_of.get(c["company_id"], []), older=True)
         was = 0
         if old:
@@ -269,7 +261,7 @@ def export(con) -> dict:
     as_of = max((s["retrieved_at"] for s in src_rows if s["retrieved_at"]), default=None)
     headline = [c for c in comps if c["label"] != "UNCONFIRMED"]
     meta = {
-        "name": "Caprock", "as_of": _iso(as_of), "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
+        "name": "Asterism", "as_of": _iso(as_of), "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
         "start_year": config.START_YEAR,
         "counts": {"companies_tracked": len(headline), "companies_unconfirmed": len(comps) - len(headline),
                    "investors": len(investors), "investors_tx": sum(1 for i in investors if i["tx_based"]),

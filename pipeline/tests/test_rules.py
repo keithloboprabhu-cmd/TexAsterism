@@ -6,7 +6,7 @@ import pytest
 from wildcatter import geo
 from wildcatter.classify import classify
 from wildcatter.coverage import chapman
-from wildcatter.export import _jit, _shard, stage_bucket
+from wildcatter.export import _shard, stage_bucket
 from wildcatter.fetch import Fetcher
 from wildcatter.momentum import auc, score, signals
 from wildcatter.names import normalize_domain, normalize_name
@@ -164,12 +164,6 @@ def test_name_is_a_clue_and_nothing_is_not_classified():
 # ---- the rest ---------------------------------------------------------------------------------------------------
 def test_stage_wording():
     assert [stage_bucket(x) for x in ("seed plus", "Series B extension", "series-d", "pre-seed", None, "bridge", "pre-series-a")] == ["seed", "series-b", "series-d-plus", "pre-seed", "unstated", "other", "seed"]
-
-
-def test_position_is_never_exact_and_shard_is_stable():
-    lat, lon = _jit("acme", 30.27, -97.74)
-    assert (lat, lon) != (30.27, -97.74) and abs(lat - 30.27) < .01 and _jit("acme", 30.27, -97.74) == (lat, lon)
-    assert _shard("acme") == str(2166136261 and __import__("functools").reduce(lambda h, b: ((h ^ b) * 16777619) & 0xFFFFFFFF, b"acme", 2166136261) % 96)
 
 
 def test_regions():

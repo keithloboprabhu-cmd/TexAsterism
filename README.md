@@ -1,4 +1,4 @@
-# Caprock
+# Asterism
 
 A dashboard of the Texas startup ecosystem, built only from public sources: who is building what and where, who funds it, and how the metros compare.
 
@@ -6,7 +6,7 @@ A dashboard of the Texas startup ecosystem, built only from public sources: who 
 
 ![Map of tracked Texas startups](docs/img/map.jpg)
 
-Caprock (formerly Wildcatter; the repository and Python package keep the old name). The front door is a night sky: every tracked startup is a star above the Texas horizon, placed west to east by metro and raised by the equity it has taken in, with each investor's portfolio drawn as a constellation and a year control that replays the sky filling in. Beside it is a street-level map with a list of the startups and investors in view. A command bar opens on Ctrl or Cmd K. The interface follows [DESIGN.md](DESIGN.md).
+Asterism (formerly Caprock and Wildcatter; the repository and Python package keep the old name). The front door is a night sky: every tracked startup is a star above the Texas horizon, placed west to east by metro and raised by the equity it has taken in, with each investor's portfolio drawn as a constellation and a year control that replays the sky filling in. Beside it is a street-level map with a list of the startups and investors in view. A command bar opens on Ctrl or Cmd K. The interface follows [DESIGN.md](DESIGN.md).
 
 As of December 26, 2026 it tracks **2,966 startups**, **1,870 investors** (175 based in Texas) and **$62.1B** in equity raised since 2015. "Tracked" means found in public sources. It misses a lot, and the [Coverage page](COVERAGE.md) says how much.
 

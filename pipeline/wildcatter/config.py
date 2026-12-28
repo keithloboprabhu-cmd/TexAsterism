@@ -17,8 +17,8 @@ DB_PATH = Path(os.environ.get("WILDCATTER_DB", DATA / "wildcatter.duckdb"))
 
 START_YEAR = 2015  # headline coverage window starts here; older facts are kept as history
 
-PROJECT_NAME = "Caprock"
-GENERIC_UA = "Caprock-Dashboard/0.1 (public-data research project)"
+PROJECT_NAME = "Asterism"
+GENERIC_UA = "Asterism-Dashboard/0.1 (public-data research project)"
 
 # Hosts we never fetch, whatever a caller asks for (terms, paywalls, logins, bot checks).
 DENY_HOSTS = (

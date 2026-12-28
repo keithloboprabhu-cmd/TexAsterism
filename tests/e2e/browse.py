@@ -90,7 +90,7 @@ with sync_playwright() as p:
                 # Software rendering can be slow on a cold start, so wait for points to be on the canvas, then insist on it.
                 for k in range(12):
                     page.wait_for_timeout(1000)
-                    n = page.evaluate("window.__wcmap && window.__wcmap.loaded() ? window.__wcmap.queryRenderedFeatures({layers: ['co']}).length : 0")
+                    n = page.evaluate("window.__wcmap && window.__wcmap.loaded() ? window.__wcmap.queryRenderedFeatures({layers: ['co', 'cz']}).length : 0")
                     if n > 50:
                         break
                 notes[f"{dev}_map_points_drawn"], notes[f"{dev}_map_drawn_after_s"] = n, k + 1

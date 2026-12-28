@@ -14,7 +14,7 @@ export async function render(main, id) {
   const page = document.createElement('div'); page.className = 'page'; main.append(page);
   if (HASH().path.startsWith('investor/')) return investor(page, id);
   const c = D.byId.get(id); if (!c) { page.innerHTML = '<div class="empty">That company is not in this build. It may have been merged with another record or no longer meets the definition.</div>'; return; }
-  document.title = `${c.name} · Caprock`; const d = await detail('company', id), open = opener(page);
+  document.title = `${c.name} · Asterism`; const d = await detail('company', id), open = opener(page);
   const raw = u => u && !/^https?:/.test(u) ? 'https://' + u : u;
   const ev = [
     ...d.rounds.map(r => ({ date: r.date, k: 'equity', t: r.kind === 'equity' || r.kind === 'undisclosed' ? (r.stage ? r.stage.replace(/-/g, ' ').replace(/^\w/, m => m.toUpperCase()) + ' round' : r.basis === 'form_d_total_sold' ? 'Raise reported on Form D' : 'Announced round') : r.kind[0].toUpperCase() + r.kind.slice(1) + ' financing', amt: usd(r.amount),
@@ -54,7 +54,7 @@ function similar(c) {
 }
 async function investor(page, id) {
   const v = D.invById.get(id); if (!v) { page.innerHTML = '<div class="empty">That investor is not in this build.</div>'; return; }
-  document.title = `${v.name} · Caprock`; const d = await detail('investor', id), open = opener(page);
+  document.title = `${v.name} · Asterism`; const d = await detail('investor', id), open = opener(page);
   const cos = [...new Set(v.links.map(l => l.co))].filter(c => c.label < 2), rounds = [...new Set(v.links.map(l => l.roundRow).filter(Boolean))].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   const co = new Map(); cos.forEach(c => c.links.forEach(l => { if (l.inv !== v) { if (!co.has(l.inv)) co.set(l.inv, new Set()); co.get(l.inv).add(c); } }));
   const mates = [...co].sort((a, b) => b[1].size - a[1].size || a[0].name.localeCompare(b[0].name)).slice(0, 10);

@@ -30,7 +30,7 @@ async function addTiles() {
   try {
     const r = await fetch(TILES); if (!r.ok) return; const tj = await r.json(); if (!map || map.getSource('ofm')) return;
     map.addSource('ofm', { type: 'vector', tiles: tj.tiles, maxzoom: tj.maxzoom, attribution: tj.attribution || '© OpenMapTiles, © OpenStreetMap contributors' });
-    const under = 'co';
+    const under = 'cz';
     map.setGlyphs('https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf');
     map.addLayer({ id: 'street-names', type: 'symbol', source: 'ofm', 'source-layer': 'transportation_name', minzoom: 13, layout: { 'symbol-placement': 'line', 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 11 }, paint: { 'text-color': css('--ink-2'), 'text-halo-color': css('--map-land'), 'text-halo-width': 1.4 } });
     map.addLayer({ id: 'water', type: 'fill', source: 'ofm', 'source-layer': 'water', minzoom: 6, paint: { 'fill-color': css('--map-water') } }, under);
@@ -45,19 +45,25 @@ function diamond(color, edge) {
   return g.getImageData(0, 0, n, n);
 }
 const alive = c => (c.first_seen ?? 0) <= year;
+// Seen from far away, startups known only to a ZIP or city are scattered a little around its centre so density reads.
+// Closer in they are drawn as one ring with a count at the centre itself, so nothing pretends to be an address.
+const frac = x => x - Math.floor(x), rnd = (i, k) => frac(Math.sin(i * 12.9898 + k * 78.233) * 43758.5453);
+const scatter = c => { const a = rnd(c.i, 1) * 6.283, d = (c.prec === 0 ? .012 : .03) * Math.sqrt(rnd(c.i, 2)); return [c.lon + d * Math.cos(a) * 1.15, c.lat + d * Math.sin(a)]; };
 function features() {
   const s = sel(), eq = group(s.rounds.filter(r => r.kind === 'equity' && r.year != null && r.year <= year), r => r.c);
   const cos = s.companies.filter(alive);
-  const co = cos.map(c => { const raised = sum(eq.get(c.i) || [], r => r.amount); return { type: 'Feature', geometry: { type: 'Point', coordinates: posOf(c) }, properties: { i: c.i, r: raised, u: c.label === 2 ? 1 : 0, s: c.addr ? 1 : c.was && layers.old ? 2 : 0, fresh: c.first_seen === year ? 1 : 0 } }; });
+  const co = [], cz = [], ap = [];
+  for (const c of cos) { const raised = sum(eq.get(c.i) || [], r => r.amount), s = c.addr ? 1 : c.was && layers.old ? 2 : 0, p = { i: c.i, r: raised, u: c.label === 2 ? 1 : 0, s, fresh: c.first_seen === year ? 1 : 0 }, pt = xy => ({ type: 'Feature', geometry: { type: 'Point', coordinates: xy }, properties: p });
+    if (s) co.push(pt(posOf(c))); else if (c.lat != null) { cz.push(pt(scatter(c))); ap.push(pt([c.lon, c.lat])); } }
   const on = new Set(s.links.map(l => l.inv));
   const inv = D.investors.filter(v => v.tx && (!F.metros.size || F.metros.has(v.metroKey)) && (!(F.inds.size || F.stages.size || F.investor) || on.has(v)));
   const seen = new Map();   // firms share a city centroid: fan them out in a small spiral
   const iv = inv.filter(v => v.lat).map(v => { const k = v.lat + ',' + v.lon, n = v.addr ? 0 : seen.get(k) || 0; seen.set(k, n + 1); const a = n * 2.4, d = .012 * Math.sqrt(n); return { type: 'Feature', geometry: { type: 'Point', coordinates: [v.lon + d * Math.cos(a) * 1.15, v.lat + d * Math.sin(a)] }, properties: { i: v.i, n: v.n_tx } }; });
-  return { cos, inv, co, iv, equity: [...eq.values()].flat() };
+  return { cos, inv, co, cz, ap, iv, equity: [...eq.values()].flat() };
 }
 function paint() {
   const f = features(); el._f = f;
-  const src = map?.getSource('co'); if (src) { src.setData(fc(f.co)); map.getSource('iv').setData(fc(f.iv)); }
+  const src = map?.getSource('co'); if (src) { src.setData(fc(f.co)); map.getSource('cz').setData(fc(f.cz)); map.getSource('ap').setData(fc(f.ap)); map.getSource('iv').setData(fc(f.iv)); map.once('idle', tags); }
   const byM = group(f.cos, c => c.metroKey);
   markers.forEach(m => m.remove()); markers = [];
   if (map) for (const [k, cs] of byM) {
@@ -91,18 +97,22 @@ function open(k) {
   if (k === 'i') openLedger('investors', f.inv, 'Texas-based investors', 'Number shown: tracked Texas startups linked to each');
 }
 const addrLine = o => !o.addr && o.was ? `<div class="addr">Filed from ${esc(o.was[2])}. It may have moved since, or be a virtual office.<small><a href="${esc(o.was[4])}" rel="noopener" target="_blank">${esc(o.was[3])}</a> <a href="https://www.openstreetmap.org/?mlat=${o.was[0]}&amp;mlon=${o.was[1]}#map=18/${o.was[0]}/${o.was[1]}" rel="noopener" target="_blank">Street map</a></small></div>` : o.addr ? `<div class="addr">${esc(o.addr)}<small><a href="${esc(o.addr_url)}" rel="noopener" target="_blank">${esc(o.addr_src)}</a> <a href="https://www.openstreetmap.org/?mlat=${o.lat}&amp;mlon=${o.lon}#map=18/${o.lat}/${o.lon}" rel="noopener" target="_blank">Street map</a></small></div>` : '<div class="addr"><small>Shown at its ZIP or city centre. No public business address was found.</small></div>';
-const listCard = list => `<div class="pc"><h4>${num(list.length)} at this spot</h4><ul class="here">${list.slice(0, 14).map(o => `<li><a href="${href((o.typeName === undefined ? 'startup/' : 'investor/') + o.id)}">${esc(o.name)}</a><small>${o.typeName === undefined ? (o.equity ? usd(o.equity) : esc(indName(o.inds[0]))) : esc(typeLabel[o.typeName])}</small></li>`).join('')}</ul>${list.length > 14 ? `<small>and ${num(list.length - 14)} more. Zoom in.</small>` : ''}</div>`;
+const listCard = (list, what = 'at this spot') => `<div class="pc"><h4>${num(list.length)} ${what}</h4><ul class="here">${list.slice(0, 14).map(o => `<li><a href="${href((o.typeName === undefined ? 'startup/' : 'investor/') + o.id)}">${esc(o.name)}</a><small>${o.typeName === undefined ? (o.equity ? usd(o.equity) : esc(indName(o.inds[0]))) : esc(typeLabel[o.typeName])}</small></li>`).join('')}</ul>${list.length > 14 ? `<small>and ${num(list.length - 14)} more. Zoom in.</small>` : ''}</div>`;
 // Close up, name the exact points on screen. HTML labels, so they work with or without street tiles.
 let tagged = [];
 function tags() {
   tagged.forEach(t => t.remove()); tagged = [];
-  if (!map || map.getZoom() < 13.2) return;
-  const b = map.getBounds(), here = [...(layers.co ? el._f?.cos || [] : []), ...(layers.inv ? el._f?.inv || [] : [])].filter(o => (o.addr || (o.was && layers.old)) && b.contains(posOf(o)));
-  const spots = group(here, o => posOf(o).join());
-  for (const list of [...spots.values()].slice(0, 45)) {
-    const d = document.createElement('div'); d.className = 'ptag' + (list[0].typeName === undefined ? '' : ' inv');
-    d.textContent = list.length > 1 ? `${list[0].name} +${list.length - 1}` : list[0].name;
-    tagged.push(new maplibregl.Marker({ element: d, anchor: 'left', offset: [14, 0] }).setLngLat(posOf(list[0])).addTo(map));
+  if (!map || !el?.isConnected) return; const z = map.getZoom(), b = map.getBounds();
+  const mark = (cls, text, at, opt) => { const d = document.createElement('div'); d.className = cls; d.textContent = text; const k = new maplibregl.Marker({ element: d, ...opt }).setLngLat(at).addTo(map); tagged.push(k); return d; };
+  if (z >= 9.4 && layers.co && map.getLayer('apc')) { const seen = new Set();
+    for (const f of map.queryRenderedFeatures({ layers: ['apc'] })) { const id = f.properties.cluster ? f.properties.cluster_id : 'p' + f.properties.i; if (seen.has(id) || !f.properties.cluster) continue; seen.add(id); mark('ctag', num(f.properties.point_count), f.geometry.coordinates, { anchor: 'center' }); if (seen.size > 160) break; } }
+  if (z < 10.6) return;
+  const here = [...(layers.co ? el._f?.cos || [] : []), ...(layers.inv ? el._f?.inv || [] : [])].filter(o => (o.addr || (o.was && layers.old)) && b.contains(posOf(o)));
+  const spots = [...group(here, o => posOf(o).join()).values()].sort((x, y) => (y[0].equity || 0) + (y[0].n_tx || 0) * 1e6 - (x[0].equity || 0) - (x[0].n_tx || 0) * 1e6), kept = [];
+  for (const list of spots.slice(0, 220)) {
+    const d = mark('ptag' + (list[0].typeName === undefined ? '' : ' inv'), list.length > 1 ? `${list[0].name} +${list.length - 1}` : list[0].name, posOf(list[0]), { anchor: 'left', offset: [12, 0] }), r = d.getBoundingClientRect();
+    if (kept.some(k => r.left < k.right + 6 && r.right > k.left - 6 && r.top < k.bottom + 2 && r.bottom > k.top - 2)) { tagged.pop().remove(); continue; }
+    kept.push(r); if (kept.length >= 60) break;
   }
 }
 // Highways ship with the site, so there is street context even where outside tiles are blocked.
@@ -112,7 +122,7 @@ async function addRoads() {
     roadsP ||= fetch('geo/roads.json').then(r => r.ok ? r.json() : null); const g = await roadsP;
     if (!g || !map || map.getSource('roads')) return;
     map.addSource('roads', { type: 'geojson', data: g });
-    map.addLayer({ id: 'roads', type: 'line', source: 'roads', minzoom: 6.5, paint: { 'line-color': css('--map-road'), 'line-width': ['interpolate', ['exponential', 1.4], ['zoom'], 7, .5, 15, 4] } }, 'co');
+    map.addLayer({ id: 'roads', type: 'line', source: 'roads', minzoom: 6.5, paint: { 'line-color': css('--map-road'), 'line-width': ['interpolate', ['exponential', 1.4], ['zoom'], 7, .5, 15, 4] } }, 'cz');
   } catch { /* the map stands without them */ }
 }
 function popup(lngLat, html) { new maplibregl.Popup({ closeButton: true, maxWidth: '300px', offset: 10 }).setLngLat(lngLat).setHTML(html).addTo(map); }
@@ -124,7 +134,7 @@ export async function render(main) {
   main.innerHTML = `<div class="mapwrap"><div id="map" role="application" aria-label="Map of tracked Texas startups and investors. The same records are in the Startups and Investors lists."></div>
     <div class="map-readout"><h1 class="sr"></h1><div class="stats" role="group" aria-label="Totals. Open any number to see its records"></div></div>
     <div class="map-legend"><h3>Layers</h3><label><input type="checkbox" data-l="co" ${layers.co ? 'checked' : ''}><span class="sw dot"></span>Startups</label><label><input type="checkbox" data-l="inv" ${layers.inv ? 'checked' : ''}><span class="sw dia"></span>Texas investors</label><label><input type="checkbox" data-l="old" ${layers.old ? 'checked' : ''}><span class="sw dot old"></span><span>Filed<span class="wide"> addresses</span> (${num(D.companies.filter(c => c.was && c.label < 2).length)})</span></label>
-      <details><summary>How to read the dots</summary><p class="note">Zoom in to see names. Solid dots sit at an address from the organisation’s own site or a page we read; spot checks found about 9 in 10 current. Faint dots are ZIP or city centres. Filed addresses come from government filings and are less reliable. Dot size follows equity raised.</p></details></div>
+      <details><summary>How to read the dots</summary><p class="note">Zoom in to see names. Solid dots sit at an address from the organisation’s own site or a page we read; spot checks found about 9 in 10 current. Closer in, a ring with a number is that many startups known only to a ZIP or city. Filed addresses come from government filings and are less reliable. Dot size follows equity raised.</p></details></div>
     <div class="scrub"><div class="scrub-top"><span class="yr"></span><span class="ct" aria-live="polite"></span><button class="btn small play">Play</button></div><div class="scrub-bars" aria-hidden="true"></div><input type="range" aria-label="Year" min="${F.y0}" max="${F.y1}" step="1"><div class="scrub-axis"><span>${F.y0}</span><span>Equity raised by year</span><span>${F.y1}</span></div></div></div>`;
   el = main.querySelector('.mapwrap'); sc = el.querySelector('.scrub');   // the page may move the year control out of the map
   el.querySelector('.map-readout').onclick = e => { const b = e.target.closest('[data-o]'); if (b) open(b.dataset.o); };
@@ -141,24 +151,36 @@ export async function render(main) {
   map.on('error', e => console.warn('map', e.error?.message || e)); window.__wcmap = map;
   map.on('load', () => {
     map.addImage('dia', diamond(css('--bonnet'), css('--bg')));
-    map.addSource('co', { type: 'geojson', data: fc([]) }); map.addSource('iv', { type: 'geojson', data: fc([]) });
+    for (const id of ['co', 'cz', 'iv']) map.addSource(id, { type: 'geojson', data: fc([]) });
+    map.addSource('ap', { type: 'geojson', data: fc([]), cluster: true, clusterRadius: 34, clusterMaxZoom: 24 });
+    const L = ['log10', ['+', ['get', 'r'], 1]], star = css('--star'), tint = ['case', ['==', ['get', 'u'], 1], css('--ink-3'), ['==', ['get', 'fresh'], 1], css('--flare-hot'), star];
+    // far: every startup is a small point
+    map.addLayer({ id: 'cz', type: 'circle', source: 'cz', maxzoom: 9.6, paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, ['+', .9, ['*', .16, L]], 9, ['+', 1.3, ['*', .2, L]]], 'circle-color': tint, 'circle-opacity': ['interpolate', ['linear'], ['zoom'], 5, .62, 8.6, .5, 9.6, 0] } });
+    // near: those known only to a ZIP or city become one ring per place, sized by how many
+    map.addLayer({ id: 'apc', type: 'circle', source: 'ap', minzoom: 8.6, paint: { 'circle-radius': ['case', ['has', 'point_count'], ['min', 30, ['+', 8, ['*', 2.4, ['sqrt', ['get', 'point_count']]]]], 5],
+      'circle-color': star, 'circle-opacity': ['interpolate', ['linear'], ['zoom'], 8.6, 0, 9.6, .1], 'circle-stroke-color': star, 'circle-stroke-width': 1.2, 'circle-stroke-opacity': ['interpolate', ['linear'], ['zoom'], 8.6, 0, 9.6, .75] } });
+    // an exact address is a solid point that grows gently as you close in
     map.addLayer({ id: 'co', type: 'circle', source: 'co', paint: {
-      'circle-radius': ['interpolate', ['exponential', 1.5], ['zoom'], 5, ['+', .9, ['*', .16, ['log10', ['+', ['get', 'r'], 1]]]], 12, ['*', ['match', ['get', 's'], 0, .5, 1], ['+', 2.6, ['*', .72, ['log10', ['+', ['get', 'r'], 1]]]]]],
-      'circle-color': ['case', ['==', ['get', 'u'], 1], css('--ink-3'), ['==', ['get', 'fresh'], 1], css('--flare-hot'), css('--star')], 'circle-opacity': ['interpolate', ['linear'], ['zoom'], 5, .62, 9, ['match', ['get', 's'], 1, .95, 2, .45, .3]],
-      'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 7, 0, 10, ['match', ['get', 's'], 0, 0, 1.2]], 'circle-stroke-color': ['match', ['get', 's'], 1, css('--map-land'), 2, css('--flare-hot'), css('--star')] } });
-    map.addLayer({ id: 'iv', type: 'symbol', source: 'iv', layout: { 'icon-image': 'dia', 'icon-allow-overlap': true, 'icon-size': ['interpolate', ['linear'], ['zoom'], 5, .26, 9, .5, 12, .85] } });
-    for (const id of ['co', 'iv']) {
+      'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, ['+', .9, ['*', .16, L]], 9, ['+', 1.6, ['*', .28, L]], 13, ['+', 3, ['*', .42, L]], 17, ['+', 4.5, ['*', .5, L]]],
+      'circle-color': tint, 'circle-opacity': ['interpolate', ['linear'], ['zoom'], 5, .7, 9, ['match', ['get', 's'], 2, .5, .95]],
+      'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 7, 0, 10, 1.2], 'circle-stroke-color': ['match', ['get', 's'], 2, css('--flare-hot'), css('--map-land')] } });
+    map.addLayer({ id: 'iv', type: 'symbol', source: 'iv', layout: { 'icon-image': 'dia', 'icon-allow-overlap': true, 'icon-size': ['interpolate', ['linear'], ['zoom'], 5, .26, 9, .46, 13, .72, 17, .9] } });
+    for (const id of ['co', 'iv', 'apc']) {
       map.on('mouseenter', id, () => { map.getCanvas().style.cursor = 'pointer'; }); map.on('mouseleave', id, () => { map.getCanvas().style.cursor = ''; });
     }
     map.on('click', e => {
-      const r = 6, hits = map.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers: ['iv', 'co'].filter(l => map.getLayoutProperty(l, 'visibility') !== 'none') });
+      const r = 6, box = [[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], on = l => map.getLayer(l) && map.getLayoutProperty(l, 'visibility') !== 'none';
+      const hits = map.queryRenderedFeatures(box, { layers: ['iv', 'co'].filter(on) });
       const found = [...new Map(hits.map(h => [h.layer.id + h.properties.i, h.layer.id === 'co' ? D.companies[h.properties.i] : D.investors[h.properties.i]])).values()];
-      if (!found.length) return;
-      const at = hits[0].geometry.coordinates;
-      // several in one building: list them all rather than picking one
-      if (found.length > 1 && map.getZoom() >= 11) popup(at, listCard(found)); else popup(at, found[0].typeName === undefined ? coCard(found[0]) : invCard(found[0]));
+      if (found.length) { const at = hits[0].geometry.coordinates;
+        // several in one building: list them all rather than picking one
+        if (found.length > 1 && map.getZoom() >= 11) popup(at, listCard(found)); else popup(at, found[0].typeName === undefined ? coCard(found[0]) : invCard(found[0])); return; }
+      const ring = on('apc') && map.getZoom() >= 8.6 ? map.queryRenderedFeatures(box, { layers: ['apc'] })[0] : null; if (!ring) return;
+      const at = ring.geometry.coordinates, show = fs => { const list = fs.map(f => D.companies[f.properties.i]).sort((a, b) => b.equity - a.equity); popup(at, list.length > 1 ? listCard(list, 'known only to this ZIP or city') : coCard(list[0])); };
+      if (!ring.properties.cluster) return show([ring]);
+      const p = map.getSource('ap').getClusterLeaves(ring.properties.cluster_id, 400, 0, (err, fs) => fs && show(fs)); p?.then?.(show);
     });
-    map.on('moveend', () => { tags(); declutter(); tell('caprock:view'); });
+    map.on('moveend', () => { tags(); declutter(); tell('caprock:view'); map.once('idle', tags); });   // again once the rings for this zoom have drawn
     // close in, the statewide headline would sit on top of the streets
     map.on('zoom', () => el.classList.toggle('zoomed', map.getZoom() > 8.5));
     addRoads(); vis(); paint(); addTiles(); el.dataset.ready = 1; tell('caprock:view');
@@ -171,7 +193,7 @@ function pad() {
   if (innerWidth <= 820) return { top: 84, bottom: 52, left: 12, right: 12 };
   return { top: 104, bottom: 32, left: 32, right: 32 };
 }
-const vis = () => { if (!map?.getLayer('co')) return; tags(); for (const [k, ids] of [['co', ['co']], ['inv', ['iv']]]) ids.forEach(i => map.setLayoutProperty(i, 'visibility', layers[k] ? 'visible' : 'none')); };
+const vis = () => { if (!map?.getLayer('co')) return; tags(); for (const [k, ids] of [['co', ['co', 'cz', 'apc']], ['inv', ['iv']]]) ids.forEach(i => map.setLayoutProperty(i, 'visibility', layers[k] ? 'visible' : 'none')); };
 function barsUp() {
   const by = group(sel().equity, r => r.year), ys = []; for (let y = F.y0; y <= F.y1; y++) ys.push([y, sum(by.get(y) || [], r => r.amount)]);
   const mx = Math.max(1, ...ys.map(y => y[1])); sc.querySelector('.scrub-bars').innerHTML = ys.map(([y, v]) => `<i data-y="${y}" style="height:${100 * v / mx}%" title="${y}: ${usd(v)}"></i>`).join('');

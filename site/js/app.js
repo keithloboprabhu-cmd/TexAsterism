@@ -41,7 +41,7 @@ async function route() {
   current?.mod.leave?.(); closeLedger();
   const same = current?.key === key, y = main.scrollTop;
   current = { key, mod }; main.innerHTML = ''; main.className = 'v-' + name;
-  document.title = `${PAGES.find(v => v[0] === (NAV[name] || name))[1]} · Caprock`;
+  document.title = `${PAGES.find(v => v[0] === (NAV[name] || name))[1]} · Asterism`;
   await mod.render(main, id, q);
   main.scrollTop = same ? y : 0;
   const only = q.get('chart'); if (only) { const c = document.getElementById('chart-' + only); if (c) { main.replaceChildren(c); c.classList.add('solo'); } }

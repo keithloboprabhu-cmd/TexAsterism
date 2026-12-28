@@ -1,69 +1,69 @@
 company_name,company_url,hq_city,hq_state,status,description,sector,first_investment_year,source_url,retrieved_at,extraction
-"Agrible, Inc.",http://www.agrible.com,Champaign,IL,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-AgriWebb Australia Pty Ltd,https://www.agriwebb.com/,,,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Arable Labs, Inc.",https://www.arable.com,San Francisco,CA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Artemis, Inc.",https://artemisag.com,Brooklyn,NY,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-Autonomous Pivot,https://www.autonomouspivot.com,Tel Aviv,AL,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-Benson Hill Inc.,https://bensonhill.com,St. Louis,MO,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"BioLumic, Inc.",https://www.biolumic.com/,Palmerston North 4440,AL,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-BlueTrace,http://www.blue-trace.com/,Castine,ME,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-Bond Pet Foods,https://www.bondpets.com/,Boulder,CO,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-Bonumose,http://bonumose.com/,Charlottesville,VA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Brightseed, Inc.",https://brightseedbio.com/,San Francisco,CA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-EarthOptics,https://earthoptics.com/,Minneapolis,MN,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Edacious, PBC",https://www.edacious.com/,Marlborough,MA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Geltor, Inc.",http://www.geltor.com/,San Leandro,CA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Growers Edge Financial, Inc",https://growersedge.com,Johnston,IA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Harpe Bioherbicide Solutions, Inc.",https://harpebio.com/,Raleigh,NC,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Harvest CROO, LLC",http://www.harvestcroo.com,Plant City,FL,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"HerdDogg, Inc.",http://herddogg.com,Seward,NE,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Holganix, LLC",http://www.holganix.com,Glen Mills,PA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Kula Bio, Inc.",http://www.kulabio.com,Somerville,MA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Kultevat, Inc.",http://www.kultevat.com,St. Louis,MO,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-Mercaris,https://mercaris.com,Silver Spring,MD,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-Miraterra Technologies Corporation,https://www.miraterrasoil.com/home,Vancouver BC,AL,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Nabaco, Inc.",https://nabaco.com/,San Marcos,TX,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"OneClickship, Inc.",https://www.tradelanes.co,Oakland,CA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Plant Response, Inc.",http://plantresponse.com,Durham,NC,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Plastomics, Inc.",http://www.plastomics.com,Saint Louis,MO,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Pluton Biosciences, Inc.",https://www.plutonbio.com/,Saint Louis,MO,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Poseidon Ocean Systems, Ltd",https://poseidonos.com/,,,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-ProteoSense LLC,http://proteosense.com,Columbus,OH,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Sentera, Inc.",http://www.sentera.com,Minneapolis,MN,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Stony Creek Colors, Inc.",https://stonycreekcolors.com/,Springfield,TN,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Tillable, Inc.",https://tillable.com/,Chicago,IL,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"TripleBar Bio, Inc.",https://triplebar.com/,Emeryville,CA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Vence, Corp.",http://vence.io/,San Diego,CA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Vestaron, Inc.",https://www.vestaron.com/,Kalamazoo,MI,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Vive Crop Protection, Inc.",http://www.vivecrop.com/,Mississauga,CA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-Alden Scientific,https://www.aldenscientific.com/,Wintrhop,MA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-Alphabiome (f/k/a Metha.AI),https://www.alphabiome.ai/,Ramat Yishai,AL,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Cocoon Biotech, Inc.",https://www.madewithcocoon.com/,Cambridge,MA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Cofactor Genomics, Inc.",https://cofactorgenomics.com,San Francisco,CA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-Cyrus Biotechnology,https://cyrusbio.com/,Seattle,WA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Entac Medical, Inc.",http://entacmedical.com,Germantown,TN,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Euclises Pharmaceuticals, Inc.",http://www.euclises.com,St. Louis,MO,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-Faeth Therapeutics,https://www.faeththerapeutics.com/,San Francisco,CA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Flywheel Exchange, Inc.",https://flywheel.io,Minneapolis,MN,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Geneoscopy, Inc",https://geneoscopy.com/,Saint Louis,MO,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Genome Medical, Inc.",https://www.gene-matters.com,Minneapolis,MN,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Gila Therapeutics, Inc.",http://www.gilatherapeutics.com,Minneapolis,MN,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Healionics, Inc.",http://healionics.com,Seattle,WA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-HepaTx Corp.,http://www.hepatx.com,Palo Alto,CA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Holobiome, Inc.",https://holobiome.org,Cambridge,MA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Immunophotonics, Inc.",http://www.immunophotonics.com,St. Louis,MO,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-Infinant Health,https://www.infinanthealth.com/,Davis,CA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Mend Nutrition, Inc.",https://mend.me/,New York,NY,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Mercy BioAnalytics, Inc.",https://mercybio.com/,Natick,MA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"MOBILion Systems, Inc.",http://www.mobilionsystems.com,Exton,PA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-Molecular Assemblies,http://www.molecularassemblies.com,San Diego,CA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Neuros Medical, Inc.",http://www.neurosmedical.com,Aliso Viejo,CA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"NextSense, Inc.",https://www.nextsense.io/,Mountain View,CA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Nix, Inc.",http://www.nixbiosensors.com,Boston,MA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"One.Bio, Inc.",https://one.bio/,Davis,CA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Pairidex, Inc.",https://pairidex.com/,Saint Louis,MO,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Pow Genetic Solutions, Inc.",https://www.pow.bio/,Alameda,CA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-Readout,https://journeysmetabolic.com/,St. Louis,MO,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"SciBac, Inc.",http://www.scibac.com/,Burlingame,CA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Bractlet, Inc.",http://www.bractlet.com,Austin,TX,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
-"Rebound Technologies, Inc.",http://www.rebound-tech.com,Boulder,CO,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-25,scraper
+"Agrible, Inc.",http://www.agrible.com,Champaign,IL,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+AgriWebb Australia Pty Ltd,https://www.agriwebb.com/,,,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Arable Labs, Inc.",https://www.arable.com,San Francisco,CA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Artemis, Inc.",https://artemisag.com,Brooklyn,NY,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+Autonomous Pivot,https://www.autonomouspivot.com,Tel Aviv,AL,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+Benson Hill Inc.,https://bensonhill.com,St. Louis,MO,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"BioLumic, Inc.",https://www.biolumic.com/,Palmerston North 4440,AL,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+BlueTrace,http://www.blue-trace.com/,Castine,ME,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+Bond Pet Foods,https://www.bondpets.com/,Boulder,CO,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+Bonumose,http://bonumose.com/,Charlottesville,VA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Brightseed, Inc.",https://brightseedbio.com/,San Francisco,CA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+EarthOptics,https://earthoptics.com/,Minneapolis,MN,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Edacious, PBC",https://www.edacious.com/,Marlborough,MA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Geltor, Inc.",http://www.geltor.com/,San Leandro,CA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Growers Edge Financial, Inc",https://growersedge.com,Johnston,IA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Harpe Bioherbicide Solutions, Inc.",https://harpebio.com/,Raleigh,NC,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Harvest CROO, LLC",http://www.harvestcroo.com,Plant City,FL,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"HerdDogg, Inc.",http://herddogg.com,Seward,NE,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Holganix, LLC",http://www.holganix.com,Glen Mills,PA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Kula Bio, Inc.",http://www.kulabio.com,Somerville,MA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Kultevat, Inc.",http://www.kultevat.com,St. Louis,MO,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+Mercaris,https://mercaris.com,Silver Spring,MD,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+Miraterra Technologies Corporation,https://www.miraterrasoil.com/home,Vancouver BC,AL,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Nabaco, Inc.",https://nabaco.com/,San Marcos,TX,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"OneClickship, Inc.",https://www.tradelanes.co,Oakland,CA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Plant Response, Inc.",http://plantresponse.com,Durham,NC,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Plastomics, Inc.",http://www.plastomics.com,Saint Louis,MO,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Pluton Biosciences, Inc.",https://www.plutonbio.com/,Saint Louis,MO,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Poseidon Ocean Systems, Ltd",https://poseidonos.com/,,,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+ProteoSense LLC,http://proteosense.com,Columbus,OH,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Sentera, Inc.",http://www.sentera.com,Minneapolis,MN,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Stony Creek Colors, Inc.",https://stonycreekcolors.com/,Springfield,TN,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Tillable, Inc.",https://tillable.com/,Chicago,IL,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"TripleBar Bio, Inc.",https://triplebar.com/,Emeryville,CA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Vence, Corp.",http://vence.io/,San Diego,CA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Vestaron, Inc.",https://www.vestaron.com/,Kalamazoo,MI,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Vive Crop Protection, Inc.",http://www.vivecrop.com/,Mississauga,CA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+Alden Scientific,https://www.aldenscientific.com/,Wintrhop,MA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+Alphabiome (f/k/a Metha.AI),https://www.alphabiome.ai/,Ramat Yishai,AL,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Cocoon Biotech, Inc.",https://www.madewithcocoon.com/,Cambridge,MA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Cofactor Genomics, Inc.",https://cofactorgenomics.com,San Francisco,CA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+Cyrus Biotechnology,https://cyrusbio.com/,Seattle,WA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Entac Medical, Inc.",http://entacmedical.com,Germantown,TN,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Euclises Pharmaceuticals, Inc.",http://www.euclises.com,St. Louis,MO,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+Faeth Therapeutics,https://www.faeththerapeutics.com/,San Francisco,CA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Flywheel Exchange, Inc.",https://flywheel.io,Minneapolis,MN,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Geneoscopy, Inc",https://geneoscopy.com/,Saint Louis,MO,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Genome Medical, Inc.",https://www.gene-matters.com,Minneapolis,MN,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Gila Therapeutics, Inc.",http://www.gilatherapeutics.com,Minneapolis,MN,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Healionics, Inc.",http://healionics.com,Seattle,WA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+HepaTx Corp.,http://www.hepatx.com,Palo Alto,CA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Holobiome, Inc.",https://holobiome.org,Cambridge,MA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Immunophotonics, Inc.",http://www.immunophotonics.com,St. Louis,MO,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+Infinant Health,https://www.infinanthealth.com/,Davis,CA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Mend Nutrition, Inc.",https://mend.me/,New York,NY,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Mercy BioAnalytics, Inc.",https://mercybio.com/,Natick,MA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"MOBILion Systems, Inc.",http://www.mobilionsystems.com,Exton,PA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+Molecular Assemblies,http://www.molecularassemblies.com,San Diego,CA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Neuros Medical, Inc.",http://www.neurosmedical.com,Aliso Viejo,CA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"NextSense, Inc.",https://www.nextsense.io/,Mountain View,CA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Nix, Inc.",http://www.nixbiosensors.com,Boston,MA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"One.Bio, Inc.",https://one.bio/,Davis,CA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Pairidex, Inc.",https://pairidex.com/,Saint Louis,MO,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Pow Genetic Solutions, Inc.",https://www.pow.bio/,Alameda,CA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+Readout,https://journeysmetabolic.com/,St. Louis,MO,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"SciBac, Inc.",http://www.scibac.com/,Burlingame,CA,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Bractlet, Inc.",http://www.bractlet.com,Austin,TX,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper
+"Rebound Technologies, Inc.",http://www.rebound-tech.com,Boulder,CO,unknown,,,,https://www.iselectfund.com/portfolio,2026-12-28,scraper

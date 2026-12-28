@@ -1,6 +1,6 @@
 # Coverage
 
-Generated 2026-12-27 by `python -m wildcatter coverage`. Counts are tracked startups labelled VERIFIED or LIKELY unless stated.
+Generated 2026-12-28 by `python -m wildcatter coverage`. Counts are tracked startups labelled VERIFIED or LIKELY unless stated.
 
 ## How companies were found
 
@@ -37,7 +37,7 @@ Among tracked startups that raised equity since 2015, Form D shows 1,583, news s
 
 | Metro | Verified | Likely | Unconfirmed |
 |---|---:|---:|---:|
-| austin | 302 | 852 | 1,301 |
+| austin | 301 | 853 | 1,301 |
 | houston | 147 | 507 | 738 |
 | dfw | 237 | 651 | 443 |
 | san-antonio | 38 | 108 | 101 |
@@ -46,9 +46,9 @@ Among tracked startups that raised equity since 2015, Form D shows 1,583, news s
 | rest-of-texas | 0 | 21 | 19 |
 | el-paso | 1 | 14 | 1 |
 | waco | 0 | 8 | 4 |
+| corpus-christi | 1 | 4 | 4 |
 | rgv | 0 | 5 | 4 |
 | killeen-temple | 0 | 8 | 1 |
-| corpus-christi | 1 | 4 | 4 |
 | permian | 1 | 1 | 5 |
 | amarillo | 0 | 4 | 2 |
 | abilene | 0 | 2 | 3 |

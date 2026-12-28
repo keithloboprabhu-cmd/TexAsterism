@@ -1,67 +1,67 @@
 company_name,company_url,hq_city,hq_state,status,description,sector,first_investment_year,source_url,retrieved_at,extraction
-ProsperOps,https://www.prosperops.com/,,,exited,Acquired by Flexera,,,https://active.vc,2026-12-25,scraper
-C1.ai,https://www.c1.ai/,,,exited,Acquired by Workday,,,https://active.vc,2026-12-25,scraper
-Cart,https://cart.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-Teleport,https://goteleport.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-Fathom,https://www.fathom.ai/,,,exited,Acquired by Superhuman,,,https://active.vc,2026-12-25,scraper
-Slang.ai,https://www.slang.ai/,,,active,,,,https://active.vc,2026-12-25,scraper
-Super Dispatch,https://superdispatch.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-Daytona,https://www.daytona.io/,,,active,,,,https://active.vc,2026-12-25,scraper
-Schematic,https://schematichq.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-Datoric,https://www.datoric.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-Acclaim,https://www.withacclaim.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-Living Security,https://www.livingsecurity.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-RonanRX,https://ronanrx.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-InstaBox,https://instabox.sh/,,,active,,,,https://active.vc,2026-12-25,scraper
-Timbral,https://timbral.ai/,,,active,,,,https://active.vc,2026-12-25,scraper
-ZeroDrift,https://zerodrift.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-Corelayer,https://www.corelayer.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-AgentRelay,https://agentrelay.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-Bluefyn,https://bluefyn.ai/,,,active,,,,https://active.vc,2026-12-25,scraper
-Latent Variables,https://latentvariables.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-Ardent,https://www.tryardent.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-Rig,https://www.rig.ai/,,,active,,,,https://active.vc,2026-12-25,scraper
-Limma,https://limma.ai/,,,active,,,,https://active.vc,2026-12-25,scraper
-Dreambase,https://dreambase.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-Mixlayer,https://www.mixlayer.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-Growthsignals,https://www.growthsignals.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-Founderpath,https://founderpath.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-Antim Labs,https://www.antimlabs.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-Strongsuit,https://strongsuit.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-Datavine,https://datavine.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-SendSpark,https://www.sendspark.com/,,,exited,Acquired by Xenon,,,https://active.vc,2026-12-25,scraper
-Altru,,,,exited,Acquired by iCIMS,,,https://active.vc,2026-12-25,scraper
-Embucket,https://www.embucket.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-Testlio,https://testlio.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-ScaleFT,,,,exited,Acquired by Okta,,,https://active.vc,2026-12-25,scraper
-Remote Team,,,,exited,Acquired by Gusto,,,https://active.vc,2026-12-25,scraper
-CloudSnap,,,,exited,Acquired by Paylocity,,,https://active.vc,2026-12-25,scraper
-Runtype,https://www.runtype.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-Share Willow,https://www.sharewillow.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-Reflex,https://www.workreflex.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-Cloud Campaign,https://www.cloudcampaign.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-Fetchdesk,https://www.fetchdeskai.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-StrikeDeck,,,,exited,Acquired by Medallia,,,https://active.vc,2026-12-25,scraper
-Chartio,https://www.chartio.com/,,,exited,Acquired by Atlassian,,,https://active.vc,2026-12-25,scraper
-Dimension labs,https://www.dimensionlabs.io/,,,active,,,,https://active.vc,2026-12-25,scraper
-VidGrid,,,,exited,Acquired by Paylocity,,,https://active.vc,2026-12-25,scraper
-PingBoard,https://pingboard.com/,,,exited,Acquired by Workleap,,,https://active.vc,2026-12-25,scraper
-FloatMe,https://www.floatme.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-LoudCrowd,https://loudcrowd.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-Finmark,,,,exited,Acquired by Bill.com,,,https://active.vc,2026-12-25,scraper
-Handraise,https://www.handraise.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-MakeSwift,https://www.makeswift.com/,,,exited,Acquired by BigCommerce,,,https://active.vc,2026-12-25,scraper
-Sorce,https://www.sorce.jobs/,,,active,,,,https://active.vc,2026-12-25,scraper
-Bottle,https://bottle.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-Cohley,https://www.cohley.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-Better Leap,https://betterleap.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-Ravion,https://ravion.com,,,active,,,,https://active.vc,2026-12-25,scraper
-Phone Wagon,,,,exited,Acquired by CallRail,,,https://active.vc,2026-12-25,scraper
-Sequence,https://sequence.film/,,,active,,,,https://active.vc,2026-12-25,scraper
-Profit,https://www.profitnow.com/,,,exited,Acquired by Paymentus,,,https://active.vc,2026-12-25,scraper
-RedDoor,,,,exited,Acquired by OpenDoor,,,https://active.vc,2026-12-25,scraper
-Ad Espresso,https://adespresso.com/,,,exited,Acquired by Hootsuite,,,https://active.vc,2026-12-25,scraper
-FreshBooks,https://www.freshbooks.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-Tenfold,https://www.tenfold.com/,,,exited,Acquired by Live Person,,,https://active.vc,2026-12-25,scraper
-Zen Business,https://www.zenbusiness.com/,,,active,,,,https://active.vc,2026-12-25,scraper
-StaffAI,https://staffai.so/,,,active,,,,https://active.vc,2026-12-25,scraper
+ProsperOps,https://www.prosperops.com/,,,exited,Acquired by Flexera,,,https://active.vc,2026-12-28,scraper
+C1.ai,https://www.c1.ai/,,,exited,Acquired by Workday,,,https://active.vc,2026-12-28,scraper
+Cart,https://cart.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+Teleport,https://goteleport.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+Fathom,https://www.fathom.ai/,,,exited,Acquired by Superhuman,,,https://active.vc,2026-12-28,scraper
+Slang.ai,https://www.slang.ai/,,,active,,,,https://active.vc,2026-12-28,scraper
+Super Dispatch,https://superdispatch.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+Daytona,https://www.daytona.io/,,,active,,,,https://active.vc,2026-12-28,scraper
+Schematic,https://schematichq.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+Datoric,https://www.datoric.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+Acclaim,https://www.withacclaim.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+Living Security,https://www.livingsecurity.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+RonanRX,https://ronanrx.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+InstaBox,https://instabox.sh/,,,active,,,,https://active.vc,2026-12-28,scraper
+Timbral,https://timbral.ai/,,,active,,,,https://active.vc,2026-12-28,scraper
+ZeroDrift,https://zerodrift.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+Corelayer,https://www.corelayer.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+AgentRelay,https://agentrelay.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+Bluefyn,https://bluefyn.ai/,,,active,,,,https://active.vc,2026-12-28,scraper
+Latent Variables,https://latentvariables.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+Ardent,https://www.tryardent.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+Rig,https://www.rig.ai/,,,active,,,,https://active.vc,2026-12-28,scraper
+Limma,https://limma.ai/,,,active,,,,https://active.vc,2026-12-28,scraper
+Dreambase,https://dreambase.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+Mixlayer,https://www.mixlayer.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+Growthsignals,https://www.growthsignals.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+Founderpath,https://founderpath.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+Antim Labs,https://www.antimlabs.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+Strongsuit,https://strongsuit.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+Datavine,https://datavine.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+SendSpark,https://www.sendspark.com/,,,exited,Acquired by Xenon,,,https://active.vc,2026-12-28,scraper
+Altru,,,,exited,Acquired by iCIMS,,,https://active.vc,2026-12-28,scraper
+Embucket,https://www.embucket.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+Testlio,https://testlio.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+ScaleFT,,,,exited,Acquired by Okta,,,https://active.vc,2026-12-28,scraper
+Remote Team,,,,exited,Acquired by Gusto,,,https://active.vc,2026-12-28,scraper
+CloudSnap,,,,exited,Acquired by Paylocity,,,https://active.vc,2026-12-28,scraper
+Runtype,https://www.runtype.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+Share Willow,https://www.sharewillow.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+Reflex,https://www.workreflex.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+Cloud Campaign,https://www.cloudcampaign.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+Fetchdesk,https://www.fetchdeskai.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+StrikeDeck,,,,exited,Acquired by Medallia,,,https://active.vc,2026-12-28,scraper
+Chartio,https://www.chartio.com/,,,exited,Acquired by Atlassian,,,https://active.vc,2026-12-28,scraper
+Dimension labs,https://www.dimensionlabs.io/,,,active,,,,https://active.vc,2026-12-28,scraper
+VidGrid,,,,exited,Acquired by Paylocity,,,https://active.vc,2026-12-28,scraper
+PingBoard,https://pingboard.com/,,,exited,Acquired by Workleap,,,https://active.vc,2026-12-28,scraper
+FloatMe,https://www.floatme.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+LoudCrowd,https://loudcrowd.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+Finmark,,,,exited,Acquired by Bill.com,,,https://active.vc,2026-12-28,scraper
+Handraise,https://www.handraise.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+MakeSwift,https://www.makeswift.com/,,,exited,Acquired by BigCommerce,,,https://active.vc,2026-12-28,scraper
+Sorce,https://www.sorce.jobs/,,,active,,,,https://active.vc,2026-12-28,scraper
+Bottle,https://bottle.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+Cohley,https://www.cohley.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+Better Leap,https://betterleap.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+Ravion,https://ravion.com,,,active,,,,https://active.vc,2026-12-28,scraper
+Phone Wagon,,,,exited,Acquired by CallRail,,,https://active.vc,2026-12-28,scraper
+Sequence,https://sequence.film/,,,active,,,,https://active.vc,2026-12-28,scraper
+Profit,https://www.profitnow.com/,,,exited,Acquired by Paymentus,,,https://active.vc,2026-12-28,scraper
+RedDoor,,,,exited,Acquired by OpenDoor,,,https://active.vc,2026-12-28,scraper
+Ad Espresso,https://adespresso.com/,,,exited,Acquired by Hootsuite,,,https://active.vc,2026-12-28,scraper
+FreshBooks,https://www.freshbooks.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+Tenfold,https://www.tenfold.com/,,,exited,Acquired by Live Person,,,https://active.vc,2026-12-28,scraper
+Zen Business,https://www.zenbusiness.com/,,,active,,,,https://active.vc,2026-12-28,scraper
+StaffAI,https://staffai.so/,,,active,,,,https://active.vc,2026-12-28,scraper

@@ -34,7 +34,7 @@ STREET = re.compile(r"\b\d{2,6}\s+\w+(\s\w+)?\s+(st|street|ave|avenue|blvd|boule
 
 # Lists that test coverage. Their members must never be collected, from any source: (program file stem, year) and phrases.
 HELD_OUT = {("masschallenge-texas", "2019")}
-HELD_OUT_TEXT = re.compile(r"technology fast 500|fast500|masschallenge-texas-selects-74", re.I)
+HELD_OUT_TEXT = re.compile(r"technology fast 500|fast500|masschallenge-texas-selects-74|a-list-awards|best-tech-startups-in-houston", re.I)
 
 errors = []
 

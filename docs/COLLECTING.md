@@ -87,5 +87,7 @@ same cohort or ranking**, not only the URL in `data/labels/heldout_*.csv`:
 
 - MassChallenge Texas, Austin, 2019 cohort (including finalist and winner news)
 - Deloitte Technology Fast 500, any year
+- The Tech Tribune, Best Tech Startups in Houston, any year
+- Opportunity Austin A-LIST Awards, any year
 
 `tools/validate_curated.py` fails if a program file holds a cohort listed in `HELD_OUT`.

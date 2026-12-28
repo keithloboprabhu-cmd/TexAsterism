@@ -1,0 +1,37 @@
+slug,status,url,rows,notes
+health-wildcatters,ok,https://www.healthwildcatters.com/portfolio,158,"names from logo alt text/link slug; 2024-25 also from press releases with HQ; one 2022 logo unnamed, skipped"
+pioneers-21-vms-pitch,ok,https://pioneers21.org/vms-pitch-challenge,6,"2026 winners only; /business-incubator, /ai-accelerator, /edge-accelerators-1 disallowed by robots.txt"
+hub-of-human-innovation,site_down,https://hubofhumaninnovation.org/about-us/clients/,0,"domain looks re-registered by a third party (2016 snapshot plus unrelated spam posts, domain-reseller link); 33-client list seen but not recorded as untrustworthy source"
+ntec-frisco,site_down,https://www.ntec-inc.org/startup-accelerator/program-companies/,0,North Texas Enterprise Center closed; domain now carries pharmacy spam and a New Jersey address; old member list seen but not recorded
+biolabs-pegasus-park,no_public_list,https://www.biolabs.io/north-texas,0,site page has no resident list
+smu-big-ideas,ok,https://www.smu.edu/provost/saes/academic-enrichment/engaged-learning/entrepreneurship/bigideas-winners,96,"three pages (2025-24, 2022-24, 2019-21); student ventures"
+utrgv-ecc,ok,https://www.utrgv.edu/ecc/about/members/index.htm,4,members page lists four companies
+startup-texas,ok,https://brownsvillecic.com/startup-texas-companies/,92,12 cohort pages plus companies list; per-company story pages not read
+utep-otc,no_public_list,https://www.utep.edu/research/otc/inventors/start-up-support.html,0,"start-up support page gives process only, no company list"
+istart-valley,no_public_list,https://www.istartvalley.org/programs/startup-accelerator,0,accelerator page names no cohort companies
+ut-dallas-big-idea,ok,https://news.utdallas.edu/campus-community/big-idea-competition-2025,42,from six UT Dallas news stories; narrative pages so only named winners/finalists; innovation.utdallas.edu competition page 404
+midland-entrepreneurial-challenge,no_public_list,https://midlandentrepreneurialchallenge.com/,0,site names no winners (photo only)
+utpb-innovation,no_public_list,https://www.utpb.edu/innovation/startup-support,0,no company list
+ttu-accelerator-cohorts,ok,https://www.depts.ttu.edu/research/research-park/portfolio/Texas-Tech-Accelerator/Cohort_10/index.php,71,nine cohort portfolio pages; supplements ttu-accelerator (cohort 8 only)
+mca-innovation-center,no_public_list,https://mcamericas.org/innovation/companies,0,"Resident Companies page is empty, also when rendered"
+utsw-innovation-hub,no_public_list,https://www.utsouthwestern.edu/innovation-hub/portfolio,0,"portfolio is gated assets, no startup list"
+unt-innovation-commercialization,no_public_list,https://research.unt.edu/support-units/innovation-commercialization/startup-formation.html,0,process page only
+dcoa-abilene,no_public_list,https://developabilene.com/work-with-expanded-companies/,0,"lists established employers with incentive agreements, not startups; not recorded"
+hsc-next-sbir-phase0,ok,https://www.unthsc.edu/newsroom/story/innovative-small-businesses-selected-for-hsc-next-sbir-phase-0-program/,9,inaugural cohort only
+mcallen-innovation-grant,ok,https://mcallenchamber.com/news/the-2018-mcallen-innovation-grant-award-winners,11,three chamber news pages; winners named only as people or unnamed products were left out
+bridge-accelerator-el-paso,no_public_list,https://t-hub.mx/blog/291/expanding-reach-and-impact-the-bridge-accelerator,0,El Paso-Juarez supplier accelerator for established SMEs; page text names few companies and most are in Mexico; not recorded
+ruby-red-ventures-mission,no_public_list,https://texasborderbusiness.com/mission-edc-awards-220k-in-grants-to-16-small-businesses,0,"Mission EDC grants go to main-street small businesses (restaurants, B&B, transport), not startups; missionedc.com page 404; not recorded"
+uta-mavpitch,ok,https://www.uta.edu/news/news-releases/2023/11/09/mavpitch-2023,42,six UTA news pages; UTA commercialization pages tried were 404
+mckinney-innovation-fund,ok,https://communityimpact.com/dallas-fort-worth/mckinney/business/2024/08/28/local-investments-support-mckinneys-startup-ecosystem,9,partial: nine participants named in Dallas Innovates and Community Impact; MEDC site has no list
+stoke-denton-pitch,ok,https://stokedenton.com/denton-pitch-competition,10,"CWE Accelerator cohort pages (accelerateher-2020..2023) are 404; member directory is coworking membership, not read"
+wt-enterprise-center,no_public_list,https://wtenterprisecenter.com/aec/,0,"Amarillo EnterPrize Challenge and incubator pages name no companies; annual reports are PDFs, not read"
+utep-miners-pitch,ok,https://www.utep.edu/research/mike-loya-center-innovation-commerce/pages/miners%20pitch%20competition/miners-pitch.html,49,five competition pages; student ventures
+ttu-innovation-hub-members,ok,https://www.depts.ttu.edu/research/research-park/portfolio/members/index.php,16,member portfolio page; contact names and emails on the page were not recorded
+dfw-excellerator,ok,https://www.dafu.ventures/portfolios-1,6,six portfolio companies; no cohort or year on page
+twu-cwe-startup-grants,no_public_list,https://twu.edu/center-women-entrepreneurs/news-and-successes/twu-center-awards-50k-to-texas-startups/,0,"statewide $5,000 small-business grants (food, retail etc.), not a startup cohort; not recorded"
+capital-factory-dallas,no_public_list,https://www.capitalfactory.com/dallas/,0,404; no separate Dallas list found (capital-factory already collected)
+abilene-programs,no_public_list,https://acu.edu/academics/college-of-business-administration/griggs-center/,0,ACU Griggs Center page 404; search found no public winners list for Springboard or BE in Abilene
+dec-network,no_public_list,https://www.thedec.co/,0,home page links to no company or cohort list
+impact-ventures,ok,https://dallasinnovates.com/from-candles-to-eyewear-tech-to-fashion-impact-ventures-names-10-businesses-to-dallas-growth-accelerator/,30,from two Dallas Innovates articles; own-site accelerator page is 404; 2022 list: My Best Genetic Test and Sweet Pea have no city or description on the page
+techstars-fort-worth,ok,https://www.techstars.com/newsroom/techstars-physical-health-fort-worth-announces-is-fall-2024-class,31,"2022 and 2023 classes from unthsc.edu newsroom, 2024 from techstars.com newsroom; techstars.com 2022 page is 404"
+revtech-ventures,blocked,https://revtech.ventures/portfolio,0,"robots.txt disallows; one WebFetch try made before the brief was tightened returned HTTP 503, no content read or used"

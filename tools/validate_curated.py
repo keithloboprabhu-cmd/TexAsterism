@@ -21,7 +21,7 @@ SCHEMAS = {
 }
 ENUMS = {
     ("investors.csv", "type"): {"vc", "cvc", "angel_group", "family_office", "accelerator", "university_fund", "state_fund", "growth_pe", "unknown"},
-    ("programs.csv", "type"): {"accelerator", "incubator", "competition", "university_spinout_list", "state_program", "membership"},
+    ("programs.csv", "type"): {"accelerator", "incubator", "competition", "student_competition", "university_spinout_list", "state_program", "membership"},
     ("portfolio", "status"): {"active", "exited", "unknown", ""},
     ("rounds", "amount_kind"): {"equity", "debt", "grant", "mixed", "undisclosed"},
     ("rounds", "extraction"): {"ai_extracted", "manual"},

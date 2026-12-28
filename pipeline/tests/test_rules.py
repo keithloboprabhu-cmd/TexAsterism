@@ -15,7 +15,7 @@ from wildcatter.rounds import reconcile
 from wildcatter.sources.adv import match_key
 from wildcatter.sources.curated import investor_names
 from wildcatter.sources.formd import amount_kind, collapse_offerings
-from wildcatter.startup import evaluate
+from wildcatter.startup import evaluate, program_signal
 
 
 def ev(**kw):
@@ -244,3 +244,13 @@ def test_added_records_without_a_location_are_held_to_a_stricter_match():
     assert not merged(listing("Cadence Pharmaceuticals"), rec("Cadence Health", "formd", "TX"))
     assert not merged(listing("Geltor", domain="geltor.com"), rec("ECM Technologies", "program:y", "TX", domain="geltor.com"))
     assert merged(listing("Elligo Health Research", remote=True), rec("Elligo Health Research, Inc.", "formd", "TX"))
+
+
+def test_student_contest_is_not_evidence_of_a_startup():
+    assert program_signal("student_competition") is None
+    assert program_signal("competition") == "program"
+    assert program_signal("university_spinout_list") == "university_spinout"
+    base = dict(name="Campus Drone Idea", families=["program_page"], tx_families=["program_page"], tx_historical=False, has_any_location=True,
+                implied_tx=False, founded_year=None, first_seen_year=2024, first_signal_year=None)
+    assert evaluate(**base, signal_types=[])["tracked"] is False
+    assert evaluate(**base, signal_types=["program"])["tracked"] is True

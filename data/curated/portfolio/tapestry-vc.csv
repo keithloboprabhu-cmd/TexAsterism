@@ -1,0 +1,18 @@
+company_name,company_url,hq_city,hq_state,status,description,sector,first_investment_year,source_url,retrieved_at,extraction
+Nothing,https://nothing.tech,,,unknown,"Next gen consumer electronics, built out of its London HQ. Seed → $1B+ revenue.",,,https://www.tapestry.vc/portfolio,2026-12-28,ai_extracted
+Ladder,https://www.joinladder.com/,,,unknown,Digital home for fitness & wellness; strength training app. First VC → $100M+ ARR.,,,https://www.tapestry.vc/portfolio,2026-12-28,ai_extracted
+Manna Air,https://manna.aero,,,unknown,Consumer drone delivery infrastructure for suburban settings. Pre-Seed → $50M Series B.,,,https://www.tapestry.vc/portfolio,2026-12-28,ai_extracted
+Sunrise Robotics,https://www.sunriserobotics.co/,,,unknown,AI robotics solutions for manufacturing.,,,https://www.tapestry.vc/portfolio,2026-12-28,ai_extracted
+Maze,https://mazehq.com/,,,unknown,AI-native vulnerability management. Seed → $25M Series A.,,,https://www.tapestry.vc/portfolio,2026-12-28,ai_extracted
+Fin AI,https://fin.ai/,,,exited,Fully agentic AI customer comms from the team at Intercom; page says acquired by Salesforce.,,,https://www.tapestry.vc/portfolio,2026-12-28,ai_extracted
+Hopin,,,,exited,Platform for virtual gatherings & events; page says the founder sold the business.,,,https://www.tapestry.vc/portfolio,2026-12-28,ai_extracted
+Relay,https://relayfi.com,,,unknown,Neobank for North American SMEs.,,,https://www.tapestry.vc/portfolio,2026-12-28,ai_extracted
+Sustain.Life,,,,exited,Carbon accounting for ESG teams; page says acquired by Workiva for $100M in 2024.,,,https://www.tapestry.vc/portfolio,2026-12-28,ai_extracted
+Requesty,,,,unknown,Unified LLM router & gateway.,,,https://www.tapestry.vc/portfolio,2026-12-28,ai_extracted
+Tracebit,,,,unknown,Canary-based intrusion detection for enterprise cloud environments.,,,https://www.tapestry.vc/portfolio,2026-12-28,ai_extracted
+Keycard,,,,unknown,Identity & access for machines and AI agents. Seed → $30M Series A.,,,https://www.tapestry.vc/portfolio,2026-12-28,ai_extracted
+Cloudsmith,,,,unknown,Artifact management & software security. <$1M ARR → $50M Series C.,,,https://www.tapestry.vc/portfolio,2026-12-28,ai_extracted
+SkipLabs,,,,exited,Full-stack reactive programming platform; page says acquired by Mistral.,,,https://www.tapestry.vc/portfolio,2026-12-28,ai_extracted
+Seapoint,,,,unknown,One-stop financial home for startups.,,,https://www.tapestry.vc/portfolio,2026-12-28,ai_extracted
+Zapp,,,,unknown,Instant convenience store delivery.,,,https://www.tapestry.vc/portfolio,2026-12-28,ai_extracted
+Crossbeam,,,,unknown,Ecosystem-led growth platform.,,,https://www.tapestry.vc/portfolio,2026-12-28,ai_extracted

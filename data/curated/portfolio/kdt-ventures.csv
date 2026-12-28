@@ -1,0 +1,72 @@
+company_name,company_url,hq_city,hq_state,status,description,sector,first_investment_year,source_url,retrieved_at,extraction
+Abridge,https://www.abridge.com,Pittsburgh,PA,active,AI that turns patient visits into clinical notes (stage: Series E),Digital Health,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+American Bioenhancement,https://www.americanbioenhancement.com,,,active,Peptides for human performance and recovery (stage: Seed),Frontier,,https://www.kdtvc.com/portfolio,2026-12-28,ai_extracted
+Andes,https://www.andes.bio,Alameda,CA,active,Soil microbes that turn CO₂ into minerals (stage: Series B),Industrials,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Aperiam Bio,,Brooklyn,NY,active,Enzyme design through simulated evolution (stage: Seed),Life Sciences,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Azitra,https://azitrainc.com,Branford,CT,exited,Engineered bacteria for skin diseases (stage: IPO),Therapeutics,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Braid Health,https://braid.health,San Francisco,CA,active,AI-assisted reading of medical scans (stage: Series A),Digital Health,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Bullseye Bio,https://www.bullseyebiosciences.com,Boston,MA,active,Drug discovery through evolution in living cells (stage: Seed),Therapeutics,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Character Bio,https://www.characterbio.com,Jersey City,NJ,active,Genetics-guided drugs for macular degeneration (stage: Series B),Therapeutics,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Checkerspot,https://www.checkerspot.com,Alameda,CA,active,Fats and oils from microalgae fermentation (stage: Series C),Industrials,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Circularis,,,,exited,Circular RNA for gene regulation (stage: Acquired),Therapeutics,,https://www.kdtvc.com/portfolio,2026-12-28,ai_extracted
+Cirsium Biosciences,https://cirsiumbio.com,San Diego,CA,active,Gene therapy vectors made in plants (stage: Seed),Life Sciences,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Creasallis,https://creasallis.com,,,active,Antibodies engineered to reach deeper into tumors (stage: Seed),Therapeutics,,https://www.kdtvc.com/portfolio,2026-12-28,ai_extracted
+Cypris,,,,exited,Paints that use structure to produce color (stage: Acquired),Industrials,,https://www.kdtvc.com/portfolio,2026-12-28,ai_extracted
+Debut Biotechnology,https://www.debutbiotech.com,San Diego,CA,active,Cell-free production of skincare ingredients (stage: Series B),Industrials,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Dimension Bio,https://dimension.bio,Chicago,IL,active,3D-printed scaffolds for tissue regeneration (stage: Series A),MedTech,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Dyno Therapeutics,https://www.dynotx.com,Boston,MA,active,AI-designed capsids for gene therapy (stage: Series A),Life Sciences,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Elegen,https://elegenbio.com,San Carlos,CA,active,Custom synthesis of long DNA sequences (stage: Series B),Life Sciences,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Elemental Machines,https://elementalmachines.com,Cambridge,MA,active,Sensors that monitor lab equipment (stage: Series B),Frontier,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Elo Life Systems,https://elolife.com,Durham,NC,active,Monk fruit sweeteners grown in sugar beets (stage: Series A),Industrials,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Epana Bio,https://www.epana.bio,Berkeley,CA,active,Medicines targeting cells behind autoimmunity (stage: Seed),Therapeutics,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Equii,https://equii.com,San Leandro,CA,exited,High-protein flour made by fermentation (stage: Acquired),Industrials,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Evolved Therapeutics,https://www.evolvedtherapeutics.com,Vancouver,BC,active,Rare antibody discovery by functional screening (stage: Seed),Therapeutics,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Exthymic Corporation,https://exthymic.com,San Diego,CA,active,Local production of patient-specific cell therapies (stage: Seed),Life Sciences,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Faeth,https://www.faeththerapeutics.com,Austin,TX,exited,Oral therapy targeting PI3K and mTOR in cancer (stage: Acquired),Therapeutics,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+General Sense,https://www.generalsense.com,San Francisco,CA,active,Neural decoding of what dogs smell (stage: Seed),Frontier,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Hi Fidelity Genetics,https://hifidelitygenetics.com,,,active,Non-GMO corn and soybean seeds (stage: Series A),Industrials,,https://www.kdtvc.com/portfolio,2026-12-28,ai_extracted
+Incendia Therapeutics,,,,active,Antibodies targeting immune barriers in tumors (stage: Series A),Therapeutics,,https://www.kdtvc.com/portfolio,2026-12-28,ai_extracted
+Index Biosystems,https://www.indexbiosystems.com,Burlington,ON,active,DNA tags to map contamination in food factories (stage: Seed),Frontier,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Leeta Materials,https://leeta.co,Goleta,CA,active,Heat-resistant boride ceramics for industry (stage: Seed),Industrials,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+MacroCycle Technologies,https://macrocycle.tech,Cambridge,MA,active,Polyester resin from discarded textiles (stage: Seed),Industrials,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+march.biosciences,https://march.bio,Houston,TX,active,CAR T-cell therapy for T-cell lymphoma (stage: Series A),Therapeutics,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Marigold Health,https://www.marigoldhealth.com,Boston,MA,active,Anonymous peer support for addiction recovery (stage: Series A),Digital Health,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Modulus Therapeutics,https://www.modulustherapeutics.com,,,exited,Engineered natural killer cells for autoimmunity (stage: Acquired),Therapeutics,,https://www.kdtvc.com/portfolio,2026-12-28,ai_extracted
+Molecule,https://molecule.xyz,,,active,Research funding and verifiable lab records (stage: Seed),Frontier,,https://www.kdtvc.com/portfolio,2026-12-28,ai_extracted
+Montara Therapeutics,https://montaratx.com,San Francisco,CA,active,Brain-targeted drug delivery (stage: Seed),Therapeutics,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Motif Neurotech,https://motifneuro.tech,Houston,TX,active,Brain stimulation implant for depression (stage: Series A),MedTech,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Neptune Bio,https://www.neptune.bio,,,active,Drug combinations guided by gene interactions (stage: Seed),Therapeutics,,https://www.kdtvc.com/portfolio,2026-12-28,ai_extracted
+Nosis Bio,https://www.nosisbio.com,Berkeley,CA,active,Targeted delivery of RNA medicines (stage: Series A),Therapeutics,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Onc.AI,https://onc.ai,Waterloo,ON,active,AI analysis of CT scans for cancer care (stage: Series A),Digital Health,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Patch'd,,,,active,Wearable sensors for early signs of sepsis (stage: Seed),MedTech,,https://www.kdtvc.com/portfolio,2026-12-28,ai_extracted
+PathAI,https://www.pathai.com,Boston,MA,exited,AI-assisted analysis of tissue slides (stage: Acquired),Digital Health,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Perceptive,https://www.perceptive.io,,,active,Dental robots guided by 3D tooth scans (stage: Series A),MedTech,,https://www.kdtvc.com/portfolio,2026-12-28,ai_extracted
+PHNX Materials,https://www.phnxmaterials.com,San Francisco,CA,active,Recovery of semiconductor metals from coal ash (stage: Seed),Industrials,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Preload Therapeutics,https://preloadtx.com,,,active,Metabolic therapies for heart failure (HFpEF) (stage: Series A),Therapeutics,,https://www.kdtvc.com/portfolio,2026-12-28,ai_extracted
+Radar Therapeutics,https://www.radartx.bio,,,active,mRNA that switches on in specific cells (stage: Seed),Therapeutics,,https://www.kdtvc.com/portfolio,2026-12-28,ai_extracted
+Rejuvenate Bio,https://rejuvenatebio.com,San Diego,CA,active,Gene therapies for age-related diseases (stage: Series A),Therapeutics,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Remedy Robotics,https://www.remedyrobotics.com,Stanford,CA,active,Robots that guide catheters through blood vessels (stage: Series A),MedTech,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Revel,https://www.revelpharmaceuticals.com,San Francisco,CA,active,Enzymes to repair age-related protein damage (stage: Seed),Frontier,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Reverb Therapeutics,https://www.reverbtx.com,Vancouver,BC,active,Antibodies that redirect immune signals in cancer (stage: Seed),Therapeutics,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+SciThera,https://scithera.bio/,San Diego,CA,active,Antibody-drug conjugates for targeted delivery (stage: Seed),Therapeutics,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Sedona Health,https://www.sedonahealth.com,Manhattan,NY,active,Health tracking from one vial of blood (stage: Seed),Digital Health,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+SeQure Dx,,,,active,Tests for unintended CRISPR edits (stage: Series A),Digital Health,,https://www.kdtvc.com/portfolio,2026-12-28,ai_extracted
+Skeletalis,https://skeletalis.bio,,,active,Bone-targeted medicines for osteoporosis (stage: Seed),Therapeutics,,https://www.kdtvc.com/portfolio,2026-12-28,ai_extracted
+Solugen,https://solugen.com,Houston,TX,active,Industrial chemicals from plant sugars (stage: Series D),Industrials,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+STRM.BIO,https://strm.bio,Boston,MA,active,Vesicles for gene delivery to bone marrow (stage: Seed),Therapeutics,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Sublime Nuclear,https://sublimenuclear.com,Los Angeles,CA,active,Uranium conversion for U.S. nuclear fuel (stage: Seed),Industrials,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Surge Therapeutics,https://surgetx.com,Cambridge,MA,active,Immunotherapy gel for cancer surgery (stage: Series B),Therapeutics,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Syenex,https://syenex.com,Boston,MA,active,Gene delivery to specific cell types (stage: Series A),Life Sciences,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Synteny,https://synteny.ai,,,active,AI-designed drugs based on T-cell receptors (stage: Seed),Therapeutics,,https://www.kdtvc.com/portfolio,2026-12-28,ai_extracted
+Tacit,https://www.tacit.ai/,San Francisco,CA,active,Headphones that read silent speech (stage: Seed),Frontier,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Tacit Therapeutics,https://tacittx.com,San Francisco,CA,active,RNA repair through targeted splicing (stage: Seed),Therapeutics,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Tavros Therapeutics,,,,exited,Genetic screens for cancer drug targets (stage: Acquired),Therapeutics,,https://www.kdtvc.com/portfolio,2026-12-28,ai_extracted
+Terray Therapeutics,https://www.terraytx.com,Los Angeles,CA,active,AI-guided discovery of small-molecule drugs (stage: Series B),Therapeutics,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Theator,https://theator.io,Palo Alto,CA,active,Surgical reports drafted from video by AI (stage: Series A),Digital Health,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Tierra Biosciences,https://www.tierrabiosciences.com,,,active,Cell-free production of custom proteins (stage: Series A),Life Sciences,,https://www.kdtvc.com/portfolio,2026-12-28,ai_extracted
+Transcera,,Cambridge,MA,active,Drugs that break down proteins outside cells (stage: Seed),Therapeutics,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Tycho Pharma,https://www.tychopharma.com,,,active,Software for the life sciences (stage: Seed),Digital Health,,https://www.kdtvc.com/portfolio,2026-12-28,ai_extracted
+Unravel Biosciences,https://www.unravel.bio,Boston,MA,active,New uses for existing drugs in rare diseases (stage: Seed),Therapeutics,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+Xilis,https://xilis.com/,,,active,Patient-derived tumor models for drug testing (stage: Series B),Life Sciences,,https://www.kdtvc.com/portfolio,2026-12-28,ai_extracted
+Zag Bio,https://zagbio.com,Cambridge,MA,active,Thymus-targeted antibodies for autoimmune disease (stage: Series A),Therapeutics,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted
+ZymoChem,https://www.zymochem.com,Berkeley,CA,active,Biodegradable superabsorbents for diapers (stage: Series A),Industrials,,https://www.kdtvc.com/portfolio?view=locations,2026-12-28,ai_extracted

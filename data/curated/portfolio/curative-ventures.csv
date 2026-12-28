@@ -1,0 +1,6 @@
+company_name,company_url,hq_city,hq_state,status,description,sector,first_investment_year,source_url,retrieved_at,extraction
+InstilBio,,,,unknown,,,,https://curativeventures.com/,2026-12-28,ai_extracted
+CoStim,,,,unknown,Logo links to novartis.com,,,https://curativeventures.com/,2026-12-28,ai_extracted
+iTeos Therapeutics,http://www.iteostherapeutics.com/,,,unknown,,,,https://curativeventures.com/,2026-12-28,ai_extracted
+TCR2,http://www.tcr2.com/,,,unknown,,,,https://curativeventures.com/,2026-12-28,ai_extracted
+Peloton Therapeutics,https://www.pelotontherapeutics.com/,,,unknown,,,,https://curativeventures.com/,2026-12-28,ai_extracted

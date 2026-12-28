@@ -139,6 +139,21 @@ class Data:
     metro_names: dict = field(default_factory=dict)
     sector_names: dict = field(default_factory=dict)
 
+    def __post_init__(self):
+        """Mark each startup's first Form D raise and each fund manager's first filing, once, from the real dates.
+        'First' is then a fact about the record, and stays with it when the shuffle test moves dates around."""
+        seen = set()
+        for o in sorted(self.offerings, key=lambda o: (o["date"], o["event"])):
+            if "first" not in o:
+                o["first"] = o["company"] not in seen
+            seen.add(o["company"])
+        seen = set()
+        for f in sorted(self.funds, key=lambda f: (f["date"], str(f["cik"]))):
+            key = fund_family_key(f["name"])
+            if "first" not in f:
+                f["first"] = key not in seen
+            seen.add(key)
+
 
 @dataclass(frozen=True)
 class View:
@@ -456,9 +471,6 @@ def _formd_seen(data: Data, start: date, end: date, scope: dict) -> dict:
 def change_family(data: Data) -> list[Candidate]:
     """What changed against the same window before, on Form D, each period counted as it stood at its own end."""
     C, out = data.cutoff, []
-    first_sale = {}
-    for o in sorted(data.offerings, key=lambda o: o["date"]):
-        first_sale.setdefault(o["company"], o["event"])
     for sc in scopes(data):
         for L in WINDOWS:
             mid, start = months_before(C, L), months_before(C, 2 * L)
@@ -484,7 +496,7 @@ def change_family(data: Data) -> list[Candidate]:
 
             def m_first(view, sides=sides, la=la, lb=lb):
                 a, b = sides(view)
-                f = lambda os_: per_company([o for o in os_ if first_sale[o["company"]] == o["event"]])  # noqa: E731
+                f = lambda os_: per_company([o for o in os_ if o["first"]])  # noqa: E731
                 return Measure(Side(la, f(a)), Side(lb, f(b)))
 
             def m_amounts(view, sides=sides, la=la, lb=lb):
@@ -570,9 +582,7 @@ def fund_family_key(name: str) -> str:
 def funds_family(data: Data) -> list[Candidate]:
     """Texas venture funds that filed to raise: the count against the window before, and where they sit against startups."""
     C, out = data.cutoff, []
-    first = {}
-    for f in data.funds:                                  # first filing per manager key
-        first.setdefault(fund_family_key(f["name"]), f)
+    first = {fund_family_key(f["name"]): f for f in data.funds if f["first"]}      # each manager's first filing
     for L in WINDOWS:
         mid, start = months_before(C, L), months_before(C, 2 * L)
 
@@ -1115,8 +1125,8 @@ def benchmarks(data: Data) -> dict:
         a = np.sort(np.asarray(amounts, float))
         g = st.rng("bench", basis, scope["key"], stage)
         boots = np.median(a[g.integers(0, len(a), (2000, len(a)))], axis=1)
-        rows.append({"basis": basis, "scope": scope, "stage": stage, "n": len(a), "median": float(np.median(a)), "p25": float(np.quantile(a, .25)),
-                     "p75": float(np.quantile(a, .75)), "min": float(a[0]), "max": float(a[-1]), "median_low_95": float(np.quantile(boots, .025)),
+        rows.append({"basis": basis, "scope": scope, "stage": stage, "n": len(a), "median": float(np.median(a)), "p10": float(np.quantile(a, .10)), "p25": float(np.quantile(a, .25)),
+                     "p75": float(np.quantile(a, .75)), "p90": float(np.quantile(a, .90)), "min": float(a[0]), "max": float(a[-1]), "median_low_95": float(np.quantile(boots, .025)),
                      "median_high_95": float(np.quantile(boots, .975)), "window": window, "note": note})
     fd = [o for o in formd_window(data, View(), start, C, C) if o["amount_then"] > 0]
     for sc in scopes(data):
@@ -1183,8 +1193,8 @@ def shuffled(data: Data, mode: str, seed: int) -> Data:
     period  every Form D offering and fund filing in the 48 months the windows cover gets a random date in
             that span, keeping its own filing lag and amendment history. No period then differs from another
             except by chance.
-    group   metro and sector are dealt out again at random among startups (and metro among funds), so no
-            group differs from the rest except by chance.
+    group   sector is dealt out again at random among startups, and metro among startups and funds together, so
+            no group differs from the rest, and funds sit no differently from startups, except by chance.
     """
     g = np.random.default_rng([st.SEED, seed, len(mode)])
     if mode == "period":
@@ -1202,15 +1212,12 @@ def shuffled(data: Data, mode: str, seed: int) -> Data:
         funds = sorted(({**f, "date": move(f["date"])} if start < f["date"] <= data.cutoff else f for f in data.funds), key=lambda f: (f["date"], f["cik"]))
         return replace(data, offerings=offerings, funds=funds)
     if mode == "group":
-        comps = dict(data.companies)
-        for flag in (True, False):
-            ids = sorted(k for k, c in comps.items() if c["headline"] == flag)
-            order = g.permutation(len(ids))
-            labels = [(comps[ids[j]]["metro"], comps[ids[j]]["sector"]) for j in order]
-            for k, (metro, sector) in zip(ids, labels):
-                comps[k] = {**comps[k], "metro": metro, "sector": sector}
-        order = g.permutation(len(data.funds))
-        funds = [{**f, "metro": data.funds[j]["metro"]} for f, j in zip(data.funds, order)]
+        ids = sorted(data.companies)
+        sectors = [data.companies[ids[j]]["sector"] for j in g.permutation(len(ids))]
+        metros = [data.companies[k]["metro"] for k in ids] + [f["metro"] for f in data.funds]
+        metros = [metros[j] for j in g.permutation(len(metros))]
+        comps = {k: {**data.companies[k], "metro": metros[n], "sector": sectors[n]} for n, k in enumerate(ids)}
+        funds = [{**f, "metro": metros[len(ids) + n]} for n, f in enumerate(data.funds)]
         return replace(data, companies=comps, funds=funds)
     raise ValueError(mode)
 
@@ -1246,7 +1253,8 @@ def write_shuffle(con, runs: int = 20) -> dict:
              "The engine is run from start to finish on data in which one kind of label has been made meaningless, and the comparisons that still ship are counted.",
              "A sound engine ships almost none. Single facts list records and test nothing, so they are not part of this count.", "",
              "| Labels shuffled | Comparisons tried per run | Shipped on the real data | Shipped across all shuffled runs | Shuffled runs with any |", "|---|---|---|---|---|"]
-    names = {"period": "Period (each filing gets a random date in the 48 months the windows cover)", "group": "Group (metro and sector dealt out again at random)"}
+    names = {"period": "Period (each filing gets a random date in the 48 months the windows cover)",
+             "group": "Group (sector dealt out again among startups; metro dealt out again among startups and funds together)"}
     for mode, r in res["modes"].items():
         lines.append(f"| {names[mode]} | {r['comparisons_tried_per_run']} | {r['shipped_on_real_data']} | {r['total_shipped_in_shuffled_runs']} | {r['runs_with_any']} of {runs} |")
     lines += [""]

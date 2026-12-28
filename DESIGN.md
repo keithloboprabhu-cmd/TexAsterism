@@ -1,76 +1,58 @@
 # Caprock design system
 
-The interface is an instrument for reading the Texas startup economy. It should feel calm, exact and
-expensive: one plane, hairlines, quiet type, and colour that belongs only to the data.
-
-The direction was checked against the UI/UX Pro Max skill (`.claude/skills/ui-ux-pro-max`), which
-recommends, for a product like this, an app shell with a sidebar, a filter bar, a compact stats strip,
-dense tables and a detail panel, on neutral surfaces with crisp borders. The rules below follow that,
-and its accessibility, layout and chart checklists.
+Minimal. The interface follows the minimal-design-system skill (`.claude/skills/minimal-design-system`):
+shadcn-style neutral tokens, one typeface, generous whitespace, borders before shadows, and colour only
+where it carries meaning. The skill is written for Tailwind and Google Fonts from a CDN. This site ships with
+no outside requests, so the same tokens and rules live in `site/css/app.css` as plain CSS, and Inter is bundled.
 
 ## Principles
 
-1. **Colour is data.** Chrome is monochrome. Warm light is startups and capital; cool blue is investors.
-   Text never wears a series colour. The only warm pixels in the chrome are small state marks.
-2. **One plane.** Sidebar, top bar, filters and page share one background and are divided by 1px lines.
-   Boxes are for things that float: map controls, popovers, the command bar, the records drawer.
-3. **Quiet numbers.** Totals sit in a strip at 20 to 26px in the ink colour, with a label under each.
-   Every number is a button that opens its records.
-4. **Two voices.** Source Serif 4 is the display voice: page titles, the big figures, names on the sky, and
-   everything you read at length. IBM Plex Sans is the working voice: controls, tables, captions.
-5. **The sky is the signature.** The front page is a chart no other tool has: each startup a star above
-   the Texas horizon. Across is metro, west to east. Up is equity raised, on a log scale. Brightness is how
-   recently it has a dated fact. A ring is an exit. An investor's portfolio is a constellation: the shortest
-   set of lines joining its stars. Every mark encodes something; nothing on it is decoration.
-6. **The caprock recurs.** The escarpment, stepping down from the high plains to the coast, is the ground
-   of the sky, the horizon under the map, and the rule under every page title.
-7. **Say what is not known.** Method notes stay next to the numbers they qualify, in plain small text.
+1. **Neutral first.** Background, text, borders and controls are zinc. A page with no data on it has no colour.
+2. **Colour is data.** Startups are drawn in the text colour. Investors are blue. A chart with several
+   series uses the validated set below, in order. Single-series bars are neutral.
+3. **Type carries hierarchy.** Inter only. Size, weight and tight tracking separate levels; nothing is
+   set in capitals, italics or a second face.
+4. **Whitespace before lines, lines before boxes, boxes before shadows.** Shadows are for things that float.
+5. **One layout per kind of page.** A canvas page (Night sky, Map) is a canvas with a dock on the right:
+   year control, tabs, list. A data page is a title, a row of stat cards, then cards.
+6. **Every number opens its records**, and every chart has a table twin.
+7. **Say what is not known**, in a quiet note that shows its first sentence and opens for the rest.
 
-## Tokens (`site/css/app.css`)
+## Tokens
 
-| Role | Night | Day |
+| Role | Dark | Light |
 |---|---|---|
-| Background | `#07090f` | `#f6f7f9` |
-| Surface, raised, pressed | `#0b0e16` `#111520` `#181d2b` | `#ffffff` `#f3f4f7` `#e9ecf1` |
-| Hairline, strong line | `#1b2130` `#2b3346` | `#e1e4ea` `#c9ceda` |
-| Ink, secondary, tertiary | `#e9ecf3` `#a5aebf` `#7a8598` | `#10141f` `#4a5263` `#667085` |
-| Focus ring | `#a9bbff` | `#2f4fd0` |
+| Background, card | `#09090b` | `#ffffff` |
+| Hover, selected | `#18181b` `#27272a` | `#f4f4f5` `#e4e4e7` |
+| Border, strong border | `#27272a` `#3f3f46` | `#e4e4e7` `#d4d4d8` |
+| Text, secondary, tertiary | `#fafafa` `#a1a1aa` `#8b8b95` | `#09090b` `#52525b` `#71717a` |
+| Focus ring | `#d4d4d8` | `#18181b` |
+| Neutral bar | `#d4d4d8` | `#3f3f46` |
+| Status: verified, likely | `#34d399` `#60a5fa` | `#059669` `#2563eb` |
 
-Series colours, used in this fixed order and never cycled. Both sets pass the colour-blind, lightness,
-chroma and 3:1 contrast checks of the palette validator on their own surface.
+Chart series, fixed order, never cycled. Both sets pass the colour-blind, lightness, chroma and 3:1 contrast
+checks of the palette validator on their surface: `#d38a38 #7692f2 #45b38d #a384e9 #e56f5a` (dark) and
+`#b5650f #3657cc #1b7d58 #6a4bc9 #bb432c` (light). Investors use the second.
 
-| Slot | Meaning where it has one | Night | Day |
-|---|---|---|---|
-| 1 ember | startups, equity | `#d38a38` | `#b5650f` |
-| 2 blue | investors | `#7692f2` | `#3657cc` |
-| 3 green | public awards, verified | `#45b38d` | `#1b7d58` |
-| 4 violet | programs | `#a384e9` | `#6a4bc9` |
-| 5 coral | exits, declines | `#e56f5a` | `#bb432c` |
-
-`--star` (`#f0ad5c` at night) is the brighter warm used for lights on the map and the horizon.
-
-Type scale: 11.5, 12.5, 13.5 (body), 15, 18px in the sans; 24 to 40px and up in the serif display. Weights
-400, 500 and 600 only. Figures are tabular everywhere except running prose.
-
-Spacing follows a 4px grid. Radii: 4px small marks, 6px controls, 10px floating panels. One shadow, used
-only by things that float.
+Type: 12, 13, 14 (body), 15, 16, 17 for text; 22 to 34px semibold with tight tracking for titles and
+figures. Radii: 4, 6, 8px. Controls are 36px tall on desktop and at least 44px on phones. Page padding 40px,
+cards 24px, gaps 16 to 32px.
 
 ## Layout
 
-- **Shell.** A 216px sidebar with every view, a 52px top bar with search and the command bar (Ctrl or
-  Cmd K), and a filter row. Between 821 and 1180px the sidebar folds to icons. On phones it becomes a
-  bottom bar of four views and a More sheet, with 48px targets.
-- **Night sky.** The star chart with its totals and key, and a dock holding the year control, the
-  constellation picker and the latest raises. It replays once per visit, never under reduced motion.
-- **Map.** The map, the totals strip, the layer control, the year control and metro horizon under it,
-  and a list of the startups or Texas investors in view that follows the map.
-- **Pages.** A title, a stats strip, an optional method note, then sections divided by a hairline. Charts
-  are not boxed. Each chart has a caption and a table twin.
+- **Shell.** A sidebar with five labelled groups (Explore, Directory, Analysis, Updates, About the data) and a
+  top bar holding search, the command bar and the filters. A filter shows only its name until it is set.
+  The sidebar folds to icons under 1240px; phones get a bottom bar of four views and a More sheet.
+- **Night sky.** Each startup is a point above the horizon: across is metro, west to east; up is equity
+  raised on a log scale; opacity is how recently it has a dated fact; a ring is an exit. An investor's
+  tracked startups can be joined as a constellation, up to three at once, and the choice is kept in the URL.
+- **Map.** A plain map: Texas as one flat shape, startups as points, investors as blue diamonds. County lines
+  and roads appear only when zoomed in.
+- **Pages.** Title and one-sentence description, stat cards, then cards for tables and charts.
 
 ## Rules
 
-- No emoji or mixed icon sets: icons are Lucide, 1.6px stroke, 16px in the sidebar.
-- No coloured left-border callouts, gradient washes, glow effects or decorative blur.
-- Identity is never colour alone: marks differ in shape (dot, diamond, ring) and carry a label.
-- Body text and controls meet 4.5:1; focus is always visible; motion stops under reduced-motion.
-- A new chart uses the series tokens in order. A sixth series folds into "Other".
+- Icons are Lucide at 1.75px stroke. No emoji.
+- No gradients, glows, decorative blur or textures. Blur is used only behind the top bar and floating panels.
+- Identity is never colour alone: points, diamonds and rings differ in shape, and status badges carry text.
+- Text meets 4.5:1, focus is always visible, motion stops under reduced-motion.

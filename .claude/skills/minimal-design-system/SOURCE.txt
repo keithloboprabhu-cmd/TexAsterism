@@ -1,0 +1,2 @@
+Source: https://github.com/holger1411/minimal-design-system-skill (commit 68c92ae). MIT licence per its README.
+Nothing here is loaded by the site or the pipeline.

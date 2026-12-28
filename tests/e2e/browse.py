@@ -87,16 +87,14 @@ with sync_playwright() as p:
                 page.wait_for_timeout(900)
             if v == "map":
                 page.wait_for_selector(".mapwrap[data-ready]", timeout=40000)
-                # Software rendering can be slow on a cold start, so wait for the state to be drawn, then insist on it.
-                w, h = size
-                box = {"x": w * .45, "y": h * .3, "width": w * .3, "height": h * .3}
+                # Software rendering can be slow on a cold start, so wait for points to be on the canvas, then insist on it.
                 for k in range(12):
                     page.wait_for_timeout(1000)
-                    n = len(page.screenshot(clip=box))
-                    if n > w * h * .3 * .3 * .35:
+                    n = page.evaluate("window.__wcmap && window.__wcmap.loaded() ? window.__wcmap.queryRenderedFeatures({layers: ['co']}).length : 0")
+                    if n > 50:
                         break
-                notes[f"{dev}_map_px_bytes"], notes[f"{dev}_map_drawn_after_s"] = n, k + 1
-                check(k < 11, f"{dev} map: nothing drawn after 12 seconds")
+                notes[f"{dev}_map_points_drawn"], notes[f"{dev}_map_drawn_after_s"] = n, k + 1
+                check(n > 50, f"{dev} map: only {n} startup points drawn after 12 seconds")
             page.wait_for_timeout(700)
             over = page.evaluate("document.querySelector('#main').scrollWidth - document.querySelector('#main').clientWidth")
             check(over <= 1, f"{dev} {v}: main scrolls sideways by {over}px")
@@ -197,17 +195,18 @@ with sync_playwright() as p:
     page.eval_on_selector('[data-w="grants"]', "e => { e.value = 60; e.dispatchEvent(new Event('input', {bubbles: true})); }")
     page.eval_on_selector('[data-w="size"]', "e => { e.value = 0; e.dispatchEvent(new Event('input', {bubbles: true})); }")
     check(page.inner_text(".mom .tbl tbody tr") != first, "moving the weights does not re-rank")
-    # ---- layouts and the command bar ---------------------------------------------------------------
-    page.goto(BASE + "#/map")
-    page.wait_for_selector(".sky-metros [data-m]")
+    # ---- the sky's horizon filters, and the map's list follows the map --------------------------------
+    page.goto(BASE + "#/sky")
+    page.wait_for_selector('.sky-metros [data-m="houston"]')
     page.click('.sky-metros [data-m="houston"]')
     page.wait_for_timeout(500)
-    check("m=houston" in page.url, "picking a metro on the skyline does not filter")
-    for pg, label in ((page, "desk"), ):
-        pg.goto(BASE + "#/map")
-        pg.wait_for_selector(".sky-metros [data-m]")
-        inside = pg.evaluate("(() => { const h = document.querySelector('.horizon').getBoundingClientRect(); return [...document.querySelectorAll('.sky-metros button')].every(b => b.getBoundingClientRect().bottom <= h.bottom + 1); })()")
-        check(inside, f"{label}: skyline labels run off the horizon band")
+    check("m=houston" in page.url, "picking a metro on the horizon does not filter")
+    page.goto(BASE + "#/network")
+    page.wait_for_selector(".tbl tbody tr .share")
+    check(page.locator(".tbl tbody tr").count() > 5, "co-investors lists few investors")
+    page.goto(BASE + "#/flow")
+    page.wait_for_selector(".matrix button")
+    check(page.locator(".matrix").count() == 2, "capital flow should show two matrices")
     page.goto(BASE + "#/map")
     page.wait_for_selector(".atlas-list li[data-i]", timeout=30000)
     page.wait_for_selector(".mapwrap[data-ready]")

@@ -1,15 +1,13 @@
-// The map page: the map over the metro horizon, beside a list of what is in view.
+// The map page: the map beside a dock holding the year control and a list of what is in view.
 import { D, coLink, esc, indName, invLink, num, typeLabel, usd } from '../core.js';
 import { openLedger } from '../ui.js';
-import { skyline } from '../skyline.js';
 import * as map from './map.js';
 
-let sky = null, offs = [];
+let offs = [];
 const on = (name, fn) => { addEventListener(name, fn); offs.push(() => removeEventListener(name, fn)); };
-function pickMetro(k) { window.wc.setFilters(f => { f.metros.has(k) ? f.metros.delete(k) : f.metros.add(k); }); }
 
 export async function render(main) {
-  main.innerHTML = '<div class="atlas"><div class="home-map"></div><aside class="atlas-list" aria-label="What is in the visible map area"><header><div class="seg" role="group" aria-label="List"><button data-tab="co" aria-pressed="true">Startups<span></span></button><button data-tab="inv" aria-pressed="false">Investors<span></span></button></div><h2></h2><p></p></header><ol></ol></aside></div>';
+  main.innerHTML = '<div class="atlas"><div class="home-map"></div><aside class="dock atlas-list" aria-label="Year, and what is in the visible map area"><div class="dock-head"><div class="seg" role="group" aria-label="List"><button data-tab="co" aria-pressed="true">Startups<span></span></button><button data-tab="inv" aria-pressed="false">Investors<span></span></button></div><h2></h2><p></p></div><ol class="dock-list"></ol></aside></div>';
   const list = main.querySelector('.atlas-list'), box = main.querySelector('.home-map'); let tab = 'co';
   const where = o => o.addr ? esc(o.addr) : esc(o.city || 'Texas') + (o.was ? ' (only a filed address)' : ' (no public street address)');
   const locate = o => o.addr ? `<button class="linkbtn" data-go aria-label="Show ${esc(o.name)} on the map">Locate</button>` : '';
@@ -22,10 +20,10 @@ export async function render(main) {
     const here = tab === 'co' ? cos : inv;
     const one = here.length === 1, unmapped = last.inv.filter(v => !v.lat).length;
     list.querySelector('h2').textContent = `${num(here.length)} ${tab === 'co' ? (one ? 'startup' : 'startups') : (one ? 'Texas investor' : 'Texas investors')} in view`;
-    list.querySelector('p').textContent = tab === 'co' ? 'Sorted by equity raised. The list follows the map.' : `Sorted by tracked Texas startups linked to each.${unmapped ? ` ${num(unmapped)} more have no mapped city.` : ''}`;
+    list.querySelector('p').textContent = tab === 'co' ? 'By equity raised. The list follows the map.' : `By tracked Texas startups linked to each.${unmapped ? ` ${num(unmapped)} more have no mapped city.` : ''}`;
     list.querySelector('ol').innerHTML = here.slice(0, 60).map(o => tab === 'co'
-      ? `<li data-i="${o.i}"><span>${coLink(o)}<small>${where(o)}</small><small>${esc(indName(o.inds[0]))}</small></span><b>${o.equity ? usd(o.equity) : ''}${locate(o)}</b></li>`
-      : `<li data-v="${o.i}"><span>${invLink(o)}<small>${where(o)}</small><small>${esc(typeLabel[o.typeName])}</small></span><b>${num(o.n_tx)} <small class="muted">startups</small>${locate(o)}</b></li>`).join('')
+      ? `<li class="row" data-i="${o.i}"><span>${coLink(o)}<small>${where(o)}</small></span><em>${o.equity ? usd(o.equity) : ''}${locate(o)}</em></li>`
+      : `<li class="row" data-v="${o.i}"><span>${invLink(o)}<small>${where(o)}</small></span><em>${num(o.n_tx)}${locate(o)}</em></li>`).join('')
       + (here.length > 60 ? `<li class="more"><button class="btn small" data-all>See all ${num(here.length)}</button></li>` : '') || '<li class="more muted">Nothing tracked in this part of the map. Zoom out or clear a filter.</li>';
     list.querySelector('[data-all]')?.addEventListener('click', () => tab === 'co' ? openLedger('companies', here, 'Startups in this part of the map') : openLedger('investors', here, 'Texas investors in this part of the map'));
   };
@@ -37,14 +35,9 @@ export async function render(main) {
   list.addEventListener('focusin', e => { const o = rowOf(e); if (o) map.spot(o); });
   on('caprock:paint', fill); on('caprock:view', fill);
   const ready = map.render(box);
-  const band = document.createElement('div'); band.className = 'horizon'; box.querySelector('.mapwrap').append(band);
-  band.append(box.querySelector('.scrub'));
-  const holder = document.createElement('div'); holder.className = 'sky-holder'; band.append(holder);
-  sky = skyline(holder, pickMetro);
-  on('caprock:paint', e => sky?.set(e.detail.cos, e.detail.year));
-  if (map.last) sky.set(map.last.cos, map.last.year);
+  list.querySelector('.dock-head').prepend(box.querySelector('.scrub'));   // the year control sits in the dock, as it does beside the sky
   await ready; fill();
 }
 
 export function update() { map.update(); }
-export function leave() { offs.forEach(f => f()); offs = []; sky?.destroy(); sky = null; map.leave(); }
+export function leave() { offs.forEach(f => f()); offs = []; map.leave(); }

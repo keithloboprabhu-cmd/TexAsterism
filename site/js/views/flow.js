@@ -3,13 +3,12 @@
 // shown only for whole rounds, because the split between investors is almost never public.
 import { D, F, css, esc, group, href, indName, metroName, num, sel, stageName, still, sum, uniq, usd, pct } from '../core.js';
 import { bars, head, kpis, openLedger, opener, panel } from '../ui.js';
-let usP, skP; const NS = 'http://www.w3.org/2000/svg';
+let usP; const NS = 'http://www.w3.org/2000/svg';
 const REG = { Texas: '--flare', 'Bay Area': '--bonnet', 'New York': '--violet', Boston: '--sage', Unknown: '--ink-3' };
 const color = r => css(REG[r] || '--steel');
-const lib = () => skP ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'vendor/d3-sankey.min.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
 
 export async function render(main) {
-  usP ||= fetch('geo/us-albers.json').then(r => r.json()).then(lower48); const [us] = await Promise.all([usP, lib()]);
+  usP ||= fetch('geo/us-albers.json').then(r => r.json()).then(lower48); const us = await usP;
   const s = sel(), page = document.createElement('div'); page.className = 'page'; main.append(page); const open = opener(page);
   const pairs = uniq(s.links), known = pairs.filter(l => l.inv.region !== 'Unknown'), out = known.filter(l => !l.inv.tx), tx = known.filter(l => l.inv.tx);
   const r0 = s.rounds.filter(r => r.kind !== 'debt' && r.kind !== 'grant'), named = r0.filter(r => r.investors.length), un = r0.filter(r => !r.investors.length);
@@ -23,7 +22,10 @@ export async function render(main) {
   const loc = known.filter(l => l.inv.lat && l.co.metroKey), arcs = [...group(loc, l => `${l.inv.tx ? l.inv.metroKey : l.inv.region}|${l.co.metroKey}`)].map(([k, ls]) => { const [a, b] = k.split('|'); return { a, b, ls, tx: ls[0].inv.tx, lon: d3.mean(ls, l => l.inv.lon), lat: d3.mean(ls, l => l.inv.lat) }; }).filter(x => x.a !== x.b).sort((x, y) => y.ls.length - x.ls.length);
   panel(box, { id: 'arcs', title: 'From investor location to Texas metro', cap: `Line width shows the number of links. ${num(known.length - loc.length)} links to investors outside the U.S. or without a mapped city are in the table below.`, wide: true,
     head: ['From', 'To', 'Links'], rows: arcs.map(x => [x.tx ? metroName(x.a) : x.a, metroName(x.b), x.ls.length]), draw: f => drawArcs(f, us, arcs.slice(0, 70)) });
-  sankeyPanel(box, pairs);
+  matrixPanel(box, pairs, { id: 'region-metro', title: 'Where each metro’s investors are based', key: l => l.co.metroKey, name: metroName, take: 6, all: 'All metros',
+    cap: 'Investor and startup pairs, by the investor’s home region and the startup’s metro. A darker cell is a larger share of that metro’s column. “Unknown” means the investor was named in the news with no sourced headquarters.' });
+  matrixPanel(box, pairs, { id: 'region-industry', title: 'What investors from each region back', key: l => l.co.inds[0], name: indName, take: 8, all: 'All industries',
+    cap: 'The same pairs, by the startup’s main industry. A darker cell is a larger share of that industry’s column.' });
   const reg = [...group(pairs, l => l.inv.region)].sort((a, b) => b[1].length - a[1].length), g = document.createElement('div'); g.className = 'cols'; box.append(g);
   panel(g, { title: 'Links by investor region', cap: 'Unknown means we found the name in news but no sourced headquarters.', head: ['Region', 'Links'], rows: reg.map(([k, v]) => [k, v.length]), draw: f => { const o = opener(f); f.innerHTML = bars(o, reg.map(([k, v]) => ({ l: k, v: v.length, t: num(v.length), open: () => openLedger('links', v, `Links from ${k}`) })), 'b'); } });
   const mm = D.metros.map(m => { const ls = known.filter(l => l.co.metroKey === m.key), o = ls.filter(l => !l.inv.tx); return { m, ls, o }; }).filter(x => x.ls.length >= 15).sort((a, b) => b.o.length / b.ls.length - a.o.length / a.ls.length);
@@ -58,19 +60,14 @@ export function drawArcs(f, us, arcs) {
   }
   D.metros.filter(m => m.lat && arcs.some(a => a.b === m.key)).slice(0, 5).forEach(m => { const p = pr([m.lon, m.lat]); sv('circle', { cx: p[0], cy: p[1], r: 3.4, fill: css('--flare') }, s); });
 }
-function sankeyPanel(box, pairs) {
-  const st = l => l.roundRow ? stageName(l.roundRow.stage) : 'No dated round', top = (f, n) => new Set([...group(pairs, f)].sort((a, b) => b[1].length - a[1].length).slice(0, n).map(x => x[0]));
-  const tr = top(l => l.inv.region, 7), tm = top(l => l.co.metroKey, 5), ti = top(l => l.co.inds[0], 8);
-  const cols = [l => tr.has(l.inv.region) ? l.inv.region : 'Other regions', l => tm.has(l.co.metroKey) ? metroName(l.co.metroKey) : 'Other metros', l => ti.has(l.co.inds[0]) ? indName(l.co.inds[0]) : 'Other industries', st];
-  const nodes = new Map(), links = new Map(); const node = (i, n) => { const k = i + n; if (!nodes.has(k)) nodes.set(k, { key: k, name: n, col: i, ls: [] }); return nodes.get(k); };
-  pairs.forEach(l => { const p = cols.map((f, i) => node(i, f(l))); p.forEach(n => n.ls.push(l)); for (let i = 0; i < 3; i++) { const k = p[i].key + '>' + p[i + 1].key + '|' + p[0].name; if (!links.has(k)) links.set(k, { source: p[i].key, target: p[i + 1].key, ls: [], region: p[0].name }); links.get(k).ls.push(l); } });
-  const rows = [...links.values()].map(l => [l.region, nodes.get(l.source).name, nodes.get(l.target).name, l.ls.length]).sort((a, b) => b[3] - a[3]);
-  panel(box, { id: 'sankey', wide: true, title: 'Region, metro, industry, stage', cap: 'Each investor and startup pair is counted once, under the startup’s main industry. “No dated round” means the link comes from a portfolio page.', head: ['Investor region', 'From', 'To', 'Links'], rows, draw: f => {
-    const W = Math.max(720, Math.min(1180, f.clientWidth || 1000)), H = 560, wrap = document.createElement('div'); wrap.className = 'xscroll'; f.append(wrap);
-    const s = sv('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': 'Flow of investor links from region to metro to industry to stage' }, wrap);
-    const g = d3.sankey().nodeId(d => d.key).nodeWidth(11).nodePadding(11).nodeAlign(d3.sankeyLeft).extent([[4, 8], [W - 132, H - 8]])({ nodes: [...nodes.values()].map(n => ({ ...n })), links: [...links.values()].map(l => ({ ...l, value: l.ls.length })) });
-    g.links.forEach(l => { const p = sv('path', { d: d3.sankeyLinkHorizontal()(l), fill: 'none', stroke: color(l.region), 'stroke-opacity': .32, 'stroke-width': Math.max(1, l.width), class: 'sk' }, s); sv('title', {}, p).textContent = `${l.region}: ${l.source.name} to ${l.target.name}, ${l.ls.length} links`; p.onclick = () => openLedger('links', l.ls, `${l.source.name} to ${l.target.name}`, `Investors from ${l.region}`); });
-    g.nodes.forEach(n => { const r = sv('rect', { x: n.x0, y: n.y0, width: n.x1 - n.x0, height: Math.max(1.5, n.y1 - n.y0), fill: n.col === 0 ? color(n.name) : css('--ink-2'), class: 'sk', tabindex: 0, role: 'button', 'aria-label': `${n.name}: ${n.ls.length} links` }, s), go = () => openLedger('links', n.ls, n.name); r.onclick = go; r.onkeydown = e => { if (e.key === 'Enter') go(); }; if (n.y1 - n.y0 > 7) { const t = sv('text', { x: n.x1 + 6, y: (n.y0 + n.y1) / 2 + 4, class: 'lbl' }, s); t.textContent = `${n.name} ${num(n.ls.length)}`; } });
+// Investor region down the side, a startup attribute across the top. Each cell opens its links.
+function matrixPanel(box, pairs, { id, title, cap, key, name, take, all }) {
+  const regs = [...group(pairs, l => l.inv.region)].sort((a, b) => (a[0] === 'Unknown') - (b[0] === 'Unknown') || b[1].length - a[1].length);
+  const cols = [...group(pairs, key)].sort((a, b) => b[1].length - a[1].length).slice(0, take), cell = group(pairs, l => l.inv.region + '|' + key(l));
+  panel(box, { id, wide: true, title, cap, head: ['Investor region', ...cols.map(c => name(c[0])), all], rows: regs.map(([r, ls]) => [r, ...cols.map(c => (cell.get(r + '|' + c[0]) || []).length), ls.length]), draw: f => {
+    const o = opener(f);
+    f.innerHTML = `<div class="xscroll"><table class="matrix"><thead><tr><th></th>${cols.map(c => `<th scope="col">${esc(name(c[0]))}</th>`).join('')}<th scope="col">${all}</th></tr></thead><tbody>${regs.map(([r, ls]) => `<tr><th scope="row">${esc(r)}</th>${cols.map(c => {
+      const list = cell.get(r + '|' + c[0]) || []; if (!list.length) return '<td class="nil">·</td>';
+      return `<td><button style="--a:${Math.round(5 + 60 * list.length / c[1].length)}%" ${o(() => openLedger('links', list, `${r} to ${name(c[0])}`))} aria-label="${esc(r)} to ${esc(name(c[0]))}: ${list.length} links, ${pct(list.length / c[1].length)} of the column. Open them">${num(list.length)}</button></td>`; }).join('')}<td class="nil" style="color:var(--ink-2)">${num(ls.length)}</td></tr>`).join('')}</tbody></table></div>`;
   } });
 }
-export const update = async main => { const y = main.scrollTop; main.innerHTML = ''; await render(main); main.scrollTop = y; };

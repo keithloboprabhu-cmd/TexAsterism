@@ -17,7 +17,7 @@ export function render(main) {
       { label: 'What it does', val: c => c.desc || null, html: c => `<div class="d about" title="${esc(c.desc || '')}">${esc(c.desc || '')}</div>`, hide: true },
       { label: 'Where', val: c => c.city, html: c => { const m = metroName(c.metroKey); return `<span title="${esc(m)}">${esc(c.city || m)}</span>`; }, hide: true, nw: true },
       { label: 'Industry', val: c => c.inds.map(indName).join(', '), html: c => c.inds.length ? `<span title="${esc(c.inds.map(indName).join(', '))}">${esc(indName(c.inds[0]))}${c.inds.length > 1 ? ` <span class="muted">+${c.inds.length - 1}</span>` : ''}</span>` : '', hide: true, nw: true }, { label: 'Equity raised', val: c => c.equity, html: c => c.equity ? usd(c.equity) : '<span class="muted">none found</span>', num: true },
-      { label: 'Awards', val: c => c.grants, html: c => c.grants ? usd(c.grants) : '', num: true, hide: true }, { label: 'First seen', val: c => c.first_seen, num: true, hide: true },
+      { label: 'Awards', val: c => c.grants, html: c => c.grants ? usd(c.grants) : '', num: true, hide: true, xl: true }, { label: 'First seen', val: c => c.first_seen, num: true, hide: true, xl: true },
       { label: 'Investors', val: c => c.investors.length, html: c => c.investors.length || '', num: true, hide: true }, { label: 'Status', val: c => statusLabel[c.statusName], hide: true, nw: true }];
     wire(page, s.companies, cols, 4, 'startups', c => `${c.name} ${c.desc} ${c.city} ${c.domain}`);
   } else {
@@ -33,7 +33,7 @@ export function render(main) {
       { label: 'Investor', val: v => v.name, html: v => `${invLink(v)}<div class="d meta">${esc([typeLabel[v.typeName], v.city].filter(Boolean).join(' · '))}</div>`, nw: true },
       { label: 'About', val: v => v.desc || null, html: v => `<div class="d about" title="${esc(v.desc || '')}">${esc(v.desc || '')}</div>`, hide: true }, { label: 'Type', val: v => typeLabel[v.typeName], hide: true },
       { label: 'Based in', val: v => [v.city, v.state || v.country].filter(Boolean).join(', '), html: v => esc([v.city, v.state || v.country].filter(Boolean).join(', ')) || '<span class="muted">not known</span>', hide: true },
-      { label: 'Startups', val: v => n.get(v)?.size || 0, num: true }, { label: 'Rounds joined', val: v => rd.get(v) || 0, num: true, hide: true },
+      { label: 'Startups', val: v => n.get(v)?.size || 0, num: true }, { label: 'Rounds joined', val: v => rd.get(v) || 0, num: true, hide: true, xl: true },
       { label: 'Size of rounds joined', val: v => tot.get(v) || 0, html: v => tot.get(v) ? usd(tot.get(v)) : '', num: true, hide: true }, { label: 'Latest dated deal', val: v => lastY.get(v) || null, num: true, hide: true }];
     wire(page, rows, cols, 4, 'investors', v => `${v.name} ${v.desc} ${v.city} ${v.sectors.join(' ')} ${v.stages.join(' ')}`);
   }

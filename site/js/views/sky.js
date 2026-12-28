@@ -4,12 +4,12 @@
 //   brightness  how recently it has a dated fact
 //   ring        acquired, public, closed or moved away
 // An investor's tracked portfolio draws as a constellation. The year control replays the sky filling in.
-import { D, F, badge, css, day, esc, group, href, indName, num, sel, still, sum, typeLabel, uniq, usd } from '../core.js';
+import { D, F, HASH, badge, css, day, esc, group, href, indName, num, sel, still, sum, typeLabel, uniq, usd } from '../core.js';
 import { openLedger } from '../ui.js';
 
 const PROFILE = [[0, 30], [.2, 30], [.215, 20], [.27, 20], [.285, 11], [.5, 11], [.512, 6], [.74, 6], [.752, 2], [1, 2]];   // the caprock, stepping down to the coast
 const ground = u => { for (let i = 1; i < PROFILE.length; i++) if (u <= PROFILE[i][0]) { const [a, b] = PROFILE[i - 1], [c, d] = PROFILE[i]; return b + (d - b) * (u - a) / (c - a || 1); } return 2; };
-const SERIES = ['--bonnet', '--sage', '--violet'], LO = 5, GONE = new Set(['acquired', 'public', 'shut_down', 'moved_out', 'exited']);
+const SERIES = ['--bonnet', '--sage', '--flare'], LO = 5, GONE = new Set(['acquired', 'public', 'shut_down', 'moved_out', 'exited']);
 const frac = x => x - Math.floor(x), rnd = (i, k) => frac(Math.sin(i * 12.9898 + k * 78.233) * 43758.5453);
 const gauss = (i, k) => Math.sqrt(-2 * Math.log(rnd(i, k) + 1e-9)) * Math.cos(2 * Math.PI * rnd(i, k + 1));
 
@@ -43,7 +43,7 @@ function build() {
 const eqAt = s => { let v = 0; for (const [y, t] of s.cum) { if (y > year) break; v = t; } return v; };
 function aim(animate) {
   const top = Math.log10(Math.max(1e9, ...stars.map(s => s.cum.at(-1)?.[1] || 0)) * 2.2), sc = Math.min(1, H / 520);
-  geo = { l: W < 600 ? 50 : 58, r: 16, top: W < 600 ? 92 : 104, base: H - 44, sc, lg: top }; geo.floor = geo.base - 30 * sc - 26; geo.span = geo.floor - geo.top;
+  geo = { l: W < 600 ? 50 : 58, r: 16, top: W < 600 ? 104 : 132, base: H - 44, sc, lg: top }; geo.floor = geo.base - 30 * sc - 26; geo.span = geo.floor - geo.top;
   geo.x = u => geo.l + u * (W - geo.l - geo.r); geo.y = v => geo.floor - (Math.log10(v) - LO) / (top - LO) * geo.span; geo.g = u => geo.base - ground(u) * sc;
   let moving = false;
   for (const s of stars) {
@@ -69,39 +69,36 @@ function tree(pts) {                           // shortest set of lines joining 
 function draw() {
   if (!g || !W) return; const v = css, dpr = Math.min(2, devicePixelRatio || 1);
   g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-  const ink3 = v('--ink-3'), ink2 = v('--ink-2'), ink = v('--ink'), star = v('--star'), hot = v('--flare-hot'), line = v('--line'), serif = '"Source Serif 4", Georgia, serif', sans = '"IBM Plex Sans", Arial, sans-serif';
-  // last light along the horizon
-  const glow = g.createLinearGradient(0, geo.floor - 40, 0, geo.base); glow.addColorStop(0, 'transparent'); glow.addColorStop(1, star); g.globalAlpha = .07; g.fillStyle = glow; g.fillRect(0, geo.floor - 40, W, geo.base - geo.floor + 40); g.globalAlpha = 1;
+  const ink3 = v('--ink-3'), ink2 = v('--ink-2'), ink = v('--ink'), star = v('--star'), hot = v('--flare-hot'), line = v('--line'), sans = 'Inter, system-ui, sans-serif';
   // altitude lines
-  g.font = `italic 11.5px ${serif}`; g.textBaseline = 'middle'; g.lineWidth = 1;
-  for (const a of [1e5, 1e6, 1e7, 1e8, 1e9, 1e10]) { const y = Math.round(geo.y(a)) + .5; if (y < geo.top - 2) break; g.strokeStyle = line; g.beginPath(); g.moveTo(geo.l, y); g.lineTo(W - geo.r, y); g.stroke(); g.fillStyle = ink3; g.textAlign = 'right'; g.fillText(usd(a), geo.l - 8, y); }
-  g.textAlign = 'right'; g.fillStyle = ink3; g.fillText('none', geo.l - 8, geo.floor + 16); g.textAlign = 'left'; g.fillText('equity raised', geo.l, geo.top - 12);
+  g.font = `12px ${sans}`; g.textBaseline = 'middle'; g.lineWidth = 1;
+  for (const a of [1e5, 1e6, 1e7, 1e8, 1e9, 1e10]) { const y = Math.round(geo.y(a)) + .5; if (y < geo.top - 2) break; g.strokeStyle = line; g.beginPath(); g.moveTo(geo.l, y); g.lineTo(W - geo.r, y); g.stroke(); g.fillStyle = ink3; g.textAlign = 'right'; g.fillText(usd(a), geo.l - 10, y); }
+  g.textAlign = 'right'; g.fillStyle = ink3; g.fillText('none', geo.l - 10, geo.floor + 16); g.textAlign = 'left'; g.fillText('Equity raised', geo.l, geo.top - 14);
   // constellations
   const shown = [...pins, ...(peek != null && !pins.includes(peek) ? [peek] : [])], member = new Set();
   shown.forEach(i => {
     const col = v(pins.includes(i) ? SERIES[pins.indexOf(i) % 3] : '--ink-2'), pts = [...(members.get(i) || [])].map(k => byI.get(k)).filter(s => s && s.a > .05);
-    g.strokeStyle = col; g.globalAlpha = .75; g.lineWidth = 1; g.beginPath(); tree(pts).forEach(([a, b]) => { g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); }); g.stroke();
+    g.strokeStyle = col; g.globalAlpha = .7; g.lineWidth = 1; g.beginPath(); tree(pts.filter(s => s.e > 0)).forEach(([a, b]) => { g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); }); g.stroke();
     g.globalAlpha = 1; pts.forEach(s => { member.add(s); g.beginPath(); g.arc(s.x, s.y, s.r + 3.2, 0, 7); g.stroke(); });
-    if (pts.length) { const t = pts.reduce((a, b) => b.y < a.y ? b : a), name = D.investors[i].name.toUpperCase(); g.font = `500 10.5px ${sans}`; try { g.letterSpacing = '1.2px'; } catch { /* older browsers */ } g.fillStyle = col; g.textAlign = t.x > W - 160 ? 'right' : 'left'; g.textBaseline = 'alphabetic'; g.fillText(name, t.x + (t.x > W - 160 ? -8 : 8), t.y - 9); try { g.letterSpacing = '0px'; } catch { /* same */ } }
+    if (pts.length) { const t = pts.reduce((a, b) => b.y < a.y ? b : a), name = D.investors[i].name; g.font = `600 12.5px ${sans}`; g.fillStyle = col; g.textAlign = t.x > W - 160 ? 'right' : 'left'; g.textBaseline = 'alphabetic'; g.fillText(name, t.x + (t.x > W - 160 ? -8 : 8), t.y - 12); }
   });
   // stars: quiet ones first, so the bright ones sit on top
   const dim = shown.length > 0;
   for (const pass of [0, 1]) for (const s of stars) {
     if (s.a < .02 || (s.a >= .9) !== !!pass) continue;
     g.globalAlpha = s.a * (dim && !member.has(s) ? .28 : 1); g.fillStyle = g.strokeStyle = s.hot ? hot : star;
-    if (s.hot) { g.shadowColor = star; g.shadowBlur = 9; }
-    g.beginPath(); g.arc(s.x, s.y, s.gone ? s.r + .7 : s.r, 0, 7); if (s.gone) { g.lineWidth = 1; g.stroke(); } else g.fill(); g.shadowBlur = 0;
+    g.beginPath(); g.arc(s.x, s.y, s.gone ? s.r + .7 : s.r, 0, 7); if (s.gone) { g.lineWidth = 1; g.stroke(); } else g.fill();
   }
   g.globalAlpha = 1;
   // the highest stars carry their names
-  g.font = `italic 12.5px ${serif}`; g.textBaseline = 'middle'; const boxes = [], cap = W < 600 ? 6 : 16;
+  g.font = `12.5px ${sans}`; g.textBaseline = 'middle'; const boxes = [], cap = W < 600 ? 5 : 12;
   [...stars].filter(s => s.a > .05 && s.e > 0 && (!dim || member.has(s))).sort((a, b) => b.e - a.e).slice(0, 60).some(s => {
     const w = g.measureText(s.c.name).width, left = s.x + s.r + 7 + w > W - geo.r, bx = left ? s.x - s.r - 7 - w : s.x + s.r + 7, b = [bx - 3, s.y - 9, bx + w + 3, s.y + 9];
     if (bx < geo.l || boxes.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])) return false;
     boxes.push(b); g.fillStyle = member.has(s) ? ink : ink2; g.textAlign = 'left'; g.fillText(s.c.name, bx, s.y); return boxes.length >= cap;
   });
   // the ground
-  g.beginPath(); g.moveTo(0, H); g.lineTo(0, geo.base - PROFILE[0][1] * geo.sc); for (const [u, h] of PROFILE) g.lineTo(geo.x(u), geo.base - h * geo.sc); g.lineTo(W, geo.base - 2 * geo.sc); g.lineTo(W, H); g.closePath(); g.fillStyle = v('--mesa'); g.fill();
+  g.beginPath(); g.moveTo(0, H); g.lineTo(0, geo.base - PROFILE[0][1] * geo.sc); for (const [u, h] of PROFILE) g.lineTo(geo.x(u), geo.base - h * geo.sc); g.lineTo(W, geo.base - 2 * geo.sc); g.lineTo(W, H); g.closePath(); g.fillStyle = v('--bg'); g.fill();
   g.beginPath(); g.moveTo(0, geo.base - PROFILE[0][1] * geo.sc); for (const [u, h] of PROFILE) g.lineTo(geo.x(u), geo.base - h * geo.sc); g.lineTo(W, geo.base - 2 * geo.sc); g.strokeStyle = v('--rock'); g.lineWidth = 1; g.stroke();
   // reticle on the star under the pointer or the one opened
   for (const s of [picked, hover]) if (s && s.a > .02) { const r = s.r + 7; g.strokeStyle = ink; g.lineWidth = 1; g.beginPath(); g.arc(s.x, s.y, r, 0, 7); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { g.moveTo(s.x + dx * (r + 2), s.y + dy * (r + 2)); g.lineTo(s.x + dx * (r + 7), s.y + dy * (r + 7)); } g.stroke(); }
@@ -113,10 +110,13 @@ function size() {
 
 // ---- the parts around the sky ----------------------------------------------------------------------
 function axis() {
-  const px = W - geo.l - geo.r;
-  // a small metro keeps its stars but gives up its label when there is no room for the name
-  root.querySelector('.sky-metros').innerHTML = cols.map(c => { const room = c.w * px, fits = room >= c.m.name.length * 6 + 6; if (!fits && c.n < 10) return ''; const name = fits ? c.m.name : c.m.short || c.m.name;
-    return `<button style="left:${(geo.l + c.x * px).toFixed(1)}px" data-m="${c.m.key}" aria-pressed="${F.metros.has(c.m.key)}" aria-label="${esc(c.m.name)}: ${num(c.n)} startups. Select to filter" title="${esc(c.m.name)}"><b>${esc(name)}</b><span>${num(c.n)}</span></button>`; }).join('');
+  const px = W - geo.l - geo.r, placed = []; g.font = '500 12.5px Inter, system-ui, sans-serif';
+  const html = new Map(); [...cols].sort((a, b) => b.n - a.n).forEach(c => {
+    const x = geo.l + c.x * px;
+    for (const name of (c.n >= 10 ? [c.m.name, c.m.short] : [c.m.name]).filter(Boolean)) { const w = Math.max(g.measureText(name).width, 30) + 18, box = [x - w / 2, x + w / 2]; if (box[0] < 2 || box[1] > W - 2 || placed.some(p => box[0] < p[1] && box[1] > p[0])) continue;
+      placed.push(box); html.set(c, `<button style="left:${x.toFixed(1)}px" data-m="${c.m.key}" aria-pressed="${F.metros.has(c.m.key)}" aria-label="${esc(c.m.name)}: ${num(c.n)} startups. Select to filter" title="${esc(c.m.name)}"><b>${esc(name)}</b><span>${num(c.n)}</span></button>`); break; }
+  });
+  root.querySelector('.sky-metros').innerHTML = cols.map(c => html.get(c) || '').join('');
 }
 function readout() {
   const vis = stars.filter(s => s.on), rs = S.equity.filter(r => r.year <= year && byI.has(r.co.i)), inv = [...members.keys()];
@@ -131,13 +131,13 @@ function readout() {
 function dock() {
   const list = root.querySelector('.night-list'), q = find.trim().toLowerCase();
   root.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tab === tab)));
-  root.querySelector('.night-find').hidden = tab !== 'con';
+  root.querySelector('.night-find').hidden = root.querySelector('.night-note').hidden = tab !== 'con';
   if (tab === 'con') {
     const rows = [...members].map(([i, set]) => ({ v: D.investors[i], n: set.size })).filter(x => !q || x.v.name.toLowerCase().includes(q)).sort((a, b) => b.n - a.n || a.v.name.localeCompare(b.v.name)).slice(0, 60);
-    list.innerHTML = rows.map(({ v, n }) => { const k = pins.indexOf(v.i); return `<li><button data-v="${v.i}" aria-pressed="${k >= 0}">${k >= 0 ? `<i style="background:var(${SERIES[k % 3]})"></i>` : ''}<span><b>${esc(v.name)}</b><small>${esc([typeLabel[v.typeName], v.tx ? v.city || 'Texas' : v.region !== 'Unknown' ? v.region : ''].filter(Boolean).join(', '))}</small></span><em>${num(n)}</em></button></li>`; }).join('') || '<li class="muted none">No investor by that name has a link in these filters.</li>';
+    list.innerHTML = rows.map(({ v, n }) => { const k = pins.indexOf(v.i); return `<li><button class="row" data-v="${v.i}" aria-pressed="${k >= 0}">${k >= 0 ? `<i style="background:var(${SERIES[k % 3]})"></i>` : ''}<span><b>${esc(v.name)}</b><small>${esc([typeLabel[v.typeName], v.tx ? v.city || 'Texas' : v.region !== 'Unknown' ? v.region : ''].filter(Boolean).join(', '))}</small></span><em>${num(n)}</em></button></li>`; }).join('') || '<li class="muted none">No investor by that name has a link in these filters.</li>';
   } else {
     const rs = S.equity.filter(r => r.date && r.date <= D.meta.as_of && r.year <= year && byI.has(r.co.i)).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 40);
-    list.innerHTML = rs.map(r => `<li><button data-c="${r.co.i}"><span><b>${esc(r.co.name)}</b><small>${day(r.date)}</small></span><em>${usd(r.amount)}</em></button></li>`).join('') || '<li class="muted none">No dated raises in these filters.</li>';
+    list.innerHTML = rs.map(r => `<li><button class="row" data-c="${r.co.i}"><span><b>${esc(r.co.name)}</b><small>${day(r.date)}</small></span><em>${usd(r.amount)}</em></button></li>`).join('') || '<li class="muted none">No dated raises in these filters.</li>';
   }
 }
 function card() {
@@ -155,7 +155,7 @@ function tip() {
   el.style.left = Math.max(4, Math.min(W - el.offsetWidth - 4, s.x + 14)) + 'px'; el.style.top = Math.max(4, s.y - el.offsetHeight - 10) + 'px';
 }
 const near = e => { const b = canvas.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; let best = null, d = (e.pointerType === 'touch' ? 22 : 13) ** 2; for (const s of stars) { if (s.a < .02) continue; const q = (s.x - x) ** 2 + (s.y - y) ** 2; if (q < d) { d = q; best = s; } } return best; };
-function pin(i) { const k = pins.indexOf(i); if (k >= 0) pins.splice(k, 1); else { pins.push(i); if (pins.length > 3) pins.shift(); } peek = null; dock(); draw(); }
+function pin(i) { const k = pins.indexOf(i); if (k >= 0) pins.splice(k, 1); else { pins.push(i); if (pins.length > 3) pins.shift(); } peek = null; history.replaceState(null, '', href('sky', pins.length ? { pin: pins.map(p => D.investors[p].id).join(',') } : {})); dock(); draw(); }
 const stop = () => { clearInterval(timer); timer = null; const b = root?.querySelector('.play'); if (b) b.textContent = 'Play'; };
 function setYear(y, animate = true) { year = y; aim(animate && !still()); readout(); if (tab === 'raise') dock(); card(); }
 function play() { if (year >= F.y1) setYear(F.y0, false); root.querySelector('.play').textContent = 'Pause'; timer = setInterval(() => { if (year >= F.y1) return stop(); setYear(year + 1); }, still() ? 1500 : 650); }
@@ -165,15 +165,16 @@ export async function render(main) {
     <div class="night-sky"><canvas role="img" aria-label="Chart: each tracked startup as a point. Left to right are metros from west to east; higher points have raised more equity; brighter points were active more recently. The first total above opens the same records as a table."></canvas>
       <div class="sky-metros" role="group" aria-label="Metros, west to east. Select one to filter"></div>
       <div class="map-readout"><div class="stats" role="group" aria-label="Totals. Open any number to see its records"></div></div>
-      <ul class="night-key"><li><i class="k1"></i>Higher: more equity raised</li><li><i class="k2"></i>Brighter: active more recently</li><li><i class="k3"></i>Ring: acquired, public, closed or moved</li></ul>
+      <ul class="night-key"><li><i class="k1"></i>Higher: more equity raised</li><li><i class="k2"></i>Brighter: active more recently</li><li><i class="k3"></i>Ring: acquired, public or closed</li></ul>
       <div class="night-tip tip" hidden></div><div class="night-card" hidden></div></div>
-    <aside class="night-dock" aria-label="Year, constellations and latest raises">
+    <aside class="dock night-dock" aria-label="Year, constellations and latest raises"><div class="dock-head">
       <div class="scrub"><div class="scrub-top"><span class="yr"></span><span class="ct" aria-live="polite"></span><button class="btn small play">Play</button></div><div class="scrub-bars" aria-hidden="true"></div><input type="range" aria-label="Year" min="${F.y0}" max="${F.y1}" step="1"><div class="scrub-axis"><span>${F.y0}</span><span>Equity raised by year</span><span>${F.y1}</span></div></div>
       <div class="seg" role="group" aria-label="List"><button data-tab="con">Constellations</button><button data-tab="raise">Latest raises</button></div>
       <input class="find night-find" type="search" placeholder="Find an investor" aria-label="Find an investor">
-      <p class="night-note">An investor’s tracked Texas startups, joined as a constellation. Choose up to three.</p>
-      <ol class="night-list"></ol></aside></div>`;
+      <p class="night-note">Choose up to three investors to join their tracked Texas startups as constellations.</p></div>
+      <ol class="dock-list night-list"></ol></aside></div>`;
   root = main.firstElementChild; canvas = root.querySelector('canvas'); g = canvas.getContext('2d'); stars.forEach(s => { s.y = null; });
+  pins = (HASH().q.get('pin') || '').split(',').map(id => D.invById.get(id)?.i).filter(i => i != null).slice(0, 3);
   build(); year = F.y1; bars();
   canvas.onpointermove = e => { const s = near(e); if (s !== hover) { hover = s; canvas.style.cursor = s ? 'pointer' : ''; draw(); tip(); } };
   canvas.onpointerleave = () => { hover = null; draw(); tip(); };
@@ -193,7 +194,7 @@ export async function render(main) {
   ro = new ResizeObserver(size); ro.observe(canvas.parentElement); size(); readout(); dock();
   document.fonts?.ready.then(() => root?.isConnected && draw());
   // once per visit, replay the sky filling in
-  if (!played && !still() && F.y1 > F.y0 && !new URLSearchParams(location.hash.split('?')[1] || '').has('y')) { played = true; setYear(F.y0, false); setTimeout(() => root?.isConnected && !timer && year === F.y0 && play(), 500); }
+  if (!played && !still() && F.y1 > F.y0 && !pins.length && !HASH().q.has('y')) { played = true; setYear(F.y0, false); setTimeout(() => root?.isConnected && !timer && year === F.y0 && play(), 500); }
 }
 function bars() {
   const by = group(S.equity, r => r.year), ys = []; for (let y = F.y0; y <= F.y1; y++) ys.push([y, sum(by.get(y) || [], r => r.amount)]);

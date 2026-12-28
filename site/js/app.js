@@ -4,7 +4,9 @@ import { closeLedger, foldNotes, icon } from './ui.js';
 import { palette } from './palette.js';
 
 const $ = s => document.querySelector(s);
-const VIEWS = [['sky', 'Night sky'], ['map', 'Map'], null, ['startups', 'Startups'], ['investors', 'Investors'], null, ['flow', 'Capital flow'], ['network', 'Network'], ['industries', 'Industries'], ['metros', 'Metro face-off'], ['momentum', 'Momentum'], null, ['pulse', 'The Pulse'], ['stories', 'Stories'], null, ['coverage', 'Coverage'], ['about', 'About']];
+// a string starts a group in the sidebar
+const VIEWS = ['Explore', ['sky', 'Night sky'], ['map', 'Map'], 'Directory', ['startups', 'Startups'], ['investors', 'Investors'], 'Analysis', ['flow', 'Capital flow'], ['network', 'Co-investors'], ['industries', 'Industries'], ['metros', 'Metro face-off'], ['momentum', 'Momentum'], 'Updates', ['pulse', 'The Pulse'], ['stories', 'Stories'], 'About the data', ['coverage', 'Coverage'], ['about', 'About']];
+const PAGES = VIEWS.filter(Array.isArray);
 const PRIMARY = ['sky', 'map', 'startups', 'investors']; // the phone bar shows these; the rest sit behind More
 const FILE = { map: 'home', startup: 'profile', investor: 'profile', startups: 'directory', investors: 'directory', story: 'stories' };
 const NAV = { startup: 'startups', investor: 'investors', story: 'stories' };
@@ -13,7 +15,7 @@ let current = null, token = 0;
 function toggleTheme() { $('#theme').click(); }
 function rail(active) {
   openMore(false);
-  $('#rail').innerHTML = VIEWS.map(v => v ? `<a href="${href(v[0])}" class="${PRIMARY.includes(v[0]) ? '' : 'sec'}" title="${v[1]}" ${v[0] === active ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${icon[v[0]]}</svg><span>${v[1]}</span></a>` : '<div class="sep"></div>').join('')
+  $('#rail').innerHTML = VIEWS.map(v => Array.isArray(v) ? `<a href="${href(v[0])}" class="${PRIMARY.includes(v[0]) ? '' : 'sec'}" title="${v[1]}" ${v[0] === active ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${icon[v[0]]}</svg><span>${v[1]}</span></a>` : `<div class="grp">${v}</div>`).join('')
     + `<button class="more ${PRIMARY.includes(active) ? '' : 'here'}" aria-expanded="false" aria-controls="rail"><svg viewBox="0 0 24 24" aria-hidden="true">${icon.more}</svg><span>More</span></button>`;
 }
 function openMore(open) {
@@ -28,7 +30,7 @@ async function route() {
   readFilters(q); invalidate();
   document.body.classList.toggle('embed', q.get('embed') === '1');
   document.body.dataset.view = NAV[view] || view || 'sky';
-  const known = VIEWS.some(v => v && v[0] === view) || NAV[view];
+  const known = PAGES.some(v => v[0] === view) || NAV[view];
   const name = known ? view : 'sky';
   rail(NAV[name] || name); filterBar(NAV[name] || name);
   const key = name + '/' + (id || '');
@@ -39,7 +41,7 @@ async function route() {
   current?.mod.leave?.(); closeLedger();
   const same = current?.key === key, y = main.scrollTop;
   current = { key, mod }; main.innerHTML = ''; main.className = 'v-' + name;
-  document.title = `${VIEWS.find(v => v && v[0] === (NAV[name] || name))[1]} · Caprock`;
+  document.title = `${PAGES.find(v => v[0] === (NAV[name] || name))[1]} · Caprock`;
   await mod.render(main, id, q);
   main.scrollTop = same ? y : 0;
   const only = q.get('chart'); if (only) { const c = document.getElementById('chart-' + only); if (c) { main.replaceChildren(c); c.classList.add('solo'); } }
@@ -59,10 +61,11 @@ function filterBar(view) {
   if (noFilters.has(view)) { bar.innerHTML = ''; return; }
   const nm = (set, f, none) => set.size === 0 ? none : set.size === 1 ? f([...set][0]) : `${set.size} chosen`;
   const chips = [
-    ['y', 'Years', `${F.y0} to ${F.y1}`, F.y0 !== D.minYear || F.y1 !== D.maxYear], ['m', 'Metro', nm(F.metros, metroName, 'any'), F.metros.size],
+    ['y', 'Years', `${F.y0}–${F.y1}`, F.y0 !== D.minYear || F.y1 !== D.maxYear], ['m', 'Metro', nm(F.metros, metroName, 'any'), F.metros.size],
     ['i', 'Industry', nm(F.inds, k => D.industries.find(x => x.key === k)?.label, 'any'), F.inds.size], ['s', 'Stage', nm(F.stages, stageName, 'any'), F.stages.size],
     ['v', 'Investor', F.investor ? D.invById.get(F.investor).name : 'any', !!F.investor], ['c', 'Confidence', CONF[F.conf], F.conf !== 'std']];
-  bar.innerHTML = chips.map(([k, l, v, on]) => `<div class="f"><button class="chip ${on ? 'on' : ''}" data-f="${k}" aria-expanded="false">${l} <span class="v">${esc(v)}</span><span class="caret"></span></button></div>`).join('')
+  // a filter shows only its name until it is set; the years always show
+  bar.innerHTML = chips.map(([k, l, v, on]) => `<div class="f"><button class="chip ${on ? 'on' : ''}" data-f="${k}" aria-expanded="false" aria-label="${l}: ${esc(v)}">${on || k === 'y' ? `${k === 'y' ? '' : l + ' '}<span class="v">${esc(v)}</span>` : l}<span class="caret"></span></button></div>`).join('')
     + (filtersOn() ? '<button class="linkbtn" data-clear>Clear filters</button>' : '');
   if (openPop) { const b = bar.querySelector(`[data-f="${openPop}"]`); if (b) pop(b, openPop); }
 }
@@ -124,7 +127,7 @@ $('#theme').onclick = () => { const t = document.documentElement.dataset.theme =
 
 const ready = load();
 ready.then(() => {
-  const open = palette({ views: VIEWS, toggleTheme });
+  const open = palette({ views: PAGES, toggleTheme });
   $('#asof').innerHTML = `<b>Data as of ${day(D.meta.as_of)}</b>Public sources only. “Tracked” is not “all”.`;
   $('#commands').onclick = open;
   document.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); open(); } });

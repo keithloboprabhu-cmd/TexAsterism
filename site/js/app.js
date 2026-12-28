@@ -6,6 +6,7 @@ import { palette } from './palette.js';
 const $ = s => document.querySelector(s);
 const VIEWS = [['map', 'Live map'], ['flow', 'Capital flow'], ['investors', 'Investors'], ['startups', 'Startups'], ['network', 'Network'], ['industries', 'Industries'], ['metros', 'Metro face-off'], ['momentum', 'Momentum'], ['pulse', 'The Pulse'], ['stories', 'Stories'], null, ['coverage', 'Coverage'], ['about', 'About']];
 const LAYOUTS = [['horizon', 'Horizon'], ['console', 'Console'], ['atlas', 'Atlas']];
+const PRIMARY = ['map', 'flow', 'investors', 'startups']; // the phone bar shows these; the rest sit behind More
 const FILE = { map: 'home', startup: 'profile', investor: 'profile', startups: 'directory', investors: 'directory', story: 'stories' };
 const NAV = { startup: 'startups', investor: 'investors', story: 'stories' };
 let current = null, token = 0;
@@ -21,9 +22,17 @@ function setLayout(name, go = true) {
 }
 function toggleTheme() { $('#theme').click(); }
 function rail(active) {
-  $('#rail').innerHTML = VIEWS.map(v => v ? `<a href="${href(v[0])}" ${v[0] === active ? 'aria-current="page"' : ''}><svg viewBox="0 0 20 20" aria-hidden="true">${icon[v[0]]}</svg>${v[1]}</a>` : '<div class="sep"></div>').join('');
-  const a = $('#rail [aria-current]'); if (a && innerWidth <= 820) a.scrollIntoView({ inline: 'center', block: 'nearest' });
+  openMore(false);
+  $('#rail').innerHTML = VIEWS.map(v => v ? `<a href="${href(v[0])}" class="${PRIMARY.includes(v[0]) ? '' : 'sec'}" ${v[0] === active ? 'aria-current="page"' : ''}><svg viewBox="0 0 20 20" aria-hidden="true">${icon[v[0]]}</svg>${v[1]}</a>` : '<div class="sep"></div>').join('')
+    + `<button class="more ${PRIMARY.includes(active) ? '' : 'here'}" aria-expanded="false" aria-controls="rail"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h.01M10 10h.01M16 10h.01"/></svg><span>More</span></button>`;
 }
+function openMore(open) {
+  const r = $('#rail'), b = r.querySelector('.more'); r.classList.toggle('open', open);
+  if (b) { b.setAttribute('aria-expanded', String(open)); b.querySelector('span').textContent = open ? 'Close' : 'More'; }
+}
+$('#rail').onclick = e => { if (e.target.closest('.more')) openMore(!$('#rail').classList.contains('open')); else if (e.target.closest('a')) openMore(false); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#rail').classList.contains('open')) { openMore(false); $('#rail .more').focus(); } });
+document.addEventListener('pointerdown', e => { if (!e.target.closest('#rail')) openMore(false); });
 async function route() {
   const { path, q } = HASH(); const [view, id] = path.split('/'); const me = ++token;
   readFilters(q); invalidate();

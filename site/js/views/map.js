@@ -157,6 +157,8 @@ export async function render(main) {
       if (found.length > 1 && map.getZoom() >= 11) popup(at, listCard(found)); else popup(at, found[0].typeName === undefined ? coCard(found[0]) : invCard(found[0]));
     });
     map.on('moveend', () => { tags(); tell('caprock:view'); });
+    // close in, the statewide headline would sit on top of the streets
+    map.on('zoom', () => el.classList.toggle('zoomed', map.getZoom() > 8.5));
     addRoads(); vis(); paint(); addTiles(); el.dataset.ready = 1; tell('caprock:view');
     const want = HASH().q.get('at'), hit = want && (D.byId.get(want) || D.invById.get(want));
     if (hit?.lat) { if (!hit.addr && hit.was) { layers.old = true; el.querySelector('[data-l="old"]').checked = true; paint(); } map.jumpTo({ center: posOf(hit), zoom: hit.addr || hit.was ? 15.5 : 11.5 }); popup(posOf(hit), hit.typeName === undefined ? coCard(hit) : invCard(hit)); }

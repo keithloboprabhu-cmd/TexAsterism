@@ -200,6 +200,7 @@ with sync_playwright() as p:
     check(page.evaluate("window.__wcmap.getZoom()") > 14, "Locate does not zoom to the address")
     check(page.locator(".ptag").count() > 0, "close zoom shows no names on exact points")
     if OUT:
+        check(not page.is_visible(".map-readout h1"), "the headline still covers the map when zoomed in")
         page.screenshot(path=str(OUT / "street.jpg"), type="jpeg", quality=75)
     page.evaluate("window.__wcmap.fitBounds([[-106.7, 25.8], [-93.4, 36.6]], {animate: false})")
     page.wait_for_timeout(600)
@@ -221,6 +222,12 @@ with sync_playwright() as p:
     watch(phone, "phone-layouts")
     phone.goto(BASE + "#/map")
     phone.wait_for_selector(".sky-metros [data-m]")
+    check(phone.locator(".rail a:visible").count() == 4, "phone: the bar should show four views and More")
+    phone.click(".rail .more")
+    check(phone.locator(".rail a:visible").count() == 12, "phone: More does not show every view")
+    if OUT:
+        phone.screenshot(path=str(OUT / "phone-more.jpg"), type="jpeg", quality=70)
+    phone.keyboard.press("Escape")
     check(phone.evaluate("(() => { const h = document.querySelector('.horizon').getBoundingClientRect(); return [...document.querySelectorAll('.sky-metros button')].every(b => b.getBoundingClientRect().bottom <= h.bottom + 1); })()"), "phone: skyline labels run off the horizon band")
     for name, sel_ in (("console", ".console .fig4"), ("atlas", ".atlas-list li[data-i]")):
         phone.wait_for_selector("#layout-select")

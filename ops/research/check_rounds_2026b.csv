@@ -1,0 +1,63 @@
+company_name,announced_date,verdict,note
+Aalo Atomics,2025-08-21,ok,all filled fields match the page
+CertifID,2025-07-17,ok,all filled fields match the page
+Coder,2026-04-06,ok,all filled fields match the page
+Flo Recruit,2025-05-21,ok,all filled fields match the page
+Last Energy,2025-12-18,ok,all filled fields match the page
+Overhaul,2025-08-21,ok,all filled fields match the page
+Scorability,2025-09-30,ok,all filled fields match the page
+Striveworks,2026-03-24,ok,all filled fields match the page
+NextWork,2026-03-04,wrong_field,"hq_city/hq_state: release says the company is ""to establish Austin, Texas as U.S. headquarters""; no current Texas HQ stated. Other fields match"
+Intellectible,2026-06-17,ok,all filled fields match the page
+Tesoro XP,2026-01-06,ok,all filled fields match the page
+Traysar,2026-06-16,ok,"investor list incomplete: page also names Lux Capital, Ora Global, Steve Blank, NeverLift VC, Mana, Impatient Ventures, New Vista, Entree Capital; HQ Austin stated in About section"
+Knit,2025-07-31,ok,all filled fields match the page
+Vida,2025-11-13,ok,all filled fields match the page
+NetRise,2025-04-15,ok,all filled fields match the page
+Recess,2025-03-19,ok,all filled fields match the page
+RiskScout,2026-09-28,ok,all filled fields match the page
+BILT,2021-07-29,ok,all filled fields match the page
+Conifers.ai,2025-01-29,ok,page says based in Dallas and Tel Aviv
+Rad,2023-12-05,wrong_field,"announced_date: page is dated Dec. 4, 2023, row (and source_date) says 2023-12-05. Other fields match"
+Shavelogic,2021-09-17,wrong_field,"amount_kind: row says undisclosed, but page says Jefferies financing was collateralized by the IP portfolio and assets, ""minimizing ownership dilution"" (secured lending; the word loan is not used). Judgement call; the pipeline turns undisclosed with an amount into equity. Other fields match"
+Outpave,2024-05-13,ok,all filled fields match the page
+Your Logistics,2026-12-03,ok,all filled fields match the page
+Artis,2026-06-11,ok,all filled fields match the page
+Medscout,2026-02-24,ok,"page is a one-line list item; ""growth round"" read as equity"
+Meitner Energy,2026-11-01,ok,all filled fields match the page
+Rakiya Systems,2026-11-01,ok,all filled fields match the page
+FreshRealm,2025-03-01,ok,all filled fields match the page
+Miracle Mama,2025-03-01,ok,all filled fields match the page
+BILT,2024-12-01,ok,all filled fields match the page
+Access Healthcare,2025-01-01,ok,all filled fields match the page
+Firehawk Aerospace,2025-01-01,ok,"matches page; but repeats money already on file, see repeats file"
+Percipio Health,2025-01-01,ok,"matches its own page; but Dallas Innovates says $20M is raised to date, not this round; see repeats file"
+KLOwen Orthodontics,2024-10-01,ok,"page says up to $25.5M, noted in row"
+Prolucent,2024-10-01,ok,all filled fields match the page
+Guidehealth,2024-08-01,ok,all filled fields match the page
+42 Robots AI,2024-07-01,ok,all filled fields match the page
+ANSR,2024-07-01,ok,"page lists Dallas and Bengaluru; ""investment"" read as equity"
+LateralCare,2024-07-01,ok,all filled fields match the page
+Nexus Cognitive,2024-06-01,ok,all filled fields match the page
+Texas Stock Exchange,2024-06-01,ok,all filled fields match the page
+Arhasi,2024-05-01,ok,all filled fields match the page
+Blockmetrix,2024-03-01,ok,all filled fields match the page
+Deep Cognition,2024-03-01,ok,all filled fields match the page
+ScaleWith,2024-03-01,ok,all filled fields match the page
+Snaps Clothing Co.,2024-03-01,ok,all filled fields match the page
+Divcon,2024-02-01,ok,all filled fields match the page
+Pro-Forma,2024-02-01,ok,"page spells it ""Pro - Forma""; ""raised $200k from"" a VC read as equity"
+Sapience Analytics,2024-02-01,ok,all filled fields match the page
+Firehawk Aerospace,2023-12-01,ok,all filled fields match the page
+Harbor,2023-12-01,ok,all filled fields match the page
+Mayweather Fitness,2023-12-01,wrong_field,"investors: Republic is the crowdfunding platform (""equity crowdfunding via Republic""), not an investor. Other fields match"
+Articulate Labs,2023-11-01,ok,all filled fields match the page
+Cercle,2023-11-01,ok,all filled fields match the page
+Auction.io,2023-10-01,ok,all filled fields match the page
+OfficeRnD,2023-10-01,ok,all filled fields match the page
+Prolucent,2023-10-01,ok,"""raised $4M from"" a VC read as equity"
+ThriveCart,2023-01-01,wrong_field,announced_date: page gives January 18 (2023); row uses 2023-01-01 and wrongly notes month only
+Ranch Rider Spirits,2023-01-01,wrong_field,announced_date: page gives January 11 (2023); row uses 2023-01-01 and wrongly notes month only
+Mythic,2023-03-01,wrong_field,announced_date: page gives March 9 (2023); row uses 2023-03-01 and wrongly notes month only
+Overhaul,2023-03-01,wrong_field,announced_date: page gives March 13 (2023); row uses 2023-03-01 and wrongly notes month only
+Overhaul,2023-03-01,wrong_field,announced_date: page gives March 13 (2023); row uses 2023-03-01 and wrongly notes month only

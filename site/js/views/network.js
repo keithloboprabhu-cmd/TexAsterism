@@ -1,6 +1,8 @@
 // Co-investors: who has a sourced link to the same tracked Texas startups as a chosen investor.
 import { D, esc, group, href, invLink, num, pct, sel, typeLabel, uniq } from '../core.js';
 import { bars, dataTable, head, kpis, openLedger, opener, panel } from '../ui.js';
+import { miniSky } from './sky.js';
+const SERIES = ['--bonnet', '--sage', '--violet'];
 
 export function render(main, id) {
   const s = sel(), page = document.createElement('div'); page.className = 'page'; main.append(page); const open = opener(page);
@@ -14,11 +16,13 @@ export function render(main, id) {
   const rows = [...co].map(([v, cs]) => ({ v, cs, n: cs.length, total: cosOf(v).size })), shared = [...mine].filter(c => byCo.get(c).length > 1), max = Math.max(1, ...rows.map(r => r.n));
   const top = [...rows].sort((a, b) => b.n - a.n).slice(0, 2).map(r => r.v.id), inList = ranked.slice(0, 120).some(x => x[0] === start);
   page.innerHTML = head('Co-investors', 'Who backs the same tracked Texas startups. Choose an investor to see who it invests alongside.',
-    `<select id="pick" class="find" aria-label="Investor">${inList ? '' : `<option value="${esc(start.id)}" selected>${esc(start.name)}</option>`}${ranked.slice(0, 120).map(([v]) => `<option value="${esc(v.id)}" ${v === start ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select><a class="btn" href="${href('sky', { pin: [start.id, ...top].join(',') })}">Draw in the night sky</a>`)
+    `<select id="pick" class="find" aria-label="Investor">${inList ? '' : `<option value="${esc(start.id)}" selected>${esc(start.name)}</option>`}${ranked.slice(0, 120).map(([v]) => `<option value="${esc(v.id)}" ${v === start ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select>`)
     + kpis(open, [{ n: num(mine.size), l: `tracked startups linked to ${start.name}`, open: () => openLedger('companies', [...mine], `Startups linked to ${start.name}`) },
       { n: num(shared.length), l: 'of them have another known investor', s: mine.size ? pct(shared.length / mine.size) + ' of its tracked startups' : '', open: () => openLedger('companies', shared, `Startups ${start.name} shares with another investor`) },
       { n: num(rows.length), l: 'co-investors', s: 'with at least one startup in common', open: () => openLedger('investors', rows.map(r => r.v), `Co-investors of ${start.name}`) }])
-    + '<p class="note-box"><b>How to read this.</b> Two investors count as co-investors when both have a sourced link to the same startup. The links come from portfolio pages and named rounds, so they may not have invested in the same round, and investors whose portfolio pages could be read look more connected than the rest.</p><div data-t></div><div class="stack" data-c style="margin-top:32px"></div>';
+    + `<p class="note-box"><b>How to read this.</b> Two investors count as co-investors when both have a sourced link to the same startup. The links come from portfolio pages and named rounds, so they may not have invested in the same round, and investors whose portfolio pages could be read look more connected than the rest.</p>
+    <figure class="minisky boxed"><div data-sky></div><figcaption><span class="keys">${[start, ...top.map(i => D.invById.get(i))].map((v, k) => `<span><i style="background:var(${SERIES[k]})"></i>${esc(v.name)}</span>`).join('')}</span><a href="${href('sky', { pin: [start.id, ...top].join(',') })}">Open in the night sky</a></figcaption></figure><div data-t></div><div class="stack" data-c style="margin-top:32px"></div>`;
+  miniSky(page.querySelector('[data-sky]'), { investors: [start, ...top.map(i => D.invById.get(i))], h: 240 });
   page.querySelector('#pick').onchange = e => { location.hash = href('network/' + e.target.value); };
   dataTable(page.querySelector('[data-t]'), { name: 'co-investors-' + start.id, page: 25, sort: 3, rows, cols: [
     { label: 'Investor', val: r => r.v.name, html: r => `${invLink(r.v)}<div class="d meta">${esc([typeLabel[r.v.typeName], r.v.city].filter(Boolean).join(' · '))}</div>`, nw: true },

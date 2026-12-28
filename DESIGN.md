@@ -7,16 +7,22 @@ no outside requests, so the same tokens and rules live in `site/css/app.css` as 
 
 ## Principles
 
-1. **Neutral first.** Background, text, borders and controls are zinc. A page with no data on it has no colour.
-2. **Colour is data.** Startups are drawn in the text colour. Investors are blue. A chart with several
-   series uses the validated set below, in order. Single-series bars are neutral.
-3. **Type carries hierarchy.** Inter only. Size, weight and tight tracking separate levels; nothing is
+1. **Neutral first.** Background, text, borders and controls are zinc.
+2. **Two brand colours, each with one meaning.** Star gold is a startup: every point on the sky and the
+   map, and bars that count startups or their money. Constellation blue is an investor, and the colour of
+   action: constellation lines, investor marks and bars, primary buttons, the active page, focus. A chart with
+   several series uses the validated set below, in order.
+3. **The constellation is the brand.** The mark is Texas drawn as a constellation with one gold star inside.
+   The same idea recurs wherever it carries information: the night sky, a small sky on every startup and
+   investor profile, the co-investors figure, and timelines drawn as a path between points. Empty and
+   loading states carry a small constellation glyph. It is never used as wallpaper.
+4. **Type carries hierarchy.** Inter only. Size, weight and tight tracking separate levels; nothing is
    set in capitals, italics or a second face.
-4. **Whitespace before lines, lines before boxes, boxes before shadows.** Shadows are for things that float.
-5. **One layout per kind of page.** A canvas page (Night sky, Map) is a canvas with a dock on the right:
+5. **Whitespace before lines, lines before boxes, boxes before shadows.** Shadows are for things that float.
+6. **One layout per kind of page.** A canvas page (Night sky, Map) is a canvas with a dock on the right:
    year control, tabs, list. A data page is a title, a row of stat cards, then cards.
-6. **Every number opens its records**, and every chart has a table twin.
-7. **Say what is not known**, in a quiet note that shows its first sentence and opens for the rest.
+7. **Every number opens its records**, and every chart has a table twin.
+8. **Say what is not known**, in a quiet note that shows its first sentence and opens for the rest.
 
 ## Tokens
 
@@ -27,12 +33,13 @@ no outside requests, so the same tokens and rules live in `site/css/app.css` as 
 | Border, strong border | `#27272a` `#3f3f46` | `#e4e4e7` `#d4d4d8` |
 | Text, secondary, tertiary | `#fafafa` `#a1a1aa` `#8b8b95` | `#09090b` `#52525b` `#71717a` |
 | Focus ring | `#d4d4d8` | `#18181b` |
-| Neutral bar | `#d4d4d8` | `#3f3f46` |
+| Star gold (points) | `#f0ad5c` | `#b5650f` |
+| Constellation blue (brand) | `#7692f2` | `#3657cc` |
 | Status: verified, likely | `#34d399` `#60a5fa` | `#059669` `#2563eb` |
 
 Chart series, fixed order, never cycled. Both sets pass the colour-blind, lightness, chroma and 3:1 contrast
 checks of the palette validator on their surface: `#d38a38 #7692f2 #45b38d #a384e9 #e56f5a` (dark) and
-`#b5650f #3657cc #1b7d58 #6a4bc9 #bb432c` (light). Investors use the second.
+`#b5650f #3657cc #1b7d58 #6a4bc9 #bb432c` (light). The first is the fill for startup bars; the second is investors.
 
 Type: 12, 13, 14 (body), 15, 16, 17 for text; 22 to 34px semibold with tight tracking for titles and
 figures. Radii: 4, 6, 8px. Controls are 36px tall on desktop and at least 44px on phones. Page padding 40px,

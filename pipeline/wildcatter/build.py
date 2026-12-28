@@ -21,7 +21,7 @@ from . import config, geo
 from .classify import classify
 from .names import normalize_name
 from .resolve import added_sources
-from .rounds import reconcile
+from .rounds import load_decisions, reconcile
 from .startup import evaluate
 
 BASIS_RANK = {"stated_hq": 0, "listing": 1, "award_address": 2, "filing_address": 3}
@@ -165,6 +165,10 @@ def build(con) -> dict:
         for x in (new if len(new) == 1 else (r["a"], r["b"])):
             scores[x] = min(scores[x], r["score"])
 
+    decisions = load_decisions()
+    for n, d in enumerate(x for ds in decisions.values() for x in ds):
+        d["_n"] = n
+    decided, undecided = set(), {}
     companies, conflicts, locations, rounds_out, grants_out, exits_out, memberships = [], [], [], [], [], [], []
     signals_out, evidence_out = [], []
     round_ids_by_event = {}
@@ -286,7 +290,11 @@ def build(con) -> dict:
         last_dated = min(max(all_dates), date.today()) if all_dates else None
         sig_dates = [s[1] for s in sig if s[1]]
         # ---- money ---------------------------------------------------------------------------------
-        rounds = reconcile(cid, events)
+        mine, missed = decisions.get(normalize_name(ent_name[(kind, cid)]), []), []
+        rounds = reconcile(cid, events, mine, missed)
+        gone = {d["_n"] for d in missed}
+        decided |= {d["_n"] for d in mine} - gone
+        undecided.update({d["_n"]: d for d in missed})
         for r in rounds:
             for eid in r["event_ids"]:
                 round_ids_by_event[eid] = r["round_id"]
@@ -408,6 +416,10 @@ def build(con) -> dict:
                                  "name_as_seen": m["name"], "city": m["city"], "state": m["state"], "domain": m["domain"],
                                  "source_url": m["source_url"], "retrieved_at": m["retrieved_at"], "match_score": scores[m["mention_id"]]})
 
+    stale = [d for ds in decisions.values() for d in ds if d["_n"] not in decided]
+    if stale:      # a decision that no longer finds its two records would silently stop applying, and the money would count twice again
+        raise ValueError("data/curated/round_decisions.csv names records that are not in the data (was a round's date or amount edited?):\n" + "\n".join(
+            f"  {d['company']}: {d['a']} / {d['b']}" + (f" (missing {undecided[d['_n']]['missing']})" if d["_n"] in undecided else " (no company of that name)") for d in stale))
     comp_by_id = {c["company_id"]: c for c in companies}
     # ---- investors -----------------------------------------------------------------------------------
     investors, participations = [], []

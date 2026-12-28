@@ -11,7 +11,7 @@ from wildcatter.fetch import Fetcher
 from wildcatter.momentum import auc, score, signals
 from wildcatter.names import normalize_domain, normalize_name
 from wildcatter.resolve import ACCEPT, prepare, score_investor_pair, score_pair
-from wildcatter.rounds import reconcile
+from wildcatter.rounds import event_ref, load_decisions, reconcile
 from wildcatter.sources.adv import match_key
 from wildcatter.sources.curated import investor_names
 from wildcatter.sources.formd import amount_kind, collapse_offerings
@@ -71,8 +71,123 @@ def test_form_d_and_announcement_count_once():
     assert len(r) == 1 and r[0]["amount"] == 1e7 and r[0]["n_sources"] == 2 and r[0]["stage"] == "series-a"
 
 
-def test_form_d_far_larger_than_the_announcement_is_other_money():
-    assert len(reconcile("x", [money("formd", date(2021, 3, 1), 3e7), money("round", date(2021, 3, 10), 1e7)])) == 2
+def offering(first, amt, *later, offered=None, n=0):
+    """A Form D offering: first sale, then (filing date, running total) for the notice and each amendment."""
+    hist = [[str(d), a] for d, a in later] or [[str(first), amt]]
+    return {**money("formd", first, hist[-1][1], n=n), "event_id": f"formd:acc-{first}-{n}",
+            "detail": {"filed": hist[0][0], "history": hist, "total_offering": offered}}
+
+
+def amounts(rounds):
+    return sorted(r["amount"] for r in rounds)
+
+
+def test_news_inside_an_offerings_selling_period_is_part_of_it():
+    # The news reports an early state; the filing's later total is the round. (Was: "far larger is other money".)
+    r = reconcile("x", [offering(date(2021, 3, 1), 3e7), money("round", date(2021, 3, 10), 1e7, stage="series-b")])
+    assert len(r) == 1 and r[0]["amount"] == 3e7 and r[0]["amount_basis"] == "form_d_total_sold" and r[0]["stage"] == "series-b"
+    # the first sale was months ago but an amendment was filed the day before the news
+    f = offering(date(2019, 8, 29), None, (date(2019, 9, 16), 6e6), (date(2020, 1, 31), 16.34e6), offered=16.5e6)
+    r = reconcile("x", [f, money("round", date(2020, 2, 1), 16.3e6)])
+    assert len(r) == 1 and r[0]["amount"] == 16.3e6 and r[0]["amount_basis"] == "announced"
+
+
+def test_a_far_larger_form_d_outside_its_selling_period_is_other_money():
+    assert amounts(reconcile("x", [offering(date(2021, 3, 1), 3e7), money("round", date(2021, 7, 1), 1e7)])) == [1e7, 3e7]
+    # news seven months before the first sale is an earlier raise, even for the same amount
+    assert len(reconcile("x", [offering(date(2015, 9, 17), 7.75e5, offered=1.5e6), money("round", date(2015, 2, 6), 7.5e5)])) == 2
+    # nine months after the last filing a similar amount is a new round
+    assert len(reconcile("x", [offering(date(2018, 4, 20), 45e6, (date(2018, 5, 3), 45e6)), money("round", date(2019, 1, 22), 40e6)])) == 2
+
+
+def test_news_soon_after_the_last_filing_is_the_same_round_when_amounts_agree():
+    f = offering(date(2020, 4, 7), None, (date(2020, 4, 23), 5e6), (date(2020, 12, 4), 11.8e6), offered=15e6)
+    r = reconcile("x", [f, money("round", date(2021, 2, 3), 12.5e6, stage="series-a")])          # 61 days after, within 1.25x
+    assert len(r) == 1 and r[0]["amount"] == 12.5e6
+    # just after the period, but more than the filing ever offered: other money
+    f = offering(date(2018, 5, 22), None, (date(2018, 6, 5), 5e5), (date(2019, 10, 24), 5.15e6), offered=7.62e6)
+    assert amounts(reconcile("x", [f, money("round", date(2019, 11, 1), 1e7)])) == [5.15e6, 1e7]
+
+
+def test_every_announcement_inside_one_offering_is_one_round():
+    f = offering(date(2015, 12, 18), None, (date(2015, 12, 29), 19.34e6), (date(2018, 2, 7), 46.09e6))
+    r = reconcile("x", [f, money("round", date(2015, 12, 30), 19.3e6), money("round", date(2018, 2, 7), 26.7e6)])      # two tranches
+    assert len(r) == 1 and r[0]["amount"] == 46.09e6 and r[0]["n_sources"] == 3 and r[0]["date"] == date(2015, 12, 30)
+    f = offering(date(2015, 5, 28), None, (date(2015, 6, 16), 4.5e6), (date(2015, 8, 18), 1e7), offered=1e7)
+    r = reconcile("x", [f, money("round", date(2015, 6, 1), 4.5e6), money("round", date(2015, 8, 1), 1e7)])            # running totals
+    assert len(r) == 1 and r[0]["amount"] == 1e7 and r[0]["amount_basis"] == "announced"
+
+
+def test_news_inside_two_offerings_goes_to_the_nearer_one():
+    long_one = offering(date(2017, 6, 1), None, (date(2017, 6, 16), 23.5e6), (date(2020, 1, 23), 34e6), n=1)
+    short_one = offering(date(2018, 5, 29), None, (date(2018, 6, 13), 11.4e6), (date(2018, 10, 30), 29e6), n=2)
+    r = reconcile("x", [long_one, short_one, money("round", date(2018, 6, 14), 11.4e6)])
+    assert amounts(r) == [29e6, 34e6] and [x["n_sources"] for x in sorted(r, key=lambda x: x["amount"])] == [2, 1]
+
+
+def test_news_of_the_whole_amount_offered_completes_an_earlier_filing():
+    f = offering(date(2020, 1, 23), 25.96e6, (date(2020, 2, 6), 25.96e6), offered=35e6)
+    r = reconcile("x", [f, money("round", date(2020, 8, 19), 35e6, stage="series-a")])           # 195 days after the filing
+    assert len(r) == 1 and r[0]["amount"] == 35e6
+    assert len(reconcile("x", [f, money("round", date(2020, 8, 19), 30e6)])) == 2                # not the offered amount: undecided, stays apart
+
+
+def test_stage_wording_does_not_split_one_round():
+    two = [money("round", date(2015, 9, 1), 16e6, stage="series-b-1", n=1), money("round", date(2015, 9, 3), 16e6, stage="series-b1", n=2)]
+    assert len(reconcile("x", two)) == 1
+    same_money = [money("round", date(2020, 6, 9), 13e6, stage="series-a", n=1), money("round", date(2020, 6, 10), 13e6, stage="growth", n=2)]
+    assert len(reconcile("x", same_money)) == 1
+    other_money = [money("round", date(2020, 6, 9), 13e6, stage="series-a", n=1), money("round", date(2020, 7, 10), 14e6, stage="series-b", n=2)]
+    assert len(reconcile("x", other_money)) == 2
+
+
+def test_a_mixed_announcement_does_not_hide_equity_a_filing_reports():
+    f = offering(date(2019, 6, 13), None, (date(2019, 6, 20), 2.5e5), (date(2021, 3, 30), 3.245e6))
+    r = reconcile("x", [f, money("round", date(2019, 11, 1), 9.45e5, "mixed")])
+    assert len(r) == 1 and r[0]["amount"] == 3.245e6 and r[0]["amount_kind"] == "equity"
+    r = reconcile("x", [offering(date(2023, 6, 2), 26e6), money("round", date(2023, 6, 20), 5e7, "mixed")])
+    assert len(r) == 1 and r[0]["amount"] == 5e7 and r[0]["amount_kind"] == "mixed"              # the announced total stays out of equity
+
+
+def decide(a, b, verdict):
+    return {"company": "x", "a": a, "b": b, "verdict": verdict, "reason": "test"}
+
+
+def test_curated_decisions_join_and_separate_rounds():
+    may, sep = money("round", date(2025, 5, 1), 5e7, stage="seed", n=1), money("round", date(2025, 9, 1), 5.13e7, stage="seed", n=2)
+    assert event_ref(may) == "news:2025-05-01:50000000" and event_ref({**may, "event_date": None, "amount": None}) == "news:nd:"
+    assert amounts(reconcile("x", [may, sep])) == [5e7, 5.13e7]
+    r = reconcile("x", [may, sep], [decide(event_ref(may), event_ref(sep), "part_of")])          # the seed round was expanded: one round, the later total
+    assert len(r) == 1 and r[0]["amount"] == 5.13e7 and r[0]["date"] == date(2025, 5, 1) and r[0]["n_sources"] == 2
+    # one investor's cheque inside a filed round: the filing's total is the round
+    f, cheque = offering(date(2023, 6, 2), 2.2e6, (date(2023, 6, 16), 2.2e6), offered=3.75e6), money("round", date(2023, 10, 5), 1.8e6)
+    assert reconcile("x", [f, cheque])[0]["amount"] == 1.8e6
+    assert reconcile("x", [f, cheque], [decide(event_ref(cheque), event_ref(f), "part_of")])[0]["amount"] == 2.2e6
+    # a filing matched by hand to news that came too late for the rules
+    f, late = offering(date(2025, 7, 11), 4.54e6, (date(2025, 7, 24), 4.54e6), offered=5.93e6), money("round", date(2026, 1, 29), 5e6, stage="seed")
+    assert len(reconcile("x", [f, late])) == 2 and len(reconcile("x", [f, late], [decide(event_ref(f), event_ref(late), "same")])) == 1
+    # two raises the rules would join, kept apart because the source calls the second "another" round
+    f = offering(date(2022, 5, 24), 4.38e6, (date(2022, 7, 29), 4.38e6), offered=2e7)
+    a, b = money("round", date(2022, 5, 1), 7.5e6, n=1), money("round", date(2022, 7, 1), 4.4e6, n=2)
+    assert amounts(reconcile("x", [f, a, b])) == [7.5e6]
+    apart = [decide(event_ref(a), event_ref(b), "different"), decide(event_ref(f), event_ref(a), "different")]
+    assert amounts(reconcile("x", [f, a, b], apart)) == [4.4e6, 7.5e6]
+    # two filings of one offering count once
+    f1, f2 = offering(date(2026, 7, 14), 27.9e6, n=1), offering(date(2026, 7, 14), 27.9e6, n=2)
+    assert len(reconcile("x", [f1, f2])) == 2 and amounts(reconcile("x", [f1, f2], [decide(event_ref(f1), event_ref(f2), "same")])) == [27.9e6]
+
+
+def test_a_decision_that_finds_no_record_is_reported():
+    missed = []
+    reconcile("x", [money("round", date(2025, 5, 1), 5e7)], [decide("news:2025-05-01:50000000", "news:2025-09-01:1", "same")], missed)
+    assert missed and missed[0]["missing"] == "news:2025-09-01:1"
+
+
+def test_the_decisions_file_is_well_formed():
+    rows = [d for ds in load_decisions().values() for d in ds]
+    assert all(d["verdict"] in ("same", "part_of", "different") and d["reason"] and d["a"] != d["b"] for d in rows)
+    assert all(d["source_url"].startswith("http") or d["source_url"] == "" for d in rows)
+    assert all(x.startswith(("news:", "formd:")) for d in rows for x in (d["a"], d["b"]))
 
 
 def test_rounds_months_apart_stay_apart():

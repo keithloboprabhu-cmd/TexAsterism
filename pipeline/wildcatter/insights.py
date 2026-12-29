@@ -37,7 +37,8 @@ from .build import _js, _records
 from .classify import TAXONOMY
 from .export import stage_bucket
 
-METHOD_VERSION = "2.0"
+METHOD_VERSION = "2.1"
+SECOND_SET = "2.0"                # the method version that added the second set of questions; its families rank as new
 MIN_N = 20                      # gate 2
 RATIO, POINTS = 1.5, 10.0       # gate 1
 Q = 0.05                        # gate 3: false-discovery rate across everything tried
@@ -1560,7 +1561,7 @@ def run_engine(data: Data, cands: list[Candidate] | None = None, draws_final: in
             else:
                 kept.append(rec)
         shipped = kept
-    shipped = ranked(shipped, {w["c"].family for w in work if w["c"].since == METHOD_VERSION})
+    shipped = ranked(shipped, {w["c"].family for w in work if w["c"].since == SECOND_SET})
     by_gate = Counter(r["stopped_by"] for r in rejected)
     counts = {"tried": len(work), "shipped": len(shipped), "rejected": len(rejected),
               "comparisons_tried": len(tested), "comparisons_shipped": sum(1 for r in shipped if r["kind"] == "comparison"),
@@ -1744,8 +1745,9 @@ def shuffled(data: Data, mode: str, seed: int) -> Data:
         comps = {k: {**data.companies[k], "metro": metros[n], "sector": sectors[n][0], "sector_blind": sectors[n][1]} for n, k in enumerate(ids)}
         funds = [{**f, "metro": metros[len(ids) + n]} for n, f in enumerate(data.funds)]
         # which program a cohort place belongs to, and where an investor is based and of what type, are dealt out again too
-        labels = [(p["program"], p["type"], p["name"]) for p in data.programs]
-        programs = [{**p, "program": labels[j][0], "type": labels[j][1], "name": labels[j][2]} for p, j in zip(data.programs, g.permutation(len(labels)))]
+        labels = [(p["program"], p["type"], p["name"], p.get("state")) for p in data.programs]       # a program's recorded base travels with it
+        programs = [{**p, "program": labels[j][0], "type": labels[j][1], "name": labels[j][2], "state": labels[j][3]}
+                    for p, j in zip(data.programs, g.permutation(len(labels)))]
         inv_ids = sorted(data.investors)
         based = [(data.investors[k]["tx"], data.investors[k]["region"], data.investors[k]["type"]) for k in inv_ids]
         investors = {k: {**data.investors[k], "tx": based[j][0], "region": based[j][1], "type": based[j][2]} for k, j in zip(inv_ids, g.permutation(len(inv_ids)))}
@@ -1802,7 +1804,13 @@ SHUFFLE_NOTES = [
     "One in 20 runs is within what gate 3 allows, but the cause was a fault worth fixing. The comparison counted every gap as a separate record, and a startup with "
     "several raises has several gaps that are alike, so a sector that happened to be dealt one such startup looked different. On the real data the same fault had put "
     "29 gaps from 4 startups on one side of a comparison that the widened interval then stopped. The comparison now counts each startup once, at the median of its "
-    "own gaps. That is stricter, no gate changed, and no gap comparison shipped on the real data before or after. The table above is from the run after the fix.", ""]
+    "own gaps. That is stricter, no gate changed, and no gap comparison shipped on the real data before or after. The table above is from the run after the fix.", "",
+    "## Run again after the independent recount (December 29, 2026)", "",
+    "An independent recount (ops/truth/recount.md) changed wording and several definitions (DECISIONS.md 121 to 129): only programs recorded as based in Texas, "
+    "a round of mixed or unstated kind counted as unknown in the awards comparisons, a round dated as exactly as the source that gives its date, and others. "
+    "No gate or threshold was loosened. A new check, the reading test, withholds a finding whose headline moves by more than a quarter when a tenth of the rounds "
+    "that name an investor are hidden. It is applied to the real data only: it can withhold a finding and never add one, so leaving it out of the shuffled runs "
+    "can only overstate what they ship. The column for the real data counts findings after the reading test. The table above is from the engine as it stands after these changes.", ""]
 
 
 def write_shuffle(con, runs: int = 20) -> dict:

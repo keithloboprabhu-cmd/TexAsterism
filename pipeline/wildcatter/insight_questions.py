@@ -1,17 +1,18 @@
 """The second set of questions for the insight engine (method version 2.0).
 
 Each family joins records from more than one source and follows them forward for a fixed time. The definitions were
-written in DECISIONS.md (87 to 97) before any number was computed, and every candidate here goes through the same
-gates, in `insights.run_engine`, as the first set. Nothing here changes a gate or a threshold.
+written in DECISIONS.md (106 to 119) before any number was computed, and changed after an independent recount (121 to
+129). Every candidate here goes through the same gates, in `insights.run_engine`, as the first set. Nothing here changes
+a gate or a threshold.
 
   again        after a first Form D raise, the share that reported another within 24 months
   gaps         how long between Form D raises, and who sits between the median and the nine-in-ten mark now
   awardraise   first-time public award winners that later raised on Form D, and who is named in those rounds
-  programs     after a program cohort, the share with a Form D raise in the two calendar years after
-  quietmoney   startups that raised on Form D and appear in no funding announcement read here
+  programs     after a cohort of a Texas-based program, the share with a Form D raise in the two calendar years after
+  quietmoney   startups that raised on Form D and that we found no funding announcement for (counted, no dollars)
   notexas      rounds naming no Texas-based investor, where every named investor's headquarters is known
   beside       which Texas-based investors are beside an out-of-state investor on its first tracked Texas deal
-  followon     what follows a Texas-based investor's first cheque
+  followon     what follows the first round of a startup that names a Texas-based investor
 """
 from __future__ import annotations
 

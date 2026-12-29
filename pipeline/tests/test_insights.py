@@ -804,7 +804,7 @@ def test_a_single_facts_headline_may_not_sound_like_a_comparison(monkeypatch):
 def test_rank_puts_comparisons_first_then_named_facts_then_new_families_and_caps_a_family_in_the_first_six():
     comps = {"acme": {"name": "Acme Made-Up Robotics"}}
     named = [a_fact(f"t.named{i}", family="old") for i in range(4)]                       # four facts of one family that name a startup
-    new = a_fact("t.new", family="fresh", template="funds.filed", since=ins.METHOD_VERSION)
+    new = a_fact("t.new", family="fresh", template="funds.filed", since=ins.SECOND_SET)
     new = Candidate(**{**new.__dict__, "measure": lambda v: Measure(Side("funds", [("1", "m1", 2e6, False)]), extra={"sold": 2e6}), "record_type": "funds"})
     plain = a_fact("t.plain", family="plain", template="funds.filed")
     plain = Candidate(**{**plain.__dict__, "measure": new.measure, "record_type": "funds"})

@@ -1,0 +1,30 @@
+# Shuffle test
+
+Run on the build of 2026-12-28 (Form D through 2026-09-30), method version 1.0, 20 shuffled runs of each kind.
+To repeat: `PYTHONPATH=pipeline python3 -m wildcatter insights-shuffle`.
+
+The engine is run from start to finish on data in which one kind of label has been made meaningless, and the comparisons that still ship are counted.
+A sound engine ships almost none. Single facts list records and test nothing, so they are not part of this count.
+
+| Labels shuffled | Comparisons tried per run | Shipped on the real data | Shipped across all shuffled runs | Shuffled runs with any |
+|---|---|---|---|---|
+| Period (each filing gets a random date in the 48 months the windows cover) | 240 | 1 | 2 | 2 of 20 |
+| Group (sector dealt out again among startups; metro dealt out again among startups and funds together) | 77 | 2 | 0 | 0 of 20 |
+
+- period: shipped per shuffled run: [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0]; which: {'change.first_raises.metro.houston.24m': 1, 'change.dollars.texas.texas.12m': 1}
+- group: shipped per shuffled run: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+What each shuffle can and cannot show: the period shuffle tests comparisons between periods and leaves comparisons between groups as they are; the group shuffle does the reverse. A change that is true statewide would still appear inside a randomly drawn group, so only the matching kind is counted for each shuffle.
+
+## How to read the number
+
+Gate 3 holds the share of false findings among comparisons that pass it to about 5%, so a shuffled run with one finding now and then is expected; many, or the same one again and again, would mean a fault. Twenty runs give a rough rate, not a precise one.
+
+## What the first run of this test found (December 28, 2026)
+
+The first design shipped 26 period findings in 20 shuffled runs (13 runs had at least one) and 7 group findings (6 runs). Both were faults in the test, and both were worth finding:
+
+- A startup's first raise and a fund manager's first filing were worked out again from the shuffled dates. The earliest of several random dates always lands early, so every shuffle showed first-time raisers and new managers falling. 'First' is now marked once, from the real dates, and travels with the record. The real data never had this fault, since real firsts are in their real order, but the shuffle could not have vouched for those two measures until it was fixed.
+- Metros were dealt out again among startups and among funds separately, which leaves the difference between where funds sit and where startups sit untouched, so the one comparison of funds against startups kept shipping. Metros are now dealt across startups and funds together.
+
+Neither fix changed a gate or a threshold, and the findings on the real data were the same before and after.

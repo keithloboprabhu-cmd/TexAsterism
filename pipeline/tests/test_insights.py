@@ -336,6 +336,33 @@ def test_a_real_change_ships_and_disappears_when_dates_are_shuffled():
         assert not ins.run_engine(mixed, [c for c in ins.change_family(mixed) if c.id.startswith("change.raises.texas")])["insights"]
 
 
+def test_first_raise_is_a_fact_about_the_record_and_survives_the_shuffle():
+    """A startup's first raise is marked once, from the real dates. If it were worked out again after the dates were
+    shuffled, the earliest of several random dates would always look like the first, and every shuffle would show a fall."""
+    offs = [offering(i, date(2023, 1, 1) + timedelta(days=i), company=f"co{i % 40}") for i in range(120)]      # 40 startups, three raises each
+    data = stub(companies=made_up_startups(40), offerings=offs)
+    firsts = {o["event"] for o in data.offerings if o["first"]}
+    assert len(firsts) == 40 and firsts == {f"formd:{i:04d}" for i in range(40)}
+    mixed = ins.shuffled(data, "period", 3)
+    assert {o["event"] for o in mixed.offerings if o["first"]} == firsts and [o["date"] for o in mixed.offerings] != [o["date"] for o in offs]
+
+
+def test_fund_managers_first_filing_is_marked_once():
+    funds = [{"cik": str(i), "name": n, "city": "Austin", "metro": "austin", "date": date(2025, 1, 1) + timedelta(days=i), "amount": 1e6, "target": None, "url": "u"}
+             for i, n in enumerate(["Made-Up Ventures I LP", "Made-Up Ventures II LP", "Other Invented Fund LP", "Deal A, a series of Made-Up Master LLC"])]
+    data = stub(funds=funds)
+    assert [f["first"] for f in data.funds] == [True, False, True, False]
+    assert [f["first"] for f in ins.shuffled(data, "period", 1).funds if f["cik"] in "02"] == [True, True]
+
+
+def test_group_shuffle_deals_metros_across_startups_and_funds_together():
+    comps = made_up_startups(60)                                                  # every startup in Austin
+    funds = [{"cik": str(i), "name": f"Fund{i} LP", "city": "Houston", "metro": "houston", "date": date(2025, 1, 1), "amount": 1e6, "target": None, "url": "u"} for i in range(60)]
+    mixed = ins.shuffled(stub(companies=comps, funds=funds), "group", 2)          # every fund in Houston: as different as can be
+    in_austin = sum(1 for c in mixed.companies.values() if c["metro"] == "austin")
+    assert 15 < in_austin < 45 and in_austin + sum(1 for f in mixed.funds if f["metro"] == "austin") == 60
+
+
 def test_shuffling_groups_keeps_every_total():
     comps = made_up_startups(50)
     for i in range(25):

@@ -1244,6 +1244,21 @@ def shuffle_test(data: Data, runs: int = 20) -> dict:
     return out
 
 
+SHUFFLE_NOTES = [
+    "## How to read the number", "",
+    "Gate 3 holds the share of false findings among comparisons that pass it to about 5%, so a shuffled run with one finding now and then is expected; "
+    "many, or the same one again and again, would mean a fault. Twenty runs give a rough rate, not a precise one.", "",
+    "## What the first run of this test found (December 28, 2026)", "",
+    "The first design shipped 26 period findings in 20 shuffled runs (13 runs had at least one) and 7 group findings (6 runs). Both were faults in the test, "
+    "and both were worth finding:", "",
+    "- A startup's first raise and a fund manager's first filing were worked out again from the shuffled dates. The earliest of several random dates always "
+    "lands early, so every shuffle showed first-time raisers and new managers falling. 'First' is now marked once, from the real dates, and travels with the record. "
+    "The real data never had this fault, since real firsts are in their real order, but the shuffle could not have vouched for those two measures until it was fixed.",
+    "- Metros were dealt out again among startups and among funds separately, which leaves the difference between where funds sit and where startups sit untouched, "
+    "so the one comparison of funds against startups kept shipping. Metros are now dealt across startups and funds together.", "",
+    "Neither fix changed a gate or a threshold, and the findings on the real data were the same before and after.", ""]
+
+
 def write_shuffle(con, runs: int = 20) -> dict:
     data = load(con)
     res = shuffle_test(data, runs)
@@ -1262,6 +1277,7 @@ def write_shuffle(con, runs: int = 20) -> dict:
         lines.append(f"- {mode}: shipped per shuffled run: {r['shipped_per_shuffled_run']}" + (f"; which: {r['which']}" if r["which"] else ""))
     lines += ["", "What each shuffle can and cannot show: the period shuffle tests comparisons between periods and leaves comparisons between groups as they are; "
               "the group shuffle does the reverse. A change that is true statewide would still appear inside a randomly drawn group, so only the matching kind is counted for each shuffle.", ""]
+    lines += SHUFFLE_NOTES
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUT_DIR / "shuffle.md").write_text("\n".join(lines))
     return res

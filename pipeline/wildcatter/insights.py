@@ -1194,7 +1194,7 @@ HEADLINES = {
                      "{scope}: median announced {stage} round {va}, against {vb} {else_}.",
                         "{scope}: median {stage} round {va}; {vb} {else_}."],
     "awards.list": ["{n} Texas startups hold $1M+ in public awards; we found no equity round or investor."],
-    "quiet.list": ["{n} Texas startups have gone longer without a Form D raise than 9 in 10 repeat raisers.",
+    "quiet.list": ["{n} Texas startups have gone unusually long without a new Form D raise; reasons unknown.",
                    "{n} Texas startups have gone unusually long, up to 5 years, with no new Form D raise."],
     "newcomers.list": ["At least {n} out-of-state investors are new to our records of Texas rounds in {year}."],
     "newcomers.list.tie": ["At least {n} out-of-state investors are new to our records of Texas rounds in {year}."],

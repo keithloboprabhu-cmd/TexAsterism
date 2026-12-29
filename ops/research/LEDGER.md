@@ -20,3 +20,6 @@
 | 49 Austin rounds first written from search-result titles | all 47 kept rows | 2 (4.3%) | 2 duplicates withdrawn | Accepted, both fixed: one kind, one investor who was only a founder's former firm. |
 | Young startups (programs, competitions, rounds, 2021 on) | 65 of 220 rows | 2 (3.1%) | 1 flagged | Accepted. Both fixed; every company address in the batch opened, and four that now lead to gambling sites were removed. |
 | 104 rows whose first source refused readers or closed the page | 50 of 94 kept rows | 1 (2.0%) | 10 rows removed | Accepted, fixed: one date came from a second copy of the release. |
+| Investor names on 179 of the 300 largest unnamed rounds | 55 rows | 2 (3.6%) | 59 corrected | Accepted. Both fixed; the collector then corrected 59 others of the same kind. |
+| Doubtful large rounds: listed companies, headquarters, no new money, duplicates | 50 random rows | 1 (2.0%) | | Accepted. The 32 largest changes were also read, one wrong. Both fixed: Tvardi's $28M is equity, RVshare is tracked again with its 2020 base shown as disputed. |
+| Insight engine, second pass, 15 findings | every number, separate code | 4 counts wrong, 6 rules unstated | | Sent back. Three findings withheld, the rest corrected or reworded; 12 remain. 29 of 30 random site numbers matched. |

@@ -186,6 +186,14 @@ Suspected and not merged, because no page I could read ties the names together: 
 - **Island**, $100M on 1 February 2022 and a $115M Series B on 23 March 2022, are kept as two rounds; the February page says only "this funding", so its kind is not stated.
 - **The build is not byte-for-byte repeatable**: two builds from the same inputs give the same totals and different file bytes.
 
+## Doubtful large rounds, settled on 29 December
+
+Headline equity since 2015 went from $59.1B to $54.1B. By reason: rounds raised while based outside Texas, or by companies never based here, about $2.4B; sales by companies already listed on an exchange, $1.3B; companies that raise money and are not startups (property developers, chains built by purchase, a financial issuer), $1.0B; duplicates, $0.25B; amounts not confirmed, $0.15B; shares or tokens given for something other than money, $0.16B. Splitting equity from debt put $0.16B back.
+
+Every round stays on its startup's page under its true label. Each decision, with its page, is in `ops/research/doubts_settled.csv`; eight are marked "not settled". Six filings were opened on SEC.gov itself: that restored Vascular Perfusion Solutions' $147M, first thought to be a slip, and showed that NEXT Renewable Fuels' $75M was shares given for assets.
+
+About 280 smaller rounds have a filing address outside Texas and were measured, not moved, so the total may still be somewhat high.
+
 ## Files
 
 - `ops/truth/facts.md`: the facts table on the corrected build, with the code for each line. `ops/truth/facts.py` measures it.

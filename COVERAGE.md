@@ -8,9 +8,9 @@ Generated 2026-12-29 by `python -m wildcatter coverage`. Counts are tracked star
 |---|---:|---:|
 | Form D filings | 1,730 | 727 |
 | News of rounds and exits | 1,115 | 293 |
-| Investor portfolio pages | 829 | 137 |
+| Investor portfolio pages | 830 | 137 |
 | Program and cohort pages | 1,008 | 335 |
-| Federal and state awards | 911 | 514 |
+| Federal and state awards | 910 | 514 |
 
 ## How much is probably missing
 
@@ -37,8 +37,8 @@ Among tracked startups that raised equity since 2015, Form D shows 1,602, news s
 
 | Metro | Verified | Likely | Unconfirmed |
 |---|---:|---:|---:|
-| austin | 345 | 992 | 1,439 |
-| houston | 181 | 603 | 1,247 |
+| austin | 345 | 993 | 1,439 |
+| houston | 181 | 602 | 1,247 |
 | dfw | 267 | 740 | 569 |
 | san-antonio | 38 | 123 | 108 |
 | lubbock | 2 | 17 | 88 |
@@ -48,10 +48,10 @@ Among tracked startups that raised equity since 2015, Form D shows 1,602, news s
 | el-paso | 3 | 13 | 7 |
 | waco | 1 | 8 | 4 |
 | permian | 1 | 5 | 5 |
-| corpus-christi | 1 | 4 | 4 |
 | killeen-temple | 0 | 8 | 1 |
-| east-texas | 0 | 3 | 3 |
+| corpus-christi | 1 | 4 | 4 |
 | abilene | 0 | 3 | 3 |
+| east-texas | 0 | 3 | 3 |
 | amarillo | 0 | 3 | 2 |
 | beaumont | 0 | 1 | 1 |
 | laredo | 0 | 1 | 0 |
@@ -61,8 +61,8 @@ Among tracked startups that raised equity since 2015, Form D shows 1,602, news s
 | Industry | Companies |
 |---|---:|
 | ai-software | 1,275 |
-| health-bio | 886 |
-| other | 413 |
+| health-bio | 885 |
+| other | 414 |
 | energy-climate | 359 |
 | consumer-cpg | 298 |
 | robotics-manufacturing | 246 |

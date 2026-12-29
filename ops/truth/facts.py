@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Measure the facts table from the built site data and database. Prints markdown.
 
-    PYTHONPATH=pipeline python3 ops/truth/facts.py [--json]
+    PYTHONPATH=pipeline python3 ops/truth/facts.py [--json | --compare]
+
+--compare adds the values measured before any correction (ops/truth/facts-before.json, commit a5f1b4b).
 
 "Tracked startups" here are the ones the site counts in its headline: tracked, placed in Texas, and labelled
 VERIFIED or LIKELY (UNCONFIRMED ones are shown on the site but never in a headline number).
@@ -78,8 +80,15 @@ if __name__ == "__main__":
     if "--json" in sys.argv:
         print(json.dumps(vals, indent=1))
     else:
-        print("| Fact | Value | How it was measured |\n|---|---|---|")
+        before = json.loads((ROOT / "ops/truth/facts-before.json").read_text()) if "--compare" in sys.argv else None
+
+        def show(name, v):
+            if v is None:
+                return "not measured"
+            return f"${v:,.0f}" if name.strip().startswith(("total tracked equity", "announced ")) else (f"{v:,}" if isinstance(v, int) else str(v))
+
+        print("| Fact | " + ("Before | After" if before else "Value") + " | How it was measured |\n|---|---|---|" + ("---|" if before else ""))
         for name, code, _ in FACTS:
             v = vals[name.strip()]
-            shown = f"${v:,.0f}" if name.startswith(("total tracked equity", "announced ")) else (f"{v:,}" if isinstance(v, int) else v)
-            print(f"| {name.strip()} | {shown} | `{code}` |")
+            mid = f"{show(name, before.get(name.strip()))} | {show(name, v)}" if before else show(name, v)
+            print(f"| {name.strip()} | {mid} | `{code}` |")

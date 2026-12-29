@@ -128,7 +128,7 @@ export function vocabulary(D) {
     names.investors[v.id] = v.name;
     const full = phrase(v.name), bare = phrase(v.name.replace(/\(.*?\)/g, ' ')), inside = (v.name.match(/\((.*?)\)/) || [])[1], stem = bare.split(' ');
     while (stem.length > 1 && SUFFIX.has(stem.at(-1))) stem.pop();
-    for (const a of new Set([full, bare, inside && phrase(inside), stem.join(' '), phrase(v.id.replace(/-/g, ' '))]))
+    for (const a of new Set([full, bare, full.replace(/^the /, ''), inside && phrase(inside), stem.join(' '), phrase(v.id.replace(/-/g, ' '))]))
       if (a && (a === full || !(a.length < 3 || FILL.has(a) || STOP.has(a)))) alias.set(a, alias.has(a) && alias.get(a) !== v.id ? null : v.id);
   }
   const investors = new Map([...alias].filter(([a, id]) => id && !phrases.has(a) && !FILL.has(a))), unsure = new Map([...alias].filter(([, id]) => !id).map(([a]) => [a, true]));
@@ -145,8 +145,9 @@ export function vocabulary(D) {
 }
 
 // ---- labels and text ------------------------------------------------------------------------------
-const one = (n, u, s) => { const x = n / u; return n >= u && Math.round(x * 1000) === x * 1000 ? `$${x}${s}` : null; };
-export const money = n => one(n, 1e9, 'B') || one(n, 1e6, 'M') || one(n, 1e3, 'K') || `$${n.toLocaleString('en-US')}`;
+const one = (n, u, s, places) => { const x = n / u; return n >= u && Math.round(x * places) === x * places ? `$${x}${s}` : null; };
+// A sum as people write it, and only where it reads back to exactly the same number: $5M, $1.25M, $500K, $1,234,567.
+export const money = n => one(n, 1e9, 'B', 1000) || one(n, 1e6, 'M', 1000) || one(n, 1e3, 'K', 1) || `$${n.toLocaleString('en-US')}`;
 const some = r => Object.keys(r).length > 0;
 function rangeText(r) {
   if (r.min != null && r.max != null) return r.min === r.max ? `exactly ${money(r.min)}` : `between ${money(r.min)} and ${money(r.max)}`;
@@ -379,11 +380,18 @@ export function parse(text, V, today = V.today) {
     for (;;) { let k = j; if (out.length && (w(k) === 'or' || w(k) === 'and')) { k++; if (w(k) === 'in') k++; if (w(k) === 'the') k++; } const p = where(k); if (!p || (out.length && k === j)) break; out.push(['vfrom', p.v, out.length ? k : i, p.end]); j = p.end; }
     return out.length ? { to: j, chips: out } : null;
   }
+  // where a name may stop: the end, a comma or other punctuation, or a word the parser knows
+  const edge = e => e >= T.length || /[,;:.!?()]/.test(text.slice(T[e - 1].e, T[e].s)) || FILL.has(w(e)) || STOP.has(w(e)) || NEG.has(w(e)) || T[e].n != null || !!T[e].span || !!HEAD[w(e)] || FOUNDED.has(w(e)) || !!(look(e) || look(e, ORDER, 3) || look(e, CMP, 3) || look(e, MARK, 4) || look(e, V.investors, V.invLen));
   // "backed by X", "led by X and Y". A name that is not tracked stays unread with the words that follow it.
   function named(i) {
     const m = look(i, MARK, 4); if (!m) return null;
     let j = i + m.n; const out = [];
-    for (;;) { let k = j; while (out.length ? w(k) === 'and' || w(k) === 'plus' : w(k) === 'the') k++; const v = look(k, V.investors, V.invLen); if (!v) break; out.push([m.hit, v.hit, out.length ? k : i, k + v.n]); j = k + v.n; }
+    for (;;) {
+      let k = j; while (out.length && (w(k) === 'and' || w(k) === 'plus')) k++;
+      const v = look(k, V.investors, V.invLen) || (w(k) === 'the' ? look(++k, V.investors, V.invLen) : null);
+      if (!v || !edge(k + v.n)) break;              // a name that runs on past what is tracked is not that investor
+      out.push([m.hit, v.hit, out.length ? k : i, k + v.n]); j = k + v.n;
+    }
     if (out.length) return { to: j, chips: out };
     while (j < T.length && !STOP.has(w(j)) && T[j].n == null && !T[j].span && look(j)?.hit[0].kind !== 'subject') j++;
     return { to: j, chips: [], no: look(i + m.n, V.unsure, V.invLen) ? 'more than one tracked investor answers to this name; write it in full' : 'no tracked investor by this name' };

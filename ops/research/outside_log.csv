@@ -39,3 +39,13 @@ rank,investor_id,outcome,page,read_on,companies_listed,texas_recorded,place_not_
 38,box-group,read,https://www.boxgroup.com/portfolio,2026-12-29,365,4,313,"Ten pages of web addresses. Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv). Light is linked as light.dev; we hold it as poweredbylight.com, which shows the same site."
 39,brand-foundry,no answer,https://www.brandfoundry.vc/,2026-12-29,,,,brandfoundry.com is an empty holding page.
 40,coatue-management,list needs a browser we may not use,https://www.coatue.com/privates-portfolio,2026-12-29,74,0,60,About 75 of more than 250 are readable.
+41,dcvc,read,https://www.dcvc.com/companies/,2026-12-25,305,,,Already read; portfolio/dcvc.csv is under 60 days old and was not collected again.
+42,eic-rose-rock,read,https://eicroserock.com/portfolio-companies,2026-12-29,8,2,5,Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv).
+43,felicis,read,https://www.felicis.com/portfolio,2026-12-25,287,,,Already read; portfolio/felicis.csv is under 60 days old and was not collected again.
+44,georgian-partners,list needs a browser we may not use,https://georgian.io/portfolio/,2026-12-29,,,,
+45,goldman-sachs,list needs a browser we may not use,https://growth.gs.com/portfolio,2026-12-29,,,,Growth equity arm; the page says its list is a selection.
+46,greycroft-partners,read,https://www.greycroft.com/portfolio/,2026-12-29,237,4,203,"Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv). Its Petabyte Technology link opens a different company in Frisco, so it is not recorded."
+47,kleiner-perkins,read,https://kleinerperkins.com/partnerships/,2026-12-25,404,,,Already read; portfolio/kleiner-perkins.csv is under 60 days old and was not collected again.
+48,lerer-hippeau,list needs a browser we may not use,https://www.lererhippeau.com/portfolio,2026-12-29,84,2,69,About 88 are readable; the rest load on a click. Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv).
+49,magnetar-capital,no public list,https://www.magnetar.com/,2026-12-29,,,,
+50,missionog,read,https://missionog.com/partner-companies/,2026-12-29,35,3,26,Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv).

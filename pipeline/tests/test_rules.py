@@ -448,3 +448,20 @@ def test_curated_rows_that_mention_a_secondary_sale_say_how_much():
         for row in csv.DictReader(f.open(newline="", encoding="utf-8")):
             if re.search(r"secondar|tender offer|buyout of existing", row["notes"], re.I):
                 assert re.search(r"\bsecondary_usd=(\d+|unknown)\b", row["notes"]), (f.name, row["company_name"], row["notes"][:80])
+
+
+def test_two_records_a_person_found_to_be_different_companies_stay_apart():
+    """Made-up records. A filing's former name matches another company's name; a reviewed pair is never joined."""
+    import pandas as pd
+    from wildcatter.resolve import cluster
+    cols = dict(source="s", family="sec", kind="company", name_norm=None, website=None, domain=None, city="Dallas", state="TX", zip=None,
+                aliases=None, description=None, founded_year=None)
+    df = pd.DataFrame([{**cols, "mention_id": "formd:1", "name": "Newname Inc.", "aliases": ["Oldname Inc."]},
+                       {**cols, "mention_id": "portfolio:x:oldname", "name": "Oldname", "family": "investor_page", "city": "Dallas"}])
+    recs = prepare(df)
+    roots, _ = cluster(recs)
+    if roots[0] == roots[1]:                                   # the rule joins them on the former name
+        roots, ev = cluster(recs, apart={frozenset(("formd:1", "portfolio:x:oldname"))})
+        assert roots[0] != roots[1] and ev and ev[0]["rule"].endswith("+kept_apart_by_review") and not ev[0]["accepted"]
+    else:
+        pytest.fail("the made-up pair no longer merges, so this test checks nothing: rebuild it")

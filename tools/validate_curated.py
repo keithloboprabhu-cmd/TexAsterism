@@ -88,6 +88,23 @@ for d, name in (("investors", "investors.csv"), ("program_index", "programs.csv"
 for kind in ("portfolio", "programs", "rounds", "exits", "state"):
     for p in sorted((CUR / kind).glob("*.csv")):
         check(p, kind)
+def check_not_same(path: Path):
+    """company_not_same.csv: two records a rule would join that a person found to be different companies."""
+    if not path.exists():
+        return
+    with path.open(newline="", encoding="utf-8") as fh:
+        rd = csv.DictReader(fh)
+        if rd.fieldnames != ["a", "b", "reason"]:
+            errors.append(f"{path.name}: header should be a,b,reason")
+            return
+        for n, row in enumerate(rd, start=2):
+            if not (row["a"] and row["b"] and row["a"] != row["b"] and len(row["reason"]) >= 20):
+                errors.append(f"{path.name}:{n}: needs two different record ids and a reason")
+
+
+check_not_same(CUR / "company_not_same.csv")
+
+
 def check_decisions(path: Path):
     """round_decisions.csv: which records are (or are not) the same money, each with a reason a reader can check."""
     want = "company,a,b,verdict,reason,source_url,decided_on".split(",")

@@ -84,6 +84,16 @@ def load_company_aliases() -> dict[str, str]:
         return {normalize_name(r["alias"]): normalize_name(r["name"]) for r in csv.DictReader(fh)}
 
 
+def load_keep_apart() -> set[frozenset]:
+    """Hand-checked pairs of records that are different companies although a rule would join them
+    (data/curated/company_not_same.csv: a, b, reason; a and b are record ids as in clean.mention)."""
+    p = config.CURATED / "company_not_same.csv"
+    if not p.exists():
+        return set()
+    with p.open(newline="", encoding="utf-8") as fh:
+        return {frozenset((r["a"], r["b"])) for r in csv.DictReader(fh)}
+
+
 def prepare(df: pd.DataFrame) -> list[dict]:
     recs = []
     renames = load_company_aliases()
@@ -272,8 +282,10 @@ def score_investor_pair(a: dict, b: dict) -> tuple[float, str, dict]:
     return s, rule, ev
 
 
-def cluster(recs: list[dict], scorer=None) -> tuple[list[int], list[dict]]:
-    """Return (cluster root per record, evidence rows for scored pairs >= REVIEW)."""
+def cluster(recs: list[dict], scorer=None, apart: set[frozenset] | None = None) -> tuple[list[int], list[dict]]:
+    """Return (cluster root per record, evidence rows for scored pairs >= REVIEW).
+    A pair listed in `apart` is never joined directly, whatever it scores; the evidence row says so."""
+    apart = apart or set()
     uf = UnionFind(len(recs))
     seen, evidence = set(), []
     for key, idxs in blocks(recs).items():
@@ -284,6 +296,8 @@ def cluster(recs: list[dict], scorer=None) -> tuple[list[int], list[dict]]:
                 continue
             seen.add((i, j))
             s, rule, ev = (scorer or score_pair)(recs[i], recs[j])
+            if s >= ACCEPT and frozenset((recs[i]["id"], recs[j]["id"])) in apart:
+                s, rule = min(s, 0.70), rule + "+kept_apart_by_review"
             if s >= REVIEW:
                 evidence.append({"a": recs[i]["id"], "b": recs[j]["id"], "score": s, "rule": rule,
                                  "accepted": s >= ACCEPT, "evidence": json.dumps(ev)})
@@ -343,7 +357,8 @@ def run(con, kind: str = "company") -> dict:
             if r["norm"] in al:
                 r["norm"] = al[r["norm"]]
                 r["sq"] = squash(r["norm"])
-    roots, evidence = cluster(recs, score_investor_pair if kind == "investor" else None)
+    roots, evidence = cluster(recs, score_investor_pair if kind == "investor" else None,
+                              apart=load_keep_apart() if kind == "company" else None)
     groups = defaultdict(list)
     for r, root in zip(recs, roots):
         groups[root].append(r)

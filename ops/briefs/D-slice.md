@@ -23,6 +23,21 @@ Read ops/briefs/RULES.md, DESIGN.md, `ops/truth/ui-baseline.md` (what is wrong t
    atlas, not a scatterplot on white. Zoom from Texas to a metro to one company with no page change. Colour
    by industry on request. Every star is a real record; nothing is decoration.
 
+## Know before you start
+- The data in `site/data` is the last good build. Corrections and new research will replace it, so numbers will
+  change and some findings may go. Never write a number or a finding into code or copy: read it from the data,
+  and design for three to five findings, for one, and for none ("nothing cleared the bar this week" is honest).
+- Of 342 findings tried, 12 shipped: 3 tested comparisons and 9 single facts. Show which kind each one is.
+- A new amount kind is coming: money whose source never says equity or debt ("undisclosed"). It must be able to
+  stand beside equity as its own figure and never inside it.
+- Keep and carry over what the owner has asked for: the hairline Texas mark, and constellations drawn when a
+  filter leaves few enough stars (`figures()` in `site/js/views/sky.js`), with the honest note when there are too
+  many. Lines there mean "these match", never a partnership.
+- `ops/truth/ui-baseline.md` lists 43 measured defects. Your design must not contain any of them. The map must
+  not call an outside tile server, the sky must not make people wait eight seconds to see today, and every star
+  must be reachable from the keyboard.
+- Install nothing outside your folder, push nothing, start no other agents, and do not look at the rival designs.
+
 ## Interface rules
 - One main thing per screen. Remove stat cards unless a number is the point. Remove boxes before adding lines.
 - Everything else is one step away by selection, hover, a key or the command bar.

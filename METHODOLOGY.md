@@ -41,6 +41,8 @@ Equity, debt, grants, contracts, fund raises and sale prices are kept apart. "Ra
 - Two news reports are one round when they are within 45 days and their amounts agree within 10%.
 - The amount shown is the announced one, unless the Form D reports more than 1.25 times that; then it is the Form D total.
 - A Form D that ticks no security type is never counted as equity.
+- Money a company raises from the day its shares are listed on a stock exchange is a sale by a listed company, not venture money. It is shown on the startup's page under that name and is in no equity total. A round that opened before the listing stays a venture round. Listing dates, each with a source, are in `data/curated/listings.csv`; quotation over the counter is not a listing.
+- Shares or tokens given for something other than money (a share exchange, a merger, a grant to staff) are not money raised, and money raised while a company was based outside Texas is not Texas money. A person reads the source, and the record keeps its amount under its true name, with the reason, in `data/curated/round_labels.csv`.
 - Amendments update an offering. They do not add a new one. One notice filed twice counts once.
 - A filing of $100M or more sold in full to one or two buyers is listed but not counted, because it is usually a standby line.
 - Where no rule can decide whether two records are the same money, a person reads the sources and the decision, with its reason, is recorded in `data/curated/round_decisions.csv`.

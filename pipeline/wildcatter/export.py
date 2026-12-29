@@ -258,7 +258,7 @@ def export(con) -> dict:
             "locations": [{"city": l["city"], "state": l["state"], "zip": l["zip"], "date": _iso(l["date"]), "dated": bool(l["dated"]),
                            "basis": l["basis"], "source": _src_name(l["source"]), "url": l["source_url"]} for l in _dedupe_locs(loc_by[cid])],
             "rounds": [{"date": _iso(r["date"]), "amount": r["amount"], "kind": r["amount_kind"], "stage": r["stage"],
-                        "basis": r["amount_basis"], "sources": [{**s, "name": _src_name(s["source"])} for s in json.loads(r["sources"])],
+                        "basis": r["amount_basis"], **({"why": r["kind_reason"], "why_url": r["kind_url"]} if r["kind_reason"] else {}), "sources": [{**s, "name": _src_name(s["source"])} for s in json.loads(r["sources"])],
                         "investors": sorted({(p["investor_id"], inv_name.get(p["investor_id"], p["investor_id"]), p["relation"]) for p in part_by_round[r["round_id"]]})}
                        for r in r_by[cid]],
             "grants": [{"date": _iso(g["date"]), "amount": g["amount"], "label": g["label"], "title": g["title"],

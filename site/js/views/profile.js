@@ -2,7 +2,7 @@
 import { miniSky } from './sky.js';
 import { companyFacts, investorFacts } from '../insights.js';
 const context = fs => fs.length ? `<section class="context"><h2>In context</h2><ul>${fs.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>` : '';
-import { D, HASH, REPO, badge, coLink, day, detail, esc, group, href, indName, invLink, metroName, num, safeUrl, signalLabel, stageName, statusLabel, sum, typeLabel, usd } from '../core.js';
+import { D, HASH, REPO, badge, coLink, day, detail, esc, group, href, indName, invLink, metroName, notVenture, num, safeUrl, signalLabel, stageName, statusLabel, sum, typeLabel, usd } from '../core.js';
 import { bars, dataTable, openLedger, opener } from '../ui.js';
 
 const src = (u, t = 'source') => u ? `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : '';
@@ -19,8 +19,8 @@ export async function render(main, id) {
   document.title = `${c.name} · Asterism`; const d = await detail('company', id), open = opener(page);
   const raw = u => u && !/^https?:/.test(u) ? 'https://' + u : u;
   const ev = [
-    ...d.rounds.map(r => ({ date: r.date, k: 'equity', t: r.kind === 'equity' || r.kind === 'undisclosed' ? (r.stage ? r.stage.replace(/-/g, ' ').replace(/^\w/, m => m.toUpperCase()) + ' round' : r.basis === 'form_d_total_sold' ? 'Raise reported on Form D' : 'Announced round') : r.kind[0].toUpperCase() + r.kind.slice(1) + ' financing', amt: usd(r.amount),
-      s: [r.investors.length ? r.investors.map(([i, n, rel]) => D.invById.has(i) ? `<a href="${href('investor/' + i)}">${esc(n)}</a>${rel === 'round_lead' ? ' (lead)' : ''}` : esc(n)).join(', ') : 'Investors not named', r.sources.map(x => `${src(x.url || x.source_url, x.type === 'formd' ? 'Form D' : 'announcement')}${r.sources.length > 1 && x.amount ? ` ${usd(x.amount)}` : ''}`).join(', ') + (r.sources.length > 1 ? '. Same money, counted once' : '')] })),
+    ...d.rounds.map(r => ({ date: r.date, k: 'equity', t: r.kind === 'equity' || r.kind === 'undisclosed' ? (r.stage ? r.stage.replace(/-/g, ' ').replace(/^\w/, m => m.toUpperCase()) + ' round' : r.basis === 'form_d_total_sold' ? 'Raise reported on Form D' : 'Announced round') : notVenture[r.kind] || r.kind[0].toUpperCase() + r.kind.slice(1) + ' financing', amt: usd(r.amount),
+      s: [r.investors.length ? r.investors.map(([i, n, rel]) => D.invById.has(i) ? `<a href="${href('investor/' + i)}">${esc(n)}</a>${rel === 'round_lead' ? ' (lead)' : ''}` : esc(n)).join(', ') : 'Investors not named', r.sources.map(x => `${src(x.url || x.source_url, x.type === 'formd' ? 'Form D' : 'announcement')}${r.sources.length > 1 && x.amount ? ` ${usd(x.amount)}` : ''}`).join(', ') + (r.sources.length > 1 ? '. Same money, counted once' : ''), r.why ? `Not counted as equity raised. ${esc(r.why)} (${src(r.why_url, 'why')})` : ''] })),
     ...d.grants.map(g => ({ date: g.date, k: 'grant', t: g.label, amt: usd(g.amount), s: [esc(g.title || ''), src(g.url)] })),
     ...d.programs.map(p => ({ date: p.year ? p.year + '-01-01' : null, yearOnly: true, k: 'program', t: p.label, s: [src(p.url)] })),
     ...d.exits.map(x => ({ date: x.date, k: 'exit', t: x.label, amt: x.amount ? usd(x.amount) : '', s: [src(x.url)] })),

@@ -102,6 +102,9 @@ export const metroName = k => D.metros.find(m => m.key === k)?.name || 'Unplaced
 export const indName = i => D.industries[i]?.label;
 export const stageName = k => D.stages.find(s => s.key === k)?.label || '';
 export const typeLabel = { vc: 'Venture firm', cvc: 'Corporate venture', angel_group: 'Angel group', family_office: 'Family office', accelerator: 'Accelerator', university_fund: 'University fund', state_fund: 'State fund', growth_pe: 'Growth equity', unknown: 'Type not known' };
+// rounds that are on record and not equity raised by a Texas startup: shown under these names, in no equity total
+export const notVenture = { listed_sale: 'Sale by a listed company', no_new_money: 'Shares or tokens given, no new money', outside_texas: 'Raised while based outside Texas' };
+export const kindLabel = { undisclosed: 'equity or debt not stated', mixed: 'equity and debt together', listed_sale: 'sale by a listed company', no_new_money: 'no new money', outside_texas: 'raised outside Texas' };
 export const signalLabel = { portfolio: 'Listed in an investor’s portfolio', announced_round: 'Announced a round', formd_equity: 'Filed a Form D equity raise', sbir: 'Won an SBIR or STTR award', state_award: 'Won a state award', program: 'Took part in a tracked program', university_spinout: 'University spinout' };
 export const statusLabel = { active: 'No exit found', acquired: 'Acquired', public: 'Went public', shut_down: 'Shut down', moved_out: 'HQ left Texas', exited: 'Listed as exited' };
 export const HASH = () => { const [path, q] = location.hash.replace(/^#\/?/, '').split('?'); return { path: path || 'sky', q: new URLSearchParams(q || '') }; };

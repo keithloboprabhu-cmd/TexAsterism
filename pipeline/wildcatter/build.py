@@ -19,9 +19,10 @@ import pandas as pd
 
 from . import config, geo
 from .classify import classify
+from .kinds import listing_of, load_labels, load_listings, relabel
 from .names import normalize_name
 from .resolve import added_sources
-from .rounds import load_decisions, reconcile
+from .rounds import event_ref, load_decisions, reconcile
 from .startup import IMPLIES_TEXAS, evaluate, program_signal
 
 BASIS_RANK = {"stated_hq": 0, "listing": 1, "award_address": 2, "filing_address": 3}
@@ -169,6 +170,8 @@ def build(con) -> dict:
     for n, d in enumerate(x for ds in decisions.values() for x in ds):
         d["_n"] = n
     decided, undecided = set(), {}
+    listings, round_labels = load_listings(), load_labels()
+    unlisted, unlabelled = set(listings), {(k, d["ref"]): d for k, ds in round_labels.items() for d in ds}
     companies, conflicts, locations, rounds_out, grants_out, exits_out, memberships = [], [], [], [], [], [], []
     signals_out, evidence_out = [], []
     round_ids_by_event = {}
@@ -298,6 +301,15 @@ def build(con) -> dict:
         gone = {d["_n"] for d in missed}
         decided |= {d["_n"] for d in mine} - gone
         undecided.update({d["_n"]: d for d in missed})
+        key = normalize_name(ent_name[(kind, cid)])
+        listing = listing_of(listings.get(key), [e for e in events if e["type"] == "exit"])
+        not_found = []
+        relabel(rounds, listing, round_labels.get(key), {e["event_id"]: event_ref(e) for e in events if e["type"] in ("round", "formd")}, not_found)
+        unlisted.discard(key)
+        lost = {d["ref"] for d in not_found}
+        for d in round_labels.get(key, []):
+            if d["ref"] not in lost:
+                unlabelled.pop((key, d["ref"]), None)
         for r in rounds:
             for eid in r["event_ids"]:
                 round_ids_by_event[eid] = r["round_id"]
@@ -424,6 +436,10 @@ def build(con) -> dict:
     if stale:      # a decision that no longer finds its two records would silently stop applying, and the money would count twice again
         raise ValueError("data/curated/round_decisions.csv names records that are not in the data (was a round's date or amount edited?):\n" + "\n".join(
             f"  {d['company']}: {d['a']} / {d['b']}" + (f" (missing {undecided[d['_n']]['missing']})" if d["_n"] in undecided else " (no company of that name)") for d in stale))
+    if unlisted or unlabelled:      # the same for a listing or a label: silently not applying it would put the money back in the total
+        raise ValueError("records named in data/curated are not in the data:\n" + "\n".join(
+            [f"  listings.csv: no company {listings[k]['company']!r}" for k in sorted(unlisted)]
+            + [f"  round_labels.csv: {d['company']}: {d['ref']}" for d in unlabelled.values()]))
     comp_by_id = {c["company_id"]: c for c in companies}
     # ---- investors -----------------------------------------------------------------------------------
     investors, participations = [], []
@@ -486,7 +502,7 @@ def build(con) -> dict:
     put("fund", _funds(con), FUND_COLS)
     put("investor", investors)
     put("round", [{**r, "sources": json.dumps(r["sources"], default=str), "event_ids": json.dumps(r["event_ids"])} for r in rounds_out],
-        ["round_id", "company_id", "date", "amount", "amount_kind", "stage", "amount_basis", "n_sources", "sources", "event_ids", "has_formd", "has_announcement", "confidence"])
+        ["round_id", "company_id", "date", "amount", "amount_kind", "stage", "amount_basis", "n_sources", "sources", "event_ids", "has_formd", "has_announcement", "confidence", "kind_reason", "kind_url"])
     put("participation", participations, ["investor_id", "company_id", "relation", "round_id", "date", "status", "source", "source_url", "retrieved_at", "confidence"])
     put("grant", grants_out, ["grant_id", "company_id", "date", "amount", "subtype", "label", "agency", "title", "source", "source_url", "retrieved_at", "confidence"])
     put("exit", exits_out, ["company_id", "exit_type", "date", "amount", "label", "acquirer", "source_url", "retrieved_at", "confidence"])

@@ -307,6 +307,8 @@ def small_db(tmp_path, monkeypatch, rows, extra_locations=()):
                     "'https://p.test' AS source_url, DATE '2026-01-01' AS retrieved_at", [mid, city, st])
     monkeypatch.setattr(hq_web, "OUT", tmp_path / "hq.parquet")
     monkeypatch.setattr(build, "load_decisions", dict)          # the real decisions name real companies, which this made-up world does not have
+    monkeypatch.setattr(build, "load_listings", dict)          # nor the real listings and labels
+    monkeypatch.setattr(build, "load_labels", dict)
     pd.DataFrame([dict(zip(hq_web.COLS, r)) for r in rows], columns=hq_web.COLS).to_parquet(hq_web.OUT)
     hq_web.load(con)
     resolve.run(con, "company")

@@ -507,7 +507,7 @@ export function apply(parsed, D) {
   const attr = c => conf(c) && (!(metros || cities) || !!metros?.has(c.metroKey) || !!cities?.has(c.city)) && (!inds || c.inds.some(i => inds.has(D.industries[i].key)))
     && (!f.status || f.status.some(s => s === 'exit' ? c.statusName !== 'active' : c.statusName === s)) && (!f.movedIn || !!c.moved_in)
     && (!f.founded || (c.founded != null && years(f.founded.from, c.founded) && years(c.founded, f.founded.to)))
-    && (!f.noEquity || !c.rounds.some(r => r.kind === 'equity' || r.kind === 'mixed')) && (!f.noAwards || !c.grantRows.length);
+    && (!f.noEquity || !c.rounds.some(r => ['equity', 'mixed', 'listed_sale', 'outside_texas'].includes(r.kind))) && (!f.noAwards || !c.grantRows.length);
   const awards = c => { if (!f.awards) return true; const gs = c.grantRows.filter(g => inWin(g.date)), t = total(gs, g => g.amount); return some(f.awards) ? t > 0 && range(f.awards, t) : gs.length > 0; };
   const roundOk = r => inWin(r.date) && (!stages || stages.has(r.stage)) && (!kinds || kinds.has(r.kind));
   // what its rounds, awards, exits and investors show. The date window binds to whichever of those the request names;
@@ -526,7 +526,7 @@ export function apply(parsed, D) {
   let rows;
   if (f.subject === 'rounds') {
     const named = r => r.investors.map(i => D.investors[i]);
-    rows = D.rounds.filter(r => attr(r.co) && roundOk(r) && (kinds || (r.kind !== 'debt' && r.kind !== 'grant')) && (!f.round || (!!r.amount && range(f.round, r.amount)))
+    rows = D.rounds.filter(r => attr(r.co) && roundOk(r) && (kinds || ['equity', 'undisclosed', 'mixed'].includes(r.kind)) && (!f.round || (!!r.amount && range(f.round, r.amount)))
       && (!f.led || f.led.every(id => r.leads.includes(at(id)))) && (!f.backed || f.backed.every(id => r.investors.includes(at(id)))) && (!f.inv || f.inv.every(t => group(named(r), t))) && awards(r.co));
     rows = sort(rows, r => r.amount, r => r.date, r => r.co.name);
   } else if (f.subject === 'investors') {

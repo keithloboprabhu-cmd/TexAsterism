@@ -144,6 +144,62 @@ def check_decisions(path: Path):
 
 
 check_decisions(CUR / "round_decisions.csv")
+
+
+def check_listings(path: Path):
+    """listings.csv: the day a company's shares were first on a stock exchange, with a page that shows it."""
+    want = "company,listed_on,date_basis,delisted_on,exchange,ticker,how,source_url,retrieved_at,notes".split(",")
+    with path.open(newline="", encoding="utf-8") as fh:
+        rd = csv.DictReader(fh)
+        if rd.fieldnames != want:
+            errors.append(f"{path.relative_to(ROOT)}: header mismatch\n   got  {rd.fieldnames}\n   want {want}")
+            return
+        seen = set()
+        for i, row in enumerate(rd, start=2):
+            where = f"{path.relative_to(ROOT)}:{i}"
+            if not row["company"].strip() or row["company"].lower() in seen:
+                errors.append(f"{where}: empty or repeated company")
+            seen.add(row["company"].lower())
+            if not DATE.match(row["listed_on"]) or not DATE.match(row["retrieved_at"]) or (row["delisted_on"] and not DATE.match(row["delisted_on"])):
+                errors.append(f"{where}: dates must be YYYY-MM-DD")
+            elif row["delisted_on"] and row["delisted_on"] <= row["listed_on"]:
+                errors.append(f"{where}: delisted before it was listed")
+            if row["date_basis"] not in ("exact", "listed_by"):
+                errors.append(f"{where}: date_basis={row['date_basis']!r} not in ['exact', 'listed_by']")
+            if not row["exchange"].strip() or re.search(r"otc|over.the.counter|pink", row["exchange"], re.I):
+                errors.append(f"{where}: needs a stock exchange; quotation over the counter is not a listing")
+            if not row["source_url"].startswith("http") or any(d in row["source_url"] for d in DENY_HOSTS):
+                errors.append(f"{where}: missing or deny-listed source_url")
+
+
+def check_labels(path: Path):
+    """round_labels.csv: a record a person read and found not to be venture equity raised by a Texas startup."""
+    want = "company,ref,label,reason,source_url,decided_on".split(",")
+    with path.open(newline="", encoding="utf-8") as fh:
+        rd = csv.DictReader(fh)
+        if rd.fieldnames != want:
+            errors.append(f"{path.relative_to(ROOT)}: header mismatch\n   got  {rd.fieldnames}\n   want {want}")
+            return
+        seen = set()
+        for i, row in enumerate(rd, start=2):
+            where = f"{path.relative_to(ROOT)}:{i}"
+            if not row["company"].strip() or (row["company"].lower(), row["ref"]) in seen:
+                errors.append(f"{where}: empty company or a record labelled twice")
+            seen.add((row["company"].lower(), row["ref"]))
+            if not re.match(r"^(formd:\d{10}-\d{2}-\d{6}|news:(\d{4}-\d{2}-\d{2}|nd):\d*)$", row["ref"]):
+                errors.append(f"{where}: ref={row['ref']!r} is not a Form D accession or news:<date>:<amount>")
+            if row["label"] not in ("no_new_money", "outside_texas", "undisclosed", "debt"):
+                errors.append(f"{where}: label={row['label']!r} is not known")
+            if len(row["reason"]) < 40:
+                errors.append(f"{where}: the reason must say what the source shows")
+            if not row["source_url"].startswith("http") or any(d in row["source_url"] for d in DENY_HOSTS):
+                errors.append(f"{where}: missing or deny-listed source_url")
+            if not DATE.match(row["decided_on"]):
+                errors.append(f"{where}: decided_on must be YYYY-MM-DD")
+
+
+check_listings(CUR / "listings.csv")
+check_labels(CUR / "round_labels.csv")
 if errors:
     print("\n".join(errors[:200]))
     print(f"\n{len(errors)} problem(s)")

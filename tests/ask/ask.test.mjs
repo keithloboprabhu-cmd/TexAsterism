@@ -580,17 +580,18 @@ test('real data: ten requests, each count checked by independent code', () => {
   const sumIn = (i, from) => (roundsOf.get(i) || []).filter(r => r.kind === 'equity' && r.amount && r.date && r.date >= from && r.date <= asOf).reduce((t, r) => t + r.amount, 0);
   const backers = i => [...new Set((linksOf.get(i) || []).map(l => l.i))].map(k => invs[k]);
   const busiest = [...by(links, 'i')].sort((a, b) => b[1].length - a[1].length)[0][0], lead = [...by(rounds.flatMap(r => r.leads.map(v => ({ v }))), 'v')].sort((a, b) => b[1].length - a[1].length)[0][0];
+  const raise = r => ['equity', 'undisclosed', 'mixed'].includes(r.kind);
   const checks = [
     ['Houston climate startups that raised over $5M since 2024', tally((c, i) => headline(c) && metro(c) === 'houston' && ind(c, 'energy-climate') && sumIn(i, '2024-01-01') > 5e6)],
     ['verified Austin AI startups', tally(c => c.label === 0 && metro(c) === 'austin' && ind(c, 'ai-software'))],
     ['acquired startups since 2022', tally((c, i) => headline(c) && status(c) === 'acquired' && (exitsOf.get(i) || []).some(x => x.date && x.date >= '2022-01-01' && x.date <= asOf))],
     ['startups with no Texas investor', tally((c, i) => headline(c) && backers(i).length > 0 && backers(i).every(v => !v.tx && v.region !== 'Unknown'))],
-    ['startups with over $1M in awards and no tracked equity', tally((c, i) => headline(c) && (grantsOf.get(i) || []).reduce((t, g) => t + (g.amount || 0), 0) > 1e6 && !(roundsOf.get(i) || []).some(r => r.kind === 'equity' || r.kind === 'mixed'))],
+    ['startups with over $1M in awards and no tracked equity', tally((c, i) => headline(c) && (grantsOf.get(i) || []).reduce((t, g) => t + (g.amount || 0), 0) > 1e6 && !(roundsOf.get(i) || []).some(r => ['equity', 'mixed', 'listed_sale', 'outside_texas'].includes(r.kind)))],
     ['startups founded since 2020 including unconfirmed', tally(c => c.founded != null && c.founded >= 2020)],
     [`startups backed by ${invs[busiest].name}`, tally((c, i) => headline(c) && (linksOf.get(i) || []).some(l => l.i === busiest))],
-    ['seed rounds in Dallas in 2023', rounds.filter(r => r.stage === 'seed' && r.kind !== 'debt' && r.kind !== 'grant' && r.date && r.date >= '2023-01-01' && r.date <= '2023-12-31' && headline(cos[r.c]) && metro(cos[r.c]) === 'dfw').length],
-    ['rounds over $100M', rounds.filter(r => r.amount > 1e8 && r.kind !== 'debt' && r.kind !== 'grant' && past(r.date) && headline(cos[r.c])).length],
-    [`rounds led by ${invs[lead].name}`, rounds.filter(r => r.leads.includes(lead) && r.kind !== 'debt' && r.kind !== 'grant' && past(r.date) && headline(cos[r.c])).length],
+    ['seed rounds in Dallas in 2023', rounds.filter(r => r.stage === 'seed' && raise(r) && r.date && r.date >= '2023-01-01' && r.date <= '2023-12-31' && headline(cos[r.c]) && metro(cos[r.c]) === 'dfw').length],
+    ['rounds over $100M', rounds.filter(r => r.amount > 1e8 && raise(r) && past(r.date) && headline(cos[r.c])).length],
+    [`rounds led by ${invs[lead].name}`, rounds.filter(r => r.leads.includes(lead) && raise(r) && past(r.date) && headline(cos[r.c])).length],
     ['Texas investors', invs.filter(v => v.tx).length],
     ['investors in Houston energy startups', new Set(links.filter(l => (l.year == null || l.year <= +asOf.slice(0, 4)) && headline(cos[l.c]) && metro(cos[l.c]) === 'houston' && ind(cos[l.c], 'energy-climate')).map(l => l.i)).size],
   ];

@@ -1,5 +1,5 @@
 // Records drawer, table and chart-panel components shared by every view.
-import { D, F, badge, coLink, day, download, esc, href, invLink, metroName, num, safeUrl, stageName, usd, indName, typeLabel } from './core.js';
+import { D, F, badge, coLink, day, download, esc, href, invLink, metroName, num, safeUrl, kindLabel, stageName, usd, indName, typeLabel } from './core.js';
 
 const $ = s => document.querySelector(s);
 let lastFocus = null;
@@ -16,7 +16,7 @@ const KINDS = {
   rounds: {
     sort: (a, b) => (b.date || '').localeCompare(a.date || ''),
     row: r => `<div class="rec"><div class="t"><b>${coLink(r.co)}</b><span class="amt">${usd(r.amount)}</span></div>
-      <div class="m">${day(r.date)} · ${r.stage === 'unstated' ? (r.formd && !r.announced ? 'Form D filing' : 'stage not stated') : esc(stageName(r.stage))}${r.kind !== 'equity' ? ' · ' + ({ undisclosed: 'equity or debt not stated', mixed: 'equity and debt together' }[r.kind] || esc(r.kind)) : ''}
+      <div class="m">${day(r.date)} · ${r.stage === 'unstated' ? (r.formd && !r.announced ? 'Form D filing' : 'stage not stated') : esc(stageName(r.stage))}${r.kind !== 'equity' ? ' · ' + esc(kindLabel[r.kind] || r.kind) : ''}
       ${r.investors.length ? ' · ' + r.investors.slice(0, 4).map(i => esc(D.investors[i].name)).join(', ') + (r.investors.length > 4 ? ` and ${r.investors.length - 4} more` : '') : ' · investors not named'}
       ${r.url ? ` · <a href="${safeUrl(r.url)}" target="_blank" rel="noopener">source</a>` : ''}</div></div>`,
     cols: ['company', 'date', 'amount_usd', 'kind', 'stage', 'investors', 'in_form_d', 'announced', 'source_url'],

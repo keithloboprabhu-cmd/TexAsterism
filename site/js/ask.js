@@ -71,7 +71,7 @@ const MONTH = Object.fromEntries('january|february|march|april|may|june|july|aug
 const QUARTER = { q1: 1, q2: 2, q3: 3, q4: 4 }, UNIT = { year: 12, years: 12, yr: 12, yrs: 12, quarter: 3, quarters: 3, month: 1, months: 1, week: -7, weeks: -7, day: -1, days: -1 };
 const FOUNDED = set('founded|founding|started|established|launched|incorporated|formed'), LEAD = set('in|over|during|within|for');
 const STATUS = { active: 'no exit found', acquired: 'acquired', public: 'went public', shut_down: 'closed', moved_out: 'left Texas', exited: 'listed as exited', exit: 'exited' };
-const INV = { none: 'no tracked investor', any: 'tracked investors', tx: 'Texas investors', 'no-tx': 'no Texas investor', 'only-tx': 'only Texas investors', outside: 'out-of-state investors' };
+const INV = { none: 'no tracked investor', any: 'tracked investors', tx: 'Texas investors', 'no-tx': 'no Texas investor', 'no-known-tx': 'no known Texas investor', 'only-tx': 'only Texas investors', outside: 'out-of-state investors' };
 const TYPENAME = Object.fromEntries(Object.entries(TYPE).map(([k, v]) => [k, v.split('|')[0]]));
 const LISTS = set('metros|cities|inds|stages|status|backed|led|inv|vfrom|types|kinds'), RANGES = set('raised|round|awards|date|founded');
 const SIDE = ['metros', 'cities', 'inds', 'stages', 'kinds', 'status', 'conf', 'movedIn', 'founded', 'noEquity', 'noAwards', 'awards', 'raised', 'round', 'date', 'backed', 'led', 'inv'];   // filters that describe startups
@@ -120,7 +120,7 @@ export function vocabulary(D) {
   const regions = (D.meta.vocab?.regions || [...new Set(D.investors.map(v => v.region))]).filter(r => r && r !== 'Texas' && r !== 'Unknown');
   for (const r of regions) { names.regions[r] = r; add(r, 'region', 'region:' + r); (REGION[r] || '').split('|').filter(Boolean).forEach(p => add(p, 'region', 'region:' + r)); }
   const cal = regions.filter(r => /California|Bay Area/.test(r)); if (cal.length) add('california', 'region', cal.map(r => 'region:' + r));
-  for (const c of new Set(D.companies.map(c => c.city).filter(Boolean))) { names.cities[c] = c; add(c, 'cities', c); }
+  for (const c of new Set([...D.companies, ...D.investors.filter(v => v.tx)].map(x => x.city).filter(Boolean))) { names.cities[c] = c; add(c, 'cities', c); }
 
   // Investor names. A short form ("Silverton" for Silverton Partners) counts only when one investor alone answers to it.
   const SUFFIX = set('partners|ventures|capital|venture|management|group|fund|funds|llc|lp|inc|vc|investments|holdings|advisors'), alias = new Map();
@@ -353,16 +353,16 @@ export function parse(text, V, today = V.today) {
     const h = look(i), e = h && h.hit.find(e => e.kind === 'texas' || e.kind === 'outside' || e.kind === 'region');
     return e ? { v: e.value, end: i + h.n } : null;
   }
-  // "Texas investors", "Austin VCs", "with no Texas investor", "with out-of-state investors", "no tracked investor"
+  // "Texas investors", "Austin VCs", "with no Texas investor", "no known Texas investor", "with out-of-state investors", "no tracked investor"
   function investors(i) {
     let j = i, neg = NO.has(w(j)) ? 'no' : w(j) === 'only' && (st.ctx || st.subject) ? 'only' : null; if (neg || w(j) === 'only') j++;
-    while (ADJ.has(w(j))) j++;
+    let known = false; while (ADJ.has(w(j))) known ||= w(j++) === 'known';
     const p = where(j); if (p) j = p.end;
     if (p && w(j) === 'based') j++;
     const t = look(j), type = t && t.hit[0].kind === 'types' ? t : null; if (!type && !(INVNOUN.has(w(j)) && (p || w(j) !== 'money'))) return null;
     const end = type ? j + type.n : j + 1;
     if (neg) {
-      const v = type ? null : !p ? (neg === 'no' ? 'none' : null) : p.v === 'tx' ? (neg === 'no' ? 'no-tx' : 'only-tx') : p.v === 'outside' ? (neg === 'no' ? 'only-tx' : 'no-tx') : null;
+      const v = type ? null : !p ? (neg === 'no' ? 'none' : null) : p.v === 'tx' ? (neg === 'no' ? (known ? 'no-known-tx' : 'no-tx') : 'only-tx') : p.v === 'outside' ? (neg === 'no' ? 'only-tx' : 'no-tx') : null;
       return v && { to: end, chips: [['inv', v, i, end]] };
     }
     if (st.ctx || st.subject) return type || (!p && !st.ctx) ? null : { to: end, chips: [['inv', p ? p.v : 'any', i, end]] };
@@ -412,12 +412,19 @@ export function parse(text, V, today = V.today) {
     st.ctx = false; st.noun = e.value;
     if (!cond) { st.subject = e.value; out.push(['subject', e.value, i, to]); }
     if (a) { out.push(['round', a.v, cond ? i : to, a.end]); to = a.end; }
+    else if (cond && e.value === 'rounds' && st.subject !== 'rounds') { const last = chips[chips.length - 1]; if (!(last && T.slice(last.b, i).every(k => ADJ.has(k.t) || k.t === '+'))) out.push(['raised', {}, i, to]); }      // "startups with rounds": has raised. "with a seed round": the noun adds nothing
     return { to, chips: out, keep: true };
   }
 
   for (let i = 0; i < T.length;) {
     const r = order(i) || dates(i) || named(i) || cash(i) || investors(i) || based(i) || word(i);
     if (!r) {
+      const c = look(i, CMP, 3);
+      if (c) {             // a comparison with nothing it could compare is reported whole, with the number and noun it counted: "at least 3 rounds"
+        i += c.n; if (T[i] && (T[i].n != null || NUMW[w(i)]) && !year(i)) i++;
+        const s = look(i); if (s && s.hit[0].kind === 'subject' && (st.subject || st.ctx)) i += s.n;
+        continue;
+      }
       if (NEG.has(w(i)) || w(i).endsWith("n't")) st.neg ??= i; else if (FILL.has(w(i))) mark[i] = 'fill';
       if (CTX.has(w(i))) st.ctx = true;
       i++; continue;
@@ -470,7 +477,7 @@ function basis(f, V) {
   if (f.backed) f.subject === 'rounds' ? note('backed', B.named, 'tracked rounds name their investors.') : note('backed', B.linked, 'tracked startups have an investor on record. Form D filings never name investors.');
   if (f.inv) {
     f.subject === 'rounds' ? note('inv', B.named, 'tracked rounds name their investors.') : note('inv', B.linked, 'tracked startups have an investor on record.');
-    if (f.inv.some(v => v !== 'none' && v !== 'any')) note('inv', B.placed, 'tracked investors have a sourced headquarters.' + (f.inv.some(v => v === 'no-tx' || v === 'only-tx') ? ' A record with an investor whose headquarters is not known is left out, because the condition cannot be shown for it.' : ''));
+    if (f.inv.some(v => v !== 'none' && v !== 'any')) note('inv', B.placed, 'tracked investors have a sourced headquarters.' + (f.inv.some(v => v === 'no-tx' || v === 'only-tx') ? ' A record with an investor whose headquarters is not known is left out, because the condition cannot be shown for it. Ask for “no known Texas investor” to keep those records.' : ''));
   }
   if (f.vfrom) note('vfrom', B.placed, 'tracked investors have a sourced headquarters.');
   if (f.types) note('types', B.typed, 'tracked investors have a known type.');
@@ -491,7 +498,7 @@ export function apply(parsed, D) {
   const idx = new Map(D.investors.map(v => [v.id, v.i])), at = id => idx.has(id) ? idx.get(id) : -1;
   const range = (r, x) => x != null && (r.over == null || x > r.over) && (r.min == null || x >= r.min) && (r.under == null || x < r.under) && (r.max == null || x <= r.max);
   const is = (v, t) => t === 'tx' ? !!v.tx : t === 'outside' ? !v.tx && v.region !== 'Unknown' : t.startsWith('region:') ? v.region === t.slice(7) : t.startsWith('metro:') ? !!v.tx && v.metroKey === t.slice(6) : !!v.tx && v.city === t.slice(5);
-  const group = (vs, t) => t === 'none' ? !vs.length : t === 'any' ? vs.length > 0 : t === 'no-tx' ? vs.length > 0 && vs.every(v => v.region !== 'Unknown' && !v.tx) : t === 'only-tx' ? vs.length > 0 && vs.every(v => v.tx) : vs.some(v => is(v, t));
+  const group = (vs, t) => t === 'none' ? !vs.length : t === 'any' ? vs.length > 0 : t === 'no-tx' ? vs.length > 0 && vs.every(v => v.region !== 'Unknown' && !v.tx) : t === 'no-known-tx' ? vs.length > 0 && !vs.some(v => v.tx) : t === 'only-tx' ? vs.length > 0 && vs.every(v => v.tx) : vs.some(v => is(v, t));
   const years = (lo, hi) => lo == null || (hi == null ? true : lo <= hi);
   // what the startup is
   const attr = c => conf(c) && (!(metros || cities) || !!metros?.has(c.metroKey) || !!cities?.has(c.city)) && (!inds || c.inds.some(i => inds.has(D.industries[i].key)))

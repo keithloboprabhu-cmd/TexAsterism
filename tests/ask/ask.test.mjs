@@ -135,6 +135,13 @@ const CASES = [
   // where a startup's investors are
   ['with no Texas investor', { inv: ['no-tx'] }],
   ['without a Texas investor', { inv: ['no-tx'] }],
+  ['startups with rounds', { raised: {} }],                                  // a second noun with nothing attached still says something
+  ['startups with deals since 2024', { raised: {}, date: { from: '2024-01-01' } }],
+  ['startups with more than 3 investors in Austin', { metros: ['austin'] }, ['more than 3 investors']],
+  ['startups with at least 3 rounds', {}, ['at least 3 rounds']],              // counting is not understood; the comparison is reported whole
+  ['with 10 investors', { inv: ['any'] }, ['10']],
+  ['with no known Texas investor', { inv: ['no-known-tx'] }],        // the wider reading has to be asked for
+  ['no known investors', { inv: ['none'] }],
   ['with out-of-state investors', { inv: ['outside'] }],
   ['with no tracked investor', { inv: ['none'] }],
   ['with Texas investors', { inv: ['tx'] }],
@@ -317,7 +324,7 @@ test('a basis note gives the share of records a condition can see', () => {
   assert.match(led[0].text, /^5 of 13 tracked rounds name a lead investor/);
   const inv = read('with no Texas investor').basis;
   assert.deepEqual(inv.map(b => [b.kind, b.seen, b.of]), [['inv', 7, 10], ['inv', 8, 10]]);    // startups with an investor on record; investors with a known headquarters
-  assert.match(inv[1].text, /left out/);
+  assert.match(inv[1].text, /left out.*Ask for “no known Texas investor”/);
   assert.deepEqual(read('seed rounds').basis.map(b => b.kind), ['stages']);
   assert.deepEqual(read('founded since 2020').basis.map(b => [b.seen, b.of]), [[9, 10]]);
   assert.deepEqual(read('Austin VCs').basis.map(b => b.kind), ['vfrom', 'types']);
@@ -369,6 +376,7 @@ const SETS = [
   { subject: 'startups', backed: ['cedar-ridge-partners', 'north-pier-capital'], led: ['harbor-light-ventures'] },
   { subject: 'startups', backed: ['science', 'lantern-ventures', 'maple-grid-fund'] },
   { subject: 'startups', inv: ['no-tx'] },
+  { subject: 'rounds', inv: ['no-known-tx', 'outside'] },
   { subject: 'startups', inv: ['tx', 'outside'] },
   { subject: 'startups', inv: ['none'] },
   { subject: 'startups', inv: ['any', 'only-tx'] },
@@ -419,7 +427,7 @@ function randomSets(n, seed = +process.env.ASK_SEED || 20261228) {       // ASK_
     if (maybe()) { const [a, b] = [pick(days), pick(days)].sort(); f.date = pick([{ from: a }, { to: b }, { from: a, to: b }]); }
     if (maybe()) { const [a, b] = [2000 + int(27), 2000 + int(27)].sort(); f.founded = pick([{ from: a }, { to: b }, { from: a, to: b }]); }
     if (maybe()) f.backed = some(D.investors.map(v => v.id)); if (maybe(0.15)) f.led = some(D.investors.map(v => v.id), 2);
-    if (maybe()) f.inv = some(['none', 'any', 'tx', 'no-tx', 'only-tx', ...where], 2);
+    if (maybe()) f.inv = some(['none', 'any', 'tx', 'no-tx', 'no-known-tx', 'only-tx', ...where], 2);
     if (s === 'investors' && maybe(0.5)) f.vfrom = some(where); if (s === 'investors' && maybe(0.4)) f.types = some(['vc', 'cvc', 'angel_group', 'family_office', 'accelerator', 'university_fund', 'state_fund', 'growth_pe']);
     if (maybe()) f.kinds = some(['equity', 'debt'], 2);
     if (maybe(0.4)) { f.order = pick(['largest', 'recent']); if (maybe(0.5)) f.limit = 1 + int(200); }
@@ -489,6 +497,7 @@ test('apply: "raised" is equity only, summed inside the date window when one is 
 
 test('apply: investor conditions match only what the records show', () => {
   assert.deepEqual(names('with no Texas investor'), ['Acme Volt']);                      // Cactus AI has an investor of unknown headquarters, so it cannot be shown
+  assert.deepEqual(names('with no known Texas investor'), ['Acme Volt', 'Cactus AI']);            // the wider reading keeps it, and its label says "known"
   assert.deepEqual(names('with out-of-state investors'), ['Acme Volt', 'Bayou Carbon', 'Cactus AI']);
   assert.deepEqual(names('with no tracked investor'), ['Fable Pay', 'Juniper Grid']);
   assert.deepEqual(names('with only Texas investors'), ['Dune Bio', 'Gulf Orbit', 'Hill Country Robotics', 'Iron Mesa Health']);
@@ -606,6 +615,18 @@ test('real data: a place, an industry and years select the same startups as the 
 test('real data: every tracked investor can be named in a request and comes back as itself', () => {
   const lost = R.investors.filter(v => parse(toText({ subject: 'startups', backed: [v.id] }, RV), RV, asOf).filters.backed?.[0] !== v.id).map(v => v.name);
   assert.deepEqual(lost, ['Kubera Venture Capital']);        // the data also holds "Kubera's Venture Capital"; the two read alike, so neither is guessed at
+});
+
+test('real data: every metro, city, industry, stage, region and investor type in the data can be asked for', () => {
+  const back = f => { const p = parse(toText(f, RV), RV, asOf); assert.deepEqual(p.unread, [], toText(f, RV)); assert.deepEqual(p.filters, f, toText(f, RV)); };
+  for (const m of R.metros) { back({ subject: 'startups', metros: [m.key] }); back({ subject: 'investors', vfrom: ['metro:' + m.key] }); back({ subject: 'startups', inv: ['metro:' + m.key] }); }
+  for (const c of Object.keys(RV.names.cities)) { back({ subject: 'startups', cities: [c] }); back({ subject: 'investors', vfrom: ['city:' + c] }); }
+  for (const c of new Set(R.companies.map(c => c.city).filter(Boolean))) assert.ok(c in RV.names.cities, c);
+  for (const i of R.industries) back({ subject: 'startups', inds: [i.key] });
+  for (const st of R.stages) { back({ subject: 'startups', stages: [st.key] }); back({ subject: 'rounds', stages: [st.key] }); }
+  for (const r of new Set(R.investors.map(v => v.region))) if (r !== 'Texas' && r !== 'Unknown') { back({ subject: 'investors', vfrom: ['region:' + r] }); back({ subject: 'startups', inv: ['region:' + r] }); }
+  for (const t of new Set(R.investors.map(v => v.typeName))) if (t !== 'unknown') back({ subject: 'investors', types: [t] });
+  for (const st of new Set(R.companies.map(c => c.statusName))) back({ subject: 'startups', status: [st] });
 });
 
 test('real data: parsing stays fast with the full vocabulary', () => {

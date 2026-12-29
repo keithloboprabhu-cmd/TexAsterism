@@ -51,6 +51,10 @@ Rules
      'announced_includes_secondary' and is not counted as equity, because how much the company raised is
      not known. An equity Form D reports sales by the company itself: when one is matched to such a round,
      its total sold is the round's amount and counts as equity.
+  8. An announcement with no date (a year list, a quarterly report) is the same round as a dated round of the
+     same company when its amount is within 1% of an amount some source gave for that round (an announced
+     amount, or the total sold in any filing of its Form D), and, when the undated row's notes name a year,
+     that year is within one year of the round's dates. It joins as one more source and adds nothing.
 Only equity-like events are reconciled; debt, grants and fund raises never merge with equity.
 """
 from __future__ import annotations
@@ -97,6 +101,8 @@ def priced_stage(stage: str | None) -> bool:
     return bool(re.search(r"\bseed\b|\bseries[- ]?[a-k]\b|\bseries[- ]?[a-k][- ]?\d\b|pre-series", t)) and "debt" not in t
 
 
+UNDATED_TOLERANCE = 0.01      # rule 8: an undated report and a dated round agree on the amount to within 1%
+YEAR = re.compile(r"\b(20[0-4]\d)\b")
 SECONDARY = re.compile(r"\bsecondary_usd=(\d+|unknown)\b")
 
 
@@ -314,6 +320,39 @@ def reconcile(company_id: str, events: list[dict], decisions: list[dict] | None 
         else:
             days = [x["event_date"] for x in g["fd"] if x["event_date"]]
             g["date"] = min(days) if days else None
+
+    # ---- rule 8: an announcement with no date is the dated round of the same amount ---------------------
+    def notes_of(e):
+        d = e.get("detail")
+        d = json.loads(d) if isinstance(d, str) and d else (d or {})
+        return d.get("notes") or ""
+
+    def reported(g):
+        """Every amount a source gave for this round, and the years it spans."""
+        amts = [x["amount"] for x in members(g) if x["amount"]]
+        days = [x["event_date"] for x in members(g) if x["event_date"]]
+        for f in g["fd"]:
+            d = f.get("detail") or {}
+            amts += [h[1] for h in d.get("history") or [] if h[1]]
+            a, b = _span(f)
+            days += [x for x in (a, b) if x]
+        return amts, ({x.year for x in days} if days else set())
+
+    for u in [g for g in groups if g["parts"] and not g["fd"] and g["date"] is None and g["amount"]]:
+        years = {int(y) for x in members(u) for y in YEAR.findall(notes_of(x))}
+        best = None
+        for g in groups:
+            if g is u or g["date"] is None or any(kept_apart(x, g) for x in members(u)):
+                continue
+            amts, span = reported(g)
+            off = min((abs(a - u["amount"]) / max(a, u["amount"]) for a in amts), default=1.0)
+            gap = min((0 if min(span) <= y <= max(span) else min(abs(y - min(span)), abs(y - max(span))) for y in years), default=0)
+            if off <= UNDATED_TOLERANCE and gap <= 1 and (best is None or (off, gap) < best[0]):
+                best = ((off, gap), g)
+        if best:
+            when = best[1]["date"]
+            join(best[1], u)
+            best[1]["date"] = when         # the dated round keeps its date
 
     # ---- filings that tick no security type (rule 3, last paragraph) -----------------------------------
     for f in sorted([e for e in other if e["type"] == "formd" and e["amount_kind"] == "undisclosed" and e["amount"] and e["event_date"]], key=key):

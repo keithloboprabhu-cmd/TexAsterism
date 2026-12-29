@@ -465,3 +465,42 @@ def test_two_records_a_person_found_to_be_different_companies_stay_apart():
         assert roots[0] != roots[1] and ev and ev[0]["rule"].endswith("+kept_apart_by_review") and not ev[0]["accepted"]
     else:
         pytest.fail("the made-up pair no longer merges, so this test checks nothing: rebuild it")
+
+
+# ---- rule 8: an undated report of a dated round ------------------------------------------------------------
+def test_an_undated_report_of_the_same_amount_is_the_dated_round():
+    """Made-up rows. A year list repeats a round that a filing or a dated article already records."""
+    def undated(amt, note, kind="undisclosed", n=0):
+        return {**money("round", None, amt, kind=kind, n=n), "event_id": f"news:nd:{amt}:{n}", "detail": {"notes": note}}
+
+    filing = offering(date(2018, 3, 16), 43_936_167)
+    r = reconcile("c", [filing, undated(43.9e6, "year only: 2018; source does not say equity or debt")])
+    assert len(r) == 1 and r[0]["amount"] == 43.9e6 and r[0]["amount_kind"] == "equity" and r[0]["date"] == date(2018, 3, 16) and r[0]["n_sources"] == 2
+    r = reconcile("c", [money("round", date(2022, 7, 27), 8.1e6), undated(8.1e6, "year only: 2022", kind="equity")])
+    assert len(r) == 1 and r[0]["amount"] == 8.1e6 and r[0]["date"] == date(2022, 7, 27)
+    r = reconcile("c", [money("round", date(2020, 1, 29), 3.2e6), undated(3.2e6, "late 2019; year only: 2019", kind="equity")])
+    assert len(r) == 1                                              # announced in January for a round closed late the year before
+    # an early close reported with no date is inside the offering it started
+    r = reconcile("c", [offering(date(2016, 7, 6), 38e6, (date(2016, 7, 20), 2.75e6), (date(2016, 12, 1), 38e6)), undated(2.75e6, "third quarter 2016")])
+    assert len(r) == 1 and r[0]["amount"] == 38e6
+    # not the same: another year, another amount, or a person said so
+    assert len(reconcile("c", [offering(date(2026, 1, 17), 1e6), undated(1e6, "roundup dated 2022-05-06; Year 2022", kind="equity")])) == 2
+    assert len(reconcile("c", [filing, undated(40e6, "year only: 2018", kind="equity")])) == 2
+    u = undated(43.9e6, "year only: 2018", kind="equity")
+    apart = [{"a": event_ref(filing), "b": event_ref(u), "verdict": "different"}]
+    assert len(reconcile("c", [filing, u], decisions=apart)) == 2
+    # with no year in the notes the amount alone joins them; two undated reports of one amount stay two rounds
+    assert len(reconcile("c", [filing, undated(43.9e6, "", kind="equity")])) == 1
+    assert len(reconcile("c", [undated(5e6, "", kind="equity"), undated(5e6, "", kind="equity", n=1)])) == 2
+
+
+def test_rows_that_are_not_rounds_are_never_loaded():
+    """A customer contract or a total to date stays in the file as a visible correction and makes no record."""
+    import csv
+    from wildcatter import config
+    from wildcatter.sources.curated import NOT_A_ROUND
+    assert NOT_A_ROUND == {"contract", "withdrawn"}
+    for f in sorted((config.CURATED / "rounds").glob("*.csv")):
+        for row in csv.DictReader(f.open(newline="", encoding="utf-8")):
+            if row["amount_kind"] in NOT_A_ROUND:
+                assert len(row["notes"]) >= 40, (f.name, row["company_name"], "a withdrawn row says why")

@@ -23,7 +23,7 @@ ENUMS = {
     ("investors.csv", "type"): {"vc", "cvc", "angel_group", "family_office", "accelerator", "university_fund", "state_fund", "growth_pe", "unknown"},
     ("programs.csv", "type"): {"accelerator", "incubator", "competition", "university_spinout_list", "state_program", "membership"},
     ("portfolio", "status"): {"active", "exited", "unknown", ""},
-    ("rounds", "amount_kind"): {"equity", "debt", "grant", "contract", "mixed", "undisclosed"},   # 'contract': reported as funding, found to be a customer contract; never counted as a raise
+    ("rounds", "amount_kind"): {"equity", "debt", "grant", "contract", "withdrawn", "mixed", "undisclosed"},   # 'contract' (a customer contract reported as funding) and 'withdrawn' (no round behind the row) are never loaded
     ("rounds", "extraction"): {"ai_extracted", "manual"},
     ("exits", "exit_type"): {"acquired", "ipo", "spac", "direct_listing", "shutdown", "moved_out"},
 }

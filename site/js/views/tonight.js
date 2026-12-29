@@ -1,6 +1,7 @@
 // Tonight: one dated page. A finding in large type over the empty west, its stars lit in the sky, and the next page.
 // "Count them" takes the same stars out of the chart and stands them in ranks (js/figures.js), with the evidence.
 // A star opens in place, beside the claim. Every count, list and star has its own address.
+import { load as starred } from '../star.js';
 import { SKY, choose, layout, loadSky, LO } from '../sky.js';
 import { stage, fullCam, py, starTip, tip } from '../stage.js';
 import { counted, fundMarks, inSky, usd } from '../figures.js';
@@ -92,7 +93,7 @@ const sample = x => { const s = x.sample || {}; return s.a == null ? '' : s.b !=
 const kindLine = x => `<p class="kind">${x.label ? `<b>${esc(x.label)}</b>, not tested as a comparison` : `<b>Tested comparison</b>, one of ${num(INS.c.comparisons_shipped)} that held out of ${num(INS.c.comparisons_tried)}`}<span>${sample(x)}</span></p>`;
 const listOf = xs => `<ol>${xs.map(y => `<li><a href="#/tonight/${y.id}">${esc(y.headline || split(y.finding)[0])}</a><span>${y.label ? esc(y.label) : 'Tested comparison'}, ${sample(y)}</span></li>`).join('')}</ol>`;
 function page() {
-  const x = plates[at], art = root.querySelector('.page'), pager = root.querySelector('.pager'), n = plates.length, date = `<p class="dateline">${longDay(SKY.asOf)}</p>`, more = `<p class="more"><button class="plain" data-newest>Newest rounds</button></p>`;
+  const x = plates[at], art = root.querySelector('.page'), pager = root.querySelector('.pager'), n = plates.length, date = `<p class="dateline">${longDay(SKY.asOf)}</p>`, more = `<p class="more"><button class="plain" data-newest>Newest rounds</button>${starred().length ? ' <a class="seelist" href="#/watch">Your watchlist</a>' : ''}</p>`;
   root.dataset.open = open; root.classList.toggle('last', !x); root.querySelector('.tried').hidden = !!x || !!gone;
   if (gone) {
     art.innerHTML = `${date}<div class="say"><h1 class="s2" tabindex="-1">That finding is no longer among the findings.</h1><p class="rest">The address asks for <code>${esc(gone)}</code>. Findings are worked out again at every build, and one that no longer passes its tests is taken down, so a link kept from an earlier day can point at a claim that is not made any more. Nothing is shown in its place. These hold today:</p></div><div class="also">${listOf(INS.insights.slice(0, 3))}</div><div class="acts"><a class="btn primary" href="#/tonight">Tonight’s first finding</a><a class="btn" href="#/tonight/all">All ${INS.insights.length} findings and what was tried</a></div>`;

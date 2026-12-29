@@ -58,7 +58,7 @@ top_inv = max(core["investors"]["rows"], key=lambda r: r[icols.index("n_tx")])
 ins = json.loads((SITE / "data" / "insights.json").read_text())
 cap = next(r for r in core["investors"]["rows"] if r[icols.index("id")] == "liveoak-ventures") if any(r[icols.index("id")] == "liveoak-ventures" for r in core["investors"]["rows"]) else top_inv
 ASK = "explore?ask=Houston+energy+startups+that+raised+over+%245M+since+2024+and+are+profitable"
-NEW = ["tonight", f"tonight/{ins['insights'][0]['id']}?count=1", "tonight/all", "explore", ASK, "explore?a.metro=houston&lens=map", "explore?a.metro=houston&lens=table", "explore?ask=Austin+Series+A+rounds+since+2023&lens=sizes", f"explore?at={big[0]}", f"investor/{top_inv[0]}", "compare/liveoak-ventures,silverton-partners", "path", "path/investor:liveoak-ventures,investor:8vc", "match", "match?ask=Austin+software+startup+raising+a+%2410M+Series+A", "tonight/no.such.finding"]
+NEW = ["tonight", f"tonight/{ins['insights'][0]['id']}?count=1", "tonight/all", "explore", ASK, "explore?a.metro=houston&lens=map", "explore?a.metro=houston&lens=table", "explore?ask=Austin+Series+A+rounds+since+2023&lens=sizes", f"explore?at={big[0]}", f"investor/{top_inv[0]}", "compare/liveoak-ventures,silverton-partners", "watch", f"watch?s={big[0]}&i=liveoak-ventures|{top_inv[0]}&since=2026-01-15", "path", "path/investor:liveoak-ventures,investor:8vc", "match", "match?ask=Austin+software+startup+raising+a+%2410M+Series+A", "tonight/no.such.finding"]
 VIEWS = [*NEW, "map", "insights", "flow", "investors", "network", "industries", "metros", "momentum", "pulse", "stories", "story/outside-money", "story/defense-and-space",
          "story/semiconductors", "story/three-metros", "story/overlooked-regions", f"startup/{big[0]}"]
 READY = "document.body.classList.contains('ready') && document.querySelector('#main').children.length > 0"
@@ -594,6 +594,59 @@ with sync_playwright() as p:
     page.wait_for_function("document.querySelector('.command li')?.textContent.startsWith('Path: ')")
     page.keyboard.press("Enter")
     page.wait_for_function("location.hash.includes('startup:saronic') && document.querySelector('.chain .startup')")
+    # ---- the watchlist ----------------------------------------------------------------------------------
+    page.goto(BASE + "#/watch")
+    page.wait_for_selector(".watch h1")
+    check("Nothing is starred" in page.inner_text(".watch .lead >> nth=0"), "an empty watchlist does not say so")
+    page.goto(BASE + f"#/startup/{big[0]}")
+    page.click(".starrow [data-star]")
+    page.wait_for_selector('.starrow [data-star][aria-pressed="true"]')
+    page.goto(BASE + f"#/investor/{cap[0]}")
+    page.click(".acts [data-star]")
+    page.wait_for_selector('.acts [data-star][aria-pressed="true"]')
+    page.click(".acts .seelist")
+    page.wait_for_selector(".watch .mlist li")
+    check(page.locator(".watch .mlist li").count() == 2 and "nothing to compare yet" in page.inner_text(".watch .lead >> nth=0"), "two starred names do not make a list of two")
+    # an earlier visit: the same list as it would have been kept on older data, before this year's facts
+    page.evaluate("""async y => { const W = await import('/js/watch.js'); const l = JSON.parse(localStorage.getItem('asterism-watch')); for (const x of l) { x.base = null; x.now = { d: y + '-01-01', f: W.facts(x.k, x.id).filter(f => !f.date || f.date <= y + '-01-01').map(f => f.key) }; } localStorage.setItem('asterism-watch', JSON.stringify(l)); }""", YEAR)
+    page.reload()
+    page.wait_for_selector(".watch .mlist li")
+    since = [r for r in RR if r[1] and f"{YEAR}-01-01" < r[1] <= core["meta"]["as_of"]]
+    mine_n = {big[1]: len([r for r in since if CR[r[0]][0] == big[0]]) + sum(1 for k in ("grants", "exits") for r in core[k]["rows"] if CR[r[0]][0] == big[0] and (r[core[k]["cols"].index("date")] or "") > f"{YEAR}-01-01"),
+              cap[1]: len([r for r in since if ix[cap[0]] in r[RC["investors"]] and CR[r[0]][cols.index("label")] < 2])}
+    for li in page.locator(".watch .mlist li").all():
+        who = li.locator(".mwho a").inner_text()
+        got_n = num(li.locator(".mcos .num").inner_text()) if li.locator(".mcos .num").count() else li.locator(".mcos > span:not(.soft)").count()
+        check(got_n == mine_n[who], f"the watchlist shows {got_n} new facts for {who}, the data holds {mine_n[who]}")
+    was_t = page.inner_text(".watch .dbody")
+    page.reload()
+    page.wait_for_selector(".watch .mlist li")
+    check(page.inner_text(".watch .dbody") == was_t, "a reload on the same data loses what is new")
+    page.goto(BASE + "#/tonight")
+    page.wait_for_selector(".more .seelist")
+    page.goto(BASE + "#/watch")
+    page.click(".watch [data-link]")
+    page.wait_for_selector(".cited textarea")
+    link = page.input_value(".cited textarea")
+    check(f"since={core['meta']['as_of']}" in link and big[0] in link and cap[0] in link, f"the watchlist's link does not carry it: {link}")
+    shy = b.new_context(viewport={"width": 1280, "height": 800})           # a browser that refuses storage
+    shy.add_init_script("Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('refused', 'SecurityError'); } });")
+    sp = shy.new_page()
+    watch(sp, "no storage")
+    sp.goto(link.replace(core["meta"]["as_of"], f"{YEAR}-01-01"))
+    sp.wait_for_selector(".watch .mlist li")
+    check(sp.locator(".watch .mlist li").count() == 2 and "from a link" in sp.inner_text(".watch h1"), "a watchlist does not open from its link where storage is refused")
+    check("does not allow saving" in sp.inner_text(".watch .who"), "a refused store is not mentioned")
+    sp.click("[data-keep]")
+    sp.wait_for_function("document.querySelector('.watch h1')?.textContent === 'Watchlist' && document.querySelectorAll('.watch .mlist li').length === 2")
+    shy.close()
+    page.click("[data-drop] >> nth=0")
+    page.wait_for_function("document.querySelectorAll('.watch .mlist li').length === 1")
+    page.keyboard.press("Control+k")
+    page.fill(".command input", "watchlist")
+    page.wait_for_timeout(300)
+    check(page.inner_text(".command li >> nth=0").startswith("Watchlist"), "the search box does not find the watchlist")
+    page.keyboard.press("Escape")
     # the phone
     ph_ctx = b.new_context(viewport={"width": 360, "height": 740}, is_mobile=True, has_touch=True)
     ph = ph_ctx.new_page()

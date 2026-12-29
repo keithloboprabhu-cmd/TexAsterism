@@ -6,7 +6,8 @@ const rank = (n, t) => { n = n.toLowerCase(); return n === t ? 0 : n.startsWith(
 // Features with no place in the menu: found by their name or by the words a reader would use for them.
 const MORE = [['Round sizes', 'how big are rounds median typical benchmark compare', 'Explore', '#/explore?a.subject=rounds&lens=sizes'],
   ['Investors in rounds like yours', 'match raising raise who invests funds founder find', 'Investors', '#/match'],
-  ['A path between two investors or startups', 'paths chain connect connection shortest shared rounds route', 'Investors', '#/path']];
+  ['A path between two investors or startups', 'paths chain connect connection shortest shared rounds route', 'Investors', '#/path'],
+  ['Watchlist', 'watch list starred stars saved follow changed', 'Kept in this browser', '#/watch']];
 // A typed line that reads as a question one of them answers. Each gives an item or nothing.
 const ASKS = [
   (text, p) => { if (!/\b(sizes?|big|median|typical|average|benchmarks?|compares?)\b/i.test(text) || !p.filters.stages && !p.filters.inds) return null; const f = { ...p.filters, subject: 'rounds' }; delete f.order; delete f.limit; return { t: `Round sizes: ${text}`, k: 'Median and middle half', go: '#/explore?' + new URLSearchParams({ ...A.toParams(f), lens: 'sizes' }) }; },

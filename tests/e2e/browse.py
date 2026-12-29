@@ -58,9 +58,9 @@ top_inv = max(core["investors"]["rows"], key=lambda r: r[icols.index("n_tx")])
 ins = json.loads((SITE / "data" / "insights.json").read_text())
 cap = next(r for r in core["investors"]["rows"] if r[icols.index("id")] == "liveoak-ventures") if any(r[icols.index("id")] == "liveoak-ventures" for r in core["investors"]["rows"]) else top_inv
 ASK = "explore?ask=Houston+energy+startups+that+raised+over+%245M+since+2024+and+are+profitable"
-NEW = ["tonight", f"tonight/{ins['insights'][0]['id']}?count=1", "tonight/all", "explore", ASK, "explore?a.metro=houston&lens=map", "explore?a.metro=houston&lens=table", f"explore?at={big[0]}", f"investor/{top_inv[0]}"]
+NEW = ["tonight", f"tonight/{ins['insights'][0]['id']}?count=1", "tonight/all", "explore", ASK, "explore?a.metro=houston&lens=map", "explore?a.metro=houston&lens=table", f"explore?at={big[0]}", f"investor/{top_inv[0]}", "compare/liveoak-ventures,silverton-partners", "tonight/no.such.finding"]
 VIEWS = [*NEW, "map", "insights", "flow", "investors", "network", "industries", "metros", "momentum", "pulse", "stories", "story/outside-money", "story/defense-and-space",
-         "story/semiconductors", "story/three-metros", "story/overlooked-regions", "coverage", "about", f"startup/{big[0]}"]
+         "story/semiconductors", "story/three-metros", "story/overlooked-regions", f"startup/{big[0]}"]
 READY = "document.body.classList.contains('ready') && document.querySelector('#main').children.length > 0"
 problems, notes = [], {}
 
@@ -78,6 +78,7 @@ def watch(page, tag):
     page.on("response", lambda r: check(False, f"{tag}: HTTP {r.status} {r.url}") if r.url.startswith(BASE) and r.status >= 400 else None)
 
 
+LIGHT = "try { localStorage.setItem('wc-theme', 'light'); } catch (e) {}"
 SHOWN = "e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.width > 1 && r.height > 1 && c.visibility !== 'hidden' && +c.opacity > 0; }"
 TINY = "(() => { const shown = " + SHOWN + "; const bad = [...document.querySelectorAll('#main *, .top *')].filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && !e.closest('.sr') && shown(e) && parseFloat(getComputedStyle(e).fontSize) < 12); return bad.slice(0, 3).map(e => e.className + ' ' + e.textContent.trim().slice(0, 30)).join('; '); })()"
 CUT = "(() => { const shown = " + SHOWN + "; const bad = [...document.querySelectorAll('#main *')].filter(e => shown(e) && e.children.length === 0 && e.textContent.trim() && !e.closest('.sr') && e.tagName !== 'CANVAS' && getComputedStyle(e).overflow === 'hidden' && e.scrollWidth > e.clientWidth + 1); return bad.slice(0, 3).map(e => e.className + ' ' + e.textContent.trim().slice(0, 30)).join('; '); })()"
@@ -85,7 +86,9 @@ CUT = "(() => { const shown = " + SHOWN + "; const bad = [...document.querySelec
 with sync_playwright() as p:
     b = p.chromium.launch(args=["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"])
     for dev, size, theme in [x for x in (("desk", (1440, 900), "dark"), ("phone", (390, 844), "dark"), ("light", (1440, 900), "light")) if a.only in (None, x[0])]:
-        ctx = b.new_context(viewport={"width": size[0], "height": size[1]}, color_scheme=theme, device_scale_factor=1, has_touch=dev == "phone", is_mobile=dev == "phone")
+        ctx = b.new_context(viewport={"width": size[0], "height": size[1]}, color_scheme="light" if theme == "dark" else "dark", device_scale_factor=1, has_touch=dev == "phone", is_mobile=dev == "phone")
+        if theme == "light":
+            ctx.add_init_script(LIGHT)
         page = ctx.new_page()
         where = {"v": ""}
         watch(page, dev)
@@ -109,6 +112,8 @@ with sync_playwright() as p:
             page.wait_for_timeout(700)
             over = page.evaluate("document.querySelector('#main').scrollWidth - document.querySelector('#main').clientWidth")
             check(over <= 1, f"{dev} {v}: main scrolls sideways by {over}px")
+            lum = page.evaluate("(() => { const m = getComputedStyle(document.body).backgroundColor.match(/\\d+/g).map(Number); return (m[0] + m[1] + m[2]) / 3; })()")
+            check((lum > 128) == (theme == "light"), f"{dev} {v}: the page is {'light' if lum > 128 else 'dark'}; it must be dark unless light was chosen here")
             empty = page.evaluate("document.querySelector('#main').innerText.trim().length")
             check(empty > 60, f"{dev} {v}: almost no text")
             bad = page.evaluate(r"(document.querySelector('#main').innerText.match(/\b(undefined|NaN|null|Infinity)\b/) || [])[0]")
@@ -134,7 +139,9 @@ with sync_playwright() as p:
     # ---- the front door at every width, in both themes ---------------------------------------------
     for wide in (1440, 1360, 1024, 390) if a.only in (None, "layout") else ():
         for theme in ("dark", "light"):
-            ctx = b.new_context(viewport={"width": wide, "height": 844 if wide == 390 else 768}, color_scheme=theme, reduced_motion="reduce", is_mobile=wide == 390, has_touch=wide == 390)
+            ctx = b.new_context(viewport={"width": wide, "height": 844 if wide == 390 else 768}, color_scheme="dark", reduced_motion="reduce", is_mobile=wide == 390, has_touch=wide == 390)
+            if theme == "light":
+                ctx.add_init_script(LIGHT)
             page = ctx.new_page()
             watch(page, f"{wide} {theme}")
             for v in NEW:
@@ -163,8 +170,10 @@ with sync_playwright() as p:
     check(3 <= plates <= 5, f"Tonight has {plates} findings, not three to five")
     said = {plain(x["finding"]): x for x in ins["insights"]}
     for k in range(plates):
-        check(plain(page.inner_text(".say")) in said, f"Tonight's finding {k + 1} is not word for word the one in the data")
-        x = said.get(plain(page.inner_text(".say")))
+        x = next((v for f, v in said.items() if f in plain(page.inner_text(".say"))), None)
+        check(bool(x), f"Tonight's finding {k + 1} is not word for word the one in the data")
+        if x and x.get("headline"):
+            check(plain(page.inner_text(".say h1")) == plain(x["headline"]) and len(x["headline"]) <= 90, "the headline on the page is not the one in the data")
         check(not x or not x["label"] or x["label"] in page.inner_text(".kind"), "a single fact is not labelled as one")
         page.keyboard.press("ArrowRight")
         page.wait_for_timeout(200)
@@ -247,7 +256,7 @@ with sync_playwright() as p:
     page.click("[data-play]")
     page.wait_for_timeout(1700)
     check(YEAR not in page.inner_text(".years output"), "Replay does not replay the sky")
-    for was, now in (("sky?m=houston&i=space", "a.metro=houston&a.industry=space"), ("startups?i=fintech&y=2022-2024", "lens=table"), (f"sky?pin={top_inv[0]}", "pin="), ("overview", "tonight")):
+    for was, now in (("coverage", "tonight"), ("about", "tonight"), ("data", "tonight"), ("sky?m=houston&i=space", "a.metro=houston&a.industry=space"), ("startups?i=fintech&y=2022-2024", "lens=table"), (f"sky?pin={top_inv[0]}", "pin="), ("overview", "tonight")):
         page.goto(BASE + "#/" + was)
         page.wait_for_function("w => location.hash.includes(w)", arg=now)
     # ---- the dossier ---------------------------------------------------------------------------------
@@ -260,9 +269,227 @@ with sync_playwright() as p:
     check(f"{len(ok)} round" in page.inner_text(".who .lead") and (not led or f"lead in {len(led)}" in page.inner_text(".who .lead")), "the dossier miscounts named or led rounds")
     dated = sum(1 for r in ok if r[1])
     check(page.locator(".cols .d").count() == dated or dated > 120, "the year chart does not hold one mark for each dated round")
+    named = [r for r in ok if r[rc.index("leads")]]
+    check(not named or f"lead in {len(led)} of the {len(named)} that name a lead" in plain(page.inner_text(".who .lead")), "the dossier does not give the lead rate over the rounds that name a lead")
+    check(not re.search(r"\d+% [a-z]+ & [a-z]", page.inner_text(".dbody")), "the dossier prints a sector name in lower case")
     page.click(".who [data-r] >> nth=1")
+    page.wait_for_selector(".records[open] li")
+    check("rec=" in page.url, "a dossier list has no address of its own")
     check(page.locator(".records li").count() == min(100, len(ok)), "a dossier count opens a different number of records")
     page.keyboard.press("Escape")
+
+    # ---- the rebuild: one check for each fault that was found in it ----------------------------------
+    num = lambda t: int(re.sub(r"\D", "", t) or 0)
+    X0 = ins["insights"][0]
+    # an unknown finding says so, and offers today's
+    page.goto(BASE + "#/tonight/no.such.finding")
+    page.wait_for_selector(".say h1")
+    check("no longer among the findings" in page.inner_text(".say") and page.locator(".also a").count() >= 1, "an unknown finding address does not say the finding is gone")
+    check(plain(X0["finding"]) not in plain(page.inner_text(".say h1")), "an unknown finding address shows the first finding as if it were asked for")
+    # the last page lists what was stopped, with the test that stopped each
+    page.goto(BASE + "#/tonight/all")
+    page.wait_for_selector(".tried .trow")
+    cap_text = page.inner_text(".figcap")
+    check("Lit:" not in cap_text and "Length is" not in cap_text, f"the last page keeps a caption from a finding: {cap_text[:60]}")
+    check("How findings are chosen" in page.inner_text(".page") and str(ins["thresholds"].get("fdr", "0.05")) in page.inner_text(".how"), "the last page does not explain how findings are chosen")
+    page.click('.say [data-side="rej"]')
+    page.wait_for_selector(".records[open] li")
+    check(f"{c['rejected']:,}" in page.get_attribute(".records input", "placeholder") and "rec=rej" in page.url, "the stopped questions are not listed under their own address")
+    check(page.locator(".records .rgroup").count() >= 2, "the stopped questions are not grouped by the test that stopped them")
+    ph = page.evaluate("(() => { const i = document.querySelector('.records input'), g = document.createElement('canvas').getContext('2d'); g.font = getComputedStyle(i).font; return [g.measureText(i.placeholder).width, i.clientWidth - 26]; })()")
+    check(ph[0] <= ph[1], "the hint in the records search box is cut off")
+    page.keyboard.press("Escape")
+    page.wait_for_function("!location.hash.includes('rec=')")
+    check(page.locator(".records[open]").count() == 0, "Escape does not close a list")
+    # the pager counts what it shows; no finding offers a measure with nothing to count
+    page.goto(BASE + "#/tonight")
+    page.wait_for_function("document.querySelector('.pager p span')?.textContent.includes(' of ')")
+    dashes = page.locator(".pager ol li:not(.end)").count()
+    check(f"1 of {dashes}" in page.inner_text(".pager p span"), f"the pager shows {dashes} dashes and says {page.inner_text('.pager p span')[:12]}")
+    for k in range(dashes):
+        acts = page.inner_text(".page .acts")
+        check("Measure it" not in acts, "a finding offers Measure it")
+        x = next((v for f, v in said.items() if f in plain(page.inner_text(".say"))), None)
+        if x and not x["sides"].get("b") and x["sides"]["a"]["n"] < 2:
+            check("Count them" not in acts, "a finding with one record offers a count")
+        check(page.evaluate("(() => { const h = document.querySelector('.say h1').getBoundingClientRect(); return h.height > 20; })()"), "a finding has no sentence in large type")
+        page.keyboard.press("ArrowRight")
+        page.wait_for_timeout(150)
+    # every list a finding opens marks what is in the count, and never starts with $0
+    page.goto(BASE + f"#/tonight/{X0['id']}?rec=a")
+    page.wait_for_selector(".records[open] li")
+    flagged = [r for r in X0["sides"]["a"]["rows"] if r[3] == 1]
+    if flagged:
+        check(page.locator(".records .rgroup").count() == 2 and num(page.inner_text(".records .rgroup em >> nth=0")) == len(flagged), "a list behind 'n of m' does not mark and count the n")
+    check(not page.inner_text(".records li:not(.rgroup) .ramt >> nth=0").startswith("$0"), "a list starts with $0")
+    page.keyboard.press("Escape")
+    fund = next((x for x in ins["insights"] if x["record_type"] == "funds"), None)
+    if fund:
+        page.goto(BASE + f"#/tonight/{fund['id']}?count=1")
+        page.wait_for_selector(".evidence")
+        page.wait_for_timeout(1500)
+        at = page.evaluate("(async () => { const { stage } = await import('/js/stage.js'); const r = stage.canvas.getBoundingClientRect(), x = stage.T.extras.find(e => e.kind === 'fund' && e.xx > 0); return x ? [r.left + x.xx, r.top + x.yy] : null; })()")
+        check(bool(at), "the counted funds draw no marks")
+        if at:
+            page.mouse.click(at[0], at[1])
+            page.wait_for_selector(".records[open] li", timeout=5000)
+            check("rec=fund" in page.url, "a counted fund mark opens nothing")
+            page.keyboard.press("Escape")
+        if any(r[2] == 0 for r in fund["sides"]["a"]["rows"]):
+            page.goto(BASE + f"#/tonight/{fund['id']}?rec=a")
+            page.wait_for_selector(".records[open] li")
+            check("$0 means" in page.inner_text(".records .rnote"), "a list with $0 rows does not say what $0 means")
+            page.keyboard.press("Escape")
+    # Cite this: the sentence, the date, a link, shown selected even with no clipboard
+    page.goto(BASE + f"#/tonight/{X0['id']}")
+    page.wait_for_selector(".page [data-cite]")
+    page.click(".page [data-cite]")
+    page.wait_for_selector(".cited textarea")
+    got = page.input_value(".cited textarea")
+    check(plain(X0["finding"]) in plain(got) and "Data as of" in got and f"#/tonight/{X0['id']}" in got and "Sources:" in got and "How it was counted" in got, "Cite this leaves out the sentence, the sources, the date or the link")
+    check(page.evaluate("(() => { const t = document.querySelector('.cited textarea'); return t.selectionEnd - t.selectionStart === t.value.length && !!document.querySelector('.cited [role=status]').textContent; })()"), "Cite this does not select its text or confirm in place")
+    # a star opens in place: the claim stays, and closing it does not leave it one Back away
+    page.goto(BASE + "#/tonight")
+    page.wait_for_selector(".say h1")
+    claim = page.inner_text(".say h1")
+    page.click("[data-newest]")
+    page.wait_for_selector(".records[open] li a")
+    page.click(".records li a >> nth=0")
+    page.wait_for_selector(".tcard h2")
+    check(page.is_visible(".say h1") and page.inner_text(".say h1") == claim, "opening a star on Tonight drops the claim")
+    check(page.locator(".tcard .climb, .tcard dl").count() >= 1, "a star's card has no record of its raises")
+    page.keyboard.press("Escape")
+    page.wait_for_selector(".tcard", state="hidden")
+    # Explore
+    for q in ("is the market good", "Oklahoma", "zzqx blorp"):
+        page.goto(BASE + "#/explore?ask=" + q.replace(" ", "+"))
+        page.wait_for_selector(".declined")
+        check(page.locator('[data-open="rows"]').count() == 0, f"“{q}” is answered with every startup")
+    page.goto(BASE + "#/explore?ask=robot+companies+in+Dallas")
+    page.wait_for_function("document.querySelectorAll('.sentence .left').length === 3 && !document.querySelector('.wait')", timeout=15000)
+    check("Robotics" in page.inner_text(".sentence") and page.locator(".notes b").count() == 0, "“robot companies in Dallas” drops “robot”")
+    for q, noun in (("Austin seed rounds in 2025", "rounds"), ("startups backed by LiveOak Ventures and Silverton Partners", "startups")):
+        page.goto(BASE + "#/explore?ask=" + q.replace(" ", "+"))
+        page.wait_for_function("document.querySelectorAll('.sentence .left').length >= 2 && !document.querySelector('.wait')", timeout=15000)
+        page.wait_for_function("n => document.querySelector('.notes')?.textContent.includes(n + ' above')", arg=noun, timeout=15000)
+        first = num(page.locator(".sentence .left").first.inner_text().split()[0])
+        notes_t = page.inner_text(".notes")
+        of = [int(m.replace(",", "")) for m in re.findall(r"of (?:the )?([\d,]+) (?:tracked )?" + noun, notes_t)]
+        check(of and all(v == first for v in of), f"“{q}”: the note counts out of {of}, the sentence out of {first}")
+    page.goto(BASE + "#/explore")
+    page.wait_for_selector("[data-play]")
+    check("Tracked means found in public sources" in page.inner_text(".tally"), "the count of tracked startups does not say what tracked means")
+    check("does not state" in page.inner_text(".tally") and page.locator('.tally [data-open="un"]').count() == 1, "money of an unstated kind is not beside the equity total")
+    page.click('.tally [data-open="un"]')
+    page.wait_for_selector(".records[open] li")
+    check("rec=un" in page.url and "not in it" in page.inner_text(".records .rnote"), "the unstated total does not open its own list")
+    page.keyboard.press("Escape")
+    page.wait_for_function("!location.hash.includes('rec=')")
+    page.click("[data-play]")
+    page.wait_for_timeout(2400)
+    page.click("[data-ink]")
+    page.wait_for_function("location.hash.includes('ink=1')")
+    page.wait_for_timeout(900)
+    yr = re.search(r"year=(\d{4})", page.url)
+    check(bool(yr) and page.is_visible(".years") and yr.group(1) in page.inner_text(".years output") and yr.group(1) in page.inner_text(".tally .asof"), "after Replay then Color by industry the sky stands at a year that the page does not name")
+    page.reload()
+    page.wait_for_selector("[data-play]")
+    page.wait_for_timeout(900)
+    check(not yr or (page.is_visible(".years") and yr.group(1) in page.inner_text(".years output")), "a reloaded page stands at a year without showing it")
+    page.click(".years [data-stop]")
+    page.wait_for_function("!location.hash.includes('year=')")
+    check(page.is_hidden(".years") and page.is_hidden(".tally .asof"), "Back to today leaves the year bar up")
+    # a star opened from the keyboard: Escape gives the place back, and Back does not reopen it
+    page.goto(BASE + "#/explore?a.metro=houston")
+    page.wait_for_selector(".stage-canvas")
+    page.wait_for_timeout(1200)
+    page.focus(".stage-canvas")
+    page.keyboard.press("n")
+    page.keyboard.press("Enter")
+    page.wait_for_selector(".card h2")
+    page.wait_for_timeout(500)
+    page.keyboard.press("Escape")
+    page.wait_for_selector(".explore .card", state="hidden")
+    page.wait_for_timeout(400)
+    check(page.evaluate("document.activeElement === document.querySelector('.stage-canvas')"), "closing a star opened from the keyboard loses the place in the sky")
+    page.go_back()
+    page.wait_for_timeout(700)
+    check(page.locator(".explore .card:visible").count() == 0, "Escape then Back reopens the star")
+    # matches outshine the rest; names keep clear of the controls and of the axis title
+    page.goto(BASE + "#/explore?ask=Austin+fintech+since+2024")
+    page.wait_for_function("document.querySelectorAll('.sentence .left').length === 4 && !document.querySelector('.wait')", timeout=15000)
+    page.wait_for_timeout(2500)
+    lum2 = page.evaluate("(async () => { const { SKY } = await import('/js/sky.js'); const v = SKY.stars.filter(s => s.a > .01 && !s.hush), L = s => s.a * s.r * s.r; return [Math.min(...v.filter(s => s.on).map(L)), Math.max(...v.filter(s => !s.on).map(L))]; })()")
+    check(lum2[0] > lum2[1], f"after a request a star outside the answer outshines one in it ({lum2[1]:.2f} against {lum2[0]:.2f})")
+    page.goto(BASE + "#/explore?ask=Houston+energy+startups+that+raised+over+%245M+since+2024")
+    page.wait_for_function("document.querySelectorAll('.sentence .left').length === 5 && !document.querySelector('.wait')", timeout=15000)
+    page.wait_for_timeout(2500)
+    hit = page.evaluate("(async () => { const { stage } = await import('/js/stage.js'); const c = stage.canvas.getBoundingClientRect(), z = document.querySelector('.zoomer').getBoundingClientRect(), T = stage.T, r = [z.left - c.left, z.top - c.top, z.right - c.left, z.bottom - c.top], ax = [T.W - 100, 0, T.W, 46]; return (T.taken || []).filter(b => b[3] - b[1] < 22 && b[2] - b[0] < 230).filter(b => [r, ax].some(q => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1])).length; })()")
+    check(hit == 0, "a star's name runs under the zoom buttons or into the axis title")
+    page.click('[data-lens="map"]')
+    page.wait_for_timeout(2500)
+    page.goto(BASE + "#/explore?lens=map")
+    page.wait_for_selector(".stage-canvas")
+    page.wait_for_timeout(3000)
+    white = page.evaluate("(() => { const c = document.querySelector('.stage-canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 238 && d[i + 1] > 238 && d[i + 2] > 232) n++; return n / (d.length / 4); })()")
+    check(white < .0008, f"the dark map burns cities to white: {white:.4%} of it is white")
+    # an amount is linked to the source it came from; the other source is a second link
+    rs_all = json.loads((SITE / "data" / "round_sources.json").read_text())
+    two = next(((k, v) for k, v in rs_all.items() if len(v[2]) > 1 and v[2][0][2] and v[2][1][2] and abs(v[2][0][2] - v[2][1][2]) / max(v[2][0][2], v[2][1][2]) > .05 and v[0]), None)
+    if two:
+        co, date = two[0].split("|")
+        page.goto(BASE + f"#/explore?at={co}&rec=card-eq")
+        page.wait_for_selector(".records[open] li")
+        page.wait_for_timeout(800)
+        row = page.evaluate("d => { const li = [...document.querySelectorAll('.records li')].find(l => l.querySelector('.ramt a.also')); if (!li) return null; const a = li.querySelectorAll('.ramt a'); return [li.querySelector('.ramt').firstChild.textContent, a[0].href, a[1].href, a[1].textContent]; }", date)
+        check(bool(row) and row[1] != row[2] and "which says" in row[3], "a round with two sources that disagree shows one link, so the amount can differ from what its link says")
+        page.keyboard.press("Escape")
+    # investors side by side
+    page.goto(BASE + "#/compare/liveoak-ventures,silverton-partners")
+    page.wait_for_selector(".cmp .crow")
+    ix = {r[icols.index("id")]: k for k, r in enumerate(core["investors"]["rows"])}
+    lk = core["links"]["rows"]
+    mine = lambda v: {l[1] for l in lk if l[0] == ix.get(v) and core["companies"]["rows"][l[1]][cols.index("label")] < 2}
+    both = mine("liveoak-ventures") & mine("silverton-partners")
+    check(num(page.inner_text(".who .lead [data-rec]")) == len(both), f"the comparison says {page.inner_text('.who .lead [data-rec]')} shared, the data holds {len(both)}")
+    check(page.locator(".shared li").count() == min(40, len(both)) and all(core["companies"]["rows"][k][1] in page.inner_text(".shared") for k in list(both)[:5]), "the comparison does not list the shared startups by name")
+    check(page.locator(".cmp .chead a").count() == 2 and "that name a lead" in page.inner_text(".cmp"), "the comparison does not set the same measures side by side")
+    page.click(".who [data-cite]")
+    page.wait_for_selector(".cited textarea")
+    check("#/compare/" in page.input_value(".cited textarea"), "the comparison cannot be cited")
+    for v in (f"investor/{cap[0]}", f"startup/{big[0]}", "explore?a.metro=houston"):
+        page.goto(BASE + "#/" + v)
+        page.wait_for_selector("[data-cite]")
+        page.wait_for_timeout(600)
+        page.click("[data-cite] >> nth=0")
+        page.wait_for_selector(".cited textarea")
+        check("Data as of" in page.input_value(".cited textarea") and v.split("?")[0] in page.input_value(".cited textarea"), f"{v}: Cite this is missing or has no link")
+    # the phone
+    ph_ctx = b.new_context(viewport={"width": 360, "height": 740}, is_mobile=True, has_touch=True)
+    ph = ph_ctx.new_page()
+    watch(ph, "phone 360")
+    ph.goto(BASE + "#/tonight")
+    ph.wait_for_selector(".pager .turn")
+    tops = ph.evaluate("[...document.querySelectorAll('.pager > *')].filter(e => e.offsetParent).map(e => Math.round(e.getBoundingClientRect().top + e.getBoundingClientRect().height / 2))")
+    check(max(tops) - min(tops) < 12, f"at 360px the pager breaks onto two rows: {tops}")
+    x0 = ph.evaluate("document.querySelector('.say h1').textContent")
+    ph.evaluate("(() => { const el = document.querySelector('.tonight .page'), t = (type, x) => el.dispatchEvent(new TouchEvent(type, { bubbles: true, cancelable: true, touches: type === 'touchend' ? [] : [new Touch({ identifier: 1, target: el, clientX: x, clientY: 500 })], changedTouches: [new Touch({ identifier: 1, target: el, clientX: x, clientY: 500 })] })); t('touchstart', 300); t('touchmove', 120); t('touchend', 80); })()")
+    ph.wait_for_timeout(700)
+    check(ph.evaluate("document.querySelector('.say h1').textContent") != x0, "a swipe on the phone does not go to the next finding")
+    ph.goto(BASE + "#/explore?ask=Austin+fintech+since+2024")
+    ph.wait_for_function("document.querySelectorAll('.sentence .left').length === 4 && !document.querySelector('.wait')", timeout=15000)
+    used = ph.evaluate("document.querySelector('.stagewrap').getBoundingClientRect().top - document.querySelector('.request').getBoundingClientRect().top")
+    notes["phone_explore_controls_px"] = round(used)
+    check(used <= 255, f"on a 740px phone Explore spends {used:.0f}px on controls before the sky")
+    ids = sorted(core["companies"]["rows"], key=lambda r: -r[cols.index("n_rounds")] if r[cols.index("label")] < 2 else 0)[:10]
+    ph.set_viewport_size({"width": 390, "height": 844})
+    for r in [*ids, next(x for x in core["companies"]["rows"] if x[0] == "saronic")] if any(x[0] == "saronic" for x in core["companies"]["rows"]) else ids:
+        ph.goto(BASE + f"#/startup/{r[0]}")
+        ph.wait_for_selector(".profile h1")
+        ph.wait_for_timeout(350)
+        over = ph.evaluate("Math.max(document.querySelector('#main').scrollWidth, document.documentElement.scrollWidth) - innerWidth")
+        check(over <= 1, f"phone: the page of {r[1]} scrolls sideways by {over}px")
+    ph_ctx.close()
     page.goto(BASE + "#/map")
     page.wait_for_selector(".mapwrap[data-ready]", timeout=40000)
     shown = int(page.inner_text('.map-readout [data-o="c"]').split()[0].replace(",", ""))
@@ -384,7 +611,7 @@ with sync_playwright() as p:
     phone.click('[data-f="i"]')
     phone.goto(BASE + "#/map")
     phone.wait_for_selector(".atlas-list li[data-i]", timeout=30000)
-    check(phone.locator(".dest a:visible").count() == 5, "phone: the bar should show five destinations")
+    check(phone.locator(".dest a:visible").count() == 4, "phone: the bar should show four destinations")
     small = phone.evaluate("[...document.querySelectorAll('.dest a')].filter(e => { const r = e.getBoundingClientRect(); return r.width < 44 || r.height < 44; }).length")
     check(small == 0, f"phone: {small} bottom-bar targets are smaller than 44px")
     rm = b.new_context(viewport={"width": 1200, "height": 800}, reduced_motion="reduce").new_page()

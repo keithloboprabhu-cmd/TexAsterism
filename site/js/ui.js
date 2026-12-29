@@ -124,7 +124,7 @@ export function dataTable(el, { cols, rows, sort = 0, desc = true, page = 50, na
 // A method note shows its lead and first sentence; the rest opens on demand. Coverage keeps its note open.
 export function foldNotes(root) {
   root.querySelectorAll('.note-box:not(details)').forEach(p => {
-    if (p.closest('.v-coverage')) return; const b = p.querySelector('b'), html = p.innerHTML; if (!b) return;
+    const b = p.querySelector('b'), html = p.innerHTML; if (!b) return;
     const rest = html.slice(html.indexOf('</b>') + 4).trim(), cut = rest.search(/\.\s/); if (cut < 0) return;
     const d = document.createElement('details'); d.className = 'note-box';
     d.innerHTML = `<summary>${b.outerHTML} ${rest.slice(0, cut + 1)}</summary><p>${rest.slice(cut + 1).trim()}</p>`; p.replaceWith(d);
@@ -145,7 +145,5 @@ export const icon = {
   momentum: '<path d="M16 7h6v6" /><path d="m22 7-8.5 8.5-5-5L2 17" />',
   pulse: '<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />',
   stories: '<path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />',
-  coverage: '<path d="M19.07 4.93A10 10 0 0 0 6.99 3.34" /><path d="M4 6h.01" /><path d="M2.29 9.62a10 10 0 1 0 19.02-1.27" /><path d="M16.24 7.76a6 6 0 1 0-8.01 8.91" /><path d="M12 18h.01" /><path d="M17.99 11.66a6 6 0 0 1-2.22 5.01" /><circle cx="12" cy="12" r="2" /><path d="m13.41 10.59 5.66-5.66" />',
-  about: '<circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" />',
   more: '<circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" />',
 };

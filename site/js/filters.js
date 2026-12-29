@@ -1,7 +1,7 @@
 // The filter bar of the older pages, unchanged in what it does. Explore uses the request sentence instead.
 import { CONF, D, F, esc, filtersOn, indName, metroName, num, stageName } from './core.js';
 const $ = s => document.querySelector(s); let openPop = null, setFilters;
-const noFilters = new Set(['stories', 'coverage', 'about', 'momentum']);
+const noFilters = new Set(['stories', 'momentum']);
 export function filterBar(view, set) {
   setFilters = set;
   const bar = $('#filters'); bar.classList.toggle('none', noFilters.has(view)); $('#filters-toggle').hidden = noFilters.has(view);

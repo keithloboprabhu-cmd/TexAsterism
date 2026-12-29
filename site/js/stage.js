@@ -53,7 +53,7 @@ function targets() {
       if (S.quiet) { const [qx, qy, qw, qh] = S.quiet, d = Math.max(qx - x, x - qx - qw, qy - y, y - qy - qh); a *= clamp(d / 40, lit && on ? .16 : .1, 1); if (d < 0) s.hush = true; else s.hush = false; } else s.hush = false;
       if (S.year && !S.year(s)) a = 0;
     }
-    s.x1 = x; s.y1 = y; s.a1 = hid ? 0 : a; s.r1 = lit && on && !p ? r * (S.boost ?? 1.12) : r; s.on = on; s.put = !!p;
+    s.x1 = x; s.y1 = y; s.a1 = hid ? 0 : a; s.r1 = lit && on && !p ? r * (S.boost ?? 1.12) : lit && !on && !p ? .8 + (r - .8) * .4 : r; s.on = on; s.put = !!p;
   }
 }
 const figs = () => { const f = T.scene.figures; T.figs = typeof f === 'function' ? f() : f || null; T.figs?.forEach(x => { x.edges = null; }); };

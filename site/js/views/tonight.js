@@ -16,7 +16,7 @@ const loadRejected = () => REJ ||= fetch('data/rejected.json').then(r => r.json(
 const core = () => import('../app.js').then(m => m.core());
 
 // Words a reader may not know. The engine's own `terms` come first; this is the fallback for the one the site leans on most.
-const GLOSS = { 'Form D': 'the notice a company files with the SEC after it sells shares privately. It states the sum sold and never names the investors.' };
+const GLOSS = { tracked: 'found in public sources: SEC filings, news, award records and investors’ own pages. A startup that none of them shows is not here.', 'Form D': 'the notice a company files with the SEC after it sells shares privately. It states the sum sold and never names the investors.' };
 function terms(x) {
   const t = x.terms, list = !t ? [] : Array.isArray(t) ? t.map(e => Array.isArray(e) ? e : [e.term ?? e.word ?? e.name, e.text ?? e.means ?? e.meaning ?? e.definition ?? e.explanation]) : Object.entries(t);
   const said = `${x.headline || ''} ${x.finding}`; for (const [k, v] of Object.entries(GLOSS)) if (said.includes(k) && !list.some(e => String(e[0]).toLowerCase() === k.toLowerCase())) list.push([k, v]);
@@ -50,7 +50,8 @@ function evidence(x) {
     <dl><dt>Records</dt><dd>${['a', 'b'].filter(k => x.sides[k]).map(k => `<button class="plain" data-side="${k}">${sideName(x, k)}</button>`).concat(also.map(([k, s]) => `<button class="plain" data-side="also:${esc(k)}">${esc(alsoName(k))}: ${num(s.n ?? s.rows.length)}</button>`)).join('<br>')}</dd><dt>Period</dt><dd>${period(x)}</dd><dt>Sources</dt><dd>${x.sources.map(esc).join(', ')}</dd><dt>What it could see</dt><dd>${seen?.share != null ? `${Math.round(seen.share * 100)}%: ${num(seen.numerator)} of ${num(seen.denominator)} ${esc(seen.what)}` : esc(cap(seen?.what))}</dd></dl></section>
     <section><h2>What else could explain it</h2><ul>${x.alternatives.map(k => `<li>${esc(INS.alternatives[k])}</li>`).join('')}</ul></section>
     <section><h2>The seven tests, with their figures</h2><ol class="gates">${INS.gates.map(k => [k, x.tests[k]]).filter(t => t[1]).map(([k, t]) => `<li><span>${GATE[k] || esc(k)}</span><em class="${t.status}">${STATUS[t.status] || esc(t.status)}</em><p>${esc(t.detail)}</p></li>`).join('')}</ol></section>
-    <p class="fine">Nothing here gives a cause, a forecast or advice. Method version ${esc(x.method_version)}. <a href="#/tonight/all">How findings are chosen, and the ${num(INS.c.rejected)} that were not</a></p>`;
+    <p class="fine">Nothing here gives a cause, a forecast or advice. Method version ${esc(x.method_version)}.</p>
+    <section><h2>How this finding was chosen</h2><p>${esc(how())}</p><p><button class="plain" data-side="rej">The ${num(INS.c.rejected)} questions that did not hold, with the test that stopped each</button></p></section>`;
 }
 const sideName = (x, k) => { const s = x.sides[k]; return x.record_type === 'investors' ? `${num(s.n)} investor and startup pairings` : x.record_type === 'pairs' ? `${num(s.n)} pair and startup records` : x.test ? `${esc(cap(s.label))}: ${num(s.n)}` : `${num(s.n)} ${esc(s.label)}`; };
 const cap = s => s ? s[0].toUpperCase() + s.slice(1) : '';

@@ -1,15 +1,14 @@
 // Shell: five destinations, the router, the theme and the command box. The first screen loads only what the sky
 // needs; core.json (every record) follows once it is drawn, or at once when a page needs it.
 const $ = s => document.querySelector(s);
-const DEST = [['tonight', 'Tonight'], ['explore', 'Explore'], ['investors', 'Investors'], ['issues', 'Issues'], ['data', 'Data']];
+const DEST = [['tonight', 'Tonight'], ['explore', 'Explore'], ['investors', 'Investors'], ['issues', 'Issues']];
 // Where every older page lives now. Each keeps its own address.
 export const SUB = {
   explore: [['explore', 'Request'], ['industries', 'Industries'], ['metros', 'Metros'], ['momentum', 'Momentum'], ['map', 'Street map']],
   investors: [['investors', 'Directory'], ['network', 'Co-investors'], ['flow', 'Capital flow']],
   issues: [['pulse', 'Latest rounds'], ['insights', 'Briefing'], ['stories', 'Stories']],
-  data: [['coverage', 'Coverage'], ['about', 'Definitions']],
 };
-const HOME = { issues: 'pulse', data: 'coverage' }, OWNER = { startup: 'explore', investor: 'investors', compare: 'investors', story: 'issues' };
+const HOME = { issues: 'pulse' }, OWNER = { startup: 'explore', investor: 'investors', compare: 'investors', story: 'issues' };
 for (const [k, l] of Object.entries(SUB)) l.forEach(([v]) => { OWNER[v] = k; });
 const FILE = { map: 'home', startup: 'profile', investor: 'dossier', investors: 'directory', story: 'stories' }, NEW = new Set(['tonight', 'explore', 'investor', 'compare']);
 let current = null, token = 0, coreP, oldP;

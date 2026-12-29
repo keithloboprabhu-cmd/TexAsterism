@@ -1,0 +1,11 @@
+company_name,company_url,hq_city,hq_state,status,description,sector,first_investment_year,source_url,retrieved_at,extraction
+AgVend,https://agvend.com,,,active,,,2018,https://www.fjlabs.com/portfolio,2026-12-29,ai_extracted
+Boom & Bucket,https://boomandbucket.com,,,exited,,,2022,https://www.fjlabs.com/portfolio?6b6149fe_page=2,2026-12-29,ai_extracted
+ControlRooms,https://controlrooms.ai,,,active,,,2023,https://www.fjlabs.com/portfolio?6b6149fe_page=3,2026-12-29,ai_extracted
+FluxCo,https://fluxco.com/,,,active,,,2026,https://www.fjlabs.com/portfolio?6b6149fe_page=5,2026-12-29,ai_extracted
+Fundbox,https://fundbox.com,,,active,,,2016,https://www.fjlabs.com/portfolio?6b6149fe_page=5,2026-12-29,ai_extracted
+LawnStarter,https://lawnstarter.com,,,active,,,2018,https://www.fjlabs.com/portfolio?6b6149fe_page=7,2026-12-29,ai_extracted
+Paradromics,https://paradromics.com,,,active,,,2023,https://www.fjlabs.com/portfolio?6b6149fe_page=9,2026-12-29,ai_extracted
+Sindri,https://sindri.ai/,,,active,,,2025,https://www.fjlabs.com/portfolio?6b6149fe_page=10,2026-12-29,ai_extracted
+SmartAsset,https://smartasset.com,,,active,,,2018,https://www.fjlabs.com/portfolio?6b6149fe_page=11,2026-12-29,ai_extracted
+Workrise,https://workrise.com,,,active,,,2018,https://www.fjlabs.com/portfolio?6b6149fe_page=13,2026-12-29,ai_extracted

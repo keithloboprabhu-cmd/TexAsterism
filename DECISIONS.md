@@ -140,3 +140,11 @@ Choices made while building, newest last. Each says what was chosen, why, and wh
 104. **Coverage, About and the Data destination are removed (owner's instruction).** Old links open Tonight. What "tracked" means is said on the count it belongs to, and nothing from those pages is restated elsewhere. Momentum has no introduction and no "Does it work?" box (owner's instruction).
 
 105. **Investors can be set side by side.** `#/compare/a,b[,c]` gives the same measures for each and the startups they share by name. The lead rate everywhere is "lead in X of the Y rounds that name a lead".
+
+106. **A Texas company on a list that gives no place is recorded, with its place left empty on that row.** Most portfolio pages name companies without places. Such a company is recorded only when its own site, or another investor's list, puts it in Texas. The place is never written as if the portfolio page said it; the page that does say it, and its words, are in `ops/research/outside_hq.csv`. Companies nobody places are a count in `ops/research/outside_log.csv`.
+
+107. **When two pages disagree on where a company is, it is left out.** Lucky Robots, momoGood and Alula are on investors' lists as Texan and on their own sites as elsewhere. Companies that name two home cities are left out too. Each is named in the log.
+
+108. **Five companies known only from their own sites were added to the company-site file.** CG Oncology, Fluid Efficiency, Fundbox, Oceans Healthcare and Sindri are on an investor's list without a place, and nothing else we hold places them. The first four passed the usual company-site rule; Sindri was read by eye and is marked `reviewed`.
+
+109. **Oureon and Austin Sensing Company are one company; Light of Austin and Light, LLC of Plano are kept apart.** Oureon's own site calls the company Austin Sensing Co. The two Lights share only a name.

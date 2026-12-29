@@ -59,3 +59,18 @@ rank,investor_id,outcome,page,read_on,companies_listed,texas_recorded,place_not_
 58,autotech-ventures,read,https://www.autotechvc.com/portfolio,2026-12-29,30,1,23,Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv).
 59,bain-capital-ventures,list needs a browser we may not use,https://baincapitalventures.com/portfolio/,2026-12-29,33,,,Our file of 2026-12-25 holds the 32 readable companies; the rest load on a click.
 60,ballast-point-ventures,no answer,https://www.ballastpointventures.com/,2026-12-29,,,,The /portfolio address answers 404 without the secure connection.
+61,breakthrough-energy-ventures,list needs a browser we may not use,https://www.breakthroughenergy.org/our-work/breakthrough-energy-ventures/bev-portfolio,2026-12-29,,,,
+62,canada-pension-plan-investment-board,no answer,https://www.cppinvestments.com/,2026-12-29,,,,Answers 202 with nothing to read.
+63,cisco-investments,read,https://www.ciscoinvestments.com/portfolio,2026-12-25,285,,,Already read; portfolio/cisco-investments.csv is under 60 days old and was not collected again.
+64,fidelity-management-and-research-company,no public list,https://www.fidelity.com/,2026-12-29,,,,No list of private holdings found from the home page.
+65,fifth-wall-ventures,read,https://fifthwall.com/portfolio,2026-12-29,66,1,57,Four pages. Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv).
+66,fj-labs,read,https://www.fjlabs.com/portfolio,2026-12-29,1260,10,596,Fourteen pages; gives the country only. Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv).
+67,franklin-templeton-venture-fund,list needs a browser we may not use,https://www.franklintempleton.com/investments/venture,2026-12-29,,,,The page is empty without one.
+68,general-atlantic,list needs a browser we may not use,https://www.generalatlantic.com/portfolio/,2026-12-29,22,0,20,The first 22 are readable; none placed in Texas.
+69,ggv-capital,read,https://www.notablecap.com/companies,2026-12-29,137,1,136,"ggvc.com says GGV split in 2024 into Granite Asia and Notable Capital, and its companies page opens Notable Capital. Two firms, so no alias. Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv)."
+70,global-founders-capital,no public list,https://www.globalfounderscapital.com/,2026-12-29,,,,"One page, no list."
+71,greatpoint-ventures,read,https://www.gpv.com/companies,2026-12-29,90,3,74,Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv).
+72,grotech-ventures,read,https://grotech.com/portfolio/,2026-12-25,148,,,Already read; portfolio/grotech-ventures.csv is under 60 days old and was not collected again.
+73,ibm-ventures,read,https://www.ibm.com/ventures,2026-12-29,34,2,27,Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv).
+74,initialized-capital,read,https://initialized.com/companies,2026-12-25,188,,,Already read; portfolio/initialized-capital.csv is under 60 days old and was not collected again.
+75,invus,refused,https://www.invus.com/,2026-12-29,,,,robots.txt closes the site.

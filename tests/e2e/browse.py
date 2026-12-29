@@ -58,7 +58,7 @@ top_inv = max(core["investors"]["rows"], key=lambda r: r[icols.index("n_tx")])
 ins = json.loads((SITE / "data" / "insights.json").read_text())
 cap = next(r for r in core["investors"]["rows"] if r[icols.index("id")] == "liveoak-ventures") if any(r[icols.index("id")] == "liveoak-ventures" for r in core["investors"]["rows"]) else top_inv
 ASK = "explore?ask=Houston+energy+startups+that+raised+over+%245M+since+2024+and+are+profitable"
-NEW = ["tonight", f"tonight/{ins['insights'][0]['id']}?count=1", "tonight/all", "explore", ASK, "explore?a.metro=houston&lens=map", "explore?a.metro=houston&lens=table", "explore?ask=Austin+Series+A+rounds+since+2023&lens=sizes", f"explore?at={big[0]}", f"investor/{top_inv[0]}", "compare/liveoak-ventures,silverton-partners", "watch", f"watch?s={big[0]}&i=liveoak-ventures|{top_inv[0]}&since=2026-01-15", "path", "path/investor:liveoak-ventures,investor:8vc", "match", "match?ask=Austin+software+startup+raising+a+%2410M+Series+A", "tonight/no.such.finding"]
+NEW = ["tonight", f"tonight/{ins['insights'][0]['id']}?count=1", "tonight/all", "explore", ASK, "explore?a.metro=houston&lens=map", "explore?a.metro=houston&lens=table", "explore?ask=Austin+Series+A+rounds+since+2023&lens=sizes", f"explore?at={big[0]}", f"investor/{top_inv[0]}", "compare/liveoak-ventures,silverton-partners", "funds", "funds?period=2021&turn=first", "programs", "programs?years=5", "watch", f"watch?s={big[0]}&i=liveoak-ventures|{top_inv[0]}&since=2026-01-15", "path", "path/investor:liveoak-ventures,investor:8vc", "match", "match?ask=Austin+software+startup+raising+a+%2410M+Series+A", "tonight/no.such.finding"]
 VIEWS = [*NEW, "map", "insights", "flow", "investors", "network", "industries", "metros", "momentum", "pulse", "stories", "story/outside-money", "story/defense-and-space",
          "story/semiconductors", "story/three-metros", "story/overlooked-regions", f"startup/{big[0]}"]
 READY = "document.body.classList.contains('ready') && document.querySelector('#main').children.length > 0"
@@ -647,6 +647,57 @@ with sync_playwright() as p:
     page.wait_for_timeout(300)
     check(page.inner_text(".command li >> nth=0").startswith("Watchlist"), "the search box does not find the watchlist")
     page.keyboard.press("Escape")
+    # ---- funds that filed to raise, and program outcomes -------------------------------------------------
+    FC, FR = core["funds"]["cols"], core["funds"]["rows"]
+    fd = FC.index("date")
+    newest = max(r[fd] for r in FR)
+    year_back = f"{int(newest[:4]) - 1}{newest[4:]}"
+    page.goto(BASE + "#/investors")
+    page.click(".ways a >> text=Funds that filed to raise")
+    page.wait_for_selector(".flist li")
+    groups = [num(page.inner_text(f".who [data-rec={k}]")) if page.locator(f".who [data-rec={k}]").count() else 0 for k in ("all", "single", "first", "later", "unstated")]
+    check(groups[0] + groups[1] == sum(1 for r in FR if year_back < r[fd] <= newest) and sum(groups[2:]) == groups[0], f"the fund page counts {groups}, which is not every filing of the twelve months once")
+    check(page.locator(".radar svg path").count() == groups[0], "the figure of fund filings does not hold one mark for each")
+    check(page.locator(".flist .src").count() == page.locator(".flist li").count(), "a fund filing has no link to its source")
+    for k, at_ in (("single", 1), ("first", 2)):
+        page.click(f".who [data-rec={k}]")
+        page.wait_for_selector(".records[open] li")
+        check(page.locator(".records li").count() == min(100, groups[at_]), f"the number for {k} fund filings opens a different number")
+        page.keyboard.press("Escape")
+        page.wait_for_function("!location.hash.includes('rec=')")
+    page.select_option('[data-f="turn"]', "first")
+    page.wait_for_function("location.hash.includes('turn=first')")
+    check(page.locator(".flist li").count() == min(40, groups[2]), "the first funds alone are a different number")
+    page.click(".funds .acts a >> text=Program outcomes")
+    page.wait_for_selector(".plist li")
+    MC, MR = core["memberships"]["cols"], core["memberships"]["rows"]
+    name0 = page.inner_text(".plist .pn b >> nth=0")
+    key0 = next(q["key"] for q in core["programs"] if q["name"] == name0)
+    yr_of = {}
+    for r in MR:
+        if r[MC.index("program")] == key0 and r[MC.index("year")]:
+            c0 = r[MC.index("c")]
+            yr_of[c0] = min(yr_of.get(c0, 9999), r[MC.index("year")])
+    done = {c0: y for c0, y in yr_of.items() if 2009 <= y <= int(YEAR) - 4}
+    after = sum(any(r[0] == c0 and r[RC["kind"]] == "equity" and r[1] and y < int(r[1][:4]) <= y + 3 for r in RR) for c0, y in done.items())
+    line = plain(page.inner_text(".plist .pc p >> nth=0"))
+    check(line == f"{after:,} of {len(done):,}", f"{name0}: the page says {line}, the data gives {after} of {len(done)}")
+    check(page.locator(".plist li >> nth=0").locator(".marks i").count() == len(done), "a program does not show one mark for each member")
+    check("does not show that a program led to a raise" in page.inner_text(".programs") and "%" not in page.inner_text(".programs"), "program outcomes read as a claim")
+    page.click(".plist .pc .num >> nth=0")
+    page.wait_for_selector(".records[open] li")
+    check(page.locator(".records li:not(.rgroup)").count() == min(100, after), "a program's raises open a different number of startups")
+    page.keyboard.press("Escape")
+    page.wait_for_function("!location.hash.includes('rec=')")
+    page.select_option("[data-y]", "1")
+    page.wait_for_function("location.hash.includes('years=1')")
+    for typed_, says, to in (("fund radar", "Texas funds", "#/funds"), ("program outcomes", "Program outcomes", "#/programs"), ("round sizes", "Round sizes", "lens=sizes")):
+        page.keyboard.press("Control+k")
+        page.fill(".command input", typed_)
+        page.wait_for_function("t => document.querySelector('.command li[data-i]')?.textContent.startsWith(t)", arg=says)
+        page.keyboard.press("Enter")
+        page.wait_for_function("w => location.hash.includes(w)", arg=to)
+    check(page.locator(".dest a").count() == 4, "the main menu has grown")
     # the phone
     ph_ctx = b.new_context(viewport={"width": 360, "height": 740}, is_mobile=True, has_touch=True)
     ph = ph_ctx.new_page()

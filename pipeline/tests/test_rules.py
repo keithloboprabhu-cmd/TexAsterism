@@ -1,6 +1,7 @@
 """One test per definition in SPEC.md, so a change of rule is a visible change of test."""
 from datetime import date
 
+import re
 import pytest
 
 from wildcatter import geo
@@ -407,3 +408,43 @@ def test_added_records_without_a_location_are_held_to_a_stricter_match():
     assert not merged(listing("Cadence Pharmaceuticals"), rec("Cadence Health", "formd", "TX"))
     assert not merged(listing("Geltor", domain="geltor.com"), rec("ECM Technologies", "program:y", "TX", domain="geltor.com"))
     assert merged(listing("Elligo Health Research", remote=True), rec("Elligo Health Research, Inc.", "formd", "TX"))
+
+
+# ---- rule 7: money paid to existing holders is not raised by the company ----------------------------
+def test_a_secondary_sale_is_never_in_the_amount_raised():
+    """Made-up rows. The note `secondary_usd=` is how a curated row says part of a deal bought existing holders' shares."""
+    from wildcatter.rounds import secondary_of
+
+    D = date(2026, 5, 1)
+
+    def told(amt, note, kind="undisclosed", stage=None):
+        return {**money("round", D, amt, kind=kind, stage=stage), "detail": {"notes": note}}
+
+    # the source states the split: the row holds the primary amount, the secondary is recorded and never added
+    r = reconcile("c", [told(775e6, "secondary_usd=225000000; $1 billion in two forms", kind="equity")])
+    assert len(r) == 1 and r[0]["amount"] == 775e6 and r[0]["amount_kind"] == "equity" and r[0]["amount_basis"] == "announced_primary"
+    assert r[0]["sources"][0]["secondary"] == 225000000
+    # the source says only that the amount includes a secondary part: amount kept, flagged, not counted as equity
+    r = reconcile("c", [told(300e6, "secondary_usd=unknown; primary and secondary equity", kind="equity")])
+    assert r[0]["amount"] == 300e6 and r[0]["amount_kind"] == "undisclosed" and r[0]["amount_basis"] == "announced_includes_secondary"
+    r = reconcile("c", [told(300e6, "secondary_usd=unknown", stage="series-c")])      # a priced stage does not make the unknown part new money
+    assert r[0]["amount"] == 300e6 and r[0]["amount_kind"] == "undisclosed"
+    # an equity Form D reports what the company itself sold, so its total stands whatever the news included
+    r = reconcile("c", [told(300e6, "secondary_usd=unknown"), offering(date(2026, 4, 20), 120e6)])
+    assert len(r) == 1 and r[0]["amount"] == 120e6 and r[0]["amount_kind"] == "equity" and r[0]["amount_basis"] == "form_d_total_sold"
+    r = reconcile("c", [told(None, "secondary_usd=75000000"), offering(date(2026, 4, 20), 120e6)])   # a deal that was all secondary adds nothing
+    assert len(r) == 1 and r[0]["amount"] == 120e6 and r[0]["amount_kind"] == "equity" and r[0]["amount_basis"] == "form_d_total_sold"
+    # no note, no flag; and the note is read whether the detail arrives as text or as a dict
+    assert reconcile("c", [money("round", D, 5e6)])[0]["amount_basis"] == "announced"
+    assert secondary_of({"detail": '{"notes": "secondary_usd=unknown"}'}) == "unknown" and secondary_of({"detail": None}) is None
+    assert secondary_of({"detail": {"notes": "separate secondary sale"}}) is None
+
+
+def test_curated_rows_that_mention_a_secondary_sale_say_how_much():
+    """Every curated round whose notes mention a secondary sale or a tender carries the secondary_usd note."""
+    import csv
+    from wildcatter import config
+    for f in sorted((config.CURATED / "rounds").glob("*.csv")):
+        for row in csv.DictReader(f.open(newline="", encoding="utf-8")):
+            if re.search(r"secondar|tender offer|buyout of existing", row["notes"], re.I):
+                assert re.search(r"\bsecondary_usd=(\d+|unknown)\b", row["notes"]), (f.name, row["company_name"], row["notes"][:80])

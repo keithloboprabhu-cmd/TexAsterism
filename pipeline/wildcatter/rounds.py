@@ -43,11 +43,20 @@ Rules
      amount_kind is 'equity'), a stated priced stage (pre-seed, seed, Series A and so on), or an equity
      Form D matched to it. Otherwise it is 'undisclosed': it keeps its amount and is counted apart from
      equity in every total. The kind is never inferred from the size of the amount or an investor's name.
+  7. Money paid to existing holders for their shares (a secondary sale, a tender, a buyout of existing
+     holders) is not raised by the company. Where the source states the split, the curated row holds the
+     primary amount and its notes carry `secondary_usd=<dollars>`; the round's basis is 'announced_primary'
+     and the secondary part is never in its amount. Where the source says only that the amount includes a
+     secondary part (`secondary_usd=unknown`), the round keeps the amount, is flagged with the basis
+     'announced_includes_secondary' and is not counted as equity, because how much the company raised is
+     not known. An equity Form D reports sales by the company itself: when one is matched to such a round,
+     its total sold is the round's amount and counts as equity.
 Only equity-like events are reconciled; debt, grants and fund raises never merge with equity.
 """
 from __future__ import annotations
 
 import csv
+import json
 import re
 from collections import defaultdict
 from datetime import date
@@ -86,6 +95,19 @@ def priced_stage(stage: str | None) -> bool:
     """True when the stage a source states is a priced equity stage: pre-seed, seed, Series A and so on."""
     t = (stage or "").lower().replace("_", "-")
     return bool(re.search(r"\bseed\b|\bseries[- ]?[a-k]\b|\bseries[- ]?[a-k][- ]?\d\b|pre-series", t)) and "debt" not in t
+
+
+SECONDARY = re.compile(r"\bsecondary_usd=(\d+|unknown)\b")
+
+
+def secondary_of(e) -> int | str | None:
+    """The part of an announced deal that bought existing holders' shares, as the row's notes record it:
+    `secondary_usd=225000000` (stated, already left out of the row's amount) or `secondary_usd=unknown`
+    (the source says some of the amount went to existing holders and not how much). None when no note says so."""
+    d = e.get("detail")
+    d = json.loads(d) if isinstance(d, str) and d else (d or {})
+    m = SECONDARY.search(d.get("notes") or "")
+    return None if not m else ("unknown" if m.group(1) == "unknown" else int(m.group(1)))
 
 
 def event_ref(e: dict) -> str:
@@ -327,12 +349,24 @@ def reconcile(company_id: str, events: list[dict], decisions: list[dict] | None 
                 amount, basis = max(sold), "form_d_total_sold"
             else:
                 kind = "mixed"
+        # rule 7: money paid to existing holders for their shares is not raised by the company.
+        second = [v for v in (secondary_of(x) for x in reports) if v is not None]
+        if second and basis == "announced":
+            if "unknown" in second:        # some of the amount is a secondary sale and no source says how much
+                sold = [x["amount"] for x in g["fd"] if x["amount"] and x["amount_kind"] == "equity" and x["event_id"] not in included]
+                if sold:                   # the filing reports what the company itself sold
+                    amount, basis, kind = max(sold), "form_d_total_sold", "equity"
+                else:
+                    kind, basis = ("undisclosed" if kind == "equity" else kind), "announced_includes_secondary"
+            else:                          # the stated secondary part is already out of the amount
+                basis = "announced_primary"
         out.append({
             "round_id": f"{company_id}:r{n + 1}:{(g['date'] or EPOCH).isoformat()}", "company_id": company_id,
             "date": g["date"], "amount": amount, "amount_kind": kind, "stage": g["stage"], "amount_basis": basis,
             "n_sources": len(evs),
             "sources": [{"type": x["type"], "source": x["source"], "source_url": x["source_url"], "date": x["event_date"],
-                         "amount": x["amount"], "stage": x["subtype"], "retrieved_at": x["retrieved_at"]} for x in evs],
+                         "amount": x["amount"], "stage": x["subtype"], "retrieved_at": x["retrieved_at"],
+                         **({"secondary": secondary_of(x)} if secondary_of(x) is not None else {})} for x in evs],
             "event_ids": [x["event_id"] for x in evs], "has_formd": bool(g["fd"] or g.get("also")), "has_announcement": bool(reports),
             "confidence": max(x["confidence"] or 0 for x in evs),
         })

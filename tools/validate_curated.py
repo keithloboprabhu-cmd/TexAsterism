@@ -65,6 +65,9 @@ def check(path: Path, kind: str):
             for (k, col), allowed in ENUMS.items():
                 if k == kind and row.get(col, "") not in allowed:
                     errors.append(f"{where}: {col}={row.get(col)!r} not in {sorted(allowed)}")
+            note = row.get("notes") or ""
+            if kind == "rounds" and "secondary_usd" in note and not re.search(r"\bsecondary_usd=(\d+|unknown)\b", note):
+                errors.append(f"{where}: notes should say secondary_usd=<whole dollars> or secondary_usd=unknown")
             st = row.get("hq_state", "")
             if st and not re.match(r"^[A-Z]{2}$", st) and kind != "investors.csv":
                 errors.append(f"{where}: hq_state={st!r} should be a 2-letter code")

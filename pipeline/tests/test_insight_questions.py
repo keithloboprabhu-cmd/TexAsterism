@@ -42,7 +42,8 @@ def test_again_counts_a_second_raise_only_inside_24_months_and_only_for_cohort_f
     i, m = one(stub(companies=made_up_startups(6), offerings=offs), q.again_family, "again.texas")
     assert [(r[1], r[2], bool(r[3])) for r in m.a.rows] == [("co0", 400, True), ("co1", None, False), ("co2", None, False), ("co3", 731, True)]
     assert i["finding"].startswith("2 of 4 tracked Texas startups") and "October 1, 2019 to September 30, 2024" in i["finding"] and "(50%)" in i["finding"]
-    assert i["headline"] == "2 of 4 Texas startups reported a second Form D raise within 24 months of their first."
+    assert i["headline"] == "2 of 4 Texas startups reported a second Form D raise 1 to 24 months after their first."
+    assert "A filing within 30 days of the first is read as the same raise" in i["finding"]
     assert i["tests"]["collecting"]["status"] == "pass" and i["label"] == "Single fact"
 
 
@@ -59,7 +60,8 @@ def test_again_comparison_ships_when_one_sector_really_differs():
     res = ins.run_engine(data, [c])
     i = res["insights"][0]
     assert i["numbers"]["x_a"] == 80 and i["numbers"]["x_b"] == 20 and i["tests"]["collecting"]["status"] == "pass"
-    assert i["headline"] == "Health & bio: 80% raised again within 24 months of a first Form D raise; 20% elsewhere."      # the longer form does not fit in 90
+    assert i["headline"] == "Health & bio: 80% raised again on Form D within 24 months; 20% in other sectors."      # the longer forms do not fit in 90
+    assert "against 20% in other sectors" in i["finding"] and i["sides"]["b"]["label"] == "other sectors"      # the other side of a sector is sectors, not a place
 
 
 # ---- gaps --------------------------------------------------------------------------------------------------------------
@@ -78,7 +80,8 @@ def test_gaps_start_before_the_horizon_and_the_list_holds_startups_between_the_t
     assert (m.extra["median_days"], m.extra["p90_days"]) == (480, 840)
     assert [r[1] for r in m.a.rows] == ["co30"] and [r[1] for r in m.extra["lists"]["left_out_later_or_undated_round"]] == ["co33"]
     assert "Among 30 gaps between two Form D equity raises by 30 tracked Texas startups" in i["finding"] and "half closed within 16 months and 9 in 10 within 28 months" in i["finding"]
-    assert i["headline"] == "Half of repeat Form D raises came within 16 months, and 9 in 10 within 28 months."
+    assert i["headline"] == "Of repeat Form D raises by Texas startups within 5 years, 9 in 10 came within 28 months."
+    assert "Gaps of more than five years are not measured, and two filings less than 30 days apart are read as one raise" in i["finding"] and "in a single Form D filing" in i["finding"]
 
 
 def test_a_gap_that_starts_after_the_horizon_or_runs_past_five_years_is_not_a_gap():
@@ -123,17 +126,22 @@ def test_investors_after_an_award_are_named_only_at_three_startups():
 
 
 # ---- programs ----------------------------------------------------------------------------------------------------------
-def place(co, program, year, typ="accelerator"):
-    return {"company": co, "program": program, "year": year, "type": typ, "name": program.title()}
+def place(co, program, year, typ="accelerator", state="TX"):
+    return {"company": co, "program": program, "year": year, "type": typ, "name": program.title(), "state": state}
 
 
 def test_program_fact_uses_the_first_cohort_year_and_only_dated_cohorts_through_2023():
-    places = [place("co0", "alpha", 2020), place("co0", "beta", 2022), place("co1", "alpha", 2020), place("co2", "alpha", 2024)]
-    offs = [off(0, date(2022, 3, 1)),                                       # two years after its first cohort (2020): counted
-            off(1, date(2020, 8, 1))]                                       # in the cohort year: not counted
-    i, m = one(stub(companies=made_up_startups(3), programs=places, offerings=offs), q.programs_family, "programs.texas")
+    places = [place("co0", "alpha", 2020), place("co0", "beta", 2022), place("co1", "alpha", 2020), place("co2", "alpha", 2024),
+              place("co3", "valley", 2020, state="CA"), place("co4", "valley", 2020, state="CA"),       # a program recorded in another state
+              place("co5", "nowhere", 2020, state=""), place("co0", "nobody", 2019, state=None)]         # two with no recorded base
+    offs = [off(0, date(2022, 3, 1)),                                       # two years after its first Texas cohort (2020): counted
+            off(1, date(2020, 8, 1)),                                       # in the cohort year: not counted
+            off(3, date(2021, 3, 1))]                                       # raised, but its program is not recorded as based in Texas
+    i, m = one(stub(companies=made_up_startups(6), programs=places, offerings=offs), q.programs_family, "programs.texas")
     assert [(r[1], bool(r[3])) for r in m.a.rows] == [("co0", True), ("co1", False)]
-    assert i["finding"].startswith("1 of 2 tracked startups listed in a dated cohort of 2 Texas programs from 2015 to 2023")
+    assert i["finding"].startswith("1 of 2 tracked startups listed in a dated cohort of 2 Texas-based programs from 2015 to 2023")
+    assert "Left out: 1 programs recorded as based in another state and 2 with no recorded base." in i["finding"]
+    assert i["headline"] == "1 of 2 startups in Texas-based program cohorts filed a Form D raise within 2 years."
     assert i["tests"]["collecting"]["status"] == "disclosed" and "list_survivors" in i["alternatives"] and "selection" in i["alternatives"]
 
 
@@ -152,7 +160,7 @@ def quiet_round(co, amount, on=date(2026, 1, 15), **kw):
     return {**a_round(co, amount, on), "formd": True, "announced": False, "formd_amount": amount, **kw}
 
 
-def test_quiet_money_leaves_out_announced_startups_and_those_that_left_and_needs_600m():
+def test_quiet_money_counts_startups_and_raises_and_gives_no_dollar_figure():
     comps = made_up_startups(6)
     comps["co4"].update(status="acquired")
     rs = [quiet_round("co0", 500e6), quiet_round("co1", 200e6), {**quiet_round("co1", 50e6, date(2025, 5, 1)), "id": "co1:r2"},
@@ -160,13 +168,16 @@ def test_quiet_money_leaves_out_announced_startups_and_those_that_left_and_needs
           quiet_round("co3", 80e6, date(2024, 9, 30)),                                                            # before the window
           quiet_round("co4", 70e6),                                                                               # sold
           quiet_round("co5", 60e6, kind="debt")]
-    i, m = one(stub(companies=comps, rounds=rs), q.quietmoney_family, "quietmoney.texas")
-    assert [r[1] for r in m.a.rows] == ["co0", "co1", "co1"] and m.extra["total"] == 750e6
-    assert i["finding"].startswith("2 tracked Texas startups reported 3 equity raises on SEC Form D in the 24 months to September 30, 2026")
-    assert "the largest is Made-Up 0's $500M, and without it the total is $250M" in i["finding"] and "Left out: 1 more unannounced raises" in i["finding"] and "and 1 by startups a source shows" in i["finding"]
-    assert i["headline"] == "2 Texas startups reported $750M sold on Form D, with no announcement in any source read."
+    links = [{"investor": "inv0", "company": "co1", "relation": "portfolio", "round_id": None, "date": None},      # an investor's own page lists co1
+             {"investor": "inv0", "company": "co0", "relation": "cohort", "round_id": None, "date": None}]         # a program is not a portfolio page
+    i, m = one(stub(companies=comps, rounds=rs, investors=people(), links=links), q.quietmoney_family, "quietmoney.texas")
+    assert [r[1] for r in m.a.rows] == ["co0", "co1", "co1"]
+    assert i["finding"].startswith("2 tracked Texas startups reported 3 equity raises on SEC Form D in the 24 months to September 30, 2026 that we found no funding announcement for")
+    assert "1 of the startups are on an investor's portfolio page" in i["finding"] and "Left out: 1 more unannounced raises" in i["finding"] and "and 1 by startups a source shows" in i["finding"]
+    assert i["headline"] == "2 Texas startups filed Form D raises that we found no announcement for."
+    assert "$" not in i["finding"] + i["headline"] and i["names"] == []      # no dollar figure and no named raise: the total halved when more was read
     small, _ = one(stub(companies=comps, rounds=rs[1:]), q.quietmoney_family, "quietmoney.texas")
-    assert small["stopped_by"] == "corrections"                              # $250M is under 1.5 times the $400M budget
+    assert small["id"] == "quietmoney.texas" and "stopped_by" not in small       # a count needs no dollar floor
 
 
 # ---- notexas, beside, followon ---------------------------------------------------------------------------------------
@@ -218,7 +229,7 @@ def test_beside_counts_rounds_with_a_first_time_outsider_and_names_a_texas_inves
     assert "No Texas-based investor is in three or more" in one(fewer, q.beside_family, "beside.texas.2026")[0]["finding"]
 
 
-def test_a_first_cheque_is_followed_only_by_a_later_round_wholly_inside_24_months():
+def test_a_startup_is_followed_once_from_its_earliest_round_naming_a_texas_investor_and_only_inside_24_months():
     def r(co, on, invs, leads=(), n=0, **kw):
         return {**named_round(co, on, invs, leads, **kw), "id": f"{co}:r{n}"}
     rs = [r("co0", date(2022, 1, 10), ["inv0"]), r("co0", date(2023, 6, 1), ["inv1"], ["inv1"], 1),               # followed, with a different lead
@@ -226,13 +237,18 @@ def test_a_first_cheque_is_followed_only_by_a_later_round_wholly_inside_24_month
           r("co2", date(2022, 1, 10), ["inv0"]), r("co2", date(2024, 1, 5), [], (), 1, precision="month"),      # a month-only date that may fall after the 24 months
           r("co3", date(2022, 1, 10), ["inv0"]), r("co3", date(2022, 6, 1), [], (), 1, kind="debt"),            # a loan is not a round
           r("co4", date(2025, 1, 10), ["inv0"]),                                                                # too recent to follow
-          r("co5", date(2022, 1, 10), ["inv0"]), r("co5", date(2022, 9, 1), ["inv0"], ["inv0"], 1)]             # followed, led by the same investor
-    data = stub(companies=made_up_startups(6), investors=people(), rounds=rs)
+          r("co5", date(2022, 1, 10), ["inv0"]), r("co5", date(2022, 9, 1), ["inv0"], ["inv0"], 1),             # followed, led by the same investor
+          r("co6", date(2021, 1, 10), ["inv0"]), r("co6", date(2024, 1, 10), ["inv3"], (), 1), r("co6", date(2024, 6, 1), [], (), 2),   # counted once, from the earliest: not followed
+          r("co7", date(2022, 1, 10), ["inv2"]), r("co7", date(2022, 6, 1), [], (), 1),                         # only an investor of unknown headquarters
+          r("co8", date(2022, 1, 10), ["inv1"]), r("co8", date(2022, 6, 1), [], (), 1)]                         # only an investor based elsewhere: not in the question
+    data = stub(companies=made_up_startups(9), investors=people(), rounds=rs)
     i, m = one(data, q.followon_family, "followon.texas")
-    assert [(x[1], bool(x[3])) for x in m.a.rows] == [("co0", True), ("co1", False), ("co2", False), ("co3", False), ("co5", True)]
-    assert [x[1] for x in m.extra["lists"]["followed_with_a_different_lead"]] == ["co0"]
-    assert i["finding"].startswith("5 first cheques by 1 Texas-based investors into 5 tracked startups") and "2 were followed" in i["finding"] and "in 1 of those" in i["finding"]
-    assert [f["company"] for f in q.first_cheques(data, View()) if f["investor"] == "inv1"] == ["co0"]
+    assert [(x[1], bool(x[3])) for x in m.a.rows] == [("co0", True), ("co1", False), ("co2", False), ("co3", False), ("co5", True), ("co6", False)]
+    assert [x[1] for x in m.extra["lists"]["not_counted_only_an_investor_of_unknown_headquarters"]] == ["co7"]
+    assert i["finding"].startswith("6 tracked startups have a round that names a Texas-based investor") and "2 of them had another tracked round within 24 months of the earliest such round (33%)" in i["finding"]
+    assert "Not counted: 1 startups with a round naming an investor of unknown headquarters" in i["finding"]
+    assert i["headline"] == "After a first round naming a Texas investor, 2 of 6 startups had another in 24 months."
+    assert [f["company"] for f in q.first_cheques(data, View()) if f["investor"] == "inv1"] == ["co0", "co8"]
 
 
 def test_an_investor_is_tested_only_with_twenty_first_cheques_and_gate_4_stops_it():
@@ -261,7 +277,11 @@ def test_every_headline_has_a_form_that_fits_the_longest_names_and_largest_numbe
     metros = [v["name"] for v in geo.metros().values()]
     worst = dict(scope=max(metros + [n for _, n in TAXONOMY], key=len), a="1,234", b="1,234", dir="down", va="$999.9M", vb="$999.9M", pa="100%", pb="100%", stage="Series A",
                  n="1,234", year=2026, who="A Very Long Made-Up Name " * 8, each="123", t="12", company="A Very Long Made-Up Name " * 8, amount="$999.9M",
-                 where=f"in the {max(metros, key=len)} area", x="1,234", med=14, p90=34, total="$999.9M", r="1,234", months=24)
+                 where=f"in the {max(metros, key=len)} area", x="1,234", med=14, p90=34, total="$999.9M", r="1,234", months=24, with_lead="1,234", zero="1,234")
+    for tpl in ins.HEADLINES:
+        for rest, else_ in (("the rest of Texas", "elsewhere"), ("other sectors", "in other sectors")):
+            assert len(ins.headline_for(tpl, {**worst, "rest": rest, "else_": else_})) <= 90, tpl
+    return
     for tpl in ins.HEADLINES:
         assert len(ins.headline_for(tpl, worst)) <= 90, tpl
 
@@ -273,3 +293,83 @@ def test_a_gap_comparison_counts_each_startup_once_however_many_gaps_it_has():
     offs += [off(1, a), off(1, a + timedelta(days=300), 1), off(2, a), off(2, a + timedelta(days=500), 1)]
     rows = q.typical_gaps(q.gap_rows(stub(companies=comps, offerings=offs), View()))
     assert [(r[1], r[2]) for r in rows] == [("co0", 100), ("co1", 300), ("co2", 500)]
+
+
+# ---- after the independent recount (DECISIONS.md 121 to 129) ---------------------------------------------------------------
+def test_beside_is_withheld_while_investors_of_unknown_headquarters_could_move_the_share_by_more_than_ten_points():
+    def deal(n, others):
+        return {**named_round(f"co{n}", date(2026, 2, 1), [f"new{n}", *others]), "id": f"co{n}:r2026"}
+    invs = {**people(), **{f"new{n}": {**investor(10 + n), "id": f"new{n}"} for n in range(10)}}
+    rs = [deal(n, ["inv0"] if n < 4 else ["inv2"] if n < 6 else []) for n in range(10)]            # 4 with a Texas investor, 2 beside one nobody can place
+    data = stub(companies=made_up_startups(10), investors=invs, rounds=rs, links=[lnk(i, r) for r in rs for i in r["investors"]])
+    r, m = one(data, q.beside_family, "beside.texas.2026")
+    assert (m.a.n, m.a.x) == (10, 4) and [x[1] for x in m.extra["lists"]["no_texas_investor_but_one_of_unknown_headquarters"]] == ["co4", "co5"]
+    assert r["stopped_by"] == "collecting" and "from 40% to 60%" in r["reason"]
+    rs[5] = deal(5, [])                                                                             # one unplaced round of ten: 40% to 50%, and it is said
+    data = stub(companies=made_up_startups(10), investors=invs, rounds=rs, links=[lnk(i, r) for r in rs for i in r["investors"]])
+    assert one(data, q.beside_family, "beside.texas.2026")[0]["headline"] == "4 of 10 rounds with a first-time out-of-state investor also name a Texas investor."
+
+
+def test_a_rounds_date_is_as_exact_as_the_source_that_gives_it():
+    day_ = date(2022, 8, 23)
+    assert ins.round_precision(day_, [(None, "summer 2022; year only: 2022"), (day_, "")]) == "day"       # the undated source says nothing about this date
+    assert ins.round_precision(day_, [(day_, "year only: 2022")]) == "year"
+    assert ins.round_precision(date(2022, 2, 1), [(date(2022, 2, 1), "month only (newsletter month)"), (date(2022, 2, 8), "")]) == "month"
+    assert ins.round_precision(day_, [(day_, "month only"), (day_, "")]) == "day"                          # a Form D on the same day settles it
+    assert ins.round_precision(None, [(None, "year only: 2018")]) == "year" and ins.round_precision(day_, []) == "day"
+
+
+def test_awards_comparison_leaves_startups_with_only_rounds_of_unknown_kind_out_of_both_sides():
+    comps = made_up_startups(60, grants=2e6)
+    for n in range(30):
+        comps[f"co{n}"]["sector"] = "health-bio"
+    rs = [a_round(f"co{n}", 1e6, date(2024, 1, 1)) for n in range(10)]                                  # ten health startups with equity
+    rs += [a_round("co29", None, date(2024, 1, 1), kind="undisclosed"), a_round("co59", 1e6, date(2024, 1, 1), kind="mixed")]
+    data = stub(companies=comps, rounds=rs)
+    c = next(c for c in ins.awards_family(data) if c.id == "awards.no_equity.sector.health-bio")
+    m = c.measure(View())
+    assert (m.a.n, m.a.x, m.b.n, m.b.x) == (29, 19, 29, 29) and m.a.label == "Health & bio" and m.b.label == "other sectors"
+    assert [r[1] for r in m.extra["lists"]["left_out_only_rounds_of_mixed_or_unstated_kind"]] == ["co29", "co59"]
+    fd = c.measure(View(formd_only=True))                                                              # on Form D alone a startup has a raise or has none
+    assert (fd.a.n, fd.b.n) == (30, 30)
+    tpl, v = ins.values(c, m, ins.evaluate(c, m, 0.95, with_p=False), data)
+    text = ins.TEMPLATES[tpl].format(**v)
+    assert "against 100% in other sectors (29 of 29). Each startup is counted in its main sector only. Left out as unknown: 2 whose only tracked rounds" in text
+
+
+def test_hiding_named_rounds_removes_names_links_and_announcement_only_rounds():
+    rs = [{**named_round(f"co{n}", date(2026, 1, 1), ["inv0"], filed=(1e6 if n % 2 else None)), "id": f"co{n}:r"} for n in range(40)] + [a_round("co40", 1e6, date(2026, 1, 1))]
+    data = stub(companies=made_up_startups(41), investors=people(), rounds=rs, links=[lnk("inv0", r) for r in rs[:40]])
+    less = ins.hide_named(data, 0)
+    kept = {r["id"]: r for r in less.rounds}
+    hidden = [r for r in rs[:40] if r["id"] not in kept or not kept[r["id"]]["investors"]]
+    assert len(hidden) == 4 and len(less.links) == 36 and "co40:r2026" in kept                         # a tenth of the forty named rounds
+    for r in hidden:
+        assert (r["id"] in kept) == r["formd"] and (not r["formd"] or (kept[r["id"]]["announced"] is False and kept[r["id"]]["leads"] == []))
+    assert len(data.rounds) == 41 and all(r["investors"] for r in data.rounds[:40])                    # the real data is untouched
+    assert ins.hide_named(data, 0).rounds == less.rounds and ins.hide_named(data, 1).rounds != less.rounds
+
+
+def test_a_headline_move_is_the_largest_relative_change_and_a_change_of_wording_is_a_full_move():
+    old = "LiveOak Ventures leads 6 of the 178 Texas rounds in 24 months where we found a named lead."
+    assert ins.headline_move(old, old) == 0
+    assert ins.headline_move(old, old.replace("6 of the 178", "5 of the 160")) == pytest.approx(1 / 6)
+    assert ins.headline_move(old, old.replace("LiveOak Ventures", "Another Made-Up Fund")) == 1 and ins.headline_move(old, None) == 1
+    assert ins.headline_move("1,700 gaps, 53% of them", "1,275 gaps, 53% of them") == pytest.approx(0.25)
+
+
+def test_a_finding_that_moves_by_more_than_a_quarter_when_a_tenth_of_named_rounds_are_hidden_is_withheld():
+    invs = {f"inv{i}": investor(i) for i in range(7)}
+    # three pairs of investors, each named together in exactly three startups: hide any one of those nine rounds and a pair drops out
+    rs = [{**named_round(f"co{n}", date(2025, 1, 1), [f"inv{2 * (n // 3)}", f"inv{2 * (n // 3) + 1}"] if n < 9 else ["inv6"]), "id": f"co{n}:r"} for n in range(10)]
+    data = stub(companies=made_up_startups(40, grants=2e6), investors=invs, rounds=rs)
+    build = lambda d: [c for c in ins.fact_families(d) if c.id in ("syndicates.pairs.texas", "awards.list.texas")]  # noqa: E731
+    plain = ins.run_engine(data, build(data))
+    assert sorted(i["id"] for i in plain["insights"]) == ["awards.list.texas", "syndicates.pairs.texas"] and "reading" not in plain["insights"][0]
+    res = ins.run_engine(data, build(data), reading=build)
+    assert [i["id"] for i in res["insights"]] == ["awards.list.texas"]
+    # the list grows by one startup of thirty each time, because the hidden round was the only sign of its equity: a small move, so it stays
+    assert res["insights"][0]["reading"] == {"hidden_share": 0.1, "draws": 20, "mean_move": 0.0333, "largest_move": 0.0333, "limit": 0.25} and res["insights"][0]["rank"] == 1
+    out = next(r for r in res["rejected"] if r["id"] == "syndicates.pairs.texas")
+    assert out["stopped_by"] == "collecting" and "hidden at random" in out["reason"] and "It measures how much was read" in out["reason"]
+    assert res["counts"]["shipped"] == 1 and res["counts"]["rejected_by_first_failed_gate"]["collecting"] == 1

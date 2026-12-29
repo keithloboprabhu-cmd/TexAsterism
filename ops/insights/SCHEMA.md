@@ -28,7 +28,7 @@ The output has no clock time in it: the same database gives the same files.
 
 | Key | Meaning |
 |---|---|
-| `method_version` | Version of the rules below. Changes when a gate or a definition changes. 1.1 is the first after an independent check: fund managers by shared signers, records on primary money, lists that say what they leave out. 2.0 adds headlines, terms and rank, eight families of questions that follow records forward in time, and a stricter gate 4 for sectors. |
+| `method_version` | Version of the rules below. Changes when a gate or a definition changes. 1.1 is the first after an independent check: fund managers by shared signers, records on primary money, lists that say what they leave out. 2.0 adds headlines, terms and rank, eight families of questions that follow records forward in time, and a stricter gate 4 for sectors. 2.1 follows an independent recount (ops/truth/recount.md, DECISIONS.md 138 to 146): definitions the recount could not match as worded were fixed or stated, the unknown-headquarters rule covers `beside`, and the reading test was added. |
 | `as_of` | Newest retrieval date in the build. News and investor links run to here. |
 | `form_d_through` | Last filing date in the SEC Form D extract. Every Form D window ends here, not today. |
 | `thresholds` | `ratio` 1.5, `points` 10, `min_records_each_side` 20, `false_discovery_rate` 0.05, `correction_budget_usd` 400000000. |
@@ -66,6 +66,7 @@ intervals. `rejected_by_first_failed_gate` counts rejections by the first gate t
 | `terms` | Specialist word -> plain explanation of 15 words or fewer, for each such word the headline or finding uses. From a fixed glossary (`TERMS` in `insights.py`). |
 | `rank` | Position on the page, 1 first. See "Rank". |
 | `names` | The company and investor names the sentence states, if any. |
+| `reading` | The reading test for this finding: `hidden_share` (0.1), `draws` (20), `mean_move`, `largest_move`, `limit` (0.25). See "The reading test". |
 | `scope` | `type` (`texas`, `metro`, `sector`; in rejected candidates also `program` and `investor`), `key`, `name`. |
 | `window` | `months` and `recent` [start, end]; for period comparisons also `earlier` and `earlier_counted_as_of`. Starts are exclusive, ends inclusive. Some facts carry `through`, `year`, `record_since` or `gaps_from_raises_before` instead. |
 | `test` | `count_ratio`, `proportion`, `median_ratio`, `sum_ratio`, or null for a single fact. |
@@ -108,7 +109,10 @@ earlier period counted as its filings stood at its own end.
    make the difference. The engine rebuilds every published tag from the stored records first and stops if one differs.
    Program lists count as unevenly collected, like portfolio pages. A comparison that rests on news
    or portfolio pages and cannot be recomputed that way fails. A single fact in that position ships only with the limit
-   written into its sentence (`disclosed`).
+   written into its sentence (`disclosed`). Two more checks are recorded at this gate. A share that depends on whether
+   a named investor is Texas-based is said only if settling every investor of unknown headquarters either way moves it by
+   no more than 10 points (`UNPLACED_MAX`; `notexas`, `beside`). And a finding that passes every gate must pass the
+   reading test below.
 5. **one_company.** The largest record on the stronger side is removed; the effect must keep its direction and still clear
    gate 1. A finding about fund managers must also hold with every fund signed by the largest shared filer removed (a
    shared filer is a person or firm, such as a fund administrator, that signs Form D filings for funds under more than
@@ -127,23 +131,25 @@ earlier period counted as its filings stood at its own end.
 |---|---|---|
 | `change` | comparison | Texas, each metro and each sector with 20 or more tracked startups; 12 and 24 months against the same length before; startups raising, first-time raisers, median raise, dollars sold, share of raises of $10M or more, and the scope's share of Texas. Form D only. |
 | `size` | comparison | Median Form D raise in a metro or sector against the rest of Texas, 24 months. |
-| `awards` | comparison and fact | Among startups with $1M or more in public awards, the share with no tracked equity round, by metro and sector against the rest; and the statewide list. |
-| `funds` | comparison and fact | New Texas venture fund managers against the window before; each metro's share of fund managers against its share of startups; the list of funds and single-deal vehicles that first filed in 12 months, each fund once, with how many had reported $0 sold. Managers are groups of funds joined by shared officers and directors on Form D (see below). |
+| `awards` | comparison and fact | Among startups with $1M or more in public awards, the share with no tracked equity round, by metro against the rest of Texas and by main sector against other sectors; and the statewide list. A startup whose only tracked rounds are of mixed or unstated kind is unknown: it is left out of both sides of a comparison (not when the comparison is recomputed on Form D alone) and out of the list, and counted in `sides.also`. The list also leaves out, and counts, startups that a portfolio page or a round ties to an investor. |
+| `funds` | comparison and fact | New Texas venture fund managers against the window before; each metro's share of fund managers against its share of startups; the list of funds and single-deal vehicles that first filed in 12 months, each fund once, with how many had reported nothing sold and how many had filed a Form D before without ticking Venture Capital Fund. Managers are groups of funds joined by shared officers and directors on Form D (see below). |
 | `backers` | comparison | Share of startups with any tracked investor, by metro and sector. Rests on portfolio pages and news, so gate 4 stops every one that gets that far. |
 | `stage` | comparison | Median announced seed, Series A and Series B round by metro. Stage comes only from news, so gate 4 stops any that gets that far. |
-| `quiet` | fact | Active startups that raised $1M or more on Form D and have gone longer without a reported raise than 9 in 10 gaps between Form D raises in their sector lasted, within 60 months. A startup with a later round of any kind in any source, or a round with no date, is left out and counted in `sides.also`. |
-| `newcomers` | fact | Investors based outside Texas whose every tracked Texas link is a round dated this year: investors, pairings and startups, the most common named sector ("Other" is not a sector), and how many more first-time investors have no known headquarters. |
-| `syndicates` | fact | The pairs named together in the most startups (every tie is counted; up to five tied pairs are named; rounds with no date count), pairs new in 12 months with the rounds and startups they come from, and the investors named as lead most often in 24 months (every tie named, with rounds and startups). A round whose date is not exact enough to fall clearly inside a window is left out of that window and counted. |
+| `quiet` | fact | Active startups that raised $1M or more in a single Form D filing and have gone longer without a reported raise than 9 in 10 gaps between Form D raises in their sector lasted, within 60 months. A startup with a later round of any kind in any source, or a round with no date, is left out and counted in `sides.also`. |
+| `newcomers` | fact | Investors based outside Texas whose every tracked Texas link is a round that no source dates outside this year (the round's date, every dated source of the round and the link's own date): investors, pairings and startups, every sector tied for the most pairings ("Other" is not a sector), and how many more first-time investors have no known headquarters. The count is a floor and the sentence says "At least". |
+| `syndicates` | fact | The pairs named together in the most startups (every tie is counted; up to five tied pairs are named; rounds with no date count), pairs new in 12 months with the rounds and startups they come from, and the investors named as lead most often in 24 months (every tie named, with rounds and startups). A round whose date is not exact enough to fall clearly inside a window is left out of that window and counted. No leader is named if another investor could draw level through lead rounds that have no usable date. Since the recount, pairs new in 12 months are counted and never shipped (the count follows how much was read), and the leads sentence gives the number of tracked rounds in the window beside the number that name a lead. |
 | `records` | fact | The largest tracked equity raise in Texas or a metro, if its first sale was in the past 12 months. The holder's amount is what it reported selling on Form D (money raised by the company, with a full date). Every other startup's round is compared at the larger of its announced and filed size. It must be 1.5 times the next and more than $400M clear. "First round of a given size" is no longer tried. Not tried by sector: one wrong tag would change the answer. |
 
 | `again` | comparison and fact | Startups whose first Form D equity raise was first sold more than 24 and at most 84 months before `form_d_through`: the share with another Form D equity offering first sold more than 30 days and at most 24 months later. Each metro and sector against the rest; one fact for Texas. |
 | `gaps` | comparison and fact | Days between consecutive Form D equity raises of one startup (the quiet list's gaps). The comparison counts each startup once, at the median of its own gaps, by metro and sector against the rest; one fact with the statewide median and nine-in-ten mark and the startups now between their sector's two marks. |
 | `awardraise` | comparison and fact | Startups whose first public award is in 2015 to 2023 and that had no Form D equity raise in that year or before: the share with one in the two calendar years after. Each metro and sector against the rest; one fact for Texas; one fact naming the investors in those startups' rounds of those years (3 startups or more). |
-| `programs` | comparison and fact | Startups in a program cohort dated 2015 to 2023: the share with a Form D equity raise in the two calendar years after the cohort year. Each program with 20 or more against other programs of its type in the same years (gate 4 stops these); one fact for all. |
-| `quietmoney` | fact | Startups with a Form D equity raise in the 24 months to `form_d_through` and no announced round at any time, their raises and the dollars their filings report sold. |
+| `programs` | comparison and fact | Startups in a cohort, dated 2015 to 2023, of a program recorded as based in Texas (`raw.program_index.hq_state`; programs recorded elsewhere or with no recorded base are left out and counted): the share with a Form D equity raise in the two calendar years after the cohort year. Each program with 20 or more against other programs of its type in the same years (gate 4 stops these); one fact for all. |
+| `quietmoney` | fact | Startups with a Form D equity raise in the 24 months to `form_d_through` and no announced round at any time, and their raises. No dollar figure is given: the total halved when more announcements were read. The sentence says how many of the startups are on an investor's portfolio page. |
 | `notexas` | comparison and fact | Rounds in the 24 months to `as_of` whose named investors all have a known headquarters: the share naming no Texas-based investor. By metro and sector (gate 4 stops these); one fact for Texas. |
-| `beside` | comparison and fact | Rounds naming an out-of-state investor that is new to these records this year: how many also name a Texas-based investor, and which. One comparison against the year's other rounds with an out-of-state investor (gate 4). |
-| `followon` | comparison and fact | First cheques by Texas-based investors and whether a later round followed within 24 months. Each investor with 20 or more against its peers, and Texas-based against others (gate 4 stops these); one fact for Texas. |
+| `beside` | comparison and fact | Rounds naming an out-of-state investor that is new to these records this year: how many also name a Texas-based investor, and which. One comparison against the year's other rounds with an out-of-state investor (gate 4). The fact is withheld while rounds with no known Texas-based investor but an investor of unknown headquarters could move the share by more than 10 points. |
+| `followon` | comparison and fact | First cheques by Texas-based investors and whether a later round followed within 24 months. Each investor with 20 or more against its peers, and Texas-based against others (gate 4 stops these); one fact for Texas, counted by startup: once, from its earliest round naming a Texas-based investor. |
+
+The other side of a sector comparison is labelled "other sectors", and of a metro comparison "the rest of Texas".
 
 Scopes named "Other" or "rest of Texas" are never a scope.
 
@@ -177,29 +183,31 @@ month or year.
   an offering before Y is in "raised before"; one with an offering in Y and none before is in "raised in it". Flag: an
   offering dated in year Y + 1 or Y + 2. `awardraise.investors`: for flagged startups, named rounds dated in Y + 1 or Y + 2;
   investors are ranked by distinct startups.
-- **programs.** Places: `analytics.program_membership` rows with a `year`, headline startups, at the earliest year per startup
+- **programs.** Places: `analytics.program_membership` rows with a `year`, of programs whose `raw.program_index.hq_state` is `TX`, headline startups, at the earliest year per startup
   and program, 2015 to 2023. Fact: each startup once at its earliest year over all programs; flag: an offering dated in the
   one or two calendar years after. Comparison for program P (20 or more startups): P's startups at their P year, against
   startups in other programs with the same `raw.program_index.type` and a year between P's first and last, at their
   earliest such year, leaving out startups that are in P.
 - **quietmoney.** Rounds in `analytics.round` with `amount_kind` `equity`, `has_formd`, not `has_announcement`, and C - 24
   months < `date` <= C, of headline startups that have no round with `has_announcement` at any date and are `active` and not
-  `moved_out`. The amount is the largest amount among the round's Form D equity offerings. Startups with an announced
-  round at another time, and startups not active or moved out, are the two left-out lists. Ships only if the total is at
-  least $600M.
+  `moved_out`. Startups with an announced round at another time, and startups not active or moved out, are the two
+  left-out lists. A third list holds the startups with a `portfolio` row in `analytics.participation`. No amount is stated.
 - **notexas.** Named rounds of headline startups dated after `as_of` - 24 months (a month-only or year-only date must lie
   wholly after it; otherwise the round is in "no exact date", as is an undated round). Usable when every named investor
   has a known headquarters. Flag: no Texas-based investor named. The left-out list of rounds with an investor of unknown
   headquarters flags those that do name a Texas-based investor.
 - **beside.** Newcomers: investors with a known headquarters outside Texas, every one of whose rows in
-  `analytics.participation` with a headline startup has a `round_id` and a `date` in the year of `as_of`. Rows: the rounds
+  `analytics.participation` with a headline startup has a `round_id`, and the row's `date`, the round's `date` and the date
+  of every source event of the round are all in the year of `as_of`. Rows: the rounds
   those links point to. Flag: the round also names a Texas-based investor. A Texas-based investor is named in the sentence
   only if it is in 3 or more of those rounds.
 - **followon.** For each headline startup, take its dated rounds in order. The first that names an investor is that
   investor's first cheque there. It is used when its date is exact to the day or month and its latest possible day A is at
   most C - 24 months. Flag: another round of the startup with `amount_kind` `equity`, `mixed` or `undisclosed`, dated after A,
   whose latest possible day is at most A + 24 months. "A different lead": one of those later rounds has a `round_lead` who is
-  not that investor. The fact counts first cheques by Texas-based investors.
+  not that investor. The comparisons count first cheques. The fact counts startups: for each, the earliest dated round
+  that names a Texas-based investor, used and flagged by the same rules; a startup with a dated round naming an investor
+  of unknown headquarters and no round naming a Texas-based one is in the not-counted list.
 
 ## Headlines
 
@@ -210,13 +218,23 @@ The headline of a single fact that claims no comparison may not contain a word o
 elsewhere and so on; `COMPARISON_WORDS`), and the build stops if it does. Counts in a headline are checked like counts in the
 finding ("Counts in sentences").
 
+## The reading test
+
+Added after the independent recount (DECISIONS.md 146). For every finding that passes all seven gates, 10% of the rounds
+that name an investor are hidden at random, 20 times with seeds 0 to 19: the names and links go, a round known only from
+an announcement goes altogether, and a round that is also on Form D stays, unannounced. The headline is filled again each
+time. A draw's move is the largest relative change in any number of the headline, or 1 if the wording changes (another
+name, another template, or nothing to state). A finding whose mean move is more than 0.25 measures how much was read and is
+withheld; it appears in `rejected.csv` as stopped at `collecting`. Findings that ship carry the result in `reading`. The
+shuffle test does not run it.
+
 ## Rank
 
 Fixed before any finding of the second set was computed (DECISIONS.md 97):
 
 1. tested comparisons, smallest adjusted p-value first;
 2. single facts whose sentence names a company or an investor (`names` is not empty);
-3. findings whose family is new in this method version;
+3. findings whose family came with the second set of questions (method version 2.0);
 4. the rest. Ties are broken by `id`.
 
 Then, walking that order, a finding joins the first six only while fewer than two of its family are already there; the
@@ -234,15 +252,16 @@ signer's name is written to any output file.
 
 ## Dates that are not exact
 
-A collected round whose note says "month only", "month precision" or "year only" has a date exact to the month or year
-(481 and 57 rounds in this build). Such a round is placed in a window only when its whole month or year falls on one side
+A collected round whose note says "month only", "month precision" or "year only" has a date exact to the month or year.
+The note counts only on a source that carries the round's date: a source with no date, or another date, says nothing
+about it, and a Form D first-sale date is exact (462 rounds are exact to the month and 34 to the year in this build). Such a round is placed in a window only when its whole month or year falls on one side
 of the window's edge. A round with no date is never placed. No record or "first" is decided by such a date.
 
 ## Counts in sentences
 
 Every whole-number count in a `finding` or a `headline` must equal a count that can be made from that finding's own lists: a list's rows,
 its distinct records, its distinct startups, its flagged or unflagged rows, its rows with an amount, or the rows that share
-one record id. Dollar amounts, percentages, dates, lengths of time, ratios and names are not counts. The engine checks this
+one record id. Dollar amounts, percentages, dates, lengths of time (months, years, days), ratios and names are not counts. The engine checks this
 for every finding and stops the build on a miss (`counts_not_reproduced` in `insights.py`).
 
 ## `benchmarks`

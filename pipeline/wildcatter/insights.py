@@ -21,6 +21,7 @@ from __future__ import annotations
 import csv
 import json
 import math
+import random
 import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field, replace
@@ -37,7 +38,8 @@ from .classify import TAXONOMY
 from .export import stage_bucket
 from .rounds import date_precision
 
-METHOD_VERSION = "2.0"
+METHOD_VERSION = "2.1"
+SECOND_SET = "2.0"                # the method version that added the second set of questions; its families rank as new
 MIN_N = 20                      # gate 2
 RATIO, POINTS = 1.5, 10.0       # gate 1
 Q = 0.05                        # gate 3: false-discovery rate across everything tried
@@ -246,9 +248,9 @@ def load(con) -> Data:
     for cid, tag in blind_sectors(con, comps).items():
         comps[cid]["sector_blind"] = tag
     rounds, round_of_event = [], {}
-    notes, told = {}, {}
-    for e, day_, d in con.execute("SELECT event_id, event_date, detail FROM clean.event WHERE type = 'round'").fetchall():
-        notes[e], told[e] = _js(d).get("notes") or "", day_
+    # every source event of a round: its date (a Form D's is the day of first sale) and, for a collected announcement, the collector's note
+    events = {e: (d, (_js(x).get("notes") or "") if t == "round" else "") for e, t, d, x in
+              con.execute("SELECT event_id, type, event_date, detail FROM clean.event WHERE type IN ('round', 'formd')").fetchall()}
     names = defaultdict(list)
     for p in _records(con, "SELECT investor_id, round_id, relation FROM analytics.participation WHERE round_id IS NOT NULL"):
         names[p["round_id"]].append((p["investor_id"], p["relation"] == "round_lead"))
@@ -259,12 +261,10 @@ def load(con) -> Data:
         said, dated_by = [], []
         for e in json.loads(r["event_ids"]):
             round_of_event[e] = (r["round_id"], r["amount_kind"])
-            if e in notes:
-                said.append(notes[e])
-                if r["date"] and told[e] == r["date"]:        # only a source that gives the round its date says how exact that date is
-                    dated_by.append(notes[e])
-        rounds.append({"precision": min((date_precision(n) for n in dated_by), key=["day", "month", "year"].index, default="day"),
-                       "secondary": any(re.search(r"\bsecondar", n, re.I) for n in said), "formd_amount": None,
+            if e in events:
+                said.append(events[e])
+        rounds.append({"precision": round_precision(r["date"], said), "dates": sorted({d for d, _ in said if d}),
+                       "secondary": any(re.search(r"\bsecondar", n, re.I) for _, n in said), "formd_amount": None,
                        "id": r["round_id"], "company": r["company_id"], "date": r["date"], "amount": r["amount"], "kind": r["amount_kind"],
                        "stage": stage_bucket(r["stage"]), "formd": bool(r["has_formd"]), "announced": bool(r["has_announcement"]),
                        "investors": sorted({i for i, _ in names[r["round_id"]]}), "leads": sorted({i for i, lead in names[r["round_id"]] if lead}),
@@ -296,11 +296,17 @@ def load(con) -> Data:
     for cik, people in con.execute("SELECT cik, people FROM raw.formd WHERE fund_type = 'Venture Capital Fund' AND state = 'TX' AND people IS NOT NULL").fetchall():
         signers[cik] |= {re.sub(r"\s+", " ", x).strip().lower() for x in people.split("|") if x.strip()}
     funds = funds_once(_records(con, "SELECT cik, name, city, metro, date, amount, target, source_url AS url FROM analytics.fund WHERE date IS NOT NULL ORDER BY date, cik"), signers)
+    # a fund whose first Form D of any kind is older than its first one ticking Venture Capital Fund
+    older = {c for (c,) in con.execute("""SELECT cik FROM raw.formd GROUP BY 1
+                                          HAVING min(filing_date) < min(filing_date) FILTER (WHERE fund_type = 'Venture Capital Fund')""").fetchall()}
+    for f in funds:
+        f["filed_before"] = f["cik"] in older
     cutoff = con.execute("SELECT max(filing_date) FROM raw.formd").fetchone()[0]
     as_of = con.execute("SELECT max(retrieved_at) FROM clean.mention").fetchone()[0]
     programs = []
     if _has(con, "analytics", "program_membership"):
-        programs = [p for p in _records(con, """SELECT m.company_id AS company, m.program, min(CAST(m.year AS INTEGER)) AS year, any_value(p.type) AS type, any_value(p.name) AS name
+        programs = [p for p in _records(con, """SELECT m.company_id AS company, m.program, min(CAST(m.year AS INTEGER)) AS year, any_value(p.type) AS type, any_value(p.name) AS name,
+                                                       any_value(p.hq_state) AS state
                                                 FROM analytics.program_membership m LEFT JOIN raw.program_index p ON p.slug = m.program
                                                 WHERE m.year IS NOT NULL GROUP BY m.company_id, m.program ORDER BY m.program, m.company_id""") if p["company"] in comps]
     return Data(as_of=as_of, cutoff=cutoff, companies=comps, offerings=offerings, rounds=rounds, grants=grants, links=links, programs=programs,
@@ -552,6 +558,11 @@ def scopes(data: Data, headline_only: bool = True) -> list[dict]:
     return out
 
 
+def rest_of(scope: dict) -> str:
+    """What the other side of a comparison is called: for a sector it is other sectors, not another place."""
+    return "other sectors" if scope["type"] == "sector" else "the rest of Texas"
+
+
 def in_scope(co: dict, scope: dict, view: View | None = None) -> bool:
     if scope["type"] == "sector" and view is not None and view.blind_sector:
         return co.get("sector_blind", co["sector"]) == scope["key"]
@@ -661,7 +672,7 @@ def size_family(data: Data) -> list[Candidate]:
             os_ = [o for o in formd_window(data, view, start, C, C) if o["amount_then"] > 0]
             row = lambda o: (o["id"], o["company"], o["amount_then"], None)  # noqa: E731
             return Measure(Side(sc["name"], [row(o) for o in os_ if in_scope(data.companies[o["company"]], sc)]),
-                           Side("the rest of Texas", [row(o) for o in os_ if not in_scope(data.companies[o["company"]], sc)]))
+                           Side(rest_of(sc), [row(o) for o in os_ if not in_scope(data.companies[o["company"]], sc)]))
         out.append(Candidate(id=f"size.median.{sc['type']}.{sc['key']}.{PRESENT_MONTHS}m", family="size", audience=["founder", "vc"],
                              question="What do tracked rounds like mine look like?", template="size.median", kind="median_ratio", scope=sc,
                              window={"months": PRESENT_MONTHS, "recent": [start.isoformat(), C.isoformat()]}, measure=m, sources=["formd"],
@@ -672,15 +683,19 @@ def size_family(data: Data) -> list[Candidate]:
 
 def awards_family(data: Data) -> list[Candidate]:
     """Startups with $1M or more in public awards and no tracked equity: where that is more common than elsewhere."""
-    has_any = {r["company"] for r in data.rounds if r["kind"] in ("equity", "undisclosed", "mixed", "listed_sale", "outside_texas", "unconfirmed_amount")}
+    has_eq, unknown = equity_seen(data)
     has_fd = {o["company"] for o in data.offerings}
     out = []
     for sc in scopes(data)[1:]:
         def m(view, sc=sc):
-            raised = has_fd if view.formd_only else has_any
-            rows = [(c["id"], c["id"], c["grants"], c["id"] not in raised) for c in pool(data, view).values() if c["grants"] >= 1e6]
+            # on Form D alone a startup has an equity raise or has none; with every source, one whose only rounds are of mixed
+            # or unstated kind is unknown and is left out of both sides (DECISIONS.md 141)
+            raised, apart = (has_fd, set()) if view.formd_only else (has_eq, unknown)
+            won = [c for c in pool(data, view).values() if c["grants"] >= 1e6]
+            rows = [(c["id"], c["id"], c["grants"], c["id"] not in raised) for c in won if c["id"] not in apart]
             return Measure(Side(sc["name"], [r for r in rows if in_scope(data.companies[r[1]], sc, view)]),
-                           Side("the rest of Texas", [r for r in rows if not in_scope(data.companies[r[1]], sc, view)]))
+                           Side(rest_of(sc), [r for r in rows if not in_scope(data.companies[r[1]], sc, view)]),
+                           extra={"lists": {"left_out_only_rounds_of_mixed_or_unstated_kind": sorted((c["id"], c["id"], c["grants"], None) for c in won if c["id"] in apart)}})
         out.append(Candidate(id=f"awards.no_equity.{sc['type']}.{sc['key']}", family="awards", audience=["vc"], blind_sector=True,
                              question="Which startups have $1M or more in public awards and no tracked equity?", template="awards.no_equity",
                              kind="proportion", scope=sc, window={"through": data.as_of.isoformat()}, measure=m, sources=["awards", "formd", "news"],
@@ -690,12 +705,35 @@ def awards_family(data: Data) -> list[Candidate]:
     return out
 
 
+def round_precision(when, said: list) -> str:
+    """How exact a round's date is: as exact as the most exact source that carries that date. A note on a source with no
+    date, or with another date, says nothing about this one (DECISIONS.md 144)."""
+    return min((date_precision(n) for d, n in said if d == when), key=["day", "month", "year"].index, default="day")
+
+
+def equity_seen(data: Data) -> tuple[set, set]:
+    """Startups with a tracked equity round, and startups whose only tracked rounds are of mixed or unstated kind: for those
+    it is not known whether equity was sold."""
+    has_eq = {r["company"] for r in data.rounds if r["kind"] in ("equity", "listed_sale", "outside_texas", "unconfirmed_amount")}
+    return has_eq, {r["company"] for r in data.rounds if r["kind"] in ("undisclosed", "mixed")} - has_eq
+
+
 def latest_possible(r: dict) -> date | None:
     """The last day a round could have happened, given how exact its date is."""
     d = r["date"]
     if d is None or r.get("precision", "day") == "day":
         return d
     return date(d.year, 12, 31) if r["precision"] == "year" else months_before(date(d.year + (d.month == 12), d.month % 12 + 1, 1), 0) - timedelta(days=1)
+
+
+def new_in_year(links: list, round_by_id: dict, year: int) -> bool:
+    """An investor is new in a year only if every statement about it is a round, and the round's date, every dated source
+    of that round and the statement's own date all fall in that year (DECISIONS.md 144)."""
+    for l in links:
+        r = round_by_id.get(l["round_id"])
+        if r is None or not l["date"] or not r["date"] or any(d.year != year for d in [l["date"], r["date"], *r.get("dates", [])]):
+            return False
+    return True
 
 
 def placed(r: dict, boundary: date) -> str | None:
@@ -808,7 +846,7 @@ def backers_family(data: Data) -> list[Candidate]:
         def m(view, sc=sc):
             rows = [(c["id"], c["id"], None, c["id"] in linked) for c in pool(data, view).values()]
             return Measure(Side(sc["name"], [r for r in rows if in_scope(data.companies[r[1]], sc)]),
-                           Side("the rest of Texas", [r for r in rows if not in_scope(data.companies[r[1]], sc)]))
+                           Side(rest_of(sc), [r for r in rows if not in_scope(data.companies[r[1]], sc)]))
         out.append(Candidate(id=f"backers.linked.{sc['type']}.{sc['key']}", family="backers", audience=["vc"],
                              question="Which sectors and metros have startups but few tracked investors?", template="backers.linked",
                              kind="proportion", scope=sc, window={"through": data.as_of.isoformat()}, measure=m, sources=["portfolio", "news"],
@@ -829,7 +867,7 @@ def stage_family(data: Data) -> list[Candidate]:
                     return None
                 row = lambda r: (r["id"], r["company"], r["amount"], None)  # noqa: E731
                 return Measure(Side(sc["name"], [row(r) for r in rs if in_scope(data.companies[r["company"]], sc)]),
-                               Side("the rest of Texas", [row(r) for r in rs if not in_scope(data.companies[r["company"]], sc)]))
+                               Side(rest_of(sc), [row(r) for r in rs if not in_scope(data.companies[r["company"]], sc)]))
             out.append(Candidate(id=f"stage.median.{stage}.metro.{sc['key']}.60m", family="stage", audience=["founder"],
                                  question="What do tracked rounds like mine look like?", template="stage.median", kind="median_ratio",
                                  scope={**sc, "stage": stage}, window={"months": 60, "recent": [start.isoformat(), end.isoformat()]}, measure=m,
@@ -860,19 +898,25 @@ def fact_families(data: Data) -> list[Candidate]:
 
     # -- $1M or more in public awards and no tracked equity. A list for investors, so startups a source shows have left,
     #    been sold, gone public or closed are counted apart.
-    has_any = {r["company"] for r in data.rounds if r["kind"] in ("equity", "undisclosed", "mixed", "listed_sale", "outside_texas", "unconfirmed_amount")}
+    has_eq, unknown_kind = equity_seen(data)
+    # an investor's portfolio page lists it, or a round names an investor for it (not a program it went through)
+    backed = {l["company"] for l in data.links if l["relation"] in ("portfolio", "round_participant", "round_lead")}
 
     def m_awards(view):
-        hits = [c for c in comps.values() if c["headline"] and c["grants"] >= 1e6 and c["id"] not in has_any]
+        won = [c for c in comps.values() if c["headline"] and c["grants"] >= 1e6 and c["id"] not in has_eq and not gone(c)]
+        hits = [c for c in won if c["id"] not in unknown_kind]
         row = lambda c: (c["id"], c["id"], c["grants"], None)  # noqa: E731
-        rows = sorted((row(c) for c in hits if not gone(c)), key=lambda r: (-r[2], r[0]))
+        rows = sorted((row(c) for c in hits if c["id"] not in backed), key=lambda r: (-r[2], r[0]))
         return Measure(Side("startups", rows), extra={"with_awards": sum(1 for c in comps.values() if c["headline"] and c["grants"] >= 1e6 and not gone(c)),
-                                                      "lists": {"left_out_moved_sold_public_or_closed": sorted(row(c) for c in hits if gone(c))}})
+                                                      "lists": {"left_out_only_rounds_of_mixed_or_unstated_kind": sorted(row(c) for c in won if c["id"] in unknown_kind),
+                                                                "left_out_an_investor_is_tied_to_it": sorted(row(c) for c in hits if c["id"] in backed),
+                                                                "left_out_moved_sold_public_or_closed": sorted(row(c) for c in comps.values() if c["headline"] and c["grants"] >= 1e6
+                                                                                                               and c["id"] not in has_eq and c["id"] not in unknown_kind and gone(c))}})
     out.append(_fact(data, id="awards.list.texas", family="awards", audience=["vc"], question="Which startups have $1M or more in public awards and no tracked equity?",
                      template="awards.list", window={"through": data.as_of.isoformat()}, measure=m_awards, sources=["awards", "formd", "news"],
                      alternatives=["untracked_equity", "award_types", "exit_unseen", "tracked_only"], record_type="companies",
                      fact_gates=lambda m: {"size": no_compare, "noise": enumerated, "one_company": (NA, "A list of startups; no total depends on one of them."),
-                                           "collecting": (SAID, "Awards come from bulk federal and state records. Equity is absent only as far as Form D and collected news show, and the sentence says tracked."),
+                                           "collecting": (SAID, "Awards come from bulk federal and state records. Equity is absent only as far as Form D and collected news show, and the sentence says what we found. Startups tied to an investor, or with a round of unknown kind, are left out and counted."),
                                            "time": (NA, "No periods are compared."), "corrections": (PASS, "Merging duplicate rounds cannot give a startup equity it lacks or take all of it away.")},
                      seen=lambda m: {"share": m.a.n / m.extra["with_awards"] if m.extra["with_awards"] else None, "numerator": m.a.n, "denominator": m.extra["with_awards"],
                                      "what": "tracked startups with $1M or more in public awards and no exit found that show no equity round"}))
@@ -929,19 +973,22 @@ def fact_families(data: Data) -> list[Candidate]:
         if l["company"] in head:
             by_inv[l["investor"]].append(l)
 
+    round_by_id = {r["id"]: r for r in data.rounds}
+
     def m_first(view):
         known, unknown = [], []
         for iid, ls in by_inv.items():
             inv = data.investors.get(iid)
             if not inv or inv["tx"] or inv["region"] == "Texas":
                 continue
-            if all(l["round_id"] and l["date"] and l["date"].year == year for l in ls):
+            if new_in_year(ls, round_by_id, year):
                 (unknown if inv["region"] in (None, "Unknown") else known).extend((iid, cid) for cid in sorted({l["company"] for l in ls}))
         tags = Counter(comps[cid]["sector"] for _, cid in known if comps[cid]["sector"] not in SKIP_SCOPES)
-        top = max(tags, key=lambda k: (tags[k], k), default=None)
-        return Measure(Side("investor and startup pairings", sorted((i, c, None, comps[c]["sector"] == top and top is not None) for i, c in known)),
-                       extra={"year": year, "top_sector": top,
-                              "lists": {"pairings_with_no_named_sector": sorted((i, c, None, None) for i, c in known if comps[c]["sector"] in SKIP_SCOPES),
+        top = sorted(k for k in tags if tags[k] == max(tags.values()))          # every sector tied for the most pairings
+        lists = {f"pairings_in_sector:{k}": sorted((i, c, None, None) for i, c in known if comps[c]["sector"] == k) for k in top}
+        return Measure(Side("investor and startup pairings", sorted((i, c, None, None) for i, c in known)),
+                       extra={"year": year, "top_sectors": top,
+                              "lists": {**lists, "pairings_with_no_named_sector": sorted((i, c, None, None) for i, c in known if comps[c]["sector"] in SKIP_SCOPES),
                                         "first_time_investors_with_no_known_headquarters": sorted((i, c, None, None) for i, c in unknown)}})
     out.append(_fact(data, id=f"newcomers.{year}.texas", family="newcomers", audience=["vc", "founder"],
                      question="Which out-of-state firms made their first tracked Texas deal this year, and in what?", template="newcomers.list",
@@ -1002,10 +1049,14 @@ def fact_families(data: Data) -> list[Candidate]:
         if most < PAIR_MIN:
             return Measure(Side("rounds", []), extra={"none": f"No investor is named as lead in {PAIR_MIN} or more tracked rounds in the window."})
         tied = sorted(k for k, v in d.items() if len(v) == most)
+        maybe = Counter(i for r in led if where[r["id"]] is None for i in r["leads"])      # lead rounds that may or may not be in the window
+        if any(k not in tied and len(d.get(k, ())) + n >= most for k, n in maybe.items()):
+            return Measure(Side("rounds", []), extra={"none": "Lead rounds with no usable date could put another investor level with the one that leads the most, so none is named."})
         ranked = sorted(((len(v), k) for k, v in d.items() if len(v) >= PAIR_MIN), key=lambda t: (-t[0], t[1]))[:10]
         lists = {f"led_by:{k}": sorted(rrow(r) for r in d[k]) for k in tied}
         lists["rounds_naming_a_lead"] = sorted(rrow(r) for r in led if where[r["id"]] == "after")
         lists["lead_rounds_with_no_usable_date"] = sorted(rrow(r) for r in led if where[r["id"]] is None)
+        lists["tracked_rounds_in_the_window"] = sorted(rrow(r) for r in data.rounds if r["company"] in head and placed(r, lead_start) == "after")
         return Measure(Side("rounds", sorted({rrow(r) for k in tied for r in d[k]})),
                        extra={"tied": tied, "each": most, "lists": lists, "ranking": [([k], n, sorted({r["company"] for r in d[k]})) for n, k in ranked]})
     synd = dict(family="syndicates", audience=["vc", "founder"], sources=["news", "portfolio"], alternatives=["named_share", "news_uneven", "first_seen", "tracked_only"],
@@ -1028,7 +1079,9 @@ def fact_families(data: Data) -> list[Candidate]:
     def m_funds(view):
         start = months_before(C, 12)
         rows = [(f["cik"], f["manager"], f["amount"] or None, not f["amount"]) for f in data.funds if start < f["date"] <= C]      # one row per fund
-        return Measure(Side("funds", sorted(rows, key=lambda r: (-(r[2] or 0), str(r[0])))), extra={"sold": sum(r[2] or 0 for r in rows)})
+        before = sorted((f["cik"], f["manager"], f["amount"] or None, None) for f in data.funds if start < f["date"] <= C and f.get("filed_before"))
+        return Measure(Side("funds", sorted(rows, key=lambda r: (-(r[2] or 0), str(r[0])))),
+                       extra={"sold": sum(r[2] or 0 for r in rows), "lists": {"had_filed_a_form_d_before_without_the_venture_capital_tick": before}})
     out.append(_fact(data, id="funds.filed.texas.12m", family="funds", audience=["vc", "founder"], question="Which Texas funds filed to raise recently?",
                      template="funds.filed", window={"months": 12, "recent": [months_before(C, 12).isoformat(), C.isoformat()]}, measure=m_funds,
                      sources=["formd"], alternatives=["spv_series", "fund_label", "amount_reported"], record_type="funds",
@@ -1091,23 +1144,24 @@ TEMPLATES = {
     "change.dollars": "{scope}: Form D filings show {va} of equity sold in {la}, {dir} from {vb} in {lb} as filings stood on {vintage}.",
     "change.share_10m": "{scope}: {pa} of Form D equity raises in {la} were $10M or more ({xa} of {na}), {dir} from {pb} in {lb} ({xb} of {nb}) as filings stood on {vintage}.",
     "change.share_of_texas": "{scope} had {pa} of the tracked Texas startups that reported a Form D equity raise in {la} ({xa} of {na}), {dir} from {pb} in {lb} ({xb} of {nb}) as filings stood on {vintage}.",
-    "size.median": "{scope}: the median Form D equity raise in the {months} months to {end} was {va} ({na} raises), against {vb} in the rest of Texas ({nb} raises).",
-    "awards.no_equity": "{scope}: {pa} of tracked startups with $1M or more in public awards show no tracked equity round ({xa} of {na}), against {pb} in the rest of Texas ({xb} of {nb}). Startups that later moved away, were sold or went public are counted here.",
+    "size.median": "{scope}: the median Form D equity raise in the {months} months to {end} was {va} ({na} raises), against {vb} in {rest} ({nb} raises).",
+    "awards.no_equity": "{scope}: {pa} of tracked startups with $1M or more in public awards show no tracked equity round ({xa} of {na}), against {pb} in {rest} ({xb} of {nb}).{main} Left out as unknown: {unk} whose only tracked rounds are of mixed or unstated kind. Startups that later moved away, were sold or went public are counted here.",
     "funds.new_managers": "{a} Texas fund managers made a first Form D filing as a venture capital fund in {la}, {dir} from {b} in {lb}. Managers are told apart by the officers and directors their filings share.",
     "funds.presence": "{scope} is home to {pa} of Texas venture fund managers that filed a Form D in the {months} months to {end} ({xa} of {na}), and to {pb} of tracked startups that filed one ({xb} of {nb}).",
-    "backers.linked": "{scope}: {pa} of tracked startups have at least one tracked investor ({xa} of {na}), against {pb} in the rest of Texas ({xb} of {nb}).",
-    "stage.median": "{scope}: the median announced {stage} round in the {months} months to {end} was {va} ({na} rounds), against {vb} in the rest of Texas ({nb} rounds).",
-    "awards.list": "{n} tracked Texas startups hold $1M or more in public awards and show no tracked equity round. The largest is {top}, with {top_amount} in awards. Left out of this list: {out} more that a source shows moved away, were sold, went public or closed.",
-    "quiet.list": "{n} tracked startups that raised $1M or more on Form D, with no exit found and no later round in any source, have now gone longer without a reported raise than 9 in 10 gaps between Form D raises in their sector lasted, and no more than {cap} months, as of {end}. Statewide, 9 in 10 such gaps of up to five years lasted no more than {p90} months. Left out: {since} more whose tracked records show a later round of some kind, or a round with no date.",
-    "newcomers.list": "{n} investors based outside Texas appear in a tracked Texas round for the first time in {year}: {k} pairings with {s} startups. The most common named sector is {sector} ({ks} pairings); {ko} pairings are with startups that have no named sector. Not counted: {u} more first-time investors with no known headquarters. First means first in these records, and only {named} of tracked rounds name an investor.",
-    "newcomers.list.no_sector": "{n} investors based outside Texas appear in a tracked Texas round for the first time in {year}: {k} pairings with {s} startups, none of which has a named sector. Not counted: {u} more first-time investors with no known headquarters. First means first in these records, and only {named} of tracked rounds name an investor.",
+    "backers.linked": "{scope}: {pa} of tracked startups have at least one tracked investor ({xa} of {na}), against {pb} in {rest} ({xb} of {nb}).",
+    "stage.median": "{scope}: the median announced {stage} round in the {months} months to {end} was {va} ({na} rounds), against {vb} in {rest} ({nb} rounds).",
+    "awards.list": "{n} tracked Texas startups hold $1M or more in public awards, and we found no equity round and no investor for them. The largest is {top}, with {top_amount} in awards. Left out: {unk} whose only tracked rounds are of mixed or unstated kind, {backed} that an investor's portfolio page or a round ties to an investor, and {out} that a source shows moved away, were sold, went public or closed.",
+    "quiet.list": "{n} tracked Texas startups that raised $1M or more in a single Form D filing, with no exit found and no later round in any source, have now gone longer without a new Form D raise than 9 in 10 gaps between Form D raises in their sector lasted, and no more than {cap} months, as of {end}. Statewide, 9 in 10 such gaps lasted no more than {p90} months; gaps of more than five years are not measured, and two filings less than 30 days apart are read as one raise. The records do not say why: a startup can raise without filing a Form D, or need no new money. Left out: {since} more whose tracked records show a later round of some kind, or a round with no date.",
+    "newcomers.list": "At least {n} investors based outside Texas appear in a tracked Texas round for the first time in {year}: {k} pairings with {s} startups. The most common named sector is {sector} ({ks} pairings); {ko} pairings are with startups that have no named sector. Not counted: {u} more first-time investors with no known headquarters, and any investor whose round a source dates before {year}. First means first in these records, and only {named} of tracked rounds name an investor.",
+    "newcomers.list.tie": "At least {n} investors based outside Texas appear in a tracked Texas round for the first time in {year}: {k} pairings with {s} startups. The most common named sectors are {sector} ({ks} pairings each); {ko} pairings are with startups that have no named sector. Not counted: {u} more first-time investors with no known headquarters, and any investor whose round a source dates before {year}. First means first in these records, and only {named} of tracked rounds name an investor.",
+    "newcomers.list.no_sector": "At least {n} investors based outside Texas appear in a tracked Texas round for the first time in {year}: {k} pairings with {s} startups, none of which has a named sector. Not counted: {u} more first-time investors with no known headquarters, and any investor whose round a source dates before {year}. First means first in these records, and only {named} of tracked rounds name an investor.",
     "syndicates.pairs": "{who} are named together in rounds of {each} tracked startups, more than any other pair. Only {named} of tracked rounds name an investor.",
     "syndicates.pairs.tie": "{t} pairs of investors are each named together in rounds of {each} tracked startups, and no pair has more: {who}. Only {named} of tracked rounds name an investor.",
     "syndicates.pairs.many": "{t} pairs of investors are each named together in rounds of {each} tracked startups, and no pair has more. Only {named} of tracked rounds name an investor.",
     "syndicates.new_pairs": "{n} pairs of investors that each had a tracked Texas round before were named together for the first time in the 12 months to {end}, in {r} rounds of {s} startups. Left out for lack of an exact date: {u} rounds that name investors. First means first in these records, and only {named} of tracked rounds name an investor.",
-    "syndicates.leads": "{who} is named as lead in {each} tracked Texas rounds of {s} startups in the 24 months to {end}, more than any other investor. {with_lead} tracked rounds in that time name a lead; {u} more could not be placed for lack of an exact date.",
-    "syndicates.leads.tie": "{t} investors are each named as lead in {each} tracked Texas rounds in the 24 months to {end}, and no investor has more: {who}. {with_lead} tracked rounds in that time name a lead; {u} more could not be placed for lack of an exact date.",
-    "funds.filed": "{n} Texas funds and single-deal vehicles made a first Form D filing as a venture capital fund in the 12 months to {end}. {zero} of them had reported $0 sold; the others had reported {sold} in all. This is money raised by funds, not by startups.",
+    "syndicates.leads": "{who} is named as lead in {each} tracked Texas rounds of {s} startups in the 24 months to {end}, more than any other investor we found. Of {all} tracked rounds in that time, {with_lead} name a lead; {u} more rounds that name a lead could not be placed for lack of an exact date.",
+    "syndicates.leads.tie": "{t} investors are each named as lead in {each} tracked Texas rounds in the 24 months to {end}, and no investor we found has more: {who}. Of {all} tracked rounds in that time, {with_lead} name a lead; {u} more rounds that name a lead could not be placed for lack of an exact date.",
+    "funds.filed": "{n} Texas funds and single-deal vehicles made a first Form D filing as a venture capital fund in the 12 months to {end}. {zero} of them had reported nothing sold; the others had reported {sold} in all. {before} had filed a Form D before without ticking venture capital. This is money raised by funds, not by startups.",
     "records.largest_round": "{company}'s {amount} raise, reported on SEC Form D with a first sale on {date}, is the largest tracked equity round {where}, {ratio} the next largest by another startup ({prev_company}, {prev_amount}, {prev_year}). The amount is what the company itself reported selling; other rounds are compared at their full announced size.",
 }
 QUIET_CAP_MONTHS = 60
@@ -1125,40 +1179,45 @@ HEADLINES = {
                         "{scope}: Form D equity {dir} from {vb} to {va} as first counted."],
     "change.share_10m": ["{scope}: {pa} of Form D raises were $10M or more, {dir} from {pb}."],
     "change.share_of_texas": ["{scope} had {pa} of Texas startups raising on Form D, {dir} from {pb}."],
-    "size.median": ["{scope}: median Form D raise {va}, against {vb} in the rest of Texas.",
-                        "{scope}: median Form D raise {va}; {vb} in the rest of Texas."],
-    "awards.no_equity": ["{scope}: {pa} of $1M+ award winners show no tracked equity round; {pb} elsewhere.",
-                         "{scope}: no tracked equity for {pa} of $1M+ award winners; {pb} elsewhere.",
-                        "{scope}: {pa} with $1M+ in awards show no tracked equity; {pb} elsewhere."],
+    "size.median": ["{scope}: median Form D raise {va}, against {vb} in {rest}.",
+                        "{scope}: median Form D raise {va}; {vb} in {rest}."],
+    "awards.no_equity": ["{scope}: no equity round seen for {pa} of startups with $1M+ in awards; {pb} in {rest}.",
+                         "{scope}: no equity round seen for {pa} with $1M+ in awards; {pb} in {rest}.",
+                         "{scope}: no equity seen for {pa} with $1M+ in awards; {pb} in {rest}.",
+                         "{scope}: no equity seen for {pa} with $1M+ awards; {pb} {else_}."],
     "funds.new_managers": ["{a} new Texas venture fund managers filed a Form D, {dir} from {b} the window before."],
     "funds.presence": ["{scope} has {pa} of Texas venture fund managers and {pb} of startups that filed.",
                        "{scope}: {pa} of Texas fund managers, {pb} of startups that filed."],
-    "backers.linked": ["{scope}: {pa} of tracked startups have a tracked investor, against {pb} elsewhere.",
-                       "{scope}: {pa} have a tracked investor, against {pb} elsewhere."],
-    "stage.median": ["{scope}: median announced {stage} round {va}, against {vb} in the rest of Texas.",
-                     "{scope}: median announced {stage} round {va}, against {vb} elsewhere.",
-                        "{scope}: median {stage} round {va}; {vb} elsewhere."],
-    "awards.list": ["{n} Texas startups hold $1M or more in public awards and show no tracked equity round."],
-    "quiet.list": ["{n} startups are past the point by which 9 in 10 gaps between raises in their sector closed.",
-                   "{n} startups are past the point by which 9 in 10 gaps between raises had closed."],
-    "newcomers.list": ["{n} out-of-state investors appear in a tracked Texas round for the first time in {year}."],
-    "newcomers.list.no_sector": ["{n} out-of-state investors appear in a tracked Texas round for the first time in {year}."],
+    "backers.linked": ["{scope}: {pa} of tracked startups have a tracked investor, against {pb} {else_}.",
+                       "{scope}: {pa} have a tracked investor, against {pb} {else_}."],
+    "stage.median": ["{scope}: median announced {stage} round {va}, against {vb} in {rest}.",
+                     "{scope}: median announced {stage} round {va}, against {vb} {else_}.",
+                        "{scope}: median {stage} round {va}; {vb} {else_}."],
+    "awards.list": ["{n} Texas startups hold $1M+ in public awards; we found no equity round or investor."],
+    "quiet.list": ["{n} Texas startups: unusually long, up to 5 years, since a Form D raise; reasons unknown.",
+                   "{n} Texas startups have gone unusually long, up to 5 years, with no new Form D raise."],
+    "newcomers.list": ["At least {n} out-of-state investors are new to our records of Texas rounds in {year}."],
+    "newcomers.list.tie": ["At least {n} out-of-state investors are new to our records of Texas rounds in {year}."],
+    "newcomers.list.no_sector": ["At least {n} out-of-state investors are new to our records of Texas rounds in {year}."],
     "syndicates.pairs": ["{who} are named together in rounds of {each} tracked startups.",
                          "One pair of investors is named together in rounds of {each} tracked startups."],
     "syndicates.pairs.tie": ["{t} pairs of investors are each named together in rounds of {each} tracked startups."],
     "syndicates.pairs.many": ["{t} pairs of investors are each named together in rounds of {each} tracked startups."],
     "syndicates.new_pairs": ["{n} pairs of investors with earlier Texas rounds were first named together in 12 months."],
-    "syndicates.leads": ["{who} is named as lead in {each} tracked Texas rounds in 24 months.",
-                         "One investor is named as lead in {each} tracked Texas rounds in 24 months."],
-    "syndicates.leads.tie": ["{t} investors are each named as lead in {each} tracked Texas rounds in 24 months."],
-    "funds.filed": ["{n} Texas venture funds and single-deal vehicles first filed a Form D in 12 months."],
+    "syndicates.leads": ["{who} leads {each} of the {with_lead} Texas rounds in 24 months where we found a named lead.",
+                         "{who} leads {each} of {with_lead} Texas rounds in 24 months with a named lead.",
+                         "One investor leads {each} of the {with_lead} Texas rounds in 24 months where we found a named lead."],
+    "syndicates.leads.tie": ["{t} investors each lead {each} of the {with_lead} Texas rounds in 24 months where we found a named lead.",
+                             "{t} investors each lead {each} of {with_lead} Texas rounds in 24 months with a named lead."],
+    "funds.filed": ["{n} Texas funds and deal vehicles first filed as venture funds in 12 months; {zero} sold $0.",
+                    "{n} Texas funds and vehicles first filed as venture funds in 12 months; {zero} sold $0."],
     "records.largest_round": ["{company} reported a {amount} raise on Form D, the largest tracked equity round {where}.",
                               "A {amount} raise reported on Form D is the largest tracked equity round {where}.",
                         "A {amount} Form D raise is the largest tracked equity round {where}.",
                         "{amount} on Form D: the largest tracked equity round {where}."],
 }
 # Words a single fact's headline may not use: it lists records and has tested no difference.
-COMPARISON_WORDS = re.compile(r"\b(than|against|versus|vs|compared|up from|down from|more|fewer|less|higher|lower|most|least|largest|smallest|elsewhere|rest of)\b", re.I)
+COMPARISON_WORDS = re.compile(r"\b(than|against|versus|vs|compared|up from|down from|more|fewer|less|higher|lower|most|least|largest|smallest|elsewhere|rest of|other sectors)\b", re.I)
 # Plain explanations of specialist words, 15 words at most. A finding carries the entries whose word it uses.
 TERMS = {
     "Form D": (r"Form D", "A notice a company files with the SEC after selling securities without registering them."),
@@ -1221,7 +1280,8 @@ def _shown(kind: str, v) -> str:
 def values(c: Candidate, m: Measure, s: dict | None, data: Data) -> tuple[str, dict]:
     """The template to use and the values that fill it. Every value is computed; none is typed in."""
     tpl = c.template
-    v = {"scope": c.scope["name"], "end": day(data.cutoff), "months": c.window.get("months")}
+    v = {"scope": c.scope["name"], "end": day(data.cutoff), "months": c.window.get("months"), "rest": rest_of(c.scope),
+         "else_": "in other sectors" if c.scope["type"] == "sector" else "elsewhere"}
     if c.kind != "fact":
         up = direction(c.kind, s["effect"]) > 0
         v.update(la=m.a.label, lb=m.b.label, dir="up" if up else "down", a=num(m.a.n), b=num(m.b.n), na=num(s["n_a"]), nb=num(s["n_b"]),
@@ -1230,6 +1290,9 @@ def values(c: Candidate, m: Measure, s: dict | None, data: Data) -> tuple[str, d
         v.update(pa=v["va"], pb=v["vb"])
         if c.window.get("earlier_counted_as_of"):
             v["vintage"] = day(date.fromisoformat(c.window["earlier_counted_as_of"]))
+        if tpl == "awards.no_equity":
+            v.update(unk=num(len(m.extra.get("lists", {}).get("left_out_only_rounds_of_mixed_or_unstated_kind", []))),
+                     main=" Each startup is counted in its main sector only." if c.scope["type"] == "sector" else "")
         if c.family == "stage":
             v.update(stage={"seed": "seed", "series-a": "Series A", "series-b": "Series B"}[c.scope["stage"]], end=day(data.as_of))
         if c.describe:
@@ -1243,15 +1306,18 @@ def values(c: Candidate, m: Measure, s: dict | None, data: Data) -> tuple[str, d
     ns = named_share(data)
     v.update(n=num(len(rows)), named=pct(ns["share"] or 0))
     if c.template == "awards.list":
-        v.update(top=data.companies[rows[0][1]]["name"], top_amount=usd(rows[0][2]), out=num(len(lists["left_out_moved_sold_public_or_closed"])))
+        v.update(top=data.companies[rows[0][1]]["name"], top_amount=usd(rows[0][2]), out=num(len(lists["left_out_moved_sold_public_or_closed"])),
+                 unk=num(len(lists.get("left_out_only_rounds_of_mixed_or_unstated_kind", []))), backed=num(len(lists.get("left_out_an_investor_is_tied_to_it", []))))
         v["_names"] = [v["top"]]
     elif c.template == "quiet.list":
         v.update(p90=round(x["p90_days"] / 30.44), cap=QUIET_CAP_MONTHS, since=num(len(lists["left_out_later_or_undated_round"])))
     elif c.template == "newcomers.list":
-        v.update(n=num(len({r[0] for r in rows})), k=num(len(rows)), s=num(len({r[1] for r in rows})), year=x["year"], ks=num(sum(1 for r in rows if r[3])),
+        top = x["top_sectors"]
+        v.update(n=num(len({r[0] for r in rows})), k=num(len(rows)), s=num(len({r[1] for r in rows})), year=x["year"],
+                 ks=num(len(lists[f"pairings_in_sector:{top[0]}"])) if top else None,
                  ko=num(len(lists["pairings_with_no_named_sector"])), u=num(len({r[0] for r in lists["first_time_investors_with_no_known_headquarters"]})),
-                 sector=data.sector_names.get(x["top_sector"]))
-        tpl = c.template if x["top_sector"] else c.template + ".no_sector"
+                 sector=" and ".join(sorted(data.sector_names.get(k, k) for k in top)) or None)
+        tpl = c.template + (".no_sector" if not top else "" if len(top) == 1 else ".tie")
     elif c.template == "syndicates.pairs":
         tied = x["tied"]
         v.update(each=num(x["each"]), t=num(len(tied)), who="; ".join(f"{name(a)} and {name(b)}" for a, b in tied) if len(tied) <= NAME_UP_TO else None)
@@ -1260,7 +1326,7 @@ def values(c: Candidate, m: Measure, s: dict | None, data: Data) -> tuple[str, d
     elif c.template == "syndicates.leads":
         tied = x["tied"]
         startups = lambda k: len({r[1] for r in lists[f"led_by:{k}"]})  # noqa: E731
-        v.update(each=num(x["each"]), t=num(len(tied)), end=day(data.as_of), with_lead=num(len(lists["rounds_naming_a_lead"])),
+        v.update(each=num(x["each"]), t=num(len(tied)), end=day(data.as_of), with_lead=num(len(lists["rounds_naming_a_lead"])), all=num(len(lists["tracked_rounds_in_the_window"])),
                  u=num(len(lists["lead_rounds_with_no_usable_date"])),
                  s=num(startups(tied[0])),
                  who=name(tied[0]) if len(tied) == 1 else "; ".join(f"{name(k)} ({num(startups(k))} startups)" for k in tied))
@@ -1270,7 +1336,7 @@ def values(c: Candidate, m: Measure, s: dict | None, data: Data) -> tuple[str, d
         v.update(n=num(len({r[0] for r in rows})), s=num(len({r[1] for r in rows})), r=num(len(lists["rounds_the_pairs_come_from"])),
                  u=num(len(lists["named_rounds_with_no_usable_date"])), end=day(data.as_of))
     elif c.template == "funds.filed":
-        v.update(zero=num(sum(1 for r in rows if r[3])), sold=usd(x["sold"]))
+        v.update(zero=num(sum(1 for r in rows if r[3])), sold=usd(x["sold"]), before=num(len(lists.get("had_filed_a_form_d_before_without_the_venture_capital_tick", []))))
     elif c.family == "records":
         top, prev = x["top"], x["prev"]
         bound = max(prev["amount"] or 0, prev["formd_amount"] or 0)
@@ -1329,8 +1395,59 @@ def _side(c: Candidate, side: Side | None, value) -> dict | None:
     return {"label": side.label, "n": side.n, "value": _r(value), "rows": [[r[0], r[1], _r(r[2], 0), (int(bool(r[3])) if r[3] is not None else None)] for r in side.rows]}
 
 
-def run_engine(data: Data, cands: list[Candidate] | None = None, draws_final: int = 20000) -> dict:
-    """Measure every candidate, apply every gate, and return shipped insights and the rejected log."""
+READING_HIDE, READING_DRAWS, READING_MAX = 0.10, 20, 0.25      # the reading test: share of named rounds hidden, draws, largest mean move
+
+
+def hide_named(data: Data, seed: int) -> Data:
+    """The data as if READING_HIDE of the rounds that name an investor had not been read: their names and links go, a round
+    known only from an announcement goes altogether, and one that is also on Form D stays, unannounced."""
+    named = sorted(r["id"] for r in data.rounds if r["investors"])
+    gone = set(random.Random(seed).sample(named, round(READING_HIDE * len(named))))
+    rounds = [r if r["id"] not in gone else {**r, "investors": [], "leads": [], "announced": False} for r in data.rounds if r["id"] not in gone or r["formd"]]
+    return replace(data, rounds=rounds, links=[l for l in data.links if l["round_id"] not in gone])
+
+
+_NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
+
+
+def headline_move(old: str, new: str | None) -> float:
+    """The largest relative change in any number of a headline; 1 when the wording itself changed or nothing can be stated."""
+    if new is None or _NUMBER.sub("#", old) != _NUMBER.sub("#", new):
+        return 1.0
+    pairs = zip((float(x.replace(",", "")) for x in _NUMBER.findall(old)), (float(x.replace(",", "")) for x in _NUMBER.findall(new)))
+    return max((abs(b - a) / a if a else float(b != a) for a, b in pairs), default=0.0)
+
+
+def headline_on(c: Candidate | None, data: Data) -> str | None:
+    """The headline a candidate would carry on this data, or None when it has nothing to state."""
+    if c is None:
+        return None
+    m = c.measure(View())
+    if m is None or not m.a.rows or (c.kind != "fact" and not (m.b and m.b.rows)):
+        return None
+    try:
+        tpl, v = values(c, m, None if c.kind == "fact" else evaluate(c, m, 0.95, with_p=False), data)
+        return headline_for(tpl, v)
+    except (ValueError, KeyError, ZeroDivisionError):
+        return None
+
+
+def reading_test(data: Data, shipped: list, rebuild: Callable) -> dict:
+    """For each finding that passed every gate: how far its headline moves when a tenth of the named rounds are hidden
+    (DECISIONS.md 146). A finding that moves by more than READING_MAX on average measures how much was read."""
+    moves = {r["id"]: [] for r in shipped}
+    for seed in range(READING_DRAWS):
+        less = hide_named(data, seed)
+        cands = {c.id: c for c in rebuild(less)}
+        for r in shipped:
+            moves[r["id"]].append(headline_move(r["headline"], headline_on(cands.get(r["id"]), less)))
+    return {k: {"hidden_share": READING_HIDE, "draws": READING_DRAWS, "mean_move": _r(sum(v) / len(v)), "largest_move": _r(max(v)), "limit": READING_MAX}
+            for k, v in moves.items()}
+
+
+def run_engine(data: Data, cands: list[Candidate] | None = None, draws_final: int = 20000, reading: Callable | None = None) -> dict:
+    """Measure every candidate, apply every gate, and return shipped insights and the rejected log. With `reading`, a
+    function that builds the candidates again on other data, findings that fail the reading test are withheld too."""
     cands = cands if cands is not None else all_candidates(data)
     work = []
     for c in cands:
@@ -1421,10 +1538,23 @@ def run_engine(data: Data, cands: list[Candidate] | None = None, draws_final: in
         wrong = counts_not_reproduced(rec)
         if wrong:                                  # a fault in the code, not a weak finding: stop the build
             raise ValueError(f"{c.id}: the sentence or headline gives {wrong}, which its record lists do not reproduce: {rec['headline']} | {rec['finding']}")
-        if rec["kind"] == "single_fact" and not rec["comparison"] and COMPARISON_WORDS.search(rec["headline"].replace(" or more", "")):
+        if rec["kind"] == "single_fact" and not rec["comparison"] and COMPARISON_WORDS.search(re.sub(r" or more|\bat least\b", "", rec["headline"], flags=re.I)):
             raise ValueError(f"{c.id}: a single fact's headline may not sound like a comparison: {rec['headline']}")
         shipped.append(rec)
-    shipped = ranked(shipped, {w["c"].family for w in work if w["c"].since == METHOD_VERSION})
+    if reading and shipped:
+        by_id = {w["c"].id: w for w in work}
+        result, kept = reading_test(data, shipped, reading), []
+        for rec in shipped:
+            t = rec["reading"] = result[rec["id"]]
+            if t["mean_move"] > READING_MAX:
+                w = by_id[rec["id"]]
+                rejected.append(_reject(w["c"], w["m"], w["s"], "collecting", f"With the investor names of {pct(READING_HIDE)} of rounds hidden at random, {READING_DRAWS} times, the headline moved by "
+                                        f"{pct(t['mean_move'])} on average; the limit is {pct(READING_MAX)}. It measures how much was read. The headline was: {rec['headline']}",
+                                        ["collecting"], w.get("p_adjusted")))
+            else:
+                kept.append(rec)
+        shipped = kept
+    shipped = ranked(shipped, {w["c"].family for w in work if w["c"].since == SECOND_SET})
     by_gate = Counter(r["stopped_by"] for r in rejected)
     counts = {"tried": len(work), "shipped": len(shipped), "rejected": len(rejected),
               "comparisons_tried": len(tested), "comparisons_shipped": sum(1 for r in shipped if r["kind"] == "comparison"),
@@ -1436,7 +1566,7 @@ def run_engine(data: Data, cands: list[Candidate] | None = None, draws_final: in
     return {"insights": shipped, "rejected": rejected, "counts": counts, "candidates": {w["c"].id: w["c"] for w in work}}
 
 
-_NOT_COUNTS = re.compile(r"\$[\d.,]+[KMB]?|[\d.,]+%|[A-Z][a-z]+ \d{1,2}, \d{4}|\b(?:19|20)\d\d\b|\b\d+ months\b|\b[\d.]+ times\b|\b\d+ in \d+\b")
+_NOT_COUNTS = re.compile(r"\$[\d.,]+[KMB]?|[\d.,]+%|[A-Z][a-z]+ \d{1,2}, \d{4}|\b(?:19|20)\d\d\b|\b\d+(?: to \d+)? (?:months|years|days)\b|\b[\d.]+ times\b|\b\d+ in \d+\b")
 
 
 def reproducible_counts(rec: dict) -> set:
@@ -1551,7 +1681,7 @@ REJECT_COLS = ["id", "family", "kind", "audience", "scope_type", "scope", "windo
 
 def run(con) -> dict:
     data = load(con)
-    res = run_engine(data)
+    res = run_engine(data, reading=all_candidates)
     payload = {
         "method_version": METHOD_VERSION, "as_of": data.as_of.isoformat(), "form_d_through": data.cutoff.isoformat(),
         "thresholds": {"ratio": RATIO, "points": POINTS, "min_records_each_side": MIN_N, "false_discovery_rate": Q, "correction_budget_usd": CORRECTION_BUDGET},
@@ -1608,8 +1738,9 @@ def shuffled(data: Data, mode: str, seed: int) -> Data:
         comps = {k: {**data.companies[k], "metro": metros[n], "sector": sectors[n][0], "sector_blind": sectors[n][1]} for n, k in enumerate(ids)}
         funds = [{**f, "metro": metros[len(ids) + n]} for n, f in enumerate(data.funds)]
         # which program a cohort place belongs to, and where an investor is based and of what type, are dealt out again too
-        labels = [(p["program"], p["type"], p["name"]) for p in data.programs]
-        programs = [{**p, "program": labels[j][0], "type": labels[j][1], "name": labels[j][2]} for p, j in zip(data.programs, g.permutation(len(labels)))]
+        labels = [(p["program"], p["type"], p["name"], p.get("state")) for p in data.programs]       # a program's recorded base travels with it
+        programs = [{**p, "program": labels[j][0], "type": labels[j][1], "name": labels[j][2], "state": labels[j][3]}
+                    for p, j in zip(data.programs, g.permutation(len(labels)))]
         inv_ids = sorted(data.investors)
         based = [(data.investors[k]["tx"], data.investors[k]["region"], data.investors[k]["type"]) for k in inv_ids]
         investors = {k: {**data.investors[k], "tx": based[j][0], "region": based[j][1], "type": based[j][2]} for k, j in zip(inv_ids, g.permutation(len(inv_ids)))}
@@ -1620,7 +1751,7 @@ def shuffled(data: Data, mode: str, seed: int) -> Data:
 def shuffle_test(data: Data, runs: int = 20) -> dict:
     """Run the whole engine on shuffled data and count the comparisons that still ship. Single facts list records
     and test nothing, so a shuffle cannot speak to them; they are left out of the count."""
-    real = run_engine(data)
+    real = run_engine(data, reading=all_candidates)
     kinds = {"period": lambda c: c.period, "group": lambda c: c.group}
 
     def shipped(res, is_kind):
@@ -1666,7 +1797,13 @@ SHUFFLE_NOTES = [
     "One in 20 runs is within what gate 3 allows, but the cause was a fault worth fixing. The comparison counted every gap as a separate record, and a startup with "
     "several raises has several gaps that are alike, so a sector that happened to be dealt one such startup looked different. On the real data the same fault had put "
     "29 gaps from 4 startups on one side of a comparison that the widened interval then stopped. The comparison now counts each startup once, at the median of its "
-    "own gaps. That is stricter, no gate changed, and no gap comparison shipped on the real data before or after. The table above is from the run after the fix.", ""]
+    "own gaps. That is stricter, no gate changed, and no gap comparison shipped on the real data before or after. The table above is from the run after the fix.", "",
+    "## Run again after the independent recount (December 29, 2026)", "",
+    "An independent recount (ops/truth/recount.md) changed wording and several definitions (DECISIONS.md 138 to 146): only programs recorded as based in Texas, "
+    "a round of mixed or unstated kind counted as unknown in the awards comparisons, a round dated as exactly as the source that gives its date, and others. "
+    "No gate or threshold was loosened. A new check, the reading test, withholds a finding whose headline moves by more than a quarter when a tenth of the rounds "
+    "that name an investor are hidden. It is applied to the real data only: it can withhold a finding and never add one, so leaving it out of the shuffled runs "
+    "can only overstate what they ship. The column for the real data counts findings after the reading test. The table above is from the engine as it stands after these changes.", ""]
 
 
 def write_shuffle(con, runs: int = 20) -> dict:

@@ -1,17 +1,18 @@
 """The second set of questions for the insight engine (method version 2.0).
 
 Each family joins records from more than one source and follows them forward for a fixed time. The definitions were
-written in DECISIONS.md (87 to 97) before any number was computed, and every candidate here goes through the same
-gates, in `insights.run_engine`, as the first set. Nothing here changes a gate or a threshold.
+written in DECISIONS.md (106 to 119) before any number was computed, and changed after an independent recount (121 to
+129). Every candidate here goes through the same gates, in `insights.run_engine`, as the first set. Nothing here changes
+a gate or a threshold.
 
   again        after a first Form D raise, the share that reported another within 24 months
   gaps         how long between Form D raises, and who sits between the median and the nine-in-ten mark now
   awardraise   first-time public award winners that later raised on Form D, and who is named in those rounds
-  programs     after a program cohort, the share with a Form D raise in the two calendar years after
-  quietmoney   startups that raised on Form D and appear in no funding announcement read here
+  programs     after a cohort of a Texas-based program, the share with a Form D raise in the two calendar years after
+  quietmoney   startups that raised on Form D and that we found no funding announcement for (counted, no dollars)
   notexas      rounds naming no Texas-based investor, where every named investor's headquarters is known
   beside       which Texas-based investors are beside an out-of-state investor on its first tracked Texas deal
-  followon     what follows a Texas-based investor's first cheque
+  followon     what follows the first round of a startup that names a Texas-based investor
 """
 from __future__ import annotations
 
@@ -21,7 +22,7 @@ from statistics import median
 
 from . import insights as ins
 from .insights import (FAIL, MIN_N, NA, PAIR_MIN, PASS, SAID, Candidate, Measure, Side, _alts, day, in_scope, latest_possible, months_before,
-                       named_share, num, pct, placed, pool, scopes, usd)
+                       named_share, new_in_year, num, pct, placed, pool, rest_of, scopes, usd)
 
 SINCE = "2.0"
 FOLLOW_MONTHS = 24            # one follow-up length for every question, fixed before anything was computed
@@ -48,18 +49,18 @@ ins.ALTERNATIVES.update({
 })
 
 ins.TEMPLATES.update({
-    "again.share": "{scope}: {pa} of tracked startups whose first Form D equity raise was first sold from {from_} to {to} reported another within 24 months ({xa} of {na}), against {pb} in the rest of Texas ({xb} of {nb}).",
-    "again.fact": "{x} of {n} tracked Texas startups whose first Form D equity raise was first sold from {from_} to {to} reported another Form D raise within 24 months ({p}). For those that did, the median wait was {med} months. A raise never filed on Form D is not seen.",
-    "gaps.median": "{scope}: the median startup went {va} months between two Form D equity raises ({na} startups), against {vb} months in the rest of Texas ({nb} startups). Each startup counts once, at the median of its own gaps; a gap starts at a raise before {horizon} and counts only if the next raise came within 60 months.",
-    "gaps.fact": "Among {g} gaps between two Form D equity raises by {gs} tracked Texas startups, each starting before {horizon} and closing within 60 months, half closed within {med} months and 9 in 10 within {p90} months. {n} startups that raised $1M or more on Form D, with no exit found and no later round in any source, are now between those two marks for their sector, as of {end}. Left out: {since} more with a later or undated round. The marks describe startups that did raise again; many never do.",
-    "awardraise.share": "{scope}: {pa} of tracked startups whose first public award came in 2015 to {ymax}, and that had reported no Form D equity raise by the end of that year, reported one in the two calendar years after ({xa} of {na}), against {pb} in the rest of Texas ({xb} of {nb}).",
+    "again.share": "{scope}: {pa} of tracked startups whose first Form D equity raise was first sold from {from_} to {to} reported another within 24 months ({xa} of {na}), against {pb} in {rest} ({xb} of {nb}).",
+    "again.fact": "{x} of {n} tracked Texas startups whose first Form D equity raise was first sold from {from_} to {to} reported another Form D raise within 24 months ({p}). For those that did, the median wait was {med} months. A filing within 30 days of the first is read as the same raise, and a raise never filed on Form D is not seen.",
+    "gaps.median": "{scope}: the median startup went {va} months between two Form D equity raises ({na} startups), against {vb} months in {rest} ({nb} startups). Each startup counts once, at the median of its own gaps; a gap starts at a raise before {horizon} and counts only if the next raise came within 60 months.",
+    "gaps.fact": "Among {g} gaps between two Form D equity raises by {gs} tracked Texas startups, each starting before {horizon} and closing within 60 months, half closed within {med} months and 9 in 10 within {p90} months. Gaps of more than five years are not measured, and two filings less than 30 days apart are read as one raise. {n} startups that raised $1M or more in a single Form D filing, with no exit found and no later round in any source, are now between those two marks for their sector, as of {end}. Left out: {since} more with a later or undated round. The marks describe startups that did raise again; many never do.",
+    "awardraise.share": "{scope}: {pa} of tracked startups whose first public award came in 2015 to {ymax}, and that had reported no Form D equity raise by the end of that year, reported one in the two calendar years after ({xa} of {na}), against {pb} in {rest} ({xb} of {nb}).",
     "awardraise.fact": "{x} of {n} tracked Texas startups whose first public award came in 2015 to {ymax}, and that had reported no Form D equity raise by the end of that year, reported one in the two calendar years after ({p}). Left out: {before} that had raised before the award year and {same} that raised in it, where the order cannot be known. Equity raised without a Form D is not seen.",
     "awardraise.investors": "{who} is named in rounds of {each} tracked startups that reported a Form D raise in the two calendar years after the year of their first public award, more than any other investor. {r} rounds of {s} such startups in those years name an investor, out of {x} startups; only {named} of tracked rounds name an investor.",
     "awardraise.investors.tie": "{t} investors are each named in rounds of {each} tracked startups that reported a Form D raise in the two calendar years after the year of their first public award, and no investor has more: {who}. {r} rounds of {s} such startups in those years name an investor, out of {x} startups; only {named} of tracked rounds name an investor.",
     "programs.share": "{scope}: {pa} of tracked startups in its {y0} to {y1} cohorts reported a Form D equity raise in the two calendar years after their cohort year ({xa} of {na}), against {pb} for startups in other Texas {type} programs' cohorts of the same years ({xb} of {nb}).",
-    "programs.fact": "{x} of {n} tracked startups listed in a dated cohort of {k} Texas programs from 2015 to {ymax} reported a Form D equity raise in the two calendar years after their first cohort year ({p}). Program lists are as published and can leave out startups that closed; cohorts listed without a year are not used.",
-    "quietmoney.fact": "{n} tracked Texas startups reported {r} equity raises on SEC Form D in the 24 months to {end} and appear in no funding announcement in any source read here. Their filings report {total} sold; the largest is {top}'s {top_amount}, and without it the total is {rest}. Left out: {o} more unannounced raises by startups that have an announced round at another time, and {gone} by startups a source shows moved away, were sold, went public or closed. News is read unevenly, so some of these raises were announced somewhere not read.",
-    "notexas.share": "{scope}: {pa} of tracked rounds in the 24 months to {end} that name only investors with a known headquarters name no Texas-based investor ({xa} of {na}), against {pb} in the rest of Texas ({xb} of {nb}).",
+    "programs.fact": "{x} of {n} tracked startups listed in a dated cohort of {k} Texas-based programs from 2015 to {ymax} reported a Form D equity raise in the two calendar years after their first cohort year ({p}). Left out: {away} programs recorded as based in another state and {nobase} with no recorded base. Program lists are as published and can leave out startups that closed; cohorts listed without a year are not used.",
+    "quietmoney.fact": "{n} tracked Texas startups reported {r} equity raises on SEC Form D in the 24 months to {end} that we found no funding announcement for, at any time, in any source we read. {pf} of the startups are on an investor's portfolio page. Left out: {o} more unannounced raises by startups that have an announced round at another time, and {gone} by startups a source shows moved away, were sold, went public or closed. News is read unevenly, so some of these raises were announced somewhere we did not read.",
+    "notexas.share": "{scope}: {pa} of tracked rounds in the 24 months to {end} that name only investors with a known headquarters name no Texas-based investor ({xa} of {na}), against {pb} in {rest} ({xb} of {nb}).",
     "notexas.fact": "{x} of {n} tracked Texas rounds in the 24 months to {end} whose named investors all have a known headquarters name no Texas-based investor ({p}). Left out: {u} rounds naming an investor with no known headquarters, {ut} of which name a Texas-based investor, and {d} with no exact date. Only {named} of tracked rounds name an investor, and news is read unevenly.",
     "beside.share": "{pa} of tracked rounds in {year} that name a first-time investor based outside Texas also name a Texas-based investor ({xa} of {na}), against {pb} of the year's other rounds that name an investor based outside Texas ({xb} of {nb}).",
     "beside.fact": "{r} tracked Texas rounds in {year} name an investor based outside Texas that appears in these records for the first time. {x} of them also name a Texas-based investor ({p}). {who} is in {each} of those rounds, the highest number for a Texas-based investor. First means first in these records, and only {named} of tracked rounds name an investor.",
@@ -67,22 +68,25 @@ ins.TEMPLATES.update({
     "beside.fact.none": "{r} tracked Texas rounds in {year} name an investor based outside Texas that appears in these records for the first time. {x} of them also name a Texas-based investor ({p}). No Texas-based investor is in three or more of those rounds. First means first in these records, and only {named} of tracked rounds name an investor.",
     "followon.investor": "{scope}: {pa} of its first cheques into tracked startups were followed by a later tracked round within 24 months ({xa} of {na}), against {pb} for first cheques by other Texas-based investors of the same type in the same years ({xb} of {nb}).",
     "followon.texas_vs": "{pa} of first cheques by Texas-based investors into tracked startups were followed by a later tracked round within 24 months ({xa} of {na}), against {pb} for investors based elsewhere ({xb} of {nb}).",
-    "followon.fact": "{n} first cheques by {k} Texas-based investors into {s} tracked startups can be followed for 24 months. {x} were followed within 24 months by a later tracked round of the same startup ({p}), and in {l} of those a later round names a different investor as lead. A first cheque is the earliest round naming that investor; only {named} of tracked rounds name an investor, so earlier cheques and later rounds can be missing.",
+    "followon.fact": "{n} tracked startups have a round that names a Texas-based investor and can be followed for 24 months. {x} of them had another tracked round within 24 months of the earliest such round ({p}). Each startup is counted once. Not counted: {u} startups with a round naming an investor of unknown headquarters and none naming a Texas-based one. Only {named} of tracked rounds name an investor, so an investor can have been in an earlier round, and later rounds can be missing.",
 })
 
 ins.HEADLINES.update({
-    "again.share": ["{scope}: {pa} of first-time Form D raisers raised again within 24 months; {pb} elsewhere.",
-                    "{scope}: {pa} raised again within 24 months of a first Form D raise; {pb} elsewhere.",
-                        "{scope}: {pa} raised again on Form D within 24 months; {pb} elsewhere."],
-    "again.fact": ["{x} of {n} Texas startups reported a second Form D raise within 24 months of their first.",
-                        "{x} of {n} Texas startups reported a second Form D raise within 24 months."],
-    "gaps.median": ["{scope}: median gap between Form D raises {va} months, against {vb} months elsewhere.",
-                        "{scope}: median gap between Form D raises {va} months; {vb} elsewhere.",
-                        "{scope}: Form D raises a median {va} months apart; {vb} elsewhere."],
-    "gaps.fact": ["Half of repeat Form D raises came within {med} months, and 9 in 10 within {p90} months."],
-    "awardraise.share": ["{scope}: {pa} of first-time award winners raised on Form D in the next two years; {pb} elsewhere.",
-                         "{scope}: {pa} of new award winners raised on Form D in the next two years; {pb} elsewhere.",
-                         "{scope}: {pa} of new award winners then raised on Form D; {pb} elsewhere."],
+    "again.share": ["{scope}: {pa} of first-time Form D raisers raised again within 24 months; {pb} {else_}.",
+                    "{scope}: {pa} raised again within 24 months of a first Form D raise; {pb} {else_}.",
+                        "{scope}: {pa} raised again on Form D within 24 months; {pb} {else_}.",
+                    "{scope}: {pa} raised again within 24 months; {pb} {else_}."],
+    "again.fact": ["{x} of {n} Texas startups reported a second Form D raise 1 to 24 months after their first.",
+                   "{x} of {n} Texas startups had a second Form D raise 1 to 24 months after the first."],
+    "gaps.median": ["{scope}: median gap between Form D raises {va} months, against {vb} months {else_}.",
+                        "{scope}: median gap between Form D raises {va} months; {vb} {else_}.",
+                        "{scope}: Form D raises a median {va} months apart; {vb} {else_}.",
+                    "{scope}: median gap {va} months; {vb} {else_}."],
+    "gaps.fact": ["Of repeat Form D raises by Texas startups within 5 years, 9 in 10 came within {p90} months."],
+    "awardraise.share": ["{scope}: {pa} of first-time award winners raised on Form D in the next two years; {pb} {else_}.",
+                         "{scope}: {pa} of new award winners raised on Form D in the next two years; {pb} {else_}.",
+                         "{scope}: {pa} of new award winners then raised on Form D; {pb} {else_}.",
+                         "{scope}: {pa} of new awardees raised on Form D; {pb} {else_}."],
     "awardraise.fact": ["{x} of {n} award winners with no earlier Form D raise reported one in the next two years.",
                         "{x} of {n} award winners with no prior Form D raise had one in the next two years."],
     "awardraise.investors": ["{who} is named in rounds of {each} startups that raised after a first public award.",
@@ -90,13 +94,13 @@ ins.HEADLINES.update({
     "awardraise.investors.tie": ["{t} investors are each named in rounds of {each} startups that raised after a first award."],
     "programs.share": ["{scope}: {pa} raised on Form D in the two years after their cohort; {pb} at its peers.",
                        "One program: {pa} raised on Form D in the two years after their cohort; {pb} at its peers."],
-    "programs.fact": ["{x} of {n} startups in Texas program cohorts reported a Form D raise in the next two years.",
-                        "{x} of {n} startups in program cohorts reported a Form D raise in the next two years."],
-    "quietmoney.fact": ["{n} Texas startups reported {total} sold on Form D, with no announcement in any source read.",
-                        "{n} Texas startups raised on Form D with no announcement in any source read."],
-    "notexas.share": ["{scope}: {pa} of rounds with known investors name no Texas investor; {pb} elsewhere.",
-                        "{scope}: {pa} of known-investor rounds name no Texas investor; {pb} elsewhere.",
-                        "{scope}: no Texas investor in {pa} of fully known rounds; {pb} elsewhere."],
+    "programs.fact": ["{x} of {n} startups in Texas-based program cohorts filed a Form D raise within 2 years.",
+                      "{x} of {n} startups in Texas-based program cohorts filed a Form D raise in 2 years."],
+    "quietmoney.fact": ["{n} Texas startups filed Form D raises that we found no announcement for."],
+    "notexas.share": ["{scope}: {pa} of rounds with known investors name no Texas investor; {pb} {else_}.",
+                        "{scope}: {pa} of known-investor rounds name no Texas investor; {pb} {else_}.",
+                        "{scope}: no Texas investor in {pa} of fully known rounds; {pb} {else_}.",
+                      "{scope}: no Texas investor in {pa} of rounds; {pb} {else_}."],
     "notexas.fact": ["{x} of {n} tracked Texas rounds with known investors name no Texas-based investor."],
     "beside.share": ["{pa} of rounds with a first-time outside investor name a Texas one; {pb} of other rounds."],
     "beside.fact": ["{x} of {r} rounds with a first-time out-of-state investor also name a Texas investor."],
@@ -105,8 +109,8 @@ ins.HEADLINES.update({
     "followon.investor": ["{scope}: {pa} of first cheques were followed within 24 months; {pb} for its peers.",
                           "One investor: {pa} of first cheques were followed within 24 months; {pb} for its peers."],
     "followon.texas_vs": ["{pa} of Texas investors' first cheques were followed within 24 months; {pb} for outsiders."],
-    "followon.fact": ["{x} of {n} first cheques by Texas investors were followed by another round in 24 months.",
-                      "{x} of {n} Texas first cheques were followed by another round in 24 months."],
+    "followon.fact": ["After a first round naming a Texas investor, {x} of {n} startups had another in 24 months.",
+                      "{x} of {n} startups had another round within 24 months of one naming a Texas investor."],
 })
 
 NO_COMPARE = (NA, "States a fact and claims no comparison.")
@@ -194,7 +198,7 @@ def again_family(data) -> list[Candidate]:
         def m(view, sc=sc):
             rows = cohort(view)
             return Measure(Side(sc["name"], [r for r in rows if in_scope(data.companies[r[1]], sc, view)]),
-                           Side("the rest of Texas", [r for r in rows if not in_scope(data.companies[r[1]], sc, view)]))
+                           Side(rest_of(sc), [r for r in rows if not in_scope(data.companies[r[1]], sc, view)]))
         out.append(Candidate(id=f"again.share.{sc['type']}.{sc['key']}", family="again", audience=["founder", "vc"], since=SINCE,
                              question="After a first Form D raise, how many startups report another within 24 months?", template="again.share", kind="proportion",
                              scope=sc, window=window, measure=m, sources=["formd"], alternatives=_alts(sc, "who_files", "mix", "late_filings", "later_moved"),
@@ -255,7 +259,7 @@ def gaps_family(data) -> list[Candidate]:
         def m(view, sc=sc):
             rows = typical_gaps(gap_rows(data, view))
             return Measure(Side(sc["name"], [r for r in rows if in_scope(comps[r[1]], sc, view)]),
-                           Side("the rest of Texas", [r for r in rows if not in_scope(comps[r[1]], sc, view)]))
+                           Side(rest_of(sc), [r for r in rows if not in_scope(comps[r[1]], sc, view)]))
         out.append(Candidate(id=f"gaps.median.{sc['type']}.{sc['key']}", family="gaps", audience=["founder", "vc"], since=SINCE,
                              question="How long do Texas startups go between tracked raises?", template="gaps.median", kind="median_ratio", scope=sc,
                              window=window, measure=m, sources=["formd"], alternatives=_alts(sc, "never_again", "who_files", "mix"), group=True,
@@ -344,7 +348,7 @@ def awardraise_family(data) -> list[Candidate]:
         def m(view, sc=sc):
             rows = award_cohort(data, view)["cohort"]
             return Measure(Side(sc["name"], [r for r in rows if in_scope(comps[r[1]], sc, view)]),
-                           Side("the rest of Texas", [r for r in rows if not in_scope(comps[r[1]], sc, view)]))
+                           Side(rest_of(sc), [r for r in rows if not in_scope(comps[r[1]], sc, view)]))
         out.append(Candidate(id=f"awardraise.share.{sc['type']}.{sc['key']}", family="awardraise", audience=["vc", "founder"], since=SINCE, record_type="companies",
                              question=q, template="awardraise.share", kind="proportion", scope=sc, window=window, measure=m, sources=["awards", "formd"],
                              alternatives=_alts(sc, "who_files", "award_types", "year_only", "mix", "later_moved"), group=True, native_formd=True, even_source=EVEN_AWARDS,
@@ -404,7 +408,8 @@ def programs_family(data) -> list[Candidate]:
     ymax = last_full_year(data) - FOLLOW_YEARS
     raised = raise_years(data)
     head = {k for k, c in data.companies.items() if c["headline"]}
-    places = [p for p in data.programs if p["year"] is not None and COHORT_FROM <= p["year"] <= ymax]
+    dated = [p for p in data.programs if p["year"] is not None and COHORT_FROM <= p["year"] <= ymax]
+    places = [p for p in dated if p.get("state") == "TX"]                   # only programs recorded as based in Texas (DECISIONS.md 139)
     flag = lambda cid, y: any(y < r <= y + FOLLOW_YEARS for r in raised.get(cid, ()))  # noqa: E731
     size = Counter(p["program"] for p in places if p["company"] in head)
     window = {"cohort_years": [COHORT_FROM, ymax], "follow_up": "the two calendar years after the cohort year", "through": data.cutoff.isoformat()}
@@ -438,15 +443,21 @@ def programs_family(data) -> list[Candidate]:
             if p["company"] in cs:
                 first[p["company"]] = min(p["year"], first.get(p["company"], p["year"]))
         return Measure(Side("startups", [(cid, cid, None, flag(cid, y)) for cid, y in sorted(first.items())]),
-                       extra={"lists": {"programs_with_a_dated_cohort": sorted((p["program"], p["company"], None, None) for p in places if p["company"] in cs)}})
+                       extra={"lists": {"programs_with_a_dated_cohort": sorted((p["program"], p["company"], None, None) for p in places if p["company"] in cs),
+                                        "left_out_program_recorded_in_another_state": sorted((p["program"], p["company"], None, None) for p in dated
+                                                                                             if p["company"] in cs and p.get("state") and p["state"] != "TX"),
+                                        "left_out_program_with_no_recorded_base": sorted((p["program"], p["company"], None, None) for p in dated
+                                                                                         if p["company"] in cs and not p.get("state"))}})
 
     def describe(m, s, d):
         x = sum(1 for r in m.a.rows if r[3])
-        return {"x": num(x), "n": num(len(m.a.rows)), "p": pct(x / len(m.a.rows)), "ymax": ymax, "k": num(len({r[0] for r in m.extra["lists"]["programs_with_a_dated_cohort"]}))}
+        return {"x": num(x), "n": num(len(m.a.rows)), "p": pct(x / len(m.a.rows)), "ymax": ymax, "k": num(len({r[0] for r in m.extra["lists"]["programs_with_a_dated_cohort"]})),
+                "away": num(len({r[0] for r in m.extra["lists"]["left_out_program_recorded_in_another_state"]})),
+                "nobase": num(len({r[0] for r in m.extra["lists"]["left_out_program_with_no_recorded_base"]}))}
     out.append(Candidate(id="programs.texas", kind="fact", family="programs", audience=["founder", "vc"], since=SINCE, scope=TEXAS, template="programs.fact", question=q,
                          window=window, measure=m_fact, sources=["programs", "formd"], record_type="companies",
                          alternatives=["selection", "list_survivors", "year_only", "who_files", "later_moved", "tracked_only"], describe=describe,
-                         fact_gates=fact_gates((SAID, "The raise is read from SEC Form D alone. Who was in a cohort comes from the programs' own lists, read once, and the sentence says they can leave out startups that closed."),
+                         fact_gates=fact_gates((SAID, "The raise is read from SEC Form D alone. Who was in a cohort comes from the programs' own lists, read once, and the sentence says they can leave out startups that closed. Only programs recorded as based in Texas are used."),
                                                (PASS, f"Every cohort year is {ymax} or earlier, so each startup has two full calendar years of Form D filings after it.")),
                          seen=lambda m: {"share": None, "numerator": m.a.n, "denominator": None, "what": "tracked startups in a program cohort listed with a year; cohorts listed without a year are not used"}))
     return out
@@ -456,7 +467,6 @@ def programs_family(data) -> list[Candidate]:
 def quietmoney_family(data) -> list[Candidate]:
     C = data.cutoff
     start = months_before(C, FOLLOW_MONTHS)
-    floor = ins.RATIO * ins.CORRECTION_BUDGET
 
     def m(view):
         cs = pool(data, view)
@@ -466,33 +476,38 @@ def quietmoney_family(data) -> list[Candidate]:
         key = lambda r: (-(r[2] or 0), str(r[0]))  # noqa: E731
         gone = lambda cid: data.companies[cid]["status"] != "active" or data.companies[cid]["moved_out"]  # noqa: E731
         rows = sorted((row(r) for r in quiet if r["company"] not in announced and not gone(r["company"])), key=key)
-        return Measure(Side("raises", rows), extra={"total": sum(r[2] or 0 for r in rows),
-                                                    "lists": {"left_out_startup_has_an_announced_round": sorted((row(r) for r in quiet if r["company"] in announced), key=key),
+        listed = {l["company"] for l in data.links if l["relation"] == "portfolio"}
+        return Measure(Side("raises", rows), extra={"lists": {"on_an_investors_portfolio_page": sorted({(r[1], r[1], None, None) for r in rows if r[1] in listed}),
+                                                              "left_out_startup_has_an_announced_round": sorted((row(r) for r in quiet if r["company"] in announced), key=key),
                                                               "left_out_moved_sold_public_or_closed": sorted((row(r) for r in quiet if r["company"] not in announced and gone(r["company"])), key=key)}})
 
     def describe(m, s, d):
-        rows, total = m.a.rows, m.extra["total"]
-        top = d.companies[rows[0][1]]["name"]
-        return {"_names": [top], "n": num(len({r[1] for r in rows})), "r": num(len(rows)), "total": usd(total), "top": top, "top_amount": usd(rows[0][2] or 0),
-                "rest": usd(total - (rows[0][2] or 0)), "o": num(len(m.extra["lists"]["left_out_startup_has_an_announced_round"])),
+        rows = m.a.rows
+        return {"n": num(len({r[1] for r in rows})), "r": num(len(rows)), "pf": num(len(m.extra["lists"]["on_an_investors_portfolio_page"])),
+                "o": num(len(m.extra["lists"]["left_out_startup_has_an_announced_round"])),
                 "gone": num(len(m.extra["lists"]["left_out_moved_sold_public_or_closed"])), "end": day(C)}
 
     def gates(m):
-        total = m.extra["total"]
         return {"size": NO_COMPARE, "noise": ENUMERATED,
-                "one_company": (SAID, "The sentence names the largest raise and gives the total without it."),
+                "one_company": (NA, "A count of startups and raises; no total is given, so none depends on one of them."),
                 "collecting": (SAID, "The raises are read from SEC Form D alone. That none was announced is true only of the sources read, and the sentence says so."),
                 "time": (PASS, f"One window, the {FOLLOW_MONTHS} months to {day(C)}, where the Form D extract ends; no periods are compared."),
-                "corrections": (PASS if total >= floor else FAIL, f"Each amount is what one Form D offering reports sold. The total is {usd(total)}; it must be at least {usd(floor)}, "
-                                f"{ins.RATIO} times the {usd(ins.CORRECTION_BUDGET)} that corrections could move.")}
+                "corrections": (PASS, "Counts startups and raises, not dollars. No dollar figure is given: the total halved when more announcements were read.")}
     return [Candidate(id="quietmoney.texas", kind="fact", family="quietmoney", audience=["vc", "reporter"], since=SINCE, scope=TEXAS, template="quietmoney.fact",
-                      question="Which startups raised on Form D with no announcement in any source we read, and how much is it?",
+                      question="Which startups raised on Form D with no announcement in any source we read?",
                       window={"months": FOLLOW_MONTHS, "recent": [start.isoformat(), C.isoformat()]}, measure=m, sources=["formd", "news"],
-                      alternatives=["unannounced", "sold_means", "public_unseen", "news_uneven", "few_large", "tracked_only"], describe=describe, fact_gates=gates,
+                      alternatives=["unannounced", "public_unseen", "news_uneven", "tracked_only"], describe=describe, fact_gates=gates,
                       seen=lambda m: {"share": None, "numerator": m.a.n, "denominator": None, "what": "Form D equity raises in the window with no announcement matched to them"})]
 
 
 UNPLACED_MAX = 0.10      # how far the rounds we cannot place may move a share before it is not said
+
+
+def unplaced(gates: dict, lo: float, hi: float, what: str) -> dict:
+    """Stop a share at gate 4 when settling every investor of unknown headquarters, either way, moves it by more than UNPLACED_MAX."""
+    if hi - lo > UNPLACED_MAX:
+        gates["collecting"] = (FAIL, f"{what} The true share could be anywhere from {pct(lo)} to {pct(hi)}.")
+    return gates
 
 
 # ---- notexas: rounds with no Texas-based investor -------------------------------------------------------------------------------
@@ -520,7 +535,7 @@ def notexas_family(data) -> list[Candidate]:
         def m(view, sc=sc):
             rows = split(view)[0]
             return Measure(Side(sc["name"], [r for r in rows if in_scope(comps[r[1]], sc, view)]),
-                           Side("the rest of Texas", [r for r in rows if not in_scope(comps[r[1]], sc, view)]))
+                           Side(rest_of(sc), [r for r in rows if not in_scope(comps[r[1]], sc, view)]))
         out.append(Candidate(id=f"notexas.share.{sc['type']}.{sc['key']}", family="notexas", audience=["vc", "reporter"], since=SINCE, question=q,
                              template="notexas.share", kind="proportion", scope=sc, window=window, measure=m, sources=["news", "adv"],
                              alternatives=_alts(sc, "hq_known", "news_uneven", "named_share"), group=True, uneven=UNEVEN_NEWS,
@@ -541,10 +556,7 @@ def notexas_family(data) -> list[Candidate]:
         left = m.extra["lists"]["left_out_an_investor_with_no_known_headquarters"]
         x, n = sum(1 for r in m.a.rows if r[3]), len(m.a.rows) + len(left)
         lo, hi = (x / n, (x + sum(1 for r in left if not r[3])) / n) if n else (0, 1)
-        g = fact_gates(said_named(data), (NA, "No periods are compared."))(m)
-        if hi - lo > UNPLACED_MAX:
-            g["collecting"] = (FAIL, f"Of {num(n)} rounds, {num(len(left))} name an investor whose headquarters is not known. The true share could be anywhere from {pct(lo)} to {pct(hi)}.")
-        return g
+        return unplaced(fact_gates(said_named(data), (NA, "No periods are compared."))(m), lo, hi, f"Of {num(n)} rounds, {num(len(left))} name an investor whose headquarters is not known.")
     out.append(Candidate(id="notexas.texas", kind="fact", family="notexas", audience=["vc", "reporter"], since=SINCE, scope=TEXAS, template="notexas.fact", question=q,
                          window=window, measure=m_fact, sources=["news", "adv"], alternatives=["hq_known", "news_uneven", "named_share", "tracked_only"], describe=describe,
                          fact_gates=gates, seen=lambda m: named_share(data)))
@@ -563,8 +575,7 @@ def beside_family(data) -> list[Candidate]:
         for l in data.links:
             if l["company"] in cs:
                 by_inv[l["investor"]].append(l)
-        new = {i for i, ls in by_inv.items() if inv.get(i) and not texan(inv[i]) and known_hq(inv[i])
-               and all(l["round_id"] and l["date"] and l["date"].year == year for l in ls)}
+        new = {i for i, ls in by_inv.items() if inv.get(i) and not texan(inv[i]) and known_hq(inv[i]) and new_in_year(ls, by_id, year)}
         first_rounds = sorted({l["round_id"] for i in new for l in by_inv[i] if l["round_id"] in by_id})
         row = lambda r: (r["id"], r["company"], r["amount"], any(texan(inv.get(i)) for i in r["investors"]))  # noqa: E731
         a = [by_id[k] for k in first_rounds]
@@ -587,6 +598,8 @@ def beside_family(data) -> list[Candidate]:
                     count[i].add(r["id"])
         top = top_named(count, None)
         lists = {f"beside:{i}": sorted(row(by_id[k])[:3] + (None,) for k in count[i]) for i in top["tied"]}
+        lists["no_texas_investor_but_one_of_unknown_headquarters"] = sorted(
+            row(r)[:3] + (None,) for r in a if not any(texan(inv.get(i)) for i in r["investors"]) and not all(known_hq(inv.get(i)) for i in r["investors"]))
         return Measure(Side("rounds", sorted(row(r) for r in a)),
                        extra={"tied": top["tied"], "each": top["each"], "lists": lists,
                               "ranking": [([i], n, sorted({by_id[k]["company"] for k in count[i]})) for n, i in top["ranked"]]})
@@ -599,11 +612,16 @@ def beside_family(data) -> list[Candidate]:
         return {"_template": "beside.fact" + ("" if len(tied) == 1 else ".tie" if shown else ".none"), "_names": names if shown else [],
                 "r": num(len(m.a.rows)), "x": num(x), "p": pct(x / len(m.a.rows)), "year": year, "t": num(len(tied)), "each": num(m.extra["each"]),
                 "who": names[0] if len(tied) == 1 else "; ".join(names)}
+    def gates(m):
+        # A round with no known Texas-based investor but an investor we cannot place can only move the share up (DECISIONS.md 140).
+        x, n, open_ = sum(1 for r in m.a.rows if r[3]), len(m.a.rows), len(m.extra["lists"]["no_texas_investor_but_one_of_unknown_headquarters"])
+        g = fact_gates(said_named(data), (SAID, "First means first in these records, and the sentence says so; news for earlier years was not collected evenly."))(m)
+        return unplaced(g, x / n, (x + open_) / n, f"Of {num(n)} rounds, {num(open_)} name no Texas-based investor but one whose headquarters is not known.")
+
     fact = Candidate(id=f"beside.texas.{year}", kind="fact", family="beside", audience=["vc"], since=SINCE, scope=TEXAS, template="beside.fact",
                      question="When an out-of-state investor makes its first tracked Texas deal, which Texas investors are beside it?", window=window, measure=m_fact,
                      sources=["news", "portfolio", "adv"], alternatives=["first_seen", "news_uneven", "named_share", "hq_known", "tracked_only"], describe=describe,
-                     fact_gates=fact_gates(said_named(data), (SAID, "First means first in these records, and the sentence says so; news for earlier years was not collected evenly.")),
-                     seen=lambda m: named_share(data))
+                     fact_gates=gates, seen=lambda m: named_share(data))
     return [share, fact]
 
 
@@ -636,6 +654,32 @@ def first_cheques(data, view) -> list:
     return out
 
 
+def first_named(data, view) -> tuple[list, list]:
+    """One row per startup: its earliest dated round that names a Texas-based investor, where that date is exact to the day
+    or month and leaves 24 months before the Form D extract ends; the flag says a later tracked round came within 24 months.
+    Second list: startups with a dated round naming an investor of unknown headquarters and no round naming a Texas-based one."""
+    cs, inv = pool(data, view), data.investors
+    last_start = months_before(data.cutoff, FOLLOW_MONTHS)
+    rounds_of = defaultdict(list)
+    for r in data.rounds:
+        if r["company"] in cs and r["date"]:
+            rounds_of[r["company"]].append(r)
+    rows, unknown = [], []
+    for cid in sorted(rounds_of):
+        rs = sorted(rounds_of[cid], key=lambda r: (r["date"], r["id"]))
+        r = next((r for r in rs if any(texan(inv.get(i)) for i in r["investors"])), None)
+        if r is None:
+            if any(i in inv and not known_hq(inv[i]) for x in rs for i in x["investors"]):
+                unknown.append((cid, cid, None, None))
+            continue
+        anchor = latest_possible(r)
+        if r.get("precision", "day") == "year" or anchor > last_start:
+            continue
+        later = [x for x in rs if x["id"] != r["id"] and x["kind"] in ROUND_KINDS and anchor < x["date"] and latest_possible(x) <= add_months(anchor, FOLLOW_MONTHS)]
+        rows.append((r["id"], cid, r["amount"], bool(later)))
+    return rows, unknown
+
+
 def followon_family(data) -> list[Candidate]:
     inv = data.investors
     window = {"months": FOLLOW_MONTHS, "first_cheques_through": months_before(data.cutoff, FOLLOW_MONTHS).isoformat(), "through": data.cutoff.isoformat()}
@@ -662,19 +706,17 @@ def followon_family(data) -> list[Candidate]:
     out.append(Candidate(id="followon.share.texas_vs_elsewhere", template="followon.texas_vs", scope=TEXAS, measure=m_vs, **{**common, "alternatives": common["alternatives"] + ["hq_known"]}))
 
     def m_fact(view):
-        fs = [f for f in first_cheques(data, view) if texan(inv.get(f["investor"]))]
-        return Measure(Side("first cheques", sorted(row(f) for f in fs)),
-                       extra={"lists": {"followed_with_a_different_lead": sorted(row(f)[:3] + (None,) for f in fs if f["followed"] and f["new_lead"])}})
+        rows, unknown = first_named(data, view)
+        return Measure(Side("startups", rows), extra={"lists": {"not_counted_only_an_investor_of_unknown_headquarters": unknown}})
 
     def describe(m, s, d):
         rows = m.a.rows
         x = sum(1 for r in rows if r[3])
-        return {"n": num(len(rows)), "k": num(len({r[0] for r in rows})), "s": num(len({r[1] for r in rows})), "x": num(x), "p": pct(x / len(rows)),
-                "l": num(len(m.extra["lists"]["followed_with_a_different_lead"]))}
+        return {"n": num(len(rows)), "x": num(x), "p": pct(x / len(rows)), "u": num(len(m.extra["lists"]["not_counted_only_an_investor_of_unknown_headquarters"]))}
     out.append(Candidate(id="followon.texas", kind="fact", family="followon", audience=["vc", "founder"], since=SINCE, scope=TEXAS, template="followon.fact", question=q,
-                         window=window, measure=m_fact, sources=["news", "formd", "adv"], record_type="investors",
-                         alternatives=["first_seen", "later_round_unseen", "news_uneven", "named_share", "tracked_only"], describe=describe,
-                         fact_gates=fact_gates(said_named(data), (PASS, f"Every first cheque is at least {FOLLOW_MONTHS} months before {day(data.cutoff)} and is watched for the same {FOLLOW_MONTHS} months.")),
+                         window=window, measure=m_fact, sources=["news", "formd", "adv"],
+                         alternatives=["first_seen", "later_round_unseen", "hq_known", "news_uneven", "named_share", "tracked_only"], describe=describe,
+                         fact_gates=fact_gates(said_named(data), (PASS, f"Every starting round is at least {FOLLOW_MONTHS} months before {day(data.cutoff)} and is watched for the same {FOLLOW_MONTHS} months.")),
                          seen=lambda m: named_share(data)))
     return out
 

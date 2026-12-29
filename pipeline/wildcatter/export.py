@@ -50,6 +50,9 @@ def stage_bucket(s: str | None) -> str:
     if not s:
         return "unstated"
     t = s.lower().replace("_", "-")
+    named = set(re.findall(r"pre-seed|seed|series[- ][a-k]\b|growth", re.sub(r"pre-series[- ][a-k]", "seed", t)))
+    if len(named) > 1 and re.search(r"\band\b|&|\+|/", t):
+        return "other"            # one figure for two rounds ("pre-seed and seed"): neither stage alone
     if t.startswith(("pre-seed", "angel", "friends")):
         return "pre-seed"
     m = re.search(r"series[- ]([a-k])", t)

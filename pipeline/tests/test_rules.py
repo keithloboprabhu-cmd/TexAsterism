@@ -298,6 +298,8 @@ def test_name_is_a_clue_and_nothing_is_not_classified():
 # ---- the rest ---------------------------------------------------------------------------------------------------
 def test_stage_wording():
     assert [stage_bucket(x) for x in ("seed plus", "Series B extension", "series-d", "pre-seed", None, "bridge", "pre-series-a")] == ["seed", "series-b", "series-d-plus", "pre-seed", "unstated", "other", "seed"]
+    # a combined total of two rounds belongs to neither stage; an extension or a numbered close still belongs to its stage
+    assert [stage_bucket(x) for x in ("pre-seed and seed", "Seed + Series A", "series-b first close", "series-c-1", "seed and angel")] == ["other", "other", "series-b", "series-c", "seed"]
 
 
 def test_regions():

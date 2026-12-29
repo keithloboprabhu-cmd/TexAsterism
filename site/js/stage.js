@@ -50,7 +50,7 @@ function targets() {
       if (S.mode === 'map') { const q = S.at?.(s); if (q) { x = mx(q[0]); y = my(q[1]); } else { x = px(LL.u(s)); y = T.H + 40; } r *= .92; }
       else { x = px(LL.u(s)); const e = S.eq ? S.eq(s) : s.eq; y = e > 0 ? py(lv(e)) : py(LO) + 7 + s.h * (BAND() - 11); if (S.eq && e > 0) r = (.86 + (Math.log10(Math.max(1e5, e)) - 5) * .5) * grow * (small ? .7 : 1); }
       const b = S.b ? S.b(s) : s.b; a = on ? (lit ? Math.max(S.litFloor ?? .62, b) : b) : b * (S.faint ?? .2);
-      if (S.quiet && !(lit && on)) { const [qx, qy, qw, qh] = S.quiet, d = Math.max(qx - x, x - qx - qw, qy - y, y - qy - qh); a *= clamp(d / 40, .12, 1); }
+      if (S.quiet) { const [qx, qy, qw, qh] = S.quiet, d = Math.max(qx - x, x - qx - qw, qy - y, y - qy - qh); a *= clamp(d / 40, lit && on ? .16 : .1, 1); if (d < 0) s.hush = true; else s.hush = false; } else s.hush = false;
       if (S.year && !S.year(s)) a = 0;
     }
     s.x1 = x; s.y1 = y; s.a1 = hid ? 0 : a; s.r1 = lit && on && !p ? r * (S.boost ?? 1.12) : r; s.on = on; s.put = !!p;
@@ -119,7 +119,7 @@ function star(s, q) {
   } else {                                      // ink on paper: older facts print lighter, and every disc keeps a hairline of paper round it
     const a = clamp(q.a, 0, 1); if (a < .03) return; const paper = C('--bg'), c = mix(paper, col, Math.min(1, .16 + a * .92)), r = q.r * 1.04; g.globalAlpha = Math.min(1, a * 8);
     g.beginPath(); g.arc(q.x, q.y, r + (s.gone ? 1 : .1), 0, TAU);
-    if (s.gone) { g.fillStyle = paper; g.fill(); g.strokeStyle = c; g.lineWidth = 1.1; g.stroke(); } else { g.fillStyle = c; g.fill(); if (q.r > 1.2) { g.strokeStyle = paper; g.lineWidth = .7; g.stroke(); } }
+    if (s.gone) { g.fillStyle = paper; g.fill(); g.strokeStyle = c; g.lineWidth = 1.1; g.stroke(); } else { g.fillStyle = c; g.fill(); if (q.r > 1.2 && a > .5) { g.strokeStyle = paper; g.lineWidth = .7; g.stroke(); } }
   }
 }
 function diamond(x, y, r, color, a, hollow) { g.globalAlpha = a; g.beginPath(); g.moveTo(x, y - r); g.lineTo(x + r, y); g.lineTo(x, y + r); g.lineTo(x - r, y); g.closePath(); if (hollow) { g.strokeStyle = color; g.lineWidth = 1; g.stroke(); } else { g.fillStyle = color; g.fill(); } }
@@ -201,7 +201,7 @@ function labels() {
   const S = T.scene; if (S.mode !== 'sky' || S.frame === false) { layer.replaceChildren(); return; } const r = box(), placed = [], out = []; g.font = `500 13px ${FONT}`; const y = py(LO) + BAND() + (S.drop || 0); if (py(LO) + BAND() > T.H - 20) { layer.replaceChildren(); return; }
   for (const c of [...L().cols].sort((a, b) => b.n - a.n)) { const x = px(c.x); if (x < r.l || x > r.r + 1) continue; for (const nm of [c.m.name, c.m.short]) { const w = g.measureText(nm).width + 16, b = [x - w / 2, x + w / 2]; if (b[0] < 0 || b[1] > T.W || placed.some(p => b[0] < p[1] && b[1] > p[0])) continue; if (nm === c.m.short && c.n < 60) break; placed.push(b); out.push([c, nm, x]); break; } }
   const yr = S.year, lit = S.tally && (S.lit || yr) ? new Map() : null; if (lit) for (const n of S.lit || SKY.stars.keys()) { if (SKY.stars[n].extra && !S.lit || yr && !yr(SKY.stars[n])) continue; const m = SKY.stars[n].m; lit.set(m, (lit.get(m) || 0) + 1); }
-  layer.innerHTML = out.sort((a, b) => a[2] - b[2]).map(([c, nm, x]) => `<button class="mlabel${lit && !lit.get(c.i) ? " off" : ""}" data-metro="${c.m.key}" style="left:${x.toFixed(1)}px;top:${(y + 9).toFixed(1)}px" aria-label="${c.m.name}, ${c.n.toLocaleString('en-US')} startups. Zoom to it"><b>${nm}</b><span>${lit ? `${(lit.get(c.i) || 0).toLocaleString('en-US')}${T.W < 700 || yr ? '' : ' of '}` : ''}${lit && (T.W < 700 || yr) ? '' : c.n.toLocaleString('en-US')}</span></button>`).join('');
+  layer.innerHTML = out.sort((a, b) => a[2] - b[2]).map(([c, nm, x]) => `<button class="mlabel${lit && !lit.get(c.i) ? " off" : ""}" data-metro="${c.m.key}" style="left:${x.toFixed(1)}px;top:${(y + 9).toFixed(1)}px" aria-label="${c.m.name}, ${c.n.toLocaleString('en-US')} startups. Zoom to it"><b>${nm}</b>${S.cityFigs?.get(c.i) ? `<span class="pair">${S.cityFigs.get(c.i)}</span>` : ''}<span>${lit ? `${(lit.get(c.i) || 0).toLocaleString('en-US')}${T.W < 700 || yr ? '' : ' of '}` : ''}${lit && (T.W < 700 || yr) ? '' : c.n.toLocaleString('en-US')}</span></button>`).join('');
 }
 const tipEl = document.createElement('div'); tipEl.className = 'stage-tip'; tipEl.hidden = true;
 export function tip(s) {

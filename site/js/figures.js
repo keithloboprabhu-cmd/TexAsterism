@@ -19,9 +19,10 @@ export function fundMarks(x, foot, full) {
   for (const r of x.sides.a.rows) { const m = SKY.funds[r[0]], c = L.byM.get(m); if (!c) continue; const k = n.get(m) || 0; n.set(m, k + 1); const h = r[0] * 1; out.push({ key: 'f' + r[0], kind: 'fund', id: r[0], x: px(c.x + (rnd(h % 9973, 1) + rnd(h % 9973, 2) - 1) * c.hw * .8), y: foot + 6 + rnd(h % 9973, 3) * 17, r: 2.1, a: r[3] === 0 ? .4 : .85, h: rnd(h % 9973, 4) }); }
   return out;
 }
+let GOLD = true;                 // a record that is a startup is a gold point even when it has no place in the sky
 const mark = (r, i, side, pos, on, p, out) => {
   const s = isStar(r); if (s && !out.place.has(s.n)) out.place.set(s.n, { x: pos[0], y: pos[1], a: on ? 1 : .2, r: Math.min(3.7, p * (on ? .24 : .2)) });
-  else out.extras.push({ key: (s ? 'd' : 'f') + r[0] + (s ? side + i : ''), kind: s ? 'again' : 'fund', star: !!s, name: s?.name, id: r[0], x: pos[0], y: pos[1], r: s ? Math.min(3.7, p * .24) : Math.min(5, p * .34), a: on ? 1 : .26, color: s ? '--star' : '--brand', h: rnd(i, 3), ...from(r) });
+  else out.extras.push({ key: (s ? 'd' : 'f') + r[0] + (s ? side + i : ''), kind: s ? 'again' : GOLD ? 'co' : 'fund', star: !!s || GOLD, name: s?.name, id: s ? s.id : r[0], x: pos[0], y: pos[1], r: s || GOLD ? Math.min(3.7, p * .24) : Math.min(5, p * .34), a: on ? 1 : .26, color: s || GOLD ? '--star' : '--brand', h: rnd(i, 3), ...from(r) });
 };
 const from = r => { const c = layout(.7).byM.get(SKY.funds[r[0]]); return c ? { fx: px(c.x), fy: 2000 } : {}; };
 const blank = () => ({ place: new Map(), extras: [] });
@@ -87,6 +88,7 @@ function runs(x, B, R) {
   return out;
 }
 export function counted(x, B, R) {
+  GOLD = x.record_type !== 'funds';
   if (x.test === 'proportion') return { ...share(x, B), says: 'One mark for one record. Lit marks are in the share, faint ones are the rest.' };
   if (x.test === 'count_ratio') return { ...count(x, B), says: 'One mark for one record, both rows the same depth.' };
   if (x.test) return { ...amounts(x, B, R), says: 'One mark for one record, placed by amount on a log scale.' };

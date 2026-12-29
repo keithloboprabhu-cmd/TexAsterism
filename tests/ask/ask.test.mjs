@@ -46,6 +46,12 @@ const CASES = [
   ['raised between $1M and $5M', { raised: { min: 1e6, max: 5e6 } }],
   ['raised 1.2B', { raised: { min: 1.2e9, max: 1.2e9 } }],
   ['raised $5M+', { raised: { min: 5e6 } }],
+  ['raised $5M or more', { raised: { min: 5e6 } }],
+  ['raised $5M or less', { raised: { max: 5e6 } }],
+  ['raised $5M and over $1M in awards', { awards: { over: 1e6 }, raised: { min: 5e6, max: 5e6 } }],
+  ['raised over $1M, under $5M in awards', { awards: { under: 5e6 }, raised: { over: 1e6 } }],          // a comma ends a sum
+  ['between $999 and $250K', { raised: { min: 999, max: 250000 } }],                                   // no shared unit: 999 is not below 250
+  ['founded in 2023, through 2024', { date: { to: '2024-12-31' }, founded: { from: 2023, to: 2023 } }],    // a comma ends a range of dates
   ['raised more than $750,000', { raised: { over: 750000 } }],
   ['raised $1-5M', { raised: { min: 1e6, max: 5e6 } }],
   ['raised over five million dollars', { raised: { over: 5e6 } }],
@@ -156,6 +162,10 @@ const CASES = [
   ['startups that left Texas', { status: ['moved_out'] }],
   ['acquisitions in 2024', { status: ['acquired'], date: { from: '2024-01-01', to: '2024-12-31' } }],
   ['startups that closed a seed round', { stages: ['seed'], raised: {} }],        // closing a round is a raise, not a shutdown
+  ['closed its Series A in 2024', { stages: ['series-a'], raised: {}, date: { from: '2024-01-01', to: '2024-12-31' } }],
+  ['closed on $5M', { raised: { min: 5e6, max: 5e6 } }],
+  ['startups that closed its doors', { status: ['shut_down'] }, ['doors']],
+  ['closed in 2023', { status: ['shut_down'], date: { from: '2023-01-01', to: '2023-12-31' } }],
   ['moved to Texas', { movedIn: true }],
   // confidence
   ['verified startups', { conf: 'verified' }],
@@ -249,7 +259,7 @@ test('an unknown word is never dropped: added to any request, it comes back in u
 
 test('every character of a request is in a chip, an unread span or a known filler word', () => {
   // the only words these requests may lose without a chip: small words, a second noun, and "Texas" (every tracked startup is there)
-  const FILLER = /^(a|all|and|based|how|in|is|many|me|or|round|show|stage|startup|startups|texas|texas's|that|the|total|tracked|were|what|who|with|\+)$/i;
+  const FILLER = /^(a|all|and|based|how|in|is|its|many|me|on|or|round|show|stage|startup|startups|texas|texas's|that|the|total|tracked|were|what|who|with|\+)$/i;
   for (const [q] of CASES) {
     const p = read(q), used = [...p.chips, ...p.unread];
     for (const m of q.matchAll(/[\p{L}\p{N}$%']+|\+/gu)) {
@@ -385,6 +395,39 @@ const SETS = [
 test('round trip: parse(toText(f)) gives f back, with nothing unread, for at least 30 filter sets', () => {
   assert.ok(SETS.length >= 30);
   for (const f of SETS) {
+    const text = toText(f, V), p = read(text);
+    assert.deepEqual(p.filters, f, `“${text}”`);
+    assert.deepEqual(p.unread, [], `“${text}”`);
+  }
+});
+
+// Random filter sets, drawn from everything the vocabulary offers. The seed is fixed so a failure can be repeated.
+function randomSets(n, seed = +process.env.ASK_SEED || 20261228) {       // ASK_SEED=7 node --test ... tries another draw
+  const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32, int = k => Math.floor(rnd() * k), pick = a => a[int(a.length)], maybe = (p = 0.25) => rnd() < p;
+  const some = (a, max = 3) => { const out = []; for (let k = 1 + int(max); k > 0; k--) { const x = pick(a); if (!out.includes(x)) out.push(x); } return out; };
+  const sums = [999, 250000, 5e5, 1e6, 1234567, 1.25e6, 5e6, 2e7, 1.5e8, 1.2e9], days = ['2016-01-01', '2019-12-31', '2020-01-01', '2021-06-15', '2022-12-31', '2023-01-01', '2024-03-01', '2024-12-28', '2025-12-31', '2026-06-30'];
+  const range = () => { const [a, b] = [pick(sums), pick(sums)].sort((x, y) => x - y); return pick([{}, { over: a }, { min: a }, { under: a }, { max: a }, { min: a, max: b }, { over: a, under: b }, { over: a, max: b }, { min: a, under: b }]); };
+  const where = ['tx', 'outside', ...Object.keys(V.names.regions).map(r => 'region:' + r), ...D.metros.map(m => 'metro:' + m.key), ...Object.keys(V.names.cities).map(c => 'city:' + c)];
+  return Array.from({ length: n }, () => {
+    const f = { subject: pick(['startups', 'startups', 'rounds', 'investors']) }, s = f.subject;
+    if (maybe()) f.metros = some(D.metros.map(m => m.key)); if (maybe()) f.cities = some(Object.keys(V.names.cities));
+    if (maybe()) f.inds = some(D.industries.map(i => i.key)); if (maybe()) f.stages = some(D.stages.map(x => x.key));
+    if (maybe()) f.status = some(['active', 'acquired', 'public', 'shut_down', 'moved_out', 'exited', 'exit']);
+    if (maybe()) f.conf = pick(['verified', 'all', 'unconfirmed']); if (maybe(0.1)) f.movedIn = true; if (maybe(0.1)) f.noEquity = true; if (maybe(0.1)) f.noAwards = true;
+    if (maybe()) f.awards = range(); if (maybe() && s !== 'rounds') f.raised = range();
+    if (maybe()) { const r = range(); if (Object.keys(r).length) f.round = r; }
+    if (maybe()) { const [a, b] = [pick(days), pick(days)].sort(); f.date = pick([{ from: a }, { to: b }, { from: a, to: b }]); }
+    if (maybe()) { const [a, b] = [2000 + int(27), 2000 + int(27)].sort(); f.founded = pick([{ from: a }, { to: b }, { from: a, to: b }]); }
+    if (maybe()) f.backed = some(D.investors.map(v => v.id)); if (maybe(0.15)) f.led = some(D.investors.map(v => v.id), 2);
+    if (maybe()) f.inv = some(['none', 'any', 'tx', 'no-tx', 'only-tx', ...where], 2);
+    if (s === 'investors' && maybe(0.5)) f.vfrom = some(where); if (s === 'investors' && maybe(0.4)) f.types = some(['vc', 'cvc', 'angel_group', 'family_office', 'accelerator', 'university_fund', 'state_fund', 'growth_pe']);
+    if (maybe()) f.kinds = some(['equity', 'debt'], 2);
+    if (maybe(0.4)) { f.order = pick(['largest', 'recent']); if (maybe(0.5)) f.limit = 1 + int(200); }
+    return fromParams(toParams(f));          // the usual order of keys
+  });
+}
+test('round trip holds for 2,000 random filter sets, and so does the link', () => {
+  for (const f of randomSets(2000)) {
     const text = toText(f, V), p = read(text);
     assert.deepEqual(p.filters, f, `“${text}”`);
     assert.deepEqual(p.unread, [], `“${text}”`);

@@ -61,7 +61,7 @@ const FILL = set('a|an|the|of|in|at|on|for|to|by|with|that|which|who|whose|are|i
 const CTX = set('with|has|have|had|having|whose|got|get|without');       // after these, a noun is a condition, not the subject
 const NEG = set('not|no|non|without|except|excluding|exclude|excluded|never|neither|nor|outside|minus|unless|zero');
 const STOP = set('in|with|since|that|and|or|from|before|after|over|under|at|who|which|raised|between|during|for|to|on|without|based|founded|top|largest|but');
-const NO = set('no|without|zero'), ADJ = set('a|an|any|the|tracked|known|named|single'), ART = set('a|an|its|their|the|on|out');
+const NO = set('no|without|zero'), ADJ = set('a|an|any|the|tracked|known|named|single'), ART = set('a|an|its|their|the|on');
 const INVNOUN = set('investors|investor|backers|backer|funders|money'), BASED = set('based|headquartered|located|hq');
 const HEAD = { raised: 'raised', raising: 'raised', funded: 'raised', funding: 'raised', awards: 'awards', award: 'awards', grants: 'awards', grant: 'awards' };
 const GLUE = set('a|an|total|of|in|equity|funding|capital|worth|totaling|totalling|venture'), MONEYNOUN = set('equity|funding|capital|money');
@@ -150,7 +150,7 @@ const one = (n, u, s, places) => { const x = n / u; return n >= u && Math.round(
 export const money = n => one(n, 1e9, 'B', 1000) || one(n, 1e6, 'M', 1000) || one(n, 1e3, 'K', 1) || `$${n.toLocaleString('en-US')}`;
 const some = r => Object.keys(r).length > 0;
 function rangeText(r) {
-  if (r.min != null && r.max != null) return r.min === r.max ? `exactly ${money(r.min)}` : `between ${money(r.min)} and ${money(r.max)}`;
+  if (r.min != null && r.max != null) return r.min === r.max ? `exactly ${money(r.min)}` : `between ${r.min < 1000 ? r.min + ' dollars' : money(r.min)} and ${money(r.max)}`;      // "2 dollars", so the unit after it is not taken as shared
   const lo = r.over != null ? `over ${money(r.over)}` : r.min != null ? `at least ${money(r.min)}` : '', hi = r.under != null ? `under ${money(r.under)}` : r.max != null ? `at most ${money(r.max)}` : '';
   return [lo, hi].filter(Boolean).join(' and ');
 }
@@ -227,7 +227,7 @@ export function toText(f, V) {
 // Returns { text, subject, filters, chips, unread, basis }. `today` is an ISO date; relative dates count back from it.
 export function parse(text, V, today = V.today) {
   const T = tokens(text), mark = T.map(() => 'no'), why = {}, chips = [], st = { subject: null, noun: null, ctx: false, neg: null };
-  const w = i => T[i]?.t, dash = i => i > 0 && i < T.length && /^\s*[-–—]\s*\$?$/.test(text.slice(T[i - 1].e, T[i].s));
+  const w = i => T[i]?.t, cut = i => i > 0 && i < T.length && /[,;:.!?()]/.test(text.slice(T[i - 1].e, T[i].s)), dash = i => i > 0 && i < T.length && /^\s*[-–—]\s*\$?$/.test(text.slice(T[i - 1].e, T[i].s));
   const look = (i, map = V.phrases, max = V.maxLen) => { for (let n = Math.min(max, T.length - i); n > 0; n--) { const hit = map.get(T.slice(i, i + n).map(k => k.t).join(' ')); if (hit) return { n, hit }; } return null; };
   const count = i => { const k = T[i]; return !k ? 0 : k.n != null ? (!k.unit && !k.money && !k.frac && k.n >= 1 && k.n <= 999 ? k.n : 0) : NUMW[k.t] || 0; };
   const year = i => { const k = T[i]; return k && k.n != null && k.digits === 4 && !k.unit && !k.money && !k.frac && k.n >= 1990 && k.n <= 2100 ? k.n : 0; };
@@ -254,7 +254,7 @@ export function parse(text, V, today = V.today) {
       if (u > 0 && !n && w(j) !== 'past' && w(j - 1) !== 'the' && !w(k).endsWith('s')) return { ...cal(w(k), 1), end: k + 1 };     // "last year": the calendar year before this one
       if (u) return { from: shift(today, -(n || 1), u), end: k + 1 };
     }
-    const lead = w(i), two = (k, seps) => { const p = period(k); if (!p) return null; const q = seps.has(w(p.end)) ? period(p.end + 1) : dash(p.end) ? period(p.end) : null; return q ? { from: p.from, to: q.to, end: q.end, both: true } : p; };
+    const lead = w(i), two = (k, seps) => { const p = period(k); if (!p) return null; const q = cut(p.end) ? null : seps.has(w(p.end)) ? period(p.end + 1) : dash(p.end) ? period(p.end) : null; return q ? { from: p.from, to: q.to, end: q.end, both: true } : p; };
     const TO = set('to|through|until'), p = period(i + 1), p2 = w(i + 1) === (lead === 'as' ? 'of' : 'to') ? period(i + 2) : null;
     if (lead === 'since' || lead === 'starting') { const q = p || (w(i + 1) === 'last' ? span(i + 1) : null); return q && { from: q.from, end: q.end }; }
     if (lead === 'from') { const r = two(i + 1, TO); return r && (r.both ? r : { from: r.from, end: r.end }); }
@@ -277,16 +277,16 @@ export function parse(text, V, today = V.today) {
     let n = k.n, end = i + 1, unit = k.unit, cash = k.money;
     if (n == null) { n = NUMW[k.t]; if (!n || !(w(i + 1)?.length > 2 && MULT[w(i + 1)])) return null; }
     if (!unit && MULT[w(end)] && (w(end).length > 2 || cash || w(end) === 'mm' || w(end) === 'bn')) unit = w(end++);
-    if (CUR.has(w(end))) { end++; cash = true; }
+    const word = CUR.has(w(end)); if (word) { end++; cash = true; }
     const bare = !unit && !cash && !(k.digits >= 5);
-    return bare && !loose ? null : { v: Math.round(n * (MULT[unit] || 1)), end, unit, bare, small: !unit && n < 1000 };
+    return bare && !loose ? null : { v: Math.round(n * (MULT[unit] || 1)), n, end, unit, bare, small: !unit && !word && n < 1000 };
   }
   // a sum with its comparison: over, under, at least, at most, between, exactly, "$5M+", "$1M to $5M"
   function sum(i) {
     const pair = (k, seps) => {
       const a = amount(k, true); if (!a) return null;
-      const b = seps.has(w(a.end)) ? amount(a.end + 1, true) : dash(a.end) ? amount(a.end, true) : null;
-      if (b && a.small && b.unit) { a.v = Math.round(a.v * MULT[b.unit]); a.bare = false; }
+      const b = cut(a.end) ? null : seps.has(w(a.end)) ? amount(a.end + 1, true) : dash(a.end) ? amount(a.end, true) : null;
+      if (b && a.small && b.unit && a.n < b.n) { a.v = Math.round(a.v * MULT[b.unit]); a.bare = false; }        // "$1-5M", "between 1 and 5 million": the unit is shared
       return a.bare || (b && b.bare) ? null : b ? { v: { min: Math.min(a.v, b.v), max: Math.max(a.v, b.v) }, end: b.end } : { v: a.v, end: a.end };
     };
     const c = look(i, CMP, 3), k = i + (c ? c.n : 0); let r;
@@ -295,12 +295,12 @@ export function parse(text, V, today = V.today) {
     else {
       r = pair(i, set('to|through')); if (!r) return null;
       if (typeof r.v === 'number') {
-        const e = r.end, more = w(e) === '+' || w(e) === 'plus' ? 1 : (w(e) === 'or' || w(e) === 'and') && set('more|up|above|over').has(w(e + 1)) ? 2 : 0, less = (w(e) === 'or' || w(e) === 'and') && set('less|under|below').has(w(e + 1)) ? 2 : 0;
+        const e = r.end, tail = (w(e) === 'or' || w(e) === 'and') && !amount(e + 2) ? w(e + 1) : '', more = w(e) === '+' || w(e) === 'plus' ? 1 : set('more|up|above|over').has(tail) ? 2 : 0, less = set('less|under|below').has(tail) ? 2 : 0;       // "$5M or more", but not "$5M and over $1M in awards"
         r = more ? { v: { min: r.v }, end: e + more } : less ? { v: { max: r.v }, end: e + less } : { v: { min: r.v, max: r.v }, end: e };
       }
     }
     const lower = v => v.over != null || v.min != null, upper = v => v.under != null || v.max != null;
-    if (lower(r.v) !== upper(r.v)) {          // a second bound: "over $1M and under $5M"
+    if (lower(r.v) !== upper(r.v) && !cut(r.end)) {          // a second bound: "over $1M and under $5M"
       const m = w(r.end) === 'and' || w(r.end) === 'but' ? r.end + 1 : r.end, c2 = look(m, CMP, 3), a2 = c2 && !['exact', 'between'].includes(c2.hit) && amount(m + c2.n);
       if (a2 && lower({ [c2.hit]: 1 }) !== lower(r.v)) r = { v: { ...r.v, [c2.hit]: a2.v }, end: a2.end };
     }
@@ -309,7 +309,7 @@ export function parse(text, V, today = V.today) {
   // "raised over $5M", "awards over $1M", "over $1M in awards", "with awards", a bare "$5M+"
   function cash(i) {
     let head = HEAD[w(i)], j = i;
-    if (w(i) === 'closed' && (ART.has(w(i + 1)) || amount(i + 1))) head = 'raised';        // "closed a round" is a raise, not a shutdown
+    if (w(i) === 'closed' && !cut(i + 1)) { let k = i + 1; while (ART.has(w(k))) k++; const e = look(k)?.hit[0]; if (sum(k) || (e && (e.kind === 'stages' || e.value === 'rounds'))) head = 'raised'; }        // "closed a seed round" is a raise; "closed" alone is a shutdown
     if (w(i) === 'public' && HEAD[w(i + 1)] === 'awards') { head = 'awards'; j++; }
     if (head) { j++; while (GLUE.has(w(j))) j++; }
     const a = sum(j);
@@ -381,7 +381,7 @@ export function parse(text, V, today = V.today) {
     return out.length ? { to: j, chips: out } : null;
   }
   // where a name may stop: the end, a comma or other punctuation, or a word the parser knows
-  const edge = e => e >= T.length || /[,;:.!?()]/.test(text.slice(T[e - 1].e, T[e].s)) || FILL.has(w(e)) || STOP.has(w(e)) || NEG.has(w(e)) || T[e].n != null || !!T[e].span || !!HEAD[w(e)] || FOUNDED.has(w(e)) || !!(look(e) || look(e, ORDER, 3) || look(e, CMP, 3) || look(e, MARK, 4) || look(e, V.investors, V.invLen));
+  const edge = e => e >= T.length || cut(e) || FILL.has(w(e)) || STOP.has(w(e)) || NEG.has(w(e)) || T[e].n != null || !!T[e].span || !!HEAD[w(e)] || FOUNDED.has(w(e)) || !!(look(e) || look(e, ORDER, 3) || look(e, CMP, 3) || look(e, MARK, 4) || look(e, V.investors, V.invLen));
   // "backed by X", "led by X and Y". A name that is not tracked stays unread with the words that follow it.
   function named(i) {
     const m = look(i, MARK, 4); if (!m) return null;

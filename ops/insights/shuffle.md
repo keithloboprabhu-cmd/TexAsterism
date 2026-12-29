@@ -1,6 +1,6 @@
 # Shuffle test
 
-Run on the build of 2026-12-28 (Form D through 2026-09-30), method version 1.0, 20 shuffled runs of each kind.
+Run on the build of 2026-12-28 (Form D through 2026-09-30), method version 1.1, 20 shuffled runs of each kind.
 To repeat: `PYTHONPATH=pipeline python3 -m wildcatter insights-shuffle`.
 
 The engine is run from start to finish on data in which one kind of label has been made meaningless, and the comparisons that still ship are counted.
@@ -8,10 +8,10 @@ A sound engine ships almost none. Single facts list records and test nothing, so
 
 | Labels shuffled | Comparisons tried per run | Shipped on the real data | Shipped across all shuffled runs | Shuffled runs with any |
 |---|---|---|---|---|
-| Period (each filing gets a random date in the 48 months the windows cover) | 240 | 1 | 2 | 2 of 20 |
+| Period (each filing gets a random date in the 48 months the windows cover) | 240 | 0 | 0 | 0 of 20 |
 | Group (sector dealt out again among startups; metro dealt out again among startups and funds together) | 77 | 2 | 0 | 0 of 20 |
 
-- period: shipped per shuffled run: [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0]; which: {'change.first_raises.metro.houston.24m': 1, 'change.dollars.texas.texas.12m': 1}
+- period: shipped per shuffled run: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 - group: shipped per shuffled run: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 
 What each shuffle can and cannot show: the period shuffle tests comparisons between periods and leaves comparisons between groups as they are; the group shuffle does the reverse. A change that is true statewide would still appear inside a randomly drawn group, so only the matching kind is counted for each shuffle.
@@ -28,3 +28,7 @@ The first design shipped 26 period findings in 20 shuffled runs (13 runs had at 
 - Metros were dealt out again among startups and among funds separately, which leaves the difference between where funds sit and where startups sit untouched, so the one comparison of funds against startups kept shipping. Metros are now dealt across startups and funds together.
 
 Neither fix changed a gate or a threshold, and the findings on the real data were the same before and after.
+
+## Run again after the independent check (method version 1.1)
+
+An independent check changed how fund managers are told apart (by the officers and directors their filings share, not by the first word of a fund's name) and what several single facts count. The mark for a manager's first filing is still made once, from the real dates, on the new key. The table above is from the engine as it stands after those changes.

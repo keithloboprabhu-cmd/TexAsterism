@@ -416,7 +416,7 @@ def run_gates(c: Candidate, m: Measure, s: dict) -> dict:
                                  f"would give {en:.2f} {unit}. With unconfirmed startups added the effect is {ew:.2f} {unit}.",
                                  effect_all_filings=en, effect_with_unconfirmed=ew)
             else:
-                g["time"] = gate(PASS, "Each fund is dated by its first filing, so nothing can arrive late; both windows end before the extract does.")
+                g["time"] = gate(PASS, "Each fund is dated by its first filing, so nothing can arrive late; the recent window ends where the Form D extract ends.")
     else:
         g["time"] = gate(NA, "Both sides cover the same window, so late filings touch them equally.")
     # 7 corrections

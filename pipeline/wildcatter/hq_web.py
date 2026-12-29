@@ -27,6 +27,7 @@ from .fetch import Fetcher
 from .names import GENERIC_TOKENS, aliases, core_name, normalize_domain, normalize_name, squash
 
 OUT = config.EXTRACTS / "hq_web.parquet"
+SAMPLE = config.ROOT / "ops" / "hq" / "sample.csv"
 STATS = config.CACHE / "hq_web" / "outcomes.json"
 COLS = ["domain", "name", "city", "state", "country", "basis", "quote", "page_url", "retrieved_at"]
 
@@ -528,9 +529,20 @@ def _scrub(q: str) -> str:
     return re.sub(r"\+?\(?\d{3}\)?[\s.\-]\d{3}[\s.\-]\d{4}", "…", q)
 
 
+PEOPLE_NEXT = re.compile(r"[\s,;(]+(?:and\s+|which\s+|that\s+)?(?:(?:is|was|were|are)\s+)?(?:co-?)?(?:founded|led|run|started|created|headed|owned|backed|funded)\s+(?:in\s+\d{4}\s+)?by\b.*$", re.I | re.S)
+
+
+def _cut(s: str, start: int, end: int) -> str:
+    """s[start:end] ending on a whole word, and before any 'founded by ...', which may name a person."""
+    part = s[start:end]
+    if end < len(s) and re.match(r"\w\w", s[end - 1:end + 1]):
+        part = part[:part.rfind(" ")] if " " in part else part
+    return PEOPLE_NEXT.sub("", part)
+
+
 def _quote(subject: str, gap: str, rest: str) -> str:
     """The company's words, cut to the claim. The middle is dropped when it is long or may name a person."""
-    rest = " ".join(rest.split())[:90].rstrip(" ,;")
+    rest = _cut(" ".join(rest.split()), 0, 90).rstrip(" ,;")
     if len(gap) > 60 or re.search(r"found|led|by|with|Dr\.|Mr\.|Ms\.", gap):
         gap = " … "
     return _scrub(" ".join(f"{subject}{gap}{rest}".split()))[:160]
@@ -562,7 +574,7 @@ def claims_in(page: Page, name_rx: str) -> tuple[list[Claim], bool]:
                 if not loc:
                     muddled = True
                     continue
-                out.append(Claim(loc, _quote(m.group("subj"), gap, s[m.start("trig"):m.end() + 60]), page.url, page.retrieved_at, "eadquarter" in m.group("trig")))
+                out.append(Claim(loc, _quote(m.group("subj"), gap, _cut(s, m.start("trig"), m.end() + 60)), page.url, page.retrieved_at, "eadquarter" in m.group("trig")))
             for m in fronted.finditer(s):
                 got = place_at(s[m.end():])
                 if not got:
@@ -575,7 +587,7 @@ def claims_in(page: Page, name_rx: str) -> tuple[list[Claim], bool]:
                 locs = _after(s[m.end():])
                 loc = _one(locs) if locs else None
                 if loc:
-                    out.append(Claim(loc, _quote("", "", s[m.start("trig"):m.end() + got[1] + 30]), page.url, page.retrieved_at, "eadquarter" in m.group("trig")))
+                    out.append(Claim(loc, _quote("", "", _cut(s, m.start("trig"), m.end() + got[1] + 30)), page.url, page.retrieved_at, "eadquarter" in m.group("trig")))
                 else:
                     muddled = True
             for m in possessive.finditer(s):
@@ -585,7 +597,7 @@ def claims_in(page: Page, name_rx: str) -> tuple[list[Claim], bool]:
                 locs = _after(rest) or [a.loc for a in us_addresses(rest[:120]) if a.theirs][:1]
                 loc = _one(locs) if locs else None
                 if loc:
-                    shown = _quote(m.group("subj") + " ", m.group("mid"), m.group("trig") + (rest[:60] if _after(rest) else "… " + f"{loc[0]}, {loc[1]}"))
+                    shown = _quote(m.group("subj") + " ", m.group("mid"), m.group("trig") + (_cut(rest, 0, 60) if _after(rest) else "… " + f"{loc[0]}, {loc[1]}"))
                     out.append(Claim(loc, shown, page.url, page.retrieved_at))
             out += _dash_based(s, name_rx, page)
         m = label.match(line)
@@ -607,7 +619,7 @@ def claims_in(page: Page, name_rx: str) -> tuple[list[Claim], bool]:
                     muddled = True
                     break
                 if hit:
-                    out.append(Claim(hit[0], _scrub(f"{line[:m.start('rest')].strip(' :|-') or 'Headquarters'}: {hit[0][0] or ''}, {hit[0][1] or hit[0][2]}")[:160], page.url, page.retrieved_at))
+                    out.append(Claim(hit[0], _scrub(f"{line[:m.start('rest')].strip(' :|–—-') or 'Headquarters'}: {hit[0][0] or ''}, {hit[0][1] or hit[0][2]}")[:160], page.url, page.retrieved_at))
                     break
     return out, muddled
 
@@ -630,10 +642,10 @@ def _dash_based(s: str, name_rx: str, page: Page) -> list[Claim]:
                     break
                 if re.match(r"\s*(?:\w+\s+){0,3}(?:team of|group of|subsidiary|division|affiliate|investors?|fund|vc|venture capital)\b", after, re.I):
                     break
-                out.append(Claim(got[0], _quote(s[lead.start():w.start()], "", s[w.start():m.end() + 40]), page.url, page.retrieved_at, False))
+                out.append(Claim(got[0], _quote(s[lead.start():w.start()], "", _cut(s, w.start(), m.end() + 40)), page.url, page.retrieved_at, False))
             elif re.match(rf"\s+(?:\w[\w-]*\s+){{0,3}}(?:startup|start-up|company|firm)?\s*{name_rx}(?!'s?\b)(?!\w)", after) and (page.kind == "about" or page.kind == "home") \
                     and not re.search(r"\b(with|by|from|via|through|at)\s+$", before):
-                out.append(Claim(got[0], _quote("", "", s[w.start():m.end() + 60]), page.url, page.retrieved_at, False))
+                out.append(Claim(got[0], _quote("", "", _cut(s, w.start(), m.end() + 60)), page.url, page.retrieved_at, False))
             break
     return out
 
@@ -816,5 +828,14 @@ def build(workers: int = 4) -> pd.DataFrame:
     return df
 
 
+def draw_sample(df: pd.DataFrame, n: int = 60, seed: int = 7) -> pd.DataFrame:
+    """n Texas rows and n from elsewhere, for someone other than the author to check against the pages."""
+    df = df.sort_values("domain")
+    tx = df["state"] == "TX"
+    return pd.concat([df[tx].sample(n, random_state=seed), df[~tx].sample(n, random_state=seed)])
+
+
 if __name__ == "__main__":
-    build()
+    rows = build()
+    SAMPLE.parent.mkdir(parents=True, exist_ok=True)
+    draw_sample(rows).to_csv(SAMPLE, index=False)

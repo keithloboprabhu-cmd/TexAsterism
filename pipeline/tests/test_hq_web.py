@@ -251,6 +251,23 @@ def test_quotes_carry_no_contact_details_or_people():
         assert not re.search(r"Jo Doe|555|@", row["quote"]) and len(row["quote"]) <= 160
 
 
+@pytest.mark.parametrize("said,kept", [
+    ("Acme Robotics is an Austin-based robotics company founded by Jordan Doe.", "Acme Robotics is an Austin-based robotics company"),
+    ("Acme Robotics is headquartered in Austin, Texas, and is led by Jordan Doe.", "Acme Robotics is headquartered in Austin, Texas"),
+    ("Acme Robotics is headquartered in Austin, Texas, and builds arms for international manufacturers of parts.",
+     "Acme Robotics is headquartered in Austin, Texas, and builds arms for international"),
+])
+def test_quotes_stop_before_people_and_on_a_whole_word(said, kept):
+    assert read(f"<p>{said}</p>")[1]["quote"] == kept
+
+
+def test_the_sample_is_half_texas_and_repeats():
+    df = pd.DataFrame({"domain": [f"d{i}.test" for i in range(40)], "state": ["TX", "CA", None, "TX"] * 10})
+    got = hq_web.draw_sample(df, n=5)
+    assert (got["state"] == "TX").sum() == 5 and len(got) == 10 and got["domain"].is_unique
+    assert got["domain"].tolist() == hq_web.draw_sample(df.iloc[::-1], n=5)["domain"].tolist()
+
+
 # ---- what a stated headquarters does to a company -----------------------------------------------------
 def site_rec(**kw):
     base = dict(mention_id="m", source="portfolio:x", family="investor_page", name="Acme", name_norm="acme", aliases=None, domain="acme.test", city=None, state=None,

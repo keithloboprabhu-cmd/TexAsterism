@@ -85,4 +85,4 @@ To refresh the sources, put a command such as `fetch formd` in `ops/request.txt`
 
 Read more: [METHODOLOGY](METHODOLOGY.md), [DECISIONS](DECISIONS.md), [WALKTHROUGH](WALKTHROUGH.md), [SPEC](SPEC.md), [STATUS](STATUS.md), [BACKLOG](BACKLOG.md).
 
-Built with [Claude Code](https://claude.com/claude-code). Map data © OpenStreetMap contributors, tiles by OpenFreeMap. Font: Inter (SIL OFL). Icons: Lucide (ISC). The interface follows the minimal-design-system skill (MIT), kept with the UI/UX Pro Max skill (MIT) in `.claude/skills`.
+Built with [Claude Code](https://claude.com/claude-code). Map boundaries and roads: U.S. Census Bureau (public domain). Font: Inter (SIL OFL). Icons: Lucide (ISC). The interface follows the minimal-design-system skill (MIT), kept with the UI/UX Pro Max skill (MIT) in `.claude/skills`.

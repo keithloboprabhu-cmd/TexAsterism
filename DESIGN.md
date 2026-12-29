@@ -3,7 +3,7 @@
 Minimal. The interface follows the minimal-design-system skill (`.claude/skills/minimal-design-system`):
 shadcn-style neutral tokens, one typeface, generous whitespace, borders before shadows, and colour only
 where it carries meaning. The skill is written for Tailwind and Google Fonts from a CDN. This site ships with
-no outside requests, so the same tokens and rules live in `site/css/app.css` as plain CSS, and Inter is bundled.
+no outside requests, so the same tokens and rules live in `site/css/almanac.css` and `site/css/app.css` as plain CSS, and Inter is bundled.
 
 ## Principles
 
@@ -19,8 +19,8 @@ no outside requests, so the same tokens and rules live in `site/css/app.css` as 
 4. **Type carries hierarchy.** Inter only. Size, weight and tight tracking separate levels; nothing is
    set in capitals, italics or a second face.
 5. **Whitespace before lines, lines before boxes, boxes before shadows.** Shadows are for things that float.
-6. **One layout per kind of page.** A canvas page (Night sky, Map) is a canvas with a dock on the right:
-   year control, tabs, list. A data page is a title, a row of stat cards, then cards.
+6. **One main thing per page.** Tonight is one sentence over the sky. Explore is one request over one stage.
+   There are no stat cards; a number appears in a sentence, underlined, and opens its records.
 7. **Every number opens its records**, and every chart has a table twin.
 8. **Say what is not known**, in a quiet note that shows its first sentence and opens for the rest.
 
@@ -28,10 +28,9 @@ no outside requests, so the same tokens and rules live in `site/css/app.css` as 
 
 | Role | Dark | Light |
 |---|---|---|
-| Background, card | `#09090b` | `#ffffff` |
-| Hover, selected | `#18181b` `#27272a` | `#f4f4f5` `#e4e4e7` |
-| Border, strong border | `#27272a` `#3f3f46` | `#e4e4e7` `#d4d4d8` |
-| Text, secondary, tertiary | `#fafafa` `#a1a1aa` `#8b8b95` | `#09090b` `#52525b` `#71717a` |
+| Background, card | `#06080f` `#0b0f18` | `#f8f9fb` `#ffffff` |
+| Hover, selected | `#121826` `#1c2436` | `#eef0f4` `#dfe3ea` |
+| Text, secondary, tertiary | `#eef0f6` `#aab1c1` `#868ea1` | `#0f131d` `#434b5c` `#5f6778` |
 | Focus ring | `#d4d4d8` | `#18181b` |
 | Star gold (points) | `#f0ad5c` | `#b5650f` |
 | Constellation blue (brand) | `#7692f2` | `#3657cc` |
@@ -47,19 +46,22 @@ cards 24px, gaps 16 to 32px.
 
 ## Layout
 
-- **Shell.** A sidebar with five labelled groups (Explore, Directory, Analysis, Updates, About the data) and a
-  top bar holding search, the command bar and the filters. A filter shows only its name until it is set.
-  The sidebar folds to icons under 1240px; phones get a bottom bar of four views and a More sheet.
-- **Night sky.** Each startup is a point above the horizon: across is metro, west to east; up is equity
-  raised on a log scale; opacity is how recently it has a dated fact; a ring is an exit. An investor's
-  tracked startups can be joined as a constellation, up to three at once, and the choice is kept in the URL.
+- **Shell.** Five destinations: Tonight, Explore, Investors, Issues, Data. Along the top on a desktop, along the
+  bottom on a phone. Older pages sit in a second row under the destination that owns them.
+- **Tonight.** A dated page. One finding in large type over the empty west of the sky; arrow keys turn the plate.
+  "Count them" moves the same stars into ranks so the finding can be counted.
+- **Explore.** A request written as a sentence. Under each part is the count left after it. Sky, map and table are
+  one result set on one stage, and the selection is kept between them.
+- **Sky.** Across is metro, west to east; up is equity raised on a log scale; brightness is how recently a startup
+  has a dated fact; a ring is an exit. The haze is the density of the tracked startups. In the light theme it
+  prints as stepped contours and the stars as ink discs.
 - **Map.** A plain map: Texas as one flat shape, startups as points, investors as blue diamonds. County lines
   and roads appear only when zoomed in.
-- **Pages.** Title and one-sentence description, stat cards, then cards for tables and charts.
+- **Pages.** Title, one-sentence description, a line of underlined figures, then tables and charts.
 
 ## Rules
 
 - Icons are Lucide at 1.75px stroke. No emoji.
-- No gradients, glows, decorative blur or textures. Blur is used only behind the top bar and floating panels.
+- No decorative gradients, blur or textures. The soft light around a star and the haze encode brightness and density.
 - Identity is never colour alone: points, diamonds and rings differ in shape, and status badges carry text.
 - Text meets 4.5:1, focus is always visible, motion stops under reduced-motion.

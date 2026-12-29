@@ -1,5 +1,10 @@
 investor_id,company_name,domain,city,state,how,page,words,read_on
 draper-associates,Autolane,goautolane.com,Austin,TX,only address on the site,https://goautolane.com/,"Austin, TX",2026-12-29
+valor-equity-partners,Aalo Atomics,aalo.com,Austin,TX,headquarters named,https://aalo.com/contact,"Headquarters & Manufacturing … Austin, Texas",2026-12-29
+valor-equity-partners,Saronic,saronic.com,Austin,TX,another investor's list,https://www.overmatch.vc/portfolio,overmatch-ventures,2026-12-25
+valor-equity-partners,Solugen,solugen.com,Houston,TX,only address on the site,https://solugen.com/,"Houston, TX 77035",2026-12-29
+valor-equity-partners,Brassica,brassicafin.com,Houston,TX,another investor's list,https://www.mercuryfund.com/portfolio,mercury-fund,2026-12-25
+valor-equity-partners,Slingshot Aerospace,slingshotaerospace.com,Austin,TX,another investor's list,https://www.draper.vc/portfolio?4e961c0f_page=4,draper-associates,2026-12-29
 liquid-2-ventures,Colossal Biosciences,colossal.com,Dallas,TX,another investor's list,https://www.draper.vc/portfolio,draper-associates,2026-12-29
 liquid-2-ventures,Solugen,solugen.com,Houston,TX,only address on the site,https://solugen.com/,"Houston, TX 77035",2026-12-29
 liquid-2-ventures,Jasper,jasper.ai,Austin,TX,another investor's list,https://www.insightpartners.com/portfolio/,insight-partners,2026-12-25
@@ -17,6 +22,15 @@ centana-growth-partners,RepeatMD,repeatmd.com,Houston,TX,only address on the sit
 centana-growth-partners,SpyCloud,spycloud.com,Austin,TX,headquarters named,https://spycloud.com/company/,"a cyber security company based in Austin, Texas",2026-12-29
 centana-growth-partners,The Helper Bees,thehelperbees.com,Austin,TX,headquarters named,https://www.thehelperbees.com/company/careers,"Headquarters in: Austin, TX",2026-12-29
 centana-growth-partners,Vividly,govividly.com,Spring,TX,only address on the site,https://www.govividly.com/privacy-policy,"Vividly Inc., … Spring, TX",2026-12-29
+general-catalyst,Saronic,saronic.com,Austin,TX,another investor's list,https://www.overmatch.vc/portfolio,overmatch-ventures,2026-12-25
+general-catalyst,Ladder,joinladder.com,Austin,TX,address in the page markup,https://joinladder.com/,"schema.org address: Austin, TX",2026-12-29
+general-catalyst,Literati,literati.com,Austin,TX,another investor's list,https://www.silvertonpartners.com/portfolio/,silverton-partners,2026-12-25
+general-catalyst,Vulcan Technologies,vulcan-tech.com,Austin,TX,address in the page markup,https://vulcan-tech.com/,"schema.org address: Austin, TX",2026-12-29
+general-catalyst,Oceans Healthcare,oceanshealthcare.com,Plano,TX,only address on the site,https://oceanshealthcare.com/,"Plano, TX 75024",2026-12-29
+general-catalyst,Fundbox,fundbox.com,Dallas,TX,address in the page markup,https://fundbox.com/,"schema.org address: Dallas, TX",2026-12-29
+general-catalyst,Disclo,disclo.com,Austin,TX,another investor's list,https://www.ycombinator.com/companies/disclo,yc-texas,2026-12-25
 techstars-venture-capital-fund,Self,self.inc,Austin,TX,another investor's list,https://www.silvertonpartners.com/portfolio/,silverton-partners,2026-12-25
+founders-fund,Solugen,solugen.com,Houston,TX,only address on the site,https://solugen.com/,"Houston, TX 77035",2026-12-29
+founders-fund,Workrise,workrise.com,Austin,TX,only address on the site,https://workrise.com/,"Austin, TX 78701",2026-12-29
 alumni-ventures,Aalo Atomics,aalo.com,Austin,TX,headquarters named,https://aalo.com/contact,"Headquarters & Manufacturing … Austin, Texas",2026-12-29
 chicago-ventures,ZenBusiness,zenbusiness.com,Austin,TX,headquarters named,https://www.zenbusiness.com/contact-us/,"The ZenBusiness headquarters are in Austin, Texas",2026-12-29

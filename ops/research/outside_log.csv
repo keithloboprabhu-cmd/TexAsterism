@@ -19,3 +19,13 @@ rank,investor_id,outcome,page,read_on,companies_listed,texas_recorded,place_not_
 18,centana-growth-partners,read,https://www.centana.com/portfolio,2026-12-29,35,4,24,"Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv). CertifID names two offices and no headquarters, so it is not recorded."
 19,chicago-ventures,read,https://www.chicagoventures.com/companies,2026-12-29,4,1,3,"Our file held page 1 only; page 2 adds four companies, one Texan. Counts are for the pages added now."
 20,flyover-capital,read,https://flyovercapital.com/portfolio/,2026-12-25,35,,,Already read; portfolio/flyover-capital.csv is under 60 days old and was not collected again.
+21,founders-fund,read,https://foundersfund.com/portfolio/,2026-12-29,64,2,62,Names only. Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv).
+22,gv-google-ventures,read,https://www.gv.com/portfolio/,2026-12-25,657,,,Already read; portfolio/gv.csv is under 60 days old and was not collected again.
+23,lowercarbon-capital,read,https://lowercarbon.com/companies/,2026-12-25,103,,,Already read; portfolio/lowercarbon-capital.csv is under 60 days old and was not collected again.
+24,moneta-ventures,read,https://www.moneta.vc/portfolio,2026-12-25,53,,,Already read; portfolio/moneta-ventures.csv is under 60 days old and was not collected again.
+25,nea,read,https://www.nea.com/portfolio,2026-12-25,925,,,Already read; portfolio/nea.csv is under 60 days old and was not collected again.
+26,valor-equity-partners,read,https://www.valorep.com/portfolio,2026-12-29,224,8,158,Places come from its profile pages; the rest are names. Mythic (Redwood City and Austin) left out. Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv).
+27,vista-equity-partners,read,https://www.vistaequitypartners.com/companies/,2026-12-29,,,,"Buyout firm: it owns the companies outright, so none is recorded (decision 39). Not counted."
+28,blackrock,no public list,https://www.blackrock.com/,2026-12-29,,,,
+29,edison-partners,read,https://www.edisonpartners.com/portfolio,2026-12-29,56,9,0,"One page per company, with place and year. Exited companies are pictures without names. momoGood left out: Edison says Plano, its own site Seattle."
+30,general-catalyst,read,https://www.generalcatalyst.com/portfolio,2026-12-29,534,7,329,Our file held page 1 only; pages 2 to 7 read. The /list page is closed by robots.txt. Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv). Counts are for the pages added now.

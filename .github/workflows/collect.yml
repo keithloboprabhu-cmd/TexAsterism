@@ -40,8 +40,8 @@ jobs:
           git config user.name "wildcatter-collect"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python -m wildcatter build-db > ops/logs/build-db.log 2>&1 && python -m pytest -q pipeline/tests >> ops/logs/build-db.log 2>&1 \
-            || { echo "::warning::rebuild or tests failed; the site keeps its last good data"; git checkout -- site/data COVERAGE.md; git clean -fdq site/data; }
-          git add data ops/logs site/data COVERAGE.md
+            || { echo "::warning::rebuild or tests failed; the site keeps its last good data"; git checkout -- site/data COVERAGE.md ops/insights; git clean -fdq site/data; }
+          git add data ops/logs ops/insights site/data COVERAGE.md
           git diff --cached --quiet && exit 0
           git commit -qm "Refresh collected data"
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && exit 0; sleep 5; done; exit 1

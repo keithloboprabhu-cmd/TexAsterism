@@ -8,8 +8,10 @@ Stages (run in this order by `all`):
   resolve   entity resolution
   build     analytics layer (definitions, labels, reconciliation)
   export    write site/data
+  insights  gated statements for the site (site/data/insights.json) and the rejected log (ops/insights)
   places    street-level business addresses from filings and websites (network; run after fetch)
-`build-db` = load + resolve + build + export (no network; what CI runs).
+  insights-shuffle  rerun the insight engine on shuffled labels and write ops/insights/shuffle.md (slow; not part of build-db)
+`build-db` = load + resolve + build + export + insights + momentum + coverage (no network; what CI runs).
 """
 from __future__ import annotations
 
@@ -17,7 +19,7 @@ import json
 import sys
 
 from . import build as build_mod
-from . import coverage, db, export as export_mod, geo, momentum, resolve
+from . import coverage, db, export as export_mod, geo, insights, momentum, resolve
 from .fetch import utc_today
 from .sources import curated, sbir
 
@@ -67,10 +69,14 @@ def main(argv=None) -> int:
     if stage == "sites":
         from .sources import sites
         return sites.main(argv[1:] or ["--all"])
+    if stage == "insights-shuffle":
+        print(json.dumps(insights.write_shuffle(db.connect(read_only=True), int(argv[1]) if len(argv) > 1 else 20)))
+        return 0
     con = db.connect()
     steps = {"load": [load], "resolve": [lambda c: {k: resolve.run(c, k) for k in ("company", "investor")}],
-             "build": [build_mod.build], "export": [export_mod.export], "momentum": [momentum.run], "coverage": [coverage.run]}
-    order = ["load", "resolve", "build", "export", "momentum", "coverage"]
+             "build": [build_mod.build], "export": [export_mod.export], "insights": [insights.run], "momentum": [momentum.run],
+             "coverage": [coverage.run]}
+    order = ["load", "resolve", "build", "export", "insights", "momentum", "coverage"]
     todo = order if stage in ("build-db", "all") else [stage]
     for s in todo:
         for fn in steps[s]:

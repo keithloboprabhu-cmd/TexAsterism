@@ -17,3 +17,4 @@
 | Kind of money, after a full re-read | 50 new rows, blind | 1 (2.0%) | 58 rows kept | Accepted. Orchard's page does call its list equity rounds; fixed. |
 | Same money or different, 162 pairs | 50 pairs, 49 decidable | 1 (2.0%) | | Accepted. The one error ($5,000) came from comparing filing dates; the rule now compares stated first sales. The checker also found an old notice amended to report a new raise (Lung Therapeutics, about $24M too much); a rule now places such amendments by the first sale they state. It moved 10 companies. |
 | Headquarters from company sites | 150 rows, blind, fresh sample | 3 (2.0%) | 3 corrected | Accepted: 1,083 companies placed. Same rate for all three kinds of evidence. |
+| Young startups (programs, competitions, rounds, 2021 on) | 65 of 220 rows | 2 (3.1%) | 1 flagged | Accepted. Both fixed; every company address in the batch opened, and four that now lead to gambling sites were removed. |

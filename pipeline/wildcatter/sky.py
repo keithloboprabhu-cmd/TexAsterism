@@ -9,6 +9,7 @@ the page needs no coordinate for a startup inside a metro.
 """
 from __future__ import annotations
 
+import csv
 import json
 import re
 
@@ -56,10 +57,43 @@ def build(core: dict, insights: dict | None = None) -> dict:
             "industries": core["industries"], "cities": cities, "n": len(kept), "stars": cols, "outside": outside, "funds": funds}
 
 
+def rejected(path) -> list[list]:
+    """The questions that did not hold, each with the test that stopped it, from the engine's own log. Nothing is recomputed."""
+    if not path.exists():
+        return []
+    num = lambda v: None if v in ("", None) else float(v)
+    with path.open(newline="") as f:
+        return [[r["id"], r["kind"], r["scope_type"], r["scope"], r["window_months"] or None, num(r["n_a"]), num(r["n_b"]),
+                 r["stopped_by"], r["reason"]] for r in csv.DictReader(f)]
+
+
+def round_sources(shards: list[dict]) -> dict:
+    """Rounds that rest on more than one source, or whose amount comes from another source than the first link.
+    Key: company id | date. Value: the amount shown, how it was taken, then [kind, url, amount as that source states it]."""
+    out = {}
+    for shard in shards:
+        for cid, d in shard.items():
+            for r in d.get("rounds", []):
+                src = [["formd" if x.get("type") == "formd" or "sec.gov" in (x.get("url") or x.get("source_url") or "") else "news",
+                        x.get("url") or x.get("source_url"), x.get("amount")] for x in r.get("sources", []) if x.get("url") or x.get("source_url")]
+                seen, uniq = set(), []
+                for x in src:
+                    if x[1] not in seen:
+                        seen.add(x[1])
+                        uniq.append(x)
+                if len(uniq) > 1 and r.get("date"):
+                    out[f"{cid}|{r['date']}"] = [r.get("amount"), r.get("basis"), uniq]
+    return out
+
+
 def run(con=None) -> dict:
     out = config.SITE_DATA
     core = json.loads((out / "core.json").read_text())
     ins = out / "insights.json"
     sky = build(core, json.loads(ins.read_text()) if ins.exists() else None)
     (out / "sky.json").write_text(json.dumps(sky, separators=(",", ":"), ensure_ascii=False))
-    return {"stars": sky["n"], "bytes": (out / "sky.json").stat().st_size}
+    rej = rejected(config.ROOT / "ops" / "insights" / "rejected.csv")
+    (out / "rejected.json").write_text(json.dumps({"cols": ["id", "kind", "scope_type", "scope", "months", "n_a", "n_b", "stopped_by", "reason"], "rows": rej}, separators=(",", ":"), ensure_ascii=False))
+    srcs = round_sources([json.loads(p.read_text()) for p in sorted((out / "company").glob("*.json"))])
+    (out / "round_sources.json").write_text(json.dumps(srcs, separators=(",", ":"), ensure_ascii=False))
+    return {"stars": sky["n"], "bytes": (out / "sky.json").stat().st_size, "rejected": len(rej), "rounds_with_two_sources": len(srcs)}

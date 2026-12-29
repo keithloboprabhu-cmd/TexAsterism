@@ -17,12 +17,14 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2309090b'/%3E%3Cpath d='M5.2 14.7L11.2 14.5L11.3 5.6L16.4 5.6L16.4 9.4L21.1 10.9L26.5 11.4L26.8 19.0L22.5 21.7L21.2 26.4L17.3 23.4L14.0 18.9L11.2 20.4L8.9 19.3Z' fill='none' stroke='%23fafafa' stroke-width='1.3' stroke-linejoin='round' opacity='.75'/%3E%3Cg fill='%23fafafa'%3E%3Ccircle cx='5.2' cy='14.7' r='1.7'/%3E%3Ccircle cx='11.3' cy='5.6' r='1.7'/%3E%3Ccircle cx='26.5' cy='11.4' r='1.7'/%3E%3Ccircle cx='21.2' cy='26.4' r='1.7'/%3E%3C/g%3E%3Ccircle cx='19.8' cy='17.8' r='2.4' fill='%23f0ad5c'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/almanac.css">
 <script>
-  // theme before paint: saved choice, else the OS setting
+  // Dark, always, unless the reader has chosen the printed sheet here before. The device setting is not followed.
   (function () {
-    try {
-      var t = localStorage.getItem('wc-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-      document.documentElement.dataset.theme = t;
-    } catch (e) {}
+    var t = 'dark';
+    try { if (localStorage.getItem('wc-theme') === 'light') t = 'light'; } catch (e) {}
+    document.documentElement.dataset.theme = t;
+    if (t === 'light') document.querySelector('meta[name="theme-color"]').content = '#f7f3e9';
+    // pages that need every record ask for it at once, beside the code
+    if (/^#\/?(explore|investor|startup|compare|sky|startups)/.test(location.hash)) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'fetch'; l.href = 'data/core.json'; l.crossOrigin = 'anonymous'; document.head.appendChild(l); }
   })();
 </script>
 </head>

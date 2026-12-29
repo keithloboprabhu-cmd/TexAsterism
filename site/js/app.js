@@ -58,7 +58,7 @@ window.wc = { setFilters };
 $('#scrim').onclick = () => old().then(o => o.u.closeLedger());
 new MutationObserver(() => { if ($('#main').classList.contains('old')) old().then(o => o.u.foldNotes($('#main'))); }).observe($('#main'), { childList: true, subtree: true });
 
-export function toggleTheme() { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#06080f' : '#f8f9fb'; try { localStorage.setItem('wc-theme', t); } catch { /* private mode */ } current?.mod.leave?.(); current = null; route(); }
+export function toggleTheme() { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#06080f' : '#f7f3e9'; try { localStorage.setItem('wc-theme', t); } catch { /* private mode */ } current?.mod.leave?.(); current = null; route(); }
 $('#theme').onclick = toggleTheme;
 const ask = () => import('./command.js').then(m => m.open({ core, DEST, SUB, toggleTheme }));
 $('#find').onclick = ask;

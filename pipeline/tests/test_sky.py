@@ -34,3 +34,17 @@ def test_built_file_agrees_with_core():
     got = {i or sky.slug(n): e for i, n, e in zip(st["id"], st["name"], st["equity"])}
     assert got.keys() == want.keys() and s["as_of"] == core["meta"]["as_of"]
     assert all(abs(got[k] - want[k]["equity"]) < 1 for k in want)
+
+
+def test_rejected_and_round_sources(tmp_path):
+    f = tmp_path / "r.csv"
+    f.write_text("id,family,kind,audience,scope_type,scope,window_months,n_a,n_b,value_a,value_b,effect,low_95,high_95,p,p_adjusted,stopped_by,failed_gates,reason\n"
+                 "q.one,change,proportion,vc,metro,austin,,13,20,,,,,,,,size,size|noise,Too small.\n")
+    assert sky.rejected(f) == [["q.one", "proportion", "metro", "austin", None, 13.0, 20.0, "size", "Too small."]]
+    assert sky.rejected(tmp_path / "none.csv") == []
+    shard = {"a": {"rounds": [{"date": "2022-01-31", "amount": 14.2e6, "basis": "form_d_total_sold", "sources": [
+        {"type": "round", "source_url": "https://news/x-raises-16-2m", "amount": 16.2e6}, {"type": "formd", "url": "https://www.sec.gov/f", "amount": 14.2e6}]},
+        {"date": "2020-01-01", "amount": 1.0, "sources": [{"type": "formd", "url": "https://www.sec.gov/g", "amount": 1.0}]}]}}
+    out = sky.round_sources([shard])
+    assert list(out) == ["a|2022-01-31"]                      # one source: nothing to choose between
+    assert out["a|2022-01-31"] == [14.2e6, "form_d_total_sold", [["news", "https://news/x-raises-16-2m", 16.2e6], ["formd", "https://www.sec.gov/f", 14.2e6]]]

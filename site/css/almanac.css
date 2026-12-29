@@ -16,15 +16,16 @@
   --map-land: #0c111c; --map-water: #06080f; --map-line: #1d2434; --map-outside-land: #06080f; --map-edge: #38425a; --map-road: #20283a;
 }
 :root[data-theme="light"] {
+  /* the printed sheet: warm paper, brown-black ink, the Milky Way as cool tints */
   color-scheme: light;
-  --bg: #f8f9fb; --sky-0: #f8f9fb; --sky-1: #f8f9fb; --surface: #ffffff; --surface-2: #eef0f4; --surface-3: #dfe3ea; --pop: #ffffff; --land: #ffffff;
-  --line: #d6dbe4; --line-soft: #e6e9ef; --line-strong: #b3bbc9; --rule: #dde2ea;
-  --ink: #0f131d; --ink-2: #434b5c; --ink-3: #5f6778;
-  --focus: #2f50c8; --on-ink: #f8f9fb; --bar: #b5650f; --brand: #2f50c8; --on-brand: #ffffff;
-  --star: #854603; --flare: #a85c0c; --bonnet: #2f50c8; --sage: #1b7d58; --violet: #6a4bc9; --oxide: #bb432c; --steel: #71717a; --flare-hot: #7a3f00; --rock: #b3bbc9; --mesa: #f8f9fb;
-  --mw-1: #eef2f8; --mw-2: #e2e8f2; --mw-3: #d3dcea;
-  --ok: #04724f; --info: #1d56c4; --shadow: 0 16px 44px rgba(15, 19, 29, .14);
-  --map-land: #ffffff; --map-water: #f1f3f7; --map-line: #dde2ea; --map-outside-land: #f1f3f7; --map-edge: #8e97a8; --map-road: #d2d8e2;
+  --bg: #f7f3e9; --sky-0: #f7f3e9; --sky-1: #f7f3e9; --surface: #fcfaf4; --surface-2: #efebdf; --surface-3: #e3decf; --pop: #fffdf8; --land: #fcf9f1;
+  --line: #dcd7c7; --line-soft: #e8e4d6; --line-strong: #b3ad9a; --rule: #e2decf;
+  --ink: #17181c; --ink-2: #44464d; --ink-3: #5f6067;
+  --focus: #2c4bbd; --on-ink: #f7f3e9; --bar: #9a5309; --brand: #2c4bbd; --on-brand: #ffffff;
+  --star: #7e3f04; --flare: #9a5309; --bonnet: #2c4bbd; --sage: #17714f; --violet: #6243bd; --oxide: #b03d27; --steel: #77756c; --flare-hot: #6b3600; --rock: #b3ad9a; --mesa: #f7f3e9;
+  --mw-1: #e9ebe6; --mw-2: #d9e0e2; --mw-3: #c6d2da;
+  --ok: #04724f; --info: #1d56c4; --shadow: 0 16px 44px rgba(40, 34, 20, .16);
+  --map-land: #fcf9f1; --map-water: #ece8db; --map-line: #dcd7c7; --map-outside-land: #ece8db; --map-edge: #8e897a; --map-road: #d3cebd;
 }
 * { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
 html, body { height: 100%; margin: 0; }

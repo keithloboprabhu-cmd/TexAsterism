@@ -49,3 +49,13 @@ rank,investor_id,outcome,page,read_on,companies_listed,texas_recorded,place_not_
 48,lerer-hippeau,list needs a browser we may not use,https://www.lererhippeau.com/portfolio,2026-12-29,84,2,69,About 88 are readable; the rest load on a click. Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv).
 49,magnetar-capital,no public list,https://www.magnetar.com/,2026-12-29,,,,
 50,missionog,read,https://missionog.com/partner-companies/,2026-12-29,35,3,26,Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv).
+51,paradigm,read,https://www.paradigm.xyz/portfolio,2026-12-29,17,0,17,Names only; no page we read places any of them in Texas.
+52,prelude-ventures,read,https://www.preludeventures.com/portfolio,2026-12-25,63,,,Already read; portfolio/prelude-ventures.csv is under 60 days old and was not collected again.
+53,redpoint-ventures,list needs a browser we may not use,https://www.redpoint.com/companies/,2026-12-29,,,,
+54,sequoia-capital,list needs a browser we may not use,https://www.sequoiacap.com/our-companies/,2026-12-29,,,,Only featured stories are in the page.
+55,silicon-valley-bank,no public list,https://www.svb.com/recent-transactions,2026-12-29,,,,"A bank; the page lists loans, not investments."
+56,tdf-ventures,read,https://www.tdfventures.com/companies,2026-12-25,57,,,Already read; portfolio/tdf-ventures.csv is under 60 days old and was not collected again.
+57,adams-street-partners,list needs a browser we may not use,https://www.adamsstreetpartners.com/entrepreneurs/venture-growth-investments/,2026-12-29,24,0,0,"Readable up to about the letter C. Alula left out: the list says Texas, its own site St. Paul, Minnesota."
+58,autotech-ventures,read,https://www.autotechvc.com/portfolio,2026-12-29,30,1,23,Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv).
+59,bain-capital-ventures,list needs a browser we may not use,https://baincapitalventures.com/portfolio/,2026-12-29,33,,,Our file of 2026-12-25 holds the 32 readable companies; the rest load on a click.
+60,ballast-point-ventures,no answer,https://www.ballastpointventures.com/,2026-12-29,,,,The /portfolio address answers 404 without the secure connection.

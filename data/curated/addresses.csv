@@ -112,7 +112,7 @@ startup,dowley-security-systems,Dowley Security Systems,10780 Kempwood Drive,Hou
 startup,strike-photonics,Strike Photonics,600 Millennium Dr,Allen,75013,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&company=strike+photonics&type=&owner=include&count=10,2026-12-27,AI research agent
 startup,ranchbot,Ranchbot,"1701 River Run, Suite 1109",Fort Worth,76107,https://ranch-bot.com/,2026-12-27,AI research agent
 startup,voltagrid,VoltaGrid,10800 Telge Road,Houston,77095,https://voltagrid.com/contact/,2026-12-27,AI research agent
-startup,caris-life-sciences,Caris Life Sciences,"750 West John Carpenter Freeway, Suite 800",Irving,75039,https://investor.carislifesciences.com/shareholder-services/faqs,2026-12-27,AI research agent
+startup,caris-life-sciences,Caris Life Sciences,"750 West John Carpenter Freeway, Suite 800",Irving,75039,https://www.carislifesciences.com/about/contact/,2026-12-29,AI research agent
 startup,invicti-security,Invicti Security,"7171 Southwest Parkway, Bldg 300, Suite 475",Austin,78735,https://invicti.com/contact,2026-12-27,AI research agent
 startup,cloverleaf-infrastructure,Cloverleaf Infrastructure,"712 Main Street, Suite 3100",Houston,77002,https://cloverleafinfra.com/contact-us,2026-12-27,AI research agent
 startup,verily,Verily,"2999 Olympus Blvd, Ste 1000",Dallas,75019,https://verily.com/contact,2026-12-27,AI research agent
@@ -143,7 +143,7 @@ startup,liquidstack,LiquidStack,1628 W. Crosby Road,Carrollton,75006,https://dal
 startup,service-fusion,Service Fusion,"901 W Walnut Hill Ln, Suite 130 B",Irving,75038,https://www.servicefusion.com/llm-info,2026-12-27,AI research agent
 startup,helix-earth-technologies,Helix Earth Technologies,"6961 Brookhollow West Dr, Suite 190",Houston,77040,https://www.helixearth.com/contact,2026-12-27,AI research agent
 startup,kanin-energy,Kanin Energy,4200 San Jacinto St.,Houston,77004,https://www.kaninenergy.com/contact,2026-12-27,AI research agent
-startup,applied-carbon,Applied Carbon,9110 Taub Road,Houston,77064,https://retirements.puro.earth/website/listing/audit_pdf/144,2026-12-27,AI research agent
+startup,applied-carbon,Applied Carbon,9110 Taub Road,Houston,77064,https://appliedcarbon.com/privacy-policy,2026-12-29,AI research agent
 startup,alto-experience,Alto Experience,141 Manufacturing St,Dallas,75207,https://www.ridealto.com/privacy-policy,2026-12-27,AI research agent
 startup,sitepro,SitePro,9502 US Highway 87,Lubbock,79423,https://www.sitepro.com/contact,2026-12-27,AI research agent
 startup,halo-body-cameras,HALO Body Cameras,"4400 State Highway 121, Suite 300",Lewisville,75056,https://halosbodycams.com/about-us,2026-12-27,AI research agent
@@ -176,7 +176,7 @@ startup,infinitum-electric,Infinitum Electric,"12234 N IH 35 SB, Building B, Sui
 startup,flash,Flash,"2500 Bee Caves Road, Building 3, Suite 400",Austin,78746,https://www.flashparking.com/contact/,2026-12-27,AI research agent
 startup,zenbusiness,Zenbusiness,"5511 Parkcrest Drive, Suite 103",Austin,78731,https://www.zenbusiness.com/support-privacy-policy/,2026-12-27,AI research agent
 startup,jasper-ai,Jasper.ai,"3001 Bee Caves Rd., Suite 100A",Rollingwood,78746,https://www.jasper.ai/legal/privacy,2026-12-27,AI research agent
-startup,yesway,Yesway,2301 Eagle Parkway,Fort Worth,76177,https://yesway.gcs-web.com/static-files/026fdc38-39d8-49d2-b594-19a8c7033a0f,2026-12-27,AI research agent
+startup,yesway,Yesway,2301 Eagle Parkway,Fort Worth,76177,https://www.tdlr.texas.gov/TABS/Search/Print/TABS2024016372,2026-12-29,AI research agent
 startup,applied-blockchain,Applied Blockchain,"3811 Turtle Creek Blvd., Suite 2100",Dallas,75219,https://www.applieddigital.com/contact,2026-12-27,AI research agent
 startup,anaconda,Anaconda,901 East 6th Street,Austin,78702,https://www.anaconda.com/contact,2026-12-27,AI research agent
 startup,cs-disco,CS Disco,"111 Congress Ave, Suite 900",Austin,78701,https://csdisco.com/contact-us,2026-12-27,AI research agent
@@ -190,7 +190,7 @@ startup,colubrismx,ColubrisMX,"9310 Kirby Drive, Suite 100",Houston,77054,https:
 startup,macrofab,Macrofab,"10305 Round Up Lane, #400",Houston,77064,https://www.macrofab.com/company,2026-12-27,AI research agent
 startup,tango-networks,Tango Networks,"2601 Network Blvd, Suite 410",Frisco,75034,https://tango-networks.com/contact,2026-12-27,AI research agent
 startup,nauticus-robotics,Nauticus Robotics,"17146 Feathercraft Lane, Suite 450",Webster,77598,https://nauticusrobotics.com/contact/,2026-12-27,AI research agent
-startup,instil-bio,Instil Bio,"3963 Maple Avenue, Suite 350",Dallas,75219,https://instilbio.gcs-web.com/static-files/979f3cb7-bf8d-4643-84bf-55a255d21ba8,2026-12-27,AI research agent
+startup,instil-bio,Instil Bio,"3963 Maple Avenue, Suite 350",Dallas,75219,https://stockanalysis.com/stocks/til/company/,2026-12-29,AI research agent
 startup,insurancezebra,InsuranceZebra,"1801 E 6th St, Suite 200",Austin,78702,https://www.thezebra.com/,2026-12-27,AI research agent
 startup,icon-technology,ICON Technology,220 E. St. Elmo Rd.,Austin,78745,https://www.sec.gov/Archives/edgar/data/1751463/000175146325000001/xslFormDX01/primary_doc.xml,2026-12-27,AI research agent
 startup,dura-software,Dura Software,"110 E. Houston Street, 3rd Floor",San Antonio,78205,https://dura.software/contact/,2026-12-27,AI research agent
@@ -202,4 +202,4 @@ startup,brinqa,Brinqa,"7300 Ranch to Market Rd 2222, Bldg II, Suite 250",Austin,
 startup,tiff-s-treats,Tiff's Treats,"8310-1 N. Capital of Texas Highway, Suite 110",Austin,78731,https://www.cookiedelivery.com/contact-us,2026-12-27,AI research agent
 startup,aceable,Aceable,"610 W. 5th Street, Ste. 605",Austin,78701,https://www.aceableagent.com/,2026-12-27,AI research agent
 startup,coya-therapeutics,Coya Therapeutics,"5850 San Felipe St., Suite 500",Houston,77057,https://www.sec.gov/Archives/edgar/data/1835022/000119312526454478/coya-20260930.htm,2026-12-27,AI research agent
-startup,flosports,FloSports,"2043 South Lamar Blvd, Suite 450",Austin,78704,https://api.ashbyhq.com/posting-api/job-board/flosports,2026-12-27,AI research agent
+startup,flosports,FloSports,"2043 South Lamar Blvd, Suite 2450",Austin,78704,https://www.tdlr.texas.gov/TABS/Search/Print/TABS2025026765,2026-12-29,AI research agent

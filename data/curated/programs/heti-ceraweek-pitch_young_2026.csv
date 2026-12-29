@@ -1,3 +1,3 @@
 company_name,company_url,hq_city,hq_state,cohort,year,description,sector,source_url,retrieved_at,extraction
-Criterion Energy Partners,,Houston,TX,2023 winners,2023,Geothermal energy developer.,Energy,https://houston.innovationmap.com/houston-energy-transition-initiative-ceraweek-pitch-2023-2659571635.html,2026-12-29,ai_extracted
-Gazelle Ecosystems,,Austin,TX,2023 winners,2023,Environmental projects for corporations.,Climate,https://houston.innovationmap.com/houston-energy-transition-initiative-ceraweek-pitch-2023-2659571635.html,2026-12-29,ai_extracted
+Criterion Energy Partners,https://www.criterionep.com,Houston,TX,2023 winners,2023,Geothermal energy developer.,Energy,https://houston.innovationmap.com/houston-energy-transition-initiative-ceraweek-pitch-2023-2659571635.html,2026-12-29,ai_extracted
+Gazelle Ecosystems,https://www.thegazelle.co,Austin,TX,2023 winners,2023,Environmental projects for corporations.,Climate,https://houston.innovationmap.com/houston-energy-transition-initiative-ceraweek-pitch-2023-2659571635.html,2026-12-29,ai_extracted

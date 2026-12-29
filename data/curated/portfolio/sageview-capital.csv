@@ -1,0 +1,6 @@
+company_name,company_url,hq_city,hq_state,status,description,sector,first_investment_year,source_url,retrieved_at,extraction
+Aceable,https://www.aceable.com/,Austin,TX,exited,,,2018,https://www.sageviewcapital.com/portfolio/aceable/,2026-12-29,ai_extracted
+Closinglock,https://www.closinglock.com/,Austin,TX,exited,,,2025,https://www.sageviewcapital.com/portfolio/closinglock/,2026-12-29,ai_extracted
+Theatro,https://www.theatro.com/,Dallas,TX,exited,,,2019,https://www.sageviewcapital.com/portfolio/theatro/,2026-12-29,ai_extracted
+Atmosphere TV,https://www.atmosphere.tv/,,,active,,,2021,https://www.sageviewcapital.com/portfolio/atmopshere-tv/,2026-12-29,ai_extracted
+Grocery TV,https://grocerytv.com/,,,active,,,2022,https://www.sageviewcapital.com/portfolio/clerk/,2026-12-29,ai_extracted

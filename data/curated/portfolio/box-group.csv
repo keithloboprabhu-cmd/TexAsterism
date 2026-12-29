@@ -1,0 +1,5 @@
+company_name,company_url,hq_city,hq_state,status,description,sector,first_investment_year,source_url,retrieved_at,extraction
+Solugen,https://solugen.com/,,,unknown,,,,https://www.boxgroup.com/portfolio?31f24c7f_page=8,2026-12-29,ai_extracted
+Light,https://www.poweredbylight.com/,,,unknown,,,,https://www.boxgroup.com/portfolio?31f24c7f_page=5,2026-12-29,ai_extracted
+Workrise,http://workrise.com,,,unknown,,,,https://www.boxgroup.com/portfolio?31f24c7f_page=7,2026-12-29,ai_extracted
+Strangeworks,https://strangeworks.com,,,unknown,,,,https://www.boxgroup.com/portfolio?31f24c7f_page=8,2026-12-29,ai_extracted

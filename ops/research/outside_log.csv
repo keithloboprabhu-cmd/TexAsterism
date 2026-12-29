@@ -29,3 +29,13 @@ rank,investor_id,outcome,page,read_on,companies_listed,texas_recorded,place_not_
 28,blackrock,no public list,https://www.blackrock.com/,2026-12-29,,,,
 29,edison-partners,read,https://www.edisonpartners.com/portfolio,2026-12-29,56,9,0,"One page per company, with place and year. Exited companies are pictures without names. momoGood left out: Edison says Plano, its own site Seattle."
 30,general-catalyst,read,https://www.generalcatalyst.com/portfolio,2026-12-29,534,7,329,Our file held page 1 only; pages 2 to 7 read. The /list page is closed by robots.txt. Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv). Counts are for the pages added now.
+31,jump-capital,read,https://www.jumpcap.com/portfolio,2026-12-25,98,,,Already read; portfolio/jump-capital.csv is under 60 days old and was not collected again.
+32,qed-investors,read,https://www.qedinvestors.com/companies,2026-12-29,166,2,0,"Our file held page 1 only; page 2 read (Rabbet, Wander). Austin or Houston, which the page states, added to three rows already held. Names on page 2 come from the link addresses. Counts are for the pages added now and page 1."
+33,sageview-capital,read,https://www.sageviewcapital.com/portfolio/,2026-12-29,42,5,9,One page per company; the year is the date of investment. Cadence Bancorp left out (a bank).
+34,urban-capital-network,read,https://urbancapitalnetwork.com/portfolio/,2026-12-25,23,,,Already read; portfolio/urban-capital-network.csv is under 60 days old and was not collected again.
+35,accel,read,https://www.accel.com/relationships,2026-12-25,791,,,Already read; portfolio/accel.csv is under 60 days old and was not collected again.
+36,altos-ventures,read,https://altos.vc/,2026-12-29,204,3,201,Names only. Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv).
+37,battery-ventures,read,https://www.battery.com/list-of-all-companies/,2026-12-25,674,,,Already read; portfolio/battery-ventures.csv is under 60 days old and was not collected again.
+38,box-group,read,https://www.boxgroup.com/portfolio,2026-12-29,365,4,313,"Ten pages of web addresses. Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv). Light is linked as light.dev; we hold it as poweredbylight.com, which shows the same site."
+39,brand-foundry,no answer,https://www.brandfoundry.vc/,2026-12-29,,,,brandfoundry.com is an empty holding page.
+40,coatue-management,list needs a browser we may not use,https://www.coatue.com/privates-portfolio,2026-12-29,74,0,60,About 75 of more than 250 are readable.

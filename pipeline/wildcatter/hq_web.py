@@ -627,7 +627,7 @@ def decide(domain: str, names: list[str], pages: list[Page], exited: bool = Fals
     """(outcome, row). Outcomes: placed | parked | not_named | ambiguous | not_stated.
 
     `exited`: an investor lists the company as sold. Its old web address may have a new owner with a similar name, so only a
-    sentence that names the company counts, never an address."""
+    stated headquarters counts, never an address."""
     if not pages:
         return "not_stated", None
     home = pages[0]
@@ -672,8 +672,8 @@ def decide(domain: str, names: list[str], pages: list[Page], exited: bool = Fals
     # 1. the company says so
     if muddled:
         return "ambiguous", None
-    if owned or exited:             # the page may be giving its owner's address: only a headquarters claim that names the company counts
-        claims = [c for c in claims if c.strong and re.search(name_rx, c.quote)]
+    if owned or exited:             # the page may be giving its owner's address: only a stated headquarters counts, and with an owner only one that names the company
+        claims = [c for c in claims if c.strong and (not owned or re.search(name_rx, c.quote))]
         if not claims:
             return "ambiguous" if addressed else "not_stated", None
     if claims:
@@ -784,7 +784,7 @@ def build(workers: int = 4) -> pd.DataFrame:
         results = pool.map(_one_site, jobs, chunksize=20)
     df = pd.DataFrame([r for _, _, r in results if r], columns=COLS)
     tally = Counter(o if not o.startswith("http_") else "http_error" for _, o, _ in results)
-    tally["sites"], tally["read"] = len(jobs), sum(1 for rec, _ in jobs if rec["status"] == "read")
+    tally["sites"], tally["read"] = len(jobs), sum(1 for rec, *_ in jobs if rec["status"] == "read")
     tally["texas"], tally["elsewhere"] = int((df["state"] == "TX").sum()), int((df["state"] != "TX").sum())
     STATS.write_text(json.dumps({"tally": tally, "outcome": {d: o for d, o, _ in results}}, indent=1))
     df.to_parquet(OUT, index=False, compression="zstd")

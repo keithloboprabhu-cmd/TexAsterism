@@ -103,6 +103,8 @@ Assigned per company by `startup.label()`; every individual fact also carries it
   or the name could be a holding vehicle. Clinics, homebuilders, breweries, numbered series and chains of sister entities
   known only from Form D are left out altogether.
 
+  `company_site` is where a company says it is based on its own website (`hq_web.py`). It places a company; it is never a T4 signal.
+
 Source families: `sec`, `federal_awards`, `state`, `investor_page`, `program_page`, `news`,
 `company_site`, `university`, `patent`.
 

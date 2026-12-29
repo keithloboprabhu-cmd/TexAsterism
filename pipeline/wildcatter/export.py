@@ -255,6 +255,7 @@ def export(con) -> dict:
             "description_family": c["description_family"], "domain": live_site(c["domain"]),
             "reasons": json.loads(c["reasons"]), "industry_why": json.loads(c["industry_why"]),
             "current": {"city": c["current_city"], "state": c["current_state"]},
+            **({"undated": {"equity": c["undated_equity"], "unstated": c["undated_unstated"]}} if c["undated_equity"] or c["undated_unstated"] else {}),
             "locations": [{"city": l["city"], "state": l["state"], "zip": l["zip"], "date": _iso(l["date"]), "dated": bool(l["dated"]),
                            "basis": l["basis"], "source": _src_name(l["source"]), "url": l["source_url"]} for l in _dedupe_locs(loc_by[cid])],
             "rounds": [{"date": _iso(r["date"]), "amount": r["amount"], "kind": r["amount_kind"], "stage": r["stage"],

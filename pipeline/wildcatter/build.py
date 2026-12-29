@@ -125,6 +125,17 @@ def _sisters(con) -> dict[str, int]:
     return {cik: max(len(groups[k]) for k in ks) for cik, ks in mine.items()}
 
 
+def profile_totals(rounds: list[dict]) -> dict:
+    """What a startup's page adds up. A round with no date is listed there and left out of the totals, as it is everywhere
+    else on the site; what those rounds come to is kept apart, so the page can say so.
+    `unstated` is announced money no source calls equity or debt."""
+    equity = [r for r in rounds if r["amount_kind"] == "equity"]
+    unstated = [r for r in rounds if r["amount_kind"] == "undisclosed" and r["has_announcement"]]
+    add = lambda rs, dated: sum(r["amount"] or 0 for r in rs if bool(r["date"]) == dated)  # noqa: E731
+    return {"equity_total": add(equity, True), "unstated_total": add(unstated, True),
+            "undated_equity": add(equity, False), "undated_unstated": add(unstated, False)}
+
+
 def build(con) -> dict:
     added = added_sources()
     reviewed = set()
@@ -316,8 +327,7 @@ def build(con) -> dict:
             for eid in r["event_ids"]:
                 round_ids_by_event[eid] = r["round_id"]
         rounds_out.extend(rounds)
-        equity_total = sum(r["amount"] or 0 for r in rounds if r["amount_kind"] == "equity")
-        unstated_total = sum(r["amount"] or 0 for r in rounds if r["amount_kind"] == "undisclosed" and r["has_announcement"])   # announced money no source calls equity or debt
+        totals = profile_totals(rounds)
         g_events = [e for e in events if e["type"] == "grant"]
         grant_total = sum(e["amount"] or 0 for e in g_events)
         for e in g_events:
@@ -419,7 +429,7 @@ def build(con) -> dict:
             "industries": tags, "industry_why": json.dumps(why), "description": description, "description_source": desc_src,
             "description_family": desc_family, "domain": domain,
             "families": sorted({m["family"] for m in ms}), "tx_families": tx_fams, "n_mentions": len(ms),
-            "signals": sorted({s[0] for s in sig}), "equity_total": equity_total, "unstated_total": unstated_total, "grant_total": grant_total,
+            "signals": sorted({s[0] for s in sig}), **totals, "grant_total": grant_total,
             "n_rounds": len([r for r in rounds if r["amount_kind"] in ("equity", "undisclosed", "mixed")]), "n_grants": len(g_events),
             "n_sbir": n_sbir, "sources": sorted({m["source"] for m in ms}),
         })

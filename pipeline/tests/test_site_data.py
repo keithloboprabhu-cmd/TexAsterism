@@ -20,6 +20,8 @@ def core():
 def test_company_totals_equal_their_rounds_and_awards(core):
     eq, gr, un = {}, {}, {}
     for r in core["rounds"]:
+        if not r["date"]:                                    # listed on the page, in no total
+            continue
         if r["kind"] == "equity":
             eq[r["c"]] = eq.get(r["c"], 0) + (r["amount"] or 0)
         if r["kind"] == "undisclosed" and r["announced"]:    # announced money no source calls equity or debt: kept, counted apart

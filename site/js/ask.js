@@ -513,7 +513,7 @@ export function apply(parsed, D) {
   // what its rounds, awards, exits and investors show. The date window binds to whichever of those the request names;
   // with none named, it means what the site's year filter means: first seen by the end, and a dated fact since the start.
   const facts = c => {
-    const rs = c.rounds.filter(roundOk), eq = rs.filter(r => r.kind === 'equity'), raised = total(eq, r => r.amount), exit = f.status && f.status.some(s => s !== 'active');
+    const rs = c.rounds.filter(roundOk), eq = rs.filter(r => r.kind === 'equity'), raised = total(eq.filter(r => r.date), r => r.amount), exit = f.status && f.status.some(s => s !== 'active');
     const ok = (!(stages || kinds) || rs.length > 0) && (!f.raised || (some(f.raised) ? raised > 0 && range(f.raised, raised) : eq.length > 0))
       && (!f.round || eq.some(r => r.amount && range(f.round, r.amount))) && (!f.led || f.led.every(id => rs.some(r => r.leads.includes(at(id))))) && awards(c)
       && (!(f.date && exit) || c.exits.some(x => x.date && inWin(x.date)))

@@ -490,7 +490,8 @@ test('apply: "raised" is equity only, summed inside the date window when one is 
   assert.deepEqual(names('startups that raised over $5M since 2024'), ['Acme Volt', 'Bayou Carbon', 'Iron Mesa Health']);
   assert.deepEqual(names('raised at least $5M'), ['Acme Volt', 'Bayou Carbon', 'Cactus AI', 'Dune Bio', 'Iron Mesa Health']);       // "at least" includes exactly $5M, "over" does not
   assert.deepEqual(names('San Antonio startups that raised over $5M'), []);              // $4M equity and $3M debt are never added together
-  assert.deepEqual(names('raised under $2M'), ['Juniper Grid']);                         // a startup with no known amount is not "under" anything
+  assert.deepEqual(names('raised under $2M'), []);                                       // Juniper Grid's one round has no date, so it is in no total; a startup with no known amount is not "under" anything
+  assert.deepEqual(names('raised under $4.5M'), ['Hill Country Robotics']);
   assert.deepEqual(names('startups with a round over $10M'), ['Bayou Carbon', 'Cactus AI', 'Iron Mesa Health']);
   assert.deepEqual(names('no tracked equity'), ['Gulf Orbit']);
 });

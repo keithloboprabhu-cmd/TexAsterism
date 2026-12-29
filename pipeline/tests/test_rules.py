@@ -5,6 +5,7 @@ import re
 import pytest
 
 from wildcatter import geo
+from wildcatter.build import profile_totals
 from wildcatter.classify import classify
 from wildcatter.coverage import chapman
 from wildcatter.export import _shard, stage_bucket
@@ -494,6 +495,14 @@ def test_the_exact_day_beats_a_month_and_a_month_beats_a_year():
     assert round_date([month, late], []) == date(2021, 6, 1)                     # a later article does not move a round out of its month
     assert round_date([month], [sale]) == date(2021, 6, 1)                       # announced in June, first sold in May: the announcement stays
     assert round_date([year], []) == date(2021, 1, 1) and round_date([said(None)], []) is None
+
+
+def test_a_round_with_no_date_is_in_no_total_and_its_sum_is_shown_apart():
+    r = lambda day, amt, kind="equity", ann=True: {"date": day, "amount": amt, "amount_kind": kind, "has_announcement": ann}  # noqa: E731
+    d = date(2020, 1, 1)
+    got = profile_totals([r(d, 5e6), r(None, 975e3), r(None, None), r(d, 2e6, "undisclosed"), r(None, 3e6, "undisclosed"),
+                          r(d, 9e6, "undisclosed", False), r(d, 7e6, "listed_sale"), r(None, 7e6, "debt")])
+    assert got == {"equity_total": 5e6, "unstated_total": 2e6, "undated_equity": 975e3, "undated_unstated": 3e6}
 
 
 def test_an_undated_report_of_the_same_amount_is_the_dated_round():

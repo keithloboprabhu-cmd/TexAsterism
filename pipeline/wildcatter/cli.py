@@ -9,6 +9,7 @@ Stages (run in this order by `all`):
   build     analytics layer (definitions, labels, reconciliation)
   export    write site/data
   places    street-level business addresses from filings and websites (network; run after fetch)
+  hq        read where companies say they are based from their own sites (network, resumable; run after build-db)
 `build-db` = load + resolve + build + export (no network; what CI runs).
 """
 from __future__ import annotations
@@ -17,7 +18,7 @@ import json
 import sys
 
 from . import build as build_mod
-from . import coverage, db, export as export_mod, geo, momentum, resolve
+from . import coverage, db, export as export_mod, geo, hq_web, momentum, resolve
 from .fetch import utc_today
 from .sources import curated, sbir
 
@@ -29,6 +30,8 @@ def load(con):
         if mod.EXTRACT.exists():
             out[name] = mod.load(con)
     out["curated"] = curated.load(con)
+    if hq_web.OUT.exists():
+        out["company_site"] = hq_web.load(con)
     return out
 
 
@@ -63,6 +66,11 @@ def main(argv=None) -> int:
         places.build()
         places_web.build()
         places.build_curated()
+        return 0
+    if stage == "hq":
+        from . import hq_crawl
+        hq_crawl.crawl()
+        hq_web.build()
         return 0
     if stage == "sites":
         from .sources import sites

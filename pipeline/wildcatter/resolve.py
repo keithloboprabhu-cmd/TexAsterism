@@ -159,6 +159,10 @@ def score_pair(a: dict, b: dict) -> tuple[float, str, dict]:
 
 def _score_pair(a: dict, b: dict) -> tuple[float, str, dict]:
     ev: dict = {}
+    if "company_site" in (a.get("family"), b.get("family")):
+        # A website speaks only for the company that uses it: same address and same name. It never joins companies by itself.
+        same = bool(a["domain"]) and a["domain"] == b["domain"] and (a["sq"] == b["sq"] or bool(a["sqcore"]) and a["sqcore"] == b["sqcore"])
+        return (0.97, "own_website", {"name_a": a["name"], "name_b": b["name"], "same_domain": True}) if same else (0.0, "none", ev)
     for k in ("duns", "uei", "cik"):
         if a[k] and b[k] and a[k] == b[k]:
             return 1.0, f"shared_{k}", {k: a[k]}
@@ -350,9 +354,10 @@ def run(con, kind: str = "company") -> dict:
     fam = dict(zip(df["mention_id"], df["family"]))
     rows, used = [], {}
     added = added_sources()
-    core_of = lambda ms: [m for m in ms if m["source"] not in added] or ms          # noqa: E731
+    core_of = lambda ms: ([m for m in ms if m["source"] not in added and m["family"] != "company_site"]      # noqa: E731
+                          or [m for m in ms if m["family"] != "company_site"] or ms)
     # earlier companies name themselves first, so their page addresses do not move
-    for root, members in sorted(groups.items(), key=lambda kv: (all(m["source"] in added for m in kv[1]), min(m["id"] for m in core_of(kv[1])))):
+    for root, members in sorted(groups.items(), key=lambda kv: (all(m["source"] in added or m["family"] == "company_site" for m in kv[1]), min(m["id"] for m in core_of(kv[1])))):
         everyone, members = members, list(core_of(members))
         members.sort(key=lambda m: (SOURCE_NAME_RANK.get(fam[m["id"]], 9), -len(m["name"]), m["id"]))
         # most common normalised form wins; ties go to the best-ranked source's spelling

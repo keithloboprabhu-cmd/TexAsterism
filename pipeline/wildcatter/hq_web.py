@@ -185,6 +185,7 @@ NOT_THEIRS = re.compile(
     r"548 market|2261 market|340 s\.? lemon|2093 philadelphia|1111b s\.? governors|113 barksdale|registered agent|\bpmb\b|440 n(orth|\.)? barranca|9450 s\.?w\.? gemini|"
     r"1178 broadway|228 park ave|99 wall st|244 (5th|fifth)|447 broadway|169 madison|5830 e(ast|\.)? 2nd|1910 thomes|312 w(est|\.)? 2nd|1621 central|300 delaware|4445 corporation l|"
     r"3 germay|600 n\.? broad|2055 limestone|1968 s\.? coast|1321 upland|2028 e(ast|\.)? ben white|3571 far west|815-?a brazos|5214f? diamond|3400 cottage way|7901 4th|1401 21st st|"
+    r"\bp\.? ?o\.? ?box|post office box|\bmail(?:ing)?\b(?! ?(?:us|:|to:|@))|\breturns?\b|\bremit|\bpayments?\b|\bwarehouse|\bfulfil|\bc/o\b|\bregistered (?:office|address)|\bunderwrit|\blockbox|\bfactory\b|"
     r"2443 fillmore|3739 balboa|336 e(ast|\.)? university p", re.I)
 # Many companies are registered in these states and based elsewhere, so an address there proves nothing by itself.
 REGISTRATION_STATES = {"DE", "WY"}
@@ -222,9 +223,11 @@ def us_addresses(line: str, above: str = "") -> list[Address]:
         if not city:
             continue
         before, after = line[:m.start() + len(raw) - len(city)], line[m.end():]
+        if city == "York" and re.search(r"\bNew$", above):                           # "New" ended the line above
+            city = "New York"
         alone = not re.search(r"\w", re.sub(r"^.*\d.*$", "", before)) and not re.search(r"\w", re.sub(r"(?i)\b(usa|us|united states|u\.s\.a?\.?)\b", "", after))
         name = _title(city)
-        out.append(Address((name, st, "US"), bool(zip_) or alone, f"{name}, {st}" + (f" {zip_}" if zip_ else ""),
+        out.append(Address((name, st, "US"), (bool(zip_) or alone) and len(line) <= 160, f"{name}, {st}" + (f" {zip_}" if zip_ else ""),
                            not NOT_THEIRS.search(f"{above} {line}") and st not in REGISTRATION_STATES, bool(re.search(r"\d", f"{above} {before}"))))
     return out
 
@@ -369,6 +372,8 @@ def structured(orgs: list[dict]) -> list[Address]:
             iso = {"GB": "United Kingdom", "UK": "United Kingdom", "CA": "Canada", "DE": "Germany", "FR": "France", "IN": "India", "IL": "Israel", "AU": "Australia", "SG": "Singapore",
                    "NL": "Netherlands", "SE": "Sweden", "ES": "Spain", "CH": "Switzerland", "IE": "Ireland", "MX": "Mexico", "BR": "Brazil", "DK": "Denmark", "JP": "Japan"}
             co = co or iso.get(country.upper())
+            if st and country.upper() == st and is_place(city, st):       # "CA" given as the country of San Francisco
+                country = "US"
             american = country.upper() in ("", "US", "USA", "UNITED STATES", "UNITED STATES OF AMERICA", "U.S.", "U.S.A.")
             if st and american and city and is_place(city, st) and not (zip_.isdigit() and (st == "TX") != (zip_[:2] in ("75", "76", "77", "78", "79") or zip_[:3] == "885")):
                 out.append(Address((_title(city), st, "US"), True, f"{_title(city)}, {st}", theirs))
@@ -618,8 +623,11 @@ LOOSE_HQ = re.compile(r"\b(?:head-?quartered|head-?quarters|HQ)\s*(?:is|are)?\s*
 CREDIT = re.compile(r"(site|website|web|design\w*|develop\w*|built|powered|made|hosted|created|photo\w*|crafted)\s*(&|and \w+\s*)?(with .{0,12} )?(by|in|with)\b|serving|service area|we serve|governed by|laws of|jurisdiction|court|venue|conference|booth", re.I)
 
 
-def decide(domain: str, names: list[str], pages: list[Page]) -> tuple[str, dict | None]:
-    """(outcome, row). Outcomes: placed | parked | not_named | ambiguous | not_stated."""
+def decide(domain: str, names: list[str], pages: list[Page], exited: bool = False) -> tuple[str, dict | None]:
+    """(outcome, row). Outcomes: placed | parked | not_named | ambiguous | not_stated.
+
+    `exited`: an investor lists the company as sold. Its old web address may have a new owner with a similar name, so only a
+    sentence that names the company counts, never an address."""
     if not pages:
         return "not_stated", None
     home = pages[0]
@@ -664,7 +672,7 @@ def decide(domain: str, names: list[str], pages: list[Page]) -> tuple[str, dict 
     # 1. the company says so
     if muddled:
         return "ambiguous", None
-    if owned:                       # the page may be giving its owner's address: only a headquarters claim that names the company counts
+    if owned or exited:             # the page may be giving its owner's address: only a headquarters claim that names the company counts
         claims = [c for c in claims if c.strong and re.search(name_rx, c.quote)]
         if not claims:
             return "ambiguous" if addressed else "not_stated", None
@@ -708,6 +716,32 @@ def decide(domain: str, names: list[str], pages: list[Page]) -> tuple[str, dict 
     return ("ambiguous" if everywhere else "not_stated"), None
 
 
+# ---- into the database ------------------------------------------------------------------------------------
+SOURCE = "company_site"
+
+
+def load(con) -> dict:
+    """One mention and one location statement per website. The mention carries a name another source already gives this web
+    address, so it joins that company (see `resolve.score_pair`) and can neither create a tracked company nor link two others."""
+    from .db import reset_source
+    reset_source(con, SOURCE)
+    df = pd.read_parquet(OUT)
+    df = df.astype(object).where(df.notna(), None)
+    ms, ls = [], []
+    for r in df.to_dict("records"):
+        mid, when = f"{SOURCE}:{r['domain']}", pd.Timestamp(r["retrieved_at"]).date()
+        ms.append({"mention_id": mid, "source": SOURCE, "family": SOURCE, "kind": "company", "name": r["name"], "name_norm": normalize_name(r["name"]),
+                   "website": f"https://{r['domain']}", "domain": r["domain"], "city": r["city"], "state": r["state"], "country": r["country"],
+                   "source_url": r["page_url"], "retrieved_at": when, "extra": json.dumps({"basis": r["basis"], "quote": r["quote"]})})
+        ls.append({"mention_id": mid, "city": r["city"], "state": r["state"], "country": r["country"], "obs_date": None, "basis": "stated_hq",
+                   "source": SOURCE, "source_url": r["page_url"], "retrieved_at": when})
+    if ms:
+        mdf, ldf = pd.DataFrame(ms), pd.DataFrame(ls)       # noqa: F841  DuckDB reads them by name
+        con.execute("INSERT INTO clean.mention BY NAME SELECT * FROM mdf")
+        con.execute("INSERT INTO clean.location_obs BY NAME SELECT * FROM ldf")
+    return {"mentions": len(ms), "texas": sum(r["state"] == "TX" for r in ms)}
+
+
 # ---- the run ---------------------------------------------------------------------------------------------
 def page_kind(url: str, first: bool) -> str:
     from .hq_crawl import KINDS
@@ -717,8 +751,8 @@ def page_kind(url: str, first: bool) -> str:
     return next((k if k != "imprint" else "contact" for k, rx in KINDS if rx.search(path)), "other")
 
 
-def _one_site(args: tuple[dict, list[str]]) -> tuple[str, str, dict | None]:
-    rec, names = args
+def _one_site(args: tuple[dict, list[str], bool]) -> tuple[str, str, dict | None]:
+    rec, names, exited = args
     if rec["status"] != "read":
         return rec["domain"], rec["status"], None
     f, pages, seen = Fetcher(), [], set()
@@ -734,7 +768,7 @@ def _one_site(args: tuple[dict, list[str]]) -> tuple[str, str, dict | None]:
         except (ValueError, RecursionError, AssertionError):
             continue
     try:
-        outcome, row = decide(rec["domain"], names, pages)
+        outcome, row = decide(rec["domain"], names, pages, exited)
     except RecursionError:
         outcome, row = "not_stated", None
     return rec["domain"], outcome, row
@@ -743,9 +777,9 @@ def _one_site(args: tuple[dict, list[str]]) -> tuple[str, str, dict | None]:
 def build(workers: int = 4) -> pd.DataFrame:
     import multiprocessing as mp
 
-    from .hq_crawl import finished, targets
-    names, recs = targets(), finished()
-    jobs = [(recs[d], names[d]) for d in sorted(names) if d in recs]
+    from .hq_crawl import exited, finished, targets
+    names, recs, sold = targets(), finished(), exited()
+    jobs = [(recs[d], names[d], d in sold) for d in sorted(names) if d in recs]
     with mp.Pool(workers) as pool:
         results = pool.map(_one_site, jobs, chunksize=20)
     df = pd.DataFrame([r for _, _, r in results if r], columns=COLS)

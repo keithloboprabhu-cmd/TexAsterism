@@ -3,10 +3,12 @@ import contextlib
 import json
 import re
 
+import pandas as pd
 import pytest
 
-from wildcatter import hq_crawl, hq_web
+from wildcatter import build, db, hq_crawl, hq_web, resolve
 from wildcatter.fetch import Blocked, Fetcher, Unreachable
+from wildcatter.resolve import ACCEPT, prepare, score_pair
 
 
 # ---- fetching -------------------------------------------------------------------------------------
@@ -182,6 +184,9 @@ def test_the_only_address_in_the_contact_block():
     "<p>We are a fully remote company.</p><p>1 Oak Ave, Austin, TX 78701</p>",
     "<p>123 Main Street, Austin, TX 78701</p>",                                              # template text
     "<p>5900 Balcones Drive</p><p>Suite 100</p><p>Austin, TX 78731</p>",                     # a registered agent's address
+    "<p>2202 Oak Rd. PO Box 210129</p><p>Dallas, TX 75211</p>",                              # where payments go
+    "<p>Mailing address</p><p>2 Oak Ave</p><p>Austin, TX 78701</p>",
+    "<p>Returns: 2 Oak Ave</p><p>Austin, TX 78701</p>",
     "<p>2 Oak Ave, PMB 311</p><p>Austin, TX 78701</p>",                                      # a rented mailbox
     "<p>8 Oak Ave, Wilmington, DE 19801</p>",                                                # where companies register
     "<p>1 Oak Ave, Austin, TX 02110</p>",                                                    # ZIP and state disagree
@@ -191,6 +196,17 @@ def test_the_only_address_in_the_contact_block():
 ])
 def test_contact_blocks_that_settle_nothing(block):
     assert read("<p>Robots.</p>" + FOOT, block + FOOT)[1] is None
+
+
+def test_a_sold_company_needs_its_own_sentence():
+    def sold(body):
+        return hq_web.decide("acme.test", ["Acme"], [hq_web.read_page(f"<title>Acme</title><body>{body}</body>", "https://acme.test/", "home", "2026-12-29")], exited=True)
+    assert sold("<footer>Acme, 1 Oak Ave, Austin, TX 78701</footer>")[1] is None
+    assert sold("<p>Acme is headquartered in Austin, Texas.</p>")[1]["state"] == "TX"
+
+
+def test_a_city_split_over_two_lines():
+    assert place(read("<p>Robots.</p>" + FOOT, "<p>195 Oak St, New</p><p>York, NY 10002, USA</p>" + FOOT))[:2] == ("New York", "NY")
 
 
 def test_a_named_headquarters_settles_several_addresses():
@@ -214,3 +230,61 @@ def test_quotes_carry_no_contact_details_or_people():
     _, row = read(f"<p>Acme Robotics was founded by Jo Doe and is based in Austin, Texas, call 512-555-0100 or jo@acme.test now.</p>{FOOT}")
     if row:
         assert not re.search(r"Jo Doe|555|@", row["quote"]) and len(row["quote"]) <= 160
+
+
+# ---- what a stated headquarters does to a company -----------------------------------------------------
+def site_rec(**kw):
+    base = dict(mention_id="m", source="portfolio:x", family="investor_page", name="Acme", name_norm="acme", aliases=None, domain="acme.test", city=None, state=None,
+                zip=None, duns=None, uei=None, cik=None, kind="company")
+    return {**base, **kw}
+
+
+def test_a_website_joins_only_the_company_that_uses_it():
+    site = site_rec(mention_id="s", source="company_site", family="company_site", city="Austin", state="TX")
+    others = [site_rec(), site_rec(mention_id="b", name="Beta Labs", name_norm="beta labs"),
+              site_rec(mention_id="c", domain=None, city="Austin", state="TX"), site_rec(mention_id="d", domain="acme.example")]
+    recs = prepare(pd.DataFrame([site, *others]))
+    assert [score_pair(recs[0], r)[0] >= ACCEPT for r in recs[1:]] == [True, False, False, False]
+
+
+def small_db(tmp_path, monkeypatch, rows, extra_locations=()):
+    """Three made-up companies in a Texas accelerator, then the website rows, through load, matching and the definition."""
+    con = db.connect(":memory:")
+    con.execute("CREATE TABLE raw.formd (cik VARCHAR, name VARCHAR, people VARCHAR, fund_type VARCHAR, state VARCHAR, filing_date DATE, accession VARCHAR)")
+    con.execute("CREATE TABLE raw.program_index AS SELECT 'p' AS slug, 'Prog' AS name, 'accelerator' AS type, 'Austin' AS hq_city, 'TX' AS hq_state")
+    for n in ("Acmelytics", "Bravonix", "Cobaltier"):
+        mid, d = f"program:p:{n.lower()}", f"{n.lower()}.test"
+        con.execute("INSERT INTO clean.mention BY NAME SELECT ? AS mention_id, 'program:p' AS source, 'program_page' AS family, 'company' AS kind, ? AS name, ? AS name_norm, "
+                    "? AS website, ? AS domain, 'https://p.test' AS source_url, DATE '2026-01-01' AS retrieved_at, '{}' AS extra", [mid, n, n.lower(), d, d])
+        con.execute("INSERT INTO clean.event BY NAME SELECT ? AS event_id, ? AS mention_id, 'program' AS type, DATE '2024-01-01' AS event_date, 'Prog' AS label, "
+                    "'{\"program\": \"p\"}' AS detail, 'program:p' AS source, 'https://p.test' AS source_url", [mid, mid])
+    con.execute("INSERT INTO clean.mention BY NAME SELECT 'investor_list:lone' AS mention_id, 'investor_list' AS source, 'investor_page' AS family, 'investor' AS kind, "
+                "'Lone Fund' AS name, 'lone fund' AS name_norm, 'https://l.test' AS source_url, DATE '2026-01-01' AS retrieved_at, '{}' AS extra")
+    for mid, city, st in extra_locations:
+        con.execute("INSERT INTO clean.location_obs BY NAME SELECT ? AS mention_id, ? AS city, ? AS state, 'US' AS country, 'listing' AS basis, 'program:p' AS source, "
+                    "'https://p.test' AS source_url, DATE '2026-01-01' AS retrieved_at", [mid, city, st])
+    monkeypatch.setattr(hq_web, "OUT", tmp_path / "hq.parquet")
+    pd.DataFrame([dict(zip(hq_web.COLS, r)) for r in rows], columns=hq_web.COLS).to_parquet(hq_web.OUT)
+    hq_web.load(con)
+    resolve.run(con, "company")
+    resolve.run(con, "investor")
+    build.build(con)
+    return {r["company_id"]: r for r in build._records(con, "SELECT * FROM analytics.company")}, build._records(con, "SELECT * FROM analytics.conflict WHERE attribute = 'hq'")
+
+
+def test_texas_makes_likely_elsewhere_makes_excluded(tmp_path, monkeypatch):
+    rows = [("acmelytics.test", "Acmelytics", "Austin", "TX", "US", "sentence", "q", "https://acmelytics.test/", "2026-12-29"),
+            ("bravonix.test", "Bravonix", "London", None, "United Kingdom", "sentence", "q", "https://bravonix.test/", "2026-12-29")]
+    c, _ = small_db(tmp_path, monkeypatch, rows)
+    assert set(c) == {"acmelytics", "bravonix", "cobaltier"}                             # websites add no companies
+    assert (c["acmelytics"]["tracked"], c["acmelytics"]["label"], c["acmelytics"]["hq_city"]) == (True, "LIKELY", "Austin")
+    assert (c["bravonix"]["tracked"], c["bravonix"]["current_state"]) == (False, "United Kingdom")
+    assert c["cobaltier"]["label"] == "UNCONFIRMED"                                      # still only implied by the program
+
+
+def test_a_second_family_makes_verified_and_a_contradiction_is_logged(tmp_path, monkeypatch):
+    rows = [("acmelytics.test", "Acmelytics", "Austin", "TX", "US", "sentence", "q", "https://acmelytics.test/", "2026-12-29"),
+            ("bravonix.test", "Bravonix", "Boston", "MA", "US", "sentence", "q", "https://bravonix.test/", "2026-12-29")]
+    c, conflicts = small_db(tmp_path, monkeypatch, rows, [("program:p:acmelytics", "Austin", "TX"), ("program:p:bravonix", "Austin", "TX")])
+    assert c["acmelytics"]["label"] == "VERIFIED"
+    assert [x["entity_id"] for x in conflicts] == ["bravonix"] and "Boston" in conflicts[0]["candidates"] and "Austin" in conflicts[0]["candidates"]

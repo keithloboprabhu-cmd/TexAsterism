@@ -37,6 +37,7 @@ SOURCE_INFO = {  # key prefix -> (display name, licence / terms note)
     "usaspending": ("USAspending.gov", "U.S. government public data"),
     "exits": ("News and press releases (exits)", "Extracted facts and links only"),
     "state": ("State of Texas records", "Public records"),
+    "company_site": ("Company's own website", "Facts and links only"),
     "investor_list": ("Investor's own site", "Facts and links only"),
 }
 

@@ -54,6 +54,12 @@ def targets(con=None) -> dict[str, list[str]]:
     return out
 
 
+def exited(con=None) -> set[str]:
+    """Web addresses of companies that an investor lists as sold or a source reports as acquired or closed."""
+    con = con or db.connect(read_only=True)
+    return {d for d, in con.execute("SELECT DISTINCT domain FROM analytics.company WHERE domain IS NOT NULL AND status IN ('exited', 'acquired', 'shut_down')").fetchall()}
+
+
 class SiteFetcher(Fetcher):
     """www.example.com and example.com are one site, so they share one two-second clock."""
 

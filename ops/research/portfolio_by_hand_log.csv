@@ -1,0 +1,3 @@
+id,status,portfolio_url,rows,notes
+trive-capital,blocked,https://www.trivecapital.com/portfolio,0,robots.txt disallows the page (2026-12-29)
+kayne-anderson-capital,blocked,https://www.kaynecapital.com/,0,HTTP 403 to our reader (2026-12-29)

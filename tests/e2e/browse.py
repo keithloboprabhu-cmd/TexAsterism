@@ -310,6 +310,17 @@ with sync_playwright() as p:
     page.keyboard.press("Escape")
     page.wait_for_function("!location.hash.includes('rec=')")
     check(f"#/tonight/{X0['id']}" in page.url, f"closing a list opened by its link leaves the page: {page.url.split('#')[1]}")
+    # every finding keeps its words above the city names and its buttons in view; "Explore these" opens the startups it counts
+    fit = b.new_page(viewport={"width": 1360, "height": 768})
+    for x in ins["insights"]:
+        fit.goto(BASE + f"#/tonight/{x['id']}")
+        fit.wait_for_function(f"document.querySelector('.say h1')?.textContent.trim() === {json.dumps(x['headline'])}")
+        gap = fit.evaluate("document.querySelector('.mlabel').getBoundingClientRect().top - Math.max(document.querySelector('.acts').getBoundingClientRect().bottom, document.querySelector('.page').getBoundingClientRect().bottom)")
+        check(gap >= 0, f"{x['id']}: the words run into the city names by {-gap:.0f} px")
+        about = {r[1] for k in ("a", "b") for r in ((x["sides"].get(k) or {}).get("rows") or [])} & set(x["records"]["companies"])
+        if len(about) > 1:
+            check(f"Explore these {len(about):,} startups" in fit.inner_text(".acts"), f"{x['id']}: the button does not offer the {len(about)} startups the sentence counts")
+    fit.close()
     # the pager counts what it shows; no finding offers a measure with nothing to count
     page.goto(BASE + "#/tonight")
     page.wait_for_function("document.querySelector('.pager p span')?.textContent.includes(' of ')")

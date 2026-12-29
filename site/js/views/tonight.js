@@ -10,7 +10,9 @@ import { cite, citeBtn } from '../cite.js';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])), num = n => Math.round(n).toLocaleString('en-US');
 export const longDay = (s, w = true) => new Date(s + 'T12:00:00Z').toLocaleDateString('en-US', { ...(w ? { weekday: 'long' } : {}), year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 let INS, RECS, REJ, root, at = 0, open = false, plates = [], fig = null, shown = '', gone = '', star = null, was = '', pushedStar = false, CARD = null, zoomed = false;
-export const loadInsights = () => INS ||= fetch('data/insights.json').then(r => r.json());
+// `about`: the startups the sentence itself counts. The records also hold those it left out, which belong in the lists, not behind "Explore these".
+const about = x => { const all = new Set(x.records.companies), said = [...new Set(['a', 'b'].flatMap(k => (x.sides?.[k]?.rows || []).map(r => r[1])))].filter(c => all.has(c)); return said.length ? said : [...all]; };
+export const loadInsights = () => INS ||= fetch('data/insights.json').then(r => r.json()).then(d => { d.insights.forEach(x => { x.about = about(x); }); return d; });
 export const loadRecords = () => RECS ||= fetch('data/insights_records.json').then(r => r.json());
 const loadRejected = () => REJ ||= fetch('data/rejected.json').then(r => r.json()).catch(() => ({ rows: [] }));
 const core = () => import('../app.js').then(m => m.core());
@@ -20,7 +22,10 @@ const GLOSS = { tracked: 'found in public sources: SEC filings, news, award reco
 function terms(x) {
   const t = x.terms, list = !t ? [] : Array.isArray(t) ? t.map(e => Array.isArray(e) ? e : [e.term ?? e.word ?? e.name, e.text ?? e.means ?? e.meaning ?? e.definition ?? e.explanation]) : Object.entries(t);
   const said = `${x.headline || ''} ${x.finding}`; for (const [k, v] of Object.entries(GLOSS)) if (said.includes(k) && !list.some(e => String(e[0]).toLowerCase() === k.toLowerCase())) list.push([k, v]);
-  return list.filter(e => e[0] && e[1]).map(([k, v]) => `<p class="term"><b>${esc(k[0].toUpperCase() + k.slice(1))}</b>: ${esc(String(v).replace(/^[A-Z](?=[a-z])/, m => m.toLowerCase()))}</p>`).join('');
+  // Form D is explained in the open, since it is no everyday word; the others open on demand, so the claim and its buttons keep the room.
+  const line = ([k, v]) => `<p class="term"><b>${esc(k[0].toUpperCase() + k.slice(1))}</b>: ${esc(String(v).replace(/^[A-Z](?=[a-z])/, m => m.toLowerCase()))}</p>`, all = list.filter(e => e[0] && e[1]), open = all.filter(e => e[0] === 'Form D'), rest = all.filter(e => e[0] !== 'Form D');
+  const names = rest.map(e => `“${esc(e[0])}”`), said2 = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names.at(-1) : names[0];
+  return open.map(line).join('') + (rest.length ? `<details class="words"><summary>What ${said2} mean${rest.length > 1 ? '' : 's'} here</summary>${rest.map(line).join('')}</details>` : '');
 }
 const split = s => { const m = s.match(/^(.+?[.!?])\s+(?=[A-Z0-9])(.*)$/s); return m && m[1].length > 40 ? [m[1], m[2]] : [s, '']; };
 // The counts inside the sentence open their records. The words are never changed.
@@ -92,20 +97,20 @@ const sample = x => { const s = x.sample || {}; return s.a == null ? '' : s.b !=
 const kindLine = x => `<p class="kind">${x.label ? `<b>${esc(x.label)}</b>, not tested as a comparison` : `<b>Tested comparison</b>, one of ${num(INS.c.comparisons_shipped)} that held out of ${num(INS.c.comparisons_tried)}`}<span>${sample(x)}</span></p>`;
 const listOf = xs => `<ol>${xs.map(y => `<li><a href="#/tonight/${y.id}">${esc(y.headline || split(y.finding)[0])}</a><span>${y.label ? esc(y.label) : 'Tested comparison'}, ${sample(y)}</span></li>`).join('')}</ol>`;
 function page() {
-  const x = plates[at], art = root.querySelector('.page'), pager = root.querySelector('.pager'), n = plates.length, date = `<p class="dateline">${longDay(SKY.asOf)}</p>`, more = `<p class="more"><button class="plain" data-newest>Newest rounds</button></p>`;
+  const x = plates[at], art = root.querySelector('.page'), pager = root.querySelector('.pager'), n = plates.length, date = `<p class="dateline">${longDay(SKY.asOf)}<button class="plain" data-newest>Newest rounds</button></p>`;
   root.dataset.open = open; root.classList.toggle('last', !x); root.querySelector('.tried').hidden = !!x || !!gone;
   if (gone) {
     art.innerHTML = `${date}<div class="say"><h1 class="s2" tabindex="-1">That finding is no longer among the findings.</h1><p class="rest">The address asks for <code>${esc(gone)}</code>. Findings are worked out again at every build, and one that no longer passes its tests is taken down, so a link kept from an earlier day can point at a claim that is not made any more. Nothing is shown in its place. These hold today:</p></div><div class="also">${listOf(INS.insights.slice(0, 3))}</div><div class="acts"><a class="btn primary" href="#/tonight">Tonight’s first finding</a><a class="btn" href="#/tonight/all">All ${INS.insights.length} findings and what was tried</a></div>`;
   } else if (x) {
-    const [first, rest] = x.headline ? [x.headline, ''] : split(x.finding), len = first.length, cos = x.records.companies.length;
-    art.innerHTML = `${date}${kindLine(x)}<div class="say"><h1 class="${len > 230 ? 's4' : len > 170 ? 's3' : len > 120 ? 's2' : 's1'}" tabindex="-1">${live(first, x)}</h1>${x.headline ? `<p class="rest finding">${live(x.finding, x)}</p>` : rest ? `<p class="rest">${live(rest, x)}</p>` : ''}${terms(x)}</div>
-      <div class="acts"><a class="btn primary" href="${link(at, !open)}" data-count>${doit(x)}</a>${cos > 1 ? `<a class="btn" href="#/explore?finding=${encodeURIComponent(x.id)}">Explore these ${num(cos)} startups</a>` : ''}${citeBtn()}</div>${more}
+    const [first, rest] = x.headline ? [x.headline, ''] : split(x.finding), len = first.length, cos = x.about.length;
+    art.innerHTML = `${date}${kindLine(x)}<div class="say"><h1 class="${x.headline ? (x.finding.length > 320 ? 's2' : 's1') : len > 230 ? 's4' : len > 170 ? 's3' : len > 120 ? 's2' : 's1'}" tabindex="-1">${live(first, x)}</h1>${x.headline ? `<p class="rest finding">${live(x.finding, x)}</p>` : rest ? `<p class="rest">${live(rest, x)}</p>` : ''}</div>
+      <div class="acts"><a class="btn primary" href="${link(at, !open)}" data-count>${doit(x)}</a>${cos > 1 ? `<a class="btn" href="#/explore?finding=${encodeURIComponent(x.id)}">Explore these ${num(cos)} startups</a>` : ''}${citeBtn()}</div>${terms(x)}
       ${open ? `<div class="evidence">${evidence(x)}</div>` : ''}`;
   } else {
     const c = INS.c, rest = INS.insights.filter(y => !plates.includes(y));
     art.innerHTML = `${date}<div class="say"><h1 class="s2" tabindex="-1">${n ? `${num(c.tried)} questions were put to the records and ${num(c.shipped)} answers held.` : 'Nothing cleared the bar this week.'}</h1><p class="rest">${n ? '' : `${num(c.tried)} questions were put to the records. `}The other <button class="num b" data-side="rej">${num(c.rejected)}</button> were stopped by the first test they failed. Each is listed with the test that stopped it and its figures, so you can check.</p></div>
       <div class="how"><h2>How findings are chosen</h2><p>${esc(how())}</p></div>
-      ${rest.length ? `<div class="also"><h2>Also held</h2>${listOf(rest)}</div>` : ''}<div class="acts"><a class="btn primary" href="#/explore">Ask your own question</a><button class="btn" data-side="rej">All ${num(c.rejected)} that did not hold</button></div>${more}`;
+      ${rest.length ? `<div class="also"><h2>Also held</h2>${listOf(rest)}</div>` : ''}<div class="acts"><a class="btn primary" href="#/explore">Ask your own question</a><button class="btn" data-side="rej">All ${num(c.rejected)} that did not hold</button></div>`;
     const by = c.rejected_by_first_failed_gate, rows = [['', 'Held', c.shipped], ...STOPPED.map(([k, l]) => [k, l, by[k] || 0]).filter(r => r[2])], max = Math.max(...rows.map(r => r[2]));
     root.querySelector('.tried').innerHTML = `<h2 class="sr">Every question tried, by what became of it</h2>${rows.map(([k, l, v]) => `<${k ? `button data-side="rej:${k}"` : 'div'} class="trow${k ? '' : ' held'}"><span>${l}</span><svg viewBox="0 0 ${max * 6 + 2} 16" preserveAspectRatio="none" style="width:${(max * 6 + 2)}px" aria-hidden="true"><path d="${Array.from({ length: v }, (_, i) => `M${i * 6 + 1} 1V15`).join('')}"/></svg><b>${num(v)}</b></${k ? 'button' : 'div'}>`).join('')}<p>One tick for one question. A row opens its list.</p>`;
   }
@@ -157,7 +162,9 @@ async function scene(ms) {
   if (open && canCount(x)) { const live0 = stage.T.scene; if (!live0) { stage.T.scene = common; stage.T.cam = fullCam(); } fig = counted(x, r.fig, R); if (!live0) stage.T.scene = null; stage.show({ ...common, cam: fullCam(), frame: false, lit, faint: .05, quiet: null, haze: false, ...fig, names: false }, ms); cap.textContent = fig.says; return; }
   stage.T.scene = stage.T.scene || common; const c = stage.T.cam; stage.T.cam = fullCam(); const was0 = stage.T.scene; stage.T.scene = common; const foot = py(LO) + (W < 700 ? 26 : 36), blue = fundMarks(x, foot, common.full); stage.T.scene = was0; stage.T.cam = c || fullCam();
   const few = lit.size > 0 && lit.size <= 60, f = x.filled || {}, two = W >= 860 && x.test === 'proportion' && x.sides.b && x.scope?.type !== 'metro' ? ` ${esc(cap0(x.sides.a.label))} ${esc(f.pa || '')}, against ${esc(f.pb || '')} of ${esc(x.sides.b.label)}.` : '';
-  cap.innerHTML = (lit.size ? `<i class="dot g"></i>Lit: ${lit.size === 1 ? 'the startup' : `the ${num(lit.size)} startups`} this is about.${two}${blue.length ? ` <i class="dot b"></i>Blue: ${blueSay(x, blue)}.` : ''}` : blue.length ? `<i class="dot b"></i>Blue, under the horizon: ${blueSay(x, blue)}.` : 'The whole sky.') + '<button class="plain" data-home hidden>All of Texas</button>'; home();
+  // the subject is side a; a few of its startups may have no star, and the caption says why
+  const subj = new Set(x.sides.a.rows.map(r => r[1]).filter(c => x.about.includes(c))).size, dark = subj > lit.size ? subj - lit.size : 0;
+  cap.innerHTML = (lit.size ? `<i class="dot g"></i>Lit: ${dark > 0 ? `${num(lit.size)} of the ${num(subj)} startups` : lit.size === 1 ? 'the startup' : `the ${num(lit.size)} startups`} this is about.${dark > 0 ? ` The other${dark > 1 ? 's' : ''} left Texas or ha${dark > 1 ? 've' : 's'} no known city.` : ''}${two}${blue.length ? ` <i class="dot b"></i>Blue: ${blueSay(x, blue)}.` : ''}` : blue.length ? `<i class="dot b"></i>Blue, under the horizon: ${blueSay(x, blue)}.` : 'The whole sky.') + '<button class="plain" data-home hidden>All of Texas</button>'; home();
   stage.show({ ...common, lit: lit.size ? lit : null, faint: .34, extras: blue, drop: blue.length ? 24 : 0, names: W < 860 ? (few ? 4 : 3) : few ? 12 : 9, figures: null, boost: few ? 1.5 : 1.2, cityFigs: underCities(x), interactive: zoomed, oncam: home, get avoid() { return over && picked?.x ? [[picked.x - 48, 0, picked.x + 8, stage.T.H]] : []; } }, ms);
 }
 const cap0 = s => s ? s[0].toUpperCase() + s.slice(1) : '';

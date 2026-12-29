@@ -37,7 +37,7 @@ const setF = f => go({ f, text: '', at: null, zoom: null, year: 0, declined: fal
 // ---- the answer --------------------------------------------------------------------------------------
 const coOf = (s, x) => s === 'rounds' ? x.co : x;
 function answer(st) {
-  const within = Q.finding && new Set(Q.finding.records.companies), s = st.f.subject, keep = rows => !within ? rows : s === 'investors' ? rows.filter(v => v.links.some(l => within.has(l.co.id))) : rows.filter(x => within.has(coOf(s, x).id));
+  const within = Q.finding && new Set(Q.finding.about), s = st.f.subject, keep = rows => !within ? rows : s === 'investors' ? rows.filter(v => v.links.some(l => within.has(l.co.id))) : rows.filter(x => within.has(coOf(s, x).id));
   const steps = sentence(st.f, V).map(p => { const rows = keep(apply(p.f, D)); return { ...p, rows, n: rows.length }; }), whole = Q.finding && apply({ subject: s }, D);
   if (Q.finding) steps.splice(1, 0, { k: 'finding', text: `behind “${Q.finding.question.replace(/\?$/, '')}”`, f: steps[0].f, rows: steps[0].rows, n: steps[0].n }); if (whole) Object.assign(steps[0], { rows: whole, n: whole.length });
   const cos = p => { if (s === 'startups') return p.rows; if (s === 'rounds') return [...new Set(p.rows.map(r => r.co))]; const f = { ...p.f, subject: 'startups' }; delete f.vfrom; delete f.types; delete f.order; delete f.limit; const ok = new Set(keep(apply(f, D))), on = new Set(p.rows); return [...ok].filter(c => c.links.some(l => on.has(l.inv))); };

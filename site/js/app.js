@@ -48,7 +48,7 @@ async function route() {
 async function dawn(me) {
   const [{ loadSky }, { stage, fullCam }] = await Promise.all([import('./sky.js'), import('./stage.js')]); await loadSky(); if (me !== token || current || window.__wc) return;
   const main = $('#main'), narrow = innerWidth < 860; main.innerHTML = '<section class="explore dawn"><p class="request">Reading every tracked record…</p><div class="stagewrap"><div class="field"></div></div></section>'; stage.mount(main.querySelector('.field'), 'The sky, while the records load');
-  stage.show({ mode: 'sky', cam: fullCam(), full: narrow ? .92 : .8, rect: (W, H) => narrow ? { l: 14, r: W - 56, t: 34, b: H - 46 } : { l: 40, r: W - 92, t: 46, b: H - 56 }, names: true, lit: null }, 0);
+  stage.show({ mode: 'sky', cam: fullCam(), full: narrow ? .92 : .8, rect: (W, H) => narrow ? { l: 14, r: W - 60, t: 34, b: H - 46 } : { l: 40, r: W - 92, t: 46, b: H - 56 }, names: true, lit: null }, 0);
 }
 async function setFilters(change) {
   const C = await core(); change(C.F); const { path, q } = parts(), extra = {}; for (const [k, v] of q) if (!['y', 'm', 'i', 's', 'v', 'c', 'embed'].includes(k)) extra[k] = v;

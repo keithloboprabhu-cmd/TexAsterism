@@ -76,7 +76,7 @@ const tipFor = R => s => {
   return starTip(s);
 };
 function rects(W, H) {
-  if (W < 860) return { sky: { l: 14, r: W - 56, t: 30, b: H - (plates[at]?.record_type === 'funds' ? 66 : 46) }, fig: { l: 20, r: W - 20, t: 8, b: H - 14 } };
+  if (W < 860) return { sky: { l: 14, r: W - 60, t: 30, b: H - (plates[at]?.record_type === 'funds' ? 66 : 46) }, fig: { l: 20, r: W - 20, t: 8, b: H - 14 } };
   return { sky: { l: 40, r: W - 92, t: 44, b: H - 134 }, fig: { l: Math.max(560, W * .47), r: W - 64, t: Math.max(24, H * .05), b: H - 84 } };
 }
 async function scene(ms) {

@@ -73,3 +73,15 @@ Choices made while building, newest last. Each says what was chosen, why, and wh
 60. **"No tracked equity" in Ask is 14 startups stricter than the site's "none found".** Ask requires no equity round on record at all (921 confirmed startups). The site's figure (935) also counts startups with an equity round whose amount is not public. Saying "no equity" about a startup with a known round would be false, so Ask keeps the stricter rule and GRAMMAR.md states the gap.
 
 61. **The parser is tested by random draw as well as by hand.** 2,000 filter sets drawn from a fixed seed must survive being written as a request, read back, and passed through a link. The draw found three real faults that the hand-written cases had missed; each now has its own case. `ASK_SEED=7 node --test tests/ask/ask.test.mjs` tries another draw.
+
+62. **The front page loads a small file of its own.** `site/data/sky.json` holds what the sky draws for each confirmed startup and nothing else (44 KB gzipped, against 754 KB for `core.json`). `python -m wildcatter sky` builds it from `core.json`, so the two cannot disagree, and `test_sky.py` checks that they do not.
+
+63. **Tonight shows three to five findings, one from each family first.** It takes them in the order of the insights file, fills to three from what is left, and shows fewer when fewer exist. The wording is the file's own, word for word.
+
+64. **Explore totals cover every dated round.** The older pages start in 2015; Explore's default covers all years, so its equity total is larger. The years are written beside the total. Rounds with no date are never added in.
+
+65. **Money of an undisclosed kind stands beside equity, never inside it.** Explore and the dossier give it as its own figure, with its own records.
+
+66. **Lines in the sky mean "these match" and nothing more.** They are drawn only up to 64 stars (40 on a phone). Past that, the page gives the count and says why there is no figure.
+
+67. **No map service is contacted.** Street tiles came from an outside server. Boundaries and roads now come only from Census files served with the site; the browser check fails on any request to another host.

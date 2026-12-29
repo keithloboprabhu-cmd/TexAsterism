@@ -1,6 +1,6 @@
 # Status
 
-Last updated 28 Dec 2026. Written so a new session can pick this up cold.
+Last updated 29 Dec 2026. Written so a new session can pick this up cold.
 
 ## Where things are
 
@@ -16,27 +16,24 @@ Last updated 28 Dec 2026. Written so a new session can pick this up cold.
 | Stream | Brief | Folder, branch | State |
 |---|---|---|---|
 | A data correctness | `ops/briefs/A-correctness.md` | `/home/user/ast-correct`, `stream/correctness` | running |
-| B interface baseline | `ops/briefs/B-baseline.md` | `/home/user/asterism` (writes `ops/truth/ui-baseline.md`) | running |
-| C insight engine | `ops/briefs/C-insights.md` | `/home/user/ast-insights`, `stream/insights` | running |
+| B interface baseline | `ops/briefs/B-baseline.md` | `ops/truth/ui-baseline.md` | done: 136 states, 43 defects |
+| C insight engine | `ops/briefs/C-insights.md` | `/home/user/ast-insights`, `stream/insights` | first full run done: 342 tried, 12 shipped; finishing |
+| F Ask parser | `ops/briefs/F-ask.md` | `/home/user/ast-ask`, `stream/ask` | running |
+| G headquarters from company sites | `ops/briefs/G-hq.md` (on its branch) | `/home/user/ast-hq`, `stream/hq` | running |
 
 When A finishes: merge `stream/correctness` here, rebuild, publish `CORRECTIONS.md`. When C finishes: merge
 `stream/insights`, rerun on corrected data. B is the "before" for every later comparison.
 
-## Research already under way (started before this programme)
+## Research, all batches checked
 
-Collectors write into `/home/user/wildcatter-main` (branch `claude/caprock`, files not yet committed).
-Their brief and logs are in the session scratchpad under `research/`.
+Committed on `claude/caprock` and merged here; results per batch in `ops/research/LEDGER.md`. A trial rebuild gives
+3,114 tracked startups against 2,966 on the site now. The site data has not been rebuilt yet: it waits for stream A.
 
-- Five agents read the portfolio pages of the 124 Texas investors never read before. Batches 3, 4 and 5 are
-  back (13, 13 and 14 firms kept; about 1,750 companies). Batches 1 and 2 are still running.
-- Three agents collect accelerator and university program lists by region; one collects 2025 and 2026 funding news.
-- Each batch gets an independent checker that re-fetches a sample of at least 50 rows. Over 5% wrong and the
-  batch is rejected. Checkers for batches 3, 4 and 5 are running.
-- Three lists were deleted because they were read after the site refused the fetcher (robots.txt): Hewlett
-  Packard Enterprise, The Softeq Venture Studio, First Bight Ventures. The collectors' brief now forbids that.
-
-Nothing from this research is in the site until its batch passes. Then: commit on `claude/caprock`, merge into
-the integration branch, rebuild, and record per investor: date, link, Texas companies found, how many were new.
+- Funding news 2025-26 failed its first check (14.5%), was re-read in full, and passed the second at 5.0%.
+- Coverage on four lists we never collect from, before and after the research: MassChallenge Austin 2019 5 to 7 of
+  49; Deloitte Fast 500 17 of 38, no change; Tech Tribune Houston 25 of 29, no change; Opportunity Austin A-LIST
+  2025 5 of 42, no change. Strong on funded firms, weak on young ones. Stream G is aimed at that gap.
+- Open correction, with stream A: 192 rounds, about $8.0B, are labelled equity although no source says so.
 
 ## Next, in order
 

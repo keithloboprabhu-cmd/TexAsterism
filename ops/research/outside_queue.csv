@@ -1,0 +1,76 @@
+rank,investor_id,name,hq,tracked_texas_startups_now,portfolio_file
+1,y-combinator,Y Combinator,"CA, US",93,
+2,insight-partners,Insight Partners,"New York, NY, US",21,yes
+3,andreessen-horowitz,Andreessen Horowitz,"Menlo Park, CA, US",17,
+4,techstars-venture-capital-fund,Techstars Venture Capital Fund,"New York, NY, US",13,
+5,bessemer-venture-partners,Bessemer Venture Partners,"Larchmont, NY, US",11,yes
+6,norwest-venture-partners,Norwest Venture Partners,,11,
+7,noro-moseley-partners,Noro-Moseley Partners,"Atlanta, GA, US",10,yes
+8,alumni-ventures,Alumni Ventures,"Manchester, NH, US",9,
+9,draper-associates,Draper Associates,"San Mateo, CA, US",9,
+10,revolution-s-rise-of-the-rest-seed-fund,Revolution's Rise of the Rest Seed Fund,"Washington, DC, US",9,
+11,tiger-global-management,Tiger Global Management,"New York, NY, US",9,
+12,floodgate,Floodgate,"Menlo Park, CA, US",8,yes
+13,lightspeed-venture-partners,Lightspeed Venture Partners,"Menlo Park, CA, US",8,
+14,liquid-2-ventures,Liquid 2 Ventures,"San Francisco, CA, US",8,
+15,lux-capital,Lux Capital,"New York, NY, US",8,yes
+16,ra-capital-management,RA Capital Management,"Boston, MA, US",8,
+17,sjf-ventures,SJF Ventures,,8,yes
+18,centana-growth-partners,Centana Growth Partners,"San Francisco, CA, US",7,
+19,chicago-ventures,Chicago Ventures,"Chicago, IL, US",7,yes
+20,flyover-capital,Flyover Capital,"Kansas City, MO, US",7,yes
+21,founders-fund,Founders Fund,"San Francisco, CA, US",7,
+22,gv-google-ventures,GV (Google Ventures),"CA, US",7,
+23,lowercarbon-capital,Lowercarbon Capital,"Jackson, WY, US",7,yes
+24,moneta-ventures,Moneta Ventures,"Folsom, CA, US",7,yes
+25,nea,NEA,"Menlo Park, CA, US",7,yes
+26,valor-equity-partners,Valor Equity Partners,"Chicago, IL, US",7,
+27,vista-equity-partners,Vista Equity Partners,"San Francisco, CA, US",7,
+28,blackrock,BlackRock,"New York, NY, US",6,
+29,edison-partners,Edison Partners,"Nashville, TN, US",6,
+30,general-catalyst,General Catalyst,"Cambridge, MA, US",6,yes
+31,jump-capital,Jump Capital,"Chicago, IL, US",6,yes
+32,qed-investors,QED Investors,"Alexandria, VA, US",6,yes
+33,sageview-capital,Sageview Capital,"Greenwich, CT, US",6,
+34,urban-capital-network,Urban Capital Network,US,6,yes
+35,accel,Accel,"Palo Alto, CA, US",5,yes
+36,altos-ventures,Altos Ventures,"Burlingame, CA, US",5,
+37,battery-ventures,Battery Ventures,"Boston, MA, US",5,yes
+38,box-group,Box Group,"New York, NY, US",5,
+39,brand-foundry,Brand Foundry,"New York, NY, US",5,
+40,coatue-management,Coatue Management,"New York, NY, US",5,
+41,dcvc,DCVC,"Palo Alto, CA, US",5,yes
+42,eic-rose-rock,EIC Rose Rock,"Tulsa, OK, US",5,
+43,felicis,Felicis,"Menlo Park, CA, US",5,yes
+44,georgian-partners,Georgian Partners,"Toronto, Canada",5,
+45,goldman-sachs,Goldman Sachs,"New York, NY, US",5,
+46,greycroft-partners,Greycroft Partners,"New York, NY, US",5,
+47,kleiner-perkins,Kleiner Perkins,"Menlo Park, CA, US",5,yes
+48,lerer-hippeau,Lerer Hippeau,"New York, NY, US",5,
+49,magnetar-capital,Magnetar Capital,,5,
+50,missionog,MissionOG,"Philadelphia, PA, US",5,
+51,paradigm,Paradigm,"San Francisco, CA, US",5,
+52,prelude-ventures,Prelude Ventures,"San Francisco, CA, US",5,yes
+53,redpoint-ventures,Redpoint Ventures,"Woodside, CA, US",5,
+54,sequoia-capital,Sequoia Capital,"Menlo Park, CA, US",5,
+55,silicon-valley-bank,Silicon Valley Bank,"Santa Clara, CA, US",5,
+56,tdf-ventures,TDF Ventures,"Washington, DC, US",5,yes
+57,adams-street-partners,Adams Street Partners,"Chicago, IL, US",4,
+58,autotech-ventures,Autotech Ventures,"Menlo Park, CA, US",4,
+59,bain-capital-ventures,Bain Capital Ventures,"Boston, MA, US",4,yes
+60,ballast-point-ventures,Ballast Point Ventures,"Tampa, FL, US",4,
+61,breakthrough-energy-ventures,Breakthrough Energy Ventures,"Boston, MA, US",4,
+62,canada-pension-plan-investment-board,Canada Pension Plan Investment Board,"Toronto, Canada",4,
+63,cisco-investments,Cisco Investments,"San Jose, CA, US",4,yes
+64,fidelity-management-and-research-company,Fidelity Management and Research Company,,4,
+65,fifth-wall-ventures,Fifth Wall Ventures,"Santa Monica, CA, US",4,
+66,fj-labs,FJ Labs,"New York, NY, US",4,
+67,franklin-templeton-venture-fund,Franklin Templeton Venture Fund,"San Mateo, CA, US",4,
+68,general-atlantic,General Atlantic,"New York, NY, US",4,
+69,ggv-capital,GGV Capital,,4,
+70,global-founders-capital,Global Founders Capital,"Berlin, Germany",4,
+71,greatpoint-ventures,GreatPoint Ventures,"San Francisco, CA, US",4,
+72,grotech-ventures,Grotech Ventures,"Owings Mills, MD, US",4,yes
+73,ibm-ventures,IBM Ventures,,4,
+74,initialized-capital,Initialized Capital,"San Francisco, CA, US",4,yes
+75,invus,Invus,,4,

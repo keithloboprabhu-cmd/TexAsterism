@@ -50,7 +50,7 @@ ins.ALTERNATIVES.update({
 ins.TEMPLATES.update({
     "again.share": "{scope}: {pa} of tracked startups whose first Form D equity raise was first sold from {from_} to {to} reported another within 24 months ({xa} of {na}), against {pb} in the rest of Texas ({xb} of {nb}).",
     "again.fact": "{x} of {n} tracked Texas startups whose first Form D equity raise was first sold from {from_} to {to} reported another Form D raise within 24 months ({p}). For those that did, the median wait was {med} months. A raise never filed on Form D is not seen.",
-    "gaps.median": "{scope}: the median gap between two Form D equity raises by one startup was {va} months ({na} gaps), against {vb} months in the rest of Texas ({nb} gaps). A gap starts at a raise before {horizon} and counts only if the next raise came within 60 months.",
+    "gaps.median": "{scope}: the median startup went {va} months between two Form D equity raises ({na} startups), against {vb} months in the rest of Texas ({nb} startups). Each startup counts once, at the median of its own gaps; a gap starts at a raise before {horizon} and counts only if the next raise came within 60 months.",
     "gaps.fact": "Among {g} gaps between two Form D equity raises by {gs} tracked Texas startups, each starting before {horizon} and closing within 60 months, half closed within {med} months and 9 in 10 within {p90} months. {n} startups that raised $1M or more on Form D, with no exit found and no later round in any source, are now between those two marks for their sector, as of {end}. Left out: {since} more with a later or undated round. The marks describe startups that did raise again; many never do.",
     "awardraise.share": "{scope}: {pa} of tracked startups whose first public award came in 2015 to {ymax}, and that had reported no Form D equity raise by the end of that year, reported one in the two calendar years after ({xa} of {na}), against {pb} in the rest of Texas ({xb} of {nb}).",
     "awardraise.fact": "{x} of {n} tracked Texas startups whose first public award came in 2015 to {ymax}, and that had reported no Form D equity raise by the end of that year, reported one in the two calendar years after ({p}). Left out: {before} that had raised before the award year and {same} that raised in it, where the order cannot be known. Equity raised without a Form D is not seen.",
@@ -83,8 +83,8 @@ ins.HEADLINES.update({
     "awardraise.share": ["{scope}: {pa} of first-time award winners raised on Form D in the next two years; {pb} elsewhere.",
                          "{scope}: {pa} of new award winners raised on Form D in the next two years; {pb} elsewhere.",
                          "{scope}: {pa} of new award winners then raised on Form D; {pb} elsewhere."],
-    "awardraise.fact": ["{x} of {n} first-time public award winners reported a Form D raise in the next two years.",
-                        "{x} of {n} first-time award winners reported a Form D raise in the next two years."],
+    "awardraise.fact": ["{x} of {n} award winners with no earlier Form D raise reported one in the next two years.",
+                        "{x} of {n} award winners with no prior Form D raise had one in the next two years."],
     "awardraise.investors": ["{who} is named in rounds of {each} startups that raised after a first public award.",
                              "One investor is named in rounds of {each} startups that raised after a first public award."],
     "awardraise.investors.tie": ["{t} investors are each named in rounds of {each} startups that raised after a first award."],
@@ -236,6 +236,15 @@ def gap_rows(data, view) -> list:
     return rows
 
 
+def typical_gaps(gaps: list) -> list:
+    """One row per startup: the median of its gaps. Several gaps of one startup are not independent records, so a test
+    between groups counts the startup once (the shuffle test showed what counting each gap does; DECISIONS.md 99)."""
+    by = defaultdict(list)
+    for r in gaps:
+        by[r[1]].append(r)
+    return [(min(rs)[0], cid, median(r[2] for r in rs), None) for cid, rs in sorted(by.items())]
+
+
 def gaps_family(data) -> list[Candidate]:
     C, comps = data.cutoff, data.companies
     horizon = months_before(C, GAP_CAP_MONTHS)
@@ -244,14 +253,14 @@ def gaps_family(data) -> list[Candidate]:
     in_months = lambda m, s, d: {"va": months(s["value_a"]), "vb": months(s["value_b"]), "horizon": day(horizon)}  # noqa: E731
     for sc in scopes(data)[1:]:
         def m(view, sc=sc):
-            rows = gap_rows(data, view)
+            rows = typical_gaps(gap_rows(data, view))
             return Measure(Side(sc["name"], [r for r in rows if in_scope(comps[r[1]], sc, view)]),
                            Side("the rest of Texas", [r for r in rows if not in_scope(comps[r[1]], sc, view)]))
         out.append(Candidate(id=f"gaps.median.{sc['type']}.{sc['key']}", family="gaps", audience=["founder", "vc"], since=SINCE,
                              question="How long do Texas startups go between tracked raises?", template="gaps.median", kind="median_ratio", scope=sc,
                              window=window, measure=m, sources=["formd"], alternatives=_alts(sc, "never_again", "who_files", "mix"), group=True,
                              native_formd=True, describe=in_months,
-                             seen=lambda m: {"share": None, "numerator": m.a.n + m.b.n, "denominator": None, "what": "gaps between two Form D raises by the same tracked startup"}))
+                             seen=lambda m: {"share": None, "numerator": m.a.n + m.b.n, "denominator": None, "what": "tracked startups with a gap between two Form D raises"}))
 
     def m_fact(view):
         gaps = gap_rows(data, view)

@@ -1664,7 +1664,12 @@ SHUFFLE_NOTES = [
     "belongs to and where each investor is based and of what type, so that the new comparisons between programs and between Texas-based and other investors are "
     "made meaningless too. One thing it does not shuffle: a comparison of one named investor against its peers keeps that investor's own rounds. Those comparisons "
     "rest on news and are stopped by gate 4 whatever they show, so none can ship on real or shuffled data. A duplicated program place (one startup dealt the same "
-    "program twice) can occur in shuffled data and not in real data; it counts the startup once.", ""]
+    "program twice) can occur in shuffled data and not in real data; it counts the startup once.", "",
+    "The first run with these families shipped 1 group finding in 20 shuffled runs (3,300 comparisons): the median gap between Form D raises in one sector. "
+    "One in 20 runs is within what gate 3 allows, but the cause was a fault worth fixing. The comparison counted every gap as a separate record, and a startup with "
+    "several raises has several gaps that are alike, so a sector that happened to be dealt one such startup looked different. On the real data the same fault had put "
+    "29 gaps from 4 startups on one side of a comparison that the widened interval then stopped. The comparison now counts each startup once, at the median of its "
+    "own gaps. That is stricter, no gate changed, and no gap comparison shipped on the real data before or after. The table above is from the run after the fix.", ""]
 
 
 def write_shuffle(con, runs: int = 20) -> dict:

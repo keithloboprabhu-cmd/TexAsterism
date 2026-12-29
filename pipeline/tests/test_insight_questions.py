@@ -106,7 +106,7 @@ def test_award_cohort_counts_a_raise_only_in_the_two_calendar_years_after_and_le
     assert [r[1] for r in c["same"]] == ["co2"] and [r[1] for r in c["before"]] == ["co3"]
     i, _ = one(data, q.awardraise_family, "awardraise.texas")
     assert i["finding"].startswith("1 of 3 tracked Texas startups whose first public award came in 2015 to 2023") and "Left out: 1 that had raised before the award year and 1 that raised in it" in i["finding"]
-    assert i["headline"] == "1 of 3 first-time public award winners reported a Form D raise in the next two years."
+    assert i["headline"] == "1 of 3 award winners with no earlier Form D raise reported one in the next two years."
 
 
 def test_investors_after_an_award_are_named_only_at_three_startups():
@@ -256,3 +256,12 @@ def test_every_headline_has_a_form_that_fits_the_longest_names_and_largest_numbe
                  where=f"in the {max(metros, key=len)} area", x="1,234", med=14, p90=34, total="$999.9M", r="1,234", months=24)
     for tpl in ins.HEADLINES:
         assert len(ins.headline_for(tpl, worst)) <= 90, tpl
+
+
+def test_a_gap_comparison_counts_each_startup_once_however_many_gaps_it_has():
+    comps = made_up_startups(3)
+    a = date(2015, 1, 1)
+    offs = [off(0, a + timedelta(days=100 * n), n) for n in range(11)]                 # one startup, ten gaps of 100 days
+    offs += [off(1, a), off(1, a + timedelta(days=300), 1), off(2, a), off(2, a + timedelta(days=500), 1)]
+    rows = q.typical_gaps(q.gap_rows(stub(companies=comps, offerings=offs), View()))
+    assert [(r[1], r[2]) for r in rows] == [("co0", 100), ("co1", 300), ("co2", 500)]

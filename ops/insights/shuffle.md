@@ -1,6 +1,6 @@
 # Shuffle test
 
-Run on the build of 2026-12-28 (Form D through 2026-09-30), method version 1.1, 20 shuffled runs of each kind.
+Run on the build of 2026-12-29 (Form D through 2026-09-30), method version 2.0, 20 shuffled runs of each kind.
 To repeat: `PYTHONPATH=pipeline python3 -m wildcatter insights-shuffle`.
 
 The engine is run from start to finish on data in which one kind of label has been made meaningless, and the comparisons that still ship are counted.
@@ -9,10 +9,10 @@ A sound engine ships almost none. Single facts list records and test nothing, so
 | Labels shuffled | Comparisons tried per run | Shipped on the real data | Shipped across all shuffled runs | Shuffled runs with any |
 |---|---|---|---|---|
 | Period (each filing gets a random date in the 48 months the windows cover) | 240 | 0 | 0 | 0 of 20 |
-| Group (sector dealt out again among startups; metro dealt out again among startups and funds together) | 77 | 2 | 0 | 0 of 20 |
+| Group (sector dealt out again among startups; metro among startups and funds together; program among cohort places; headquarters and type among investors) | 165 | 2 | 1 | 1 of 20 |
 
 - period: shipped per shuffled run: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-- group: shipped per shuffled run: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+- group: shipped per shuffled run: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]; which: {'gaps.median.sector.proptech': 1}
 
 What each shuffle can and cannot show: the period shuffle tests comparisons between periods and leaves comparisons between groups as they are; the group shuffle does the reverse. A change that is true statewide would still appear inside a randomly drawn group, so only the matching kind is counted for each shuffle.
 
@@ -32,3 +32,7 @@ Neither fix changed a gate or a threshold, and the findings on the real data wer
 ## Run again after the independent check (method version 1.1)
 
 An independent check changed how fund managers are told apart (by the officers and directors their filings share, not by the first word of a fund's name) and what several single facts count. The mark for a manager's first filing is still made once, from the real dates, on the new key. The table above is from the engine as it stands after those changes.
+
+## Run again for the second set of questions (method version 2.0)
+
+Eight families were added and 88 more comparisons are tried in each run, all between groups. The group shuffle now also deals out which program a cohort place belongs to and where each investor is based and of what type, so that the new comparisons between programs and between Texas-based and other investors are made meaningless too. One thing it does not shuffle: a comparison of one named investor against its peers keeps that investor's own rounds. Those comparisons rest on news and are stopped by gate 4 whatever they show, so none can ship on real or shuffled data. A duplicated program place (one startup dealt the same program twice) can occur in shuffled data and not in real data; it counts the startup once.

@@ -108,7 +108,8 @@ def test_gate_2_needs_twenty_on_each_side():
 
 def test_a_single_fact_is_labelled_and_never_pretends_to_be_tested():
     fact = Candidate(id="t.fact", family="test", audience=["reporter"], question="?", template="awards.list", kind="fact", scope=TEXAS, window={},
-                     measure=lambda v: Measure(Side("startups", [("acme", "acme", 3e6, None)]), extra={"with_awards": 4}), sources=["awards"],
+                     measure=lambda v: Measure(Side("startups", [("acme", "acme", 3e6, None)]),
+                                               extra={"with_awards": 4, "lists": {"left_out_moved_sold_public_or_closed": []}}), sources=["awards"],
                      alternatives=["untracked_equity"], record_type="companies",
                      fact_gates=lambda m: {"size": ("not_applicable", "no comparison"), "noise": ("not_applicable", "a count"), "one_company": ("not_applicable", "a list"),
                                            "collecting": ("disclosed", "says tracked"), "time": ("not_applicable", "no periods"), "corrections": ("pass", "no dollars")})
@@ -265,22 +266,63 @@ def test_gate_7_removes_the_rounds_that_would_hurt_a_median_most():
     assert ok["tests"]["corrections"]["status"] == "pass"
 
 
-def record_data(top, runner_up):
-    comps = made_up_startups(2)
-    rounds = [{"id": "co0:r1", "company": "co0", "date": date(2026, 6, 1), "amount": top, "kind": "equity", "stage": "unstated", "formd": True, "announced": False, "investors": [], "leads": [], "url": "u"},
-              {"id": "co1:r1", "company": "co1", "date": date(2021, 6, 1), "amount": runner_up, "kind": "equity", "stage": "unstated", "formd": True, "announced": False, "investors": [], "leads": [], "url": "u"}]
-    return stub(companies=comps, rounds=rounds)
+def a_round(co, amount, on, filed=None, **kw):
+    """A made-up round. `filed` is what the startup itself reported selling on Form D, if it filed one."""
+    return {"id": f"{co}:r{on.year if on else 0}", "company": co, "date": on, "amount": amount, "kind": "equity", "stage": "unstated", "formd": filed is not None,
+            "announced": filed is None, "investors": [], "leads": [], "url": "u", "precision": "day", "secondary": False,
+            "formd_amount": filed, "formd_date": on if filed else None, **kw}
+
+
+def record_outcome(*rounds):
+    data = stub(companies=made_up_startups(3), rounds=list(rounds))
+    c = next(c for c in ins.fact_families(data) if c.id == "records.largest_round.texas.texas")
+    res = ins.run_engine(data, [c])
+    return res["insights"][0] if res["insights"] else res["rejected"][0]
 
 
 def test_a_record_ships_only_if_it_is_one_and_a_half_times_the_next_and_400m_clear():
-    def outcome(top, runner_up):
-        data = record_data(top, runner_up)
-        c = next(c for c in ins.fact_families(data) if c.id == "records.largest_round.texas.texas")
-        res = ins.run_engine(data, [c])
-        return res["insights"][0] if res["insights"] else res["rejected"][0]
-    assert outcome(1.2e9, 0.3e9)["finding"].startswith("Made-Up 0's $1.2B round of June 1, 2026 is the largest tracked equity round in Texas, 4.0 times")
-    assert outcome(0.5e9, 0.4e9)["stopped_by"] == "size"
-    assert outcome(0.6e9, 0.3e9)["stopped_by"] == "corrections"      # twice the next, but only $300M ahead
+    old = lambda amount: a_round("co1", amount, date(2021, 6, 1), filed=amount)  # noqa: E731
+    ok = record_outcome(a_round("co0", 1.2e9, date(2026, 6, 1), filed=1.2e9), old(0.3e9))
+    assert ok["finding"].startswith("Made-Up 0's $1.2B raise, reported on SEC Form D with a first sale on June 1, 2026, is the largest tracked equity round in Texas, 4.0 times")
+    assert ok["tests"]["corrections"]["status"] == "pass" and ok["tests"]["size"]["status"] == "pass"
+    assert record_outcome(a_round("co0", 0.5e9, date(2026, 6, 1), filed=0.5e9), old(0.4e9))["stopped_by"] == "size"
+    assert record_outcome(a_round("co0", 0.6e9, date(2026, 6, 1), filed=0.6e9), old(0.3e9))["stopped_by"] == "corrections"      # twice the next, but only $300M ahead
+
+
+def test_a_record_is_claimed_on_primary_money_only():
+    """An announced $1B that includes shares sold by earlier holders is not $1B raised by the company. Only what the company
+    itself reported selling on Form D can hold a record; an announcement alone holds none."""
+    announced_only = a_round("co0", 1.0e9, date(2026, 5, 1), precision="month", secondary=True)
+    no = record_outcome(announced_only, a_round("co1", 0.2e9, date(2021, 6, 1), filed=0.2e9))
+    assert no["stopped_by"] == "nothing_to_report" and "not above every announced round" in no["reason"]
+    with_filing = a_round("co0", 1.0e9, date(2026, 5, 1), filed=0.775e9, precision="month", secondary=True)      # $775M primary on Form D, $1B announced
+    ok = record_outcome(with_filing, a_round("co1", 0.2e9, date(2021, 6, 1), filed=0.2e9))
+    assert "$775M raise" in ok["finding"] and "$1.0B" not in ok["finding"] and "first" not in ok["finding"].replace("first sale", "")
+    assert ok["sides"]["a"]["rows"][0][2] == 0.775e9
+
+
+def test_another_startups_announced_round_counts_at_its_full_size_against_a_record():
+    rival = a_round("co1", 0.9e9, date(2025, 1, 1))                                 # announced, never on Form D, perhaps part secondary
+    no = record_outcome(a_round("co0", 1.2e9, date(2026, 6, 1), filed=1.2e9), rival, a_round("co2", 0.1e9, date(2020, 1, 1), filed=0.1e9))
+    assert no["stopped_by"] == "size" and "1.33 times" in no["reason"]
+
+
+def test_no_finding_claims_a_first_round_of_some_size():
+    data = stub(companies=made_up_startups(3), rounds=[a_round("co0", 1.2e9, date(2026, 6, 1), filed=1.2e9)])
+    assert not [c.id for c in ins.all_candidates(data) if c.id.startswith("records.first")]
+    assert not [k for k in ins.TEMPLATES if k.startswith("records.first")]
+
+
+def test_a_month_only_date_cannot_decide_an_order():
+    assert ins.date_precision("month only. 775M primary plus 225M secondary purchase") == "month" and ins.date_precision("restated; 2021 (year only)") == "year"
+    assert ins.date_precision("June 2015 (month precision)") == "month" and ins.date_precision("") == "day"
+    may = {"date": date(2026, 5, 1), "precision": "month"}
+    assert ins.latest_possible(may) == date(2026, 5, 31)
+    assert ins.placed(may, date(2026, 5, 15)) is None                 # some day in May: before or after the 15th cannot be said
+    assert ins.placed(may, date(2026, 4, 30)) == "after" and ins.placed(may, date(2026, 5, 31)) == "before"
+    assert ins.placed({"date": date(2026, 5, 1), "precision": "day"}, date(2026, 5, 15)) == "before"
+    assert ins.placed({"date": None, "precision": "day"}, date(2026, 5, 15)) is None
+    assert ins.placed({"date": date(2025, 1, 1), "precision": "year"}, date(2025, 6, 30)) is None
 
 
 # ---- families on made-up data ---------------------------------------------------------------------------------------
@@ -313,6 +355,26 @@ def test_quiet_list_measures_each_startup_against_repeat_raisers():
     assert [r[1] for r in m.a.rows] == ["co30"] and m.extra["p90_days"] == 365 and m.extra["gaps"] == 30
 
 
+def test_quiet_list_leaves_out_a_startup_with_a_later_round_in_any_source():
+    comps = made_up_startups(40)
+    offs = []
+    for i in range(30):
+        offs += [offering(i, date(2018, 1, 1), company=f"co{i}"), {**offering(100 + i, date(2019, 1, 1), company=f"co{i}"), "id": f"co{i}:r2"}]
+    for i in (30, 31, 32, 33):
+        offs.append(offering(i, date(2023, 1, 1), company=f"co{i}"))               # four startups whose last Form D raise is 45 months old
+    rounds = [a_round("co31", 9e6, date(2026, 2, 1)),                               # an announced round last February: not quiet
+              a_round("co32", None, None),                                          # a round with no date: cannot be called quiet
+              a_round("co33", 5e6, date(2022, 1, 1))]                               # an announced round before the filing changes nothing
+    data = stub(companies=comps, offerings=offs, rounds=rounds)
+    c = next(c for c in ins.fact_families(data) if c.id == "quiet.texas")
+    m = c.measure(View())
+    assert sorted(r[1] for r in m.a.rows) == ["co30", "co33"]
+    assert sorted(r[1] for r in m.extra["lists"]["left_out_later_or_undated_round"]) == ["co31", "co32"]
+    i = ins.run_engine(data, [c])["insights"][0]
+    assert i["finding"].startswith("2 tracked startups") and "Left out: 2 more" in i["finding"] and "gaps between Form D raises" in i["finding"]
+    assert "last raise" not in i["finding"] and "raisers" not in i["finding"]
+
+
 def test_fund_manager_key_folds_series_into_their_master():
     assert ins.fund_family_key("NORTHSTAR VC SERIES 36 A SERIES OF NORTHSTAR VENTURE CAPITAL LLC") == "northstar"
     assert ins.fund_family_key("Longshot, a series of VUVP Fund LLC") == "vuvp" and ins.fund_family_key("8VC Entrepreneurs Fund VII, L.P.") == "8vc"
@@ -321,6 +383,175 @@ def test_fund_manager_key_folds_series_into_their_master():
 def test_months_before_handles_month_ends():
     assert ins.months_before(date(2026, 9, 30), 12) == date(2025, 9, 30) and ins.months_before(date(2026, 3, 31), 1) == date(2026, 2, 28)
     assert ins.months_before(date(2026, 1, 15), 24) == date(2024, 1, 15)
+
+
+# ---- lists and their sentences ---------------------------------------------------------------------------------------
+def fact(data, cid):
+    c = next(c for c in ins.fact_families(data) if c.id == cid)
+    res = ins.run_engine(data, [c])
+    return (res["insights"] or res["rejected"])[0], c.measure(View())
+
+
+def test_awards_list_leaves_out_startups_that_moved_were_sold_or_went_public_and_says_so():
+    comps = made_up_startups(7, grants=3e6)
+    comps["co0"]["grants"] = 9e6
+    comps["co1"].update(status="moved_out", moved_out=True)
+    comps["co2"]["status"] = "acquired"
+    comps["co3"]["status"] = "public"
+    comps["co4"]["on_map"] = False                       # no coordinates: still a tracked startup, still counted
+    data = stub(companies=comps, rounds=[a_round("co6", 2e6, date(2024, 1, 1))])         # co6 has equity, so it is not on the list at all
+    i, m = fact(data, "awards.list.texas")
+    assert [r[1] for r in m.a.rows] == ["co0", "co4", "co5"]
+    assert sorted(r[1] for r in m.extra["lists"]["left_out_moved_sold_public_or_closed"]) == ["co1", "co2", "co3"]
+    assert i["finding"] == ("3 tracked Texas startups hold $1M or more in public awards and show no tracked equity round. The largest is Made-Up 0, with $9M in awards. "
+                            "Left out of this list: 3 more that a source shows moved away, were sold, went public or closed.")
+    assert ins._lookup(data, [i])["companies_not_in_core"] == ["co4"]
+
+
+def investor(i, region="Bay Area", tx=False):
+    return {"id": f"inv{i}", "name": f"Invented Capital {i}", "region": region, "tx": tx, "type": "vc"}
+
+
+def link(inv, co, on):
+    return {"investor": f"inv{inv}", "company": co, "relation": "round_investor", "round_id": f"{co}:r{on.year}", "date": on}
+
+
+def test_newcomers_name_the_most_common_named_sector_and_count_startups_and_unknown_headquarters():
+    comps = made_up_startups(8)
+    for k in ("co0", "co1", "co2"):
+        comps[k]["sector"] = "other"                       # the most common tag, and not a sector
+    for k in ("co3", "co4"):
+        comps[k]["sector"] = "health-bio"
+    invs = {f"inv{i}": investor(i) for i in range(6)}
+    invs["inv6"], invs["inv7"], invs["inv8"] = investor(6, region="Unknown"), investor(7, region=None), investor(8, region="Texas", tx=True)
+    invs["inv9"] = investor(9)
+    links = [link(0, "co0", date(2026, 3, 1)), link(1, "co1", date(2026, 3, 1)), link(2, "co2", date(2026, 3, 1)),      # three pairings with no named sector
+             link(3, "co3", date(2026, 4, 1)), link(3, "co4", date(2026, 4, 1)),                                         # one investor, two health startups
+             link(4, "co5", date(2026, 5, 1)), link(5, "co5", date(2026, 5, 1)),                                         # two investors, one software startup
+             link(6, "co6", date(2026, 6, 1)), link(7, "co6", date(2026, 6, 1)), link(8, "co6", date(2026, 6, 1)),       # no known headquarters; a Texas firm
+             link(9, "co7", date(2024, 1, 1)), link(9, "co5", date(2026, 5, 1))]                                         # seen in Texas before 2026
+    i, _ = fact(stub(companies=comps, investors=invs, links=links), "newcomers.2026.texas")
+    assert i["finding"].startswith("6 investors based outside Texas appear in a tracked Texas round for the first time in 2026: 7 pairings with 6 startups. "
+                                   "The most common named sector is Health & bio (2 pairings); 3 pairings are with startups that have no named sector. "
+                                   "Not counted: 2 more first-time investors with no known headquarters.")
+    assert "Other" not in i["finding"] and not ins.counts_not_reproduced(i)
+
+
+def named_round(co, on, investors, leads=(), **kw):
+    return a_round(co, 2e6, on, investors=sorted(investors), leads=sorted(leads), **kw)
+
+
+def test_every_tied_lead_is_named_with_rounds_and_startups():
+    invs = {f"inv{i}": investor(i) for i in range(4)}
+    rs = [named_round("co0", date(2025, 6, 1), ["inv0"], ["inv0"]), named_round("co0", date(2026, 6, 1), ["inv0"], ["inv0"]), named_round("co1", date(2026, 1, 1), ["inv0"], ["inv0"]),
+          named_round("co2", date(2025, 7, 1), ["inv1"], ["inv1"]), named_round("co3", date(2026, 2, 1), ["inv1"], ["inv1"]), named_round("co4", date(2026, 3, 1), ["inv1"], ["inv1"]),
+          named_round("co5", date(2026, 4, 1), ["inv2"], ["inv2"]),
+          named_round("co6", None, ["inv2"], ["inv2"]),                                           # a lead round with no date: not placed, and counted as such
+          named_round("co7", date(2024, 12, 1), ["inv2"], ["inv2"], precision="month")]           # some day in the month the window opens: not placed either
+    i, _ = fact(stub(companies=made_up_startups(8), investors=invs, rounds=rs), "syndicates.leads.texas")
+    assert i["finding"] == ("2 investors are each named as lead in 3 tracked Texas rounds in the 24 months to December 28, 2026, and no investor has more: "
+                            "Invented Capital 0 (2 startups); Invented Capital 1 (3 startups). 7 tracked rounds in that time name a lead; "
+                            "2 more could not be placed for lack of an exact date.")
+    assert not ins.counts_not_reproduced(i)
+    alone, _ = fact(stub(companies=made_up_startups(8), investors=invs, rounds=rs[:3] + rs[6:]), "syndicates.leads.texas")
+    assert alone["finding"].startswith("Invented Capital 0 is named as lead in 3 tracked Texas rounds of 2 startups in the 24 months")
+
+
+def test_pairs_count_rounds_with_no_date_so_ties_are_not_missed():
+    invs = {f"inv{i}": investor(i) for i in range(6)}
+    rs = [named_round(f"co{n}", date(2023, 1, 1), ["inv0", "inv1"]) for n in range(3)]
+    rs += [named_round(f"co{n}", date(2023, 1, 1), ["inv2", "inv3"]) for n in (3, 4)] + [named_round("co5", None, ["inv2", "inv3"])]      # the third startup comes from an undated round
+    rs += [named_round(f"co{n}", date(2023, 1, 1), ["inv4", "inv5"]) for n in (6, 7)]
+    i, _ = fact(stub(companies=made_up_startups(8), investors=invs, rounds=rs), "syndicates.pairs.texas")
+    assert i["finding"].startswith("2 pairs of investors are each named together in rounds of 3 tracked startups, and no pair has more: "
+                                   "Invented Capital 0 and Invented Capital 1; Invented Capital 2 and Invented Capital 3.")
+    assert not ins.counts_not_reproduced(i)
+
+
+def test_new_pairs_say_how_many_rounds_they_come_from_and_never_call_an_undated_pairing_new():
+    invs = {f"inv{i}": investor(i) for i in range(5)}
+    rs = [named_round(f"co{i}", date(2023, 1, 1), [f"inv{i}"]) for i in range(5)]                 # each investor has an earlier Texas round
+    rs += [named_round("co5", date(2026, 6, 1), ["inv0", "inv1", "inv2"]),                        # three new pairs from one round
+           named_round("co6", date(2026, 7, 1), ["inv0", "inv1"]),                                # one of them again, at a second startup
+           named_round("co7", None, ["inv3", "inv4"]),                                            # undated: these two may have met long ago
+           named_round("co8", date(2026, 8, 1), ["inv3", "inv4"])]
+    i, m = fact(stub(companies=made_up_startups(9), investors=invs, rounds=rs), "syndicates.new_pairs.texas")
+    assert i["finding"].startswith("3 pairs of investors that each had a tracked Texas round before were named together for the first time in the 12 months to "
+                                   "December 28, 2026, in 2 rounds of 2 startups. Left out for lack of an exact date: 1 rounds that name investors.")
+    assert "inv3|inv4" not in {r[0] for r in m.a.rows} and not ins.counts_not_reproduced(i)
+
+
+# ---- every count in a sentence comes from its own record list ------------------------------------------------------------
+def test_no_sentence_contains_a_count_its_record_list_does_not_reproduce():
+    comps = made_up_startups(8, grants=3e6)
+    invs = {f"inv{i}": investor(i) for i in range(4)}
+    rs = [named_round(f"co{n}", date(2026, 1, 1) + timedelta(days=n), ["inv0", "inv1"], ["inv0"]) for n in range(4)]
+    funds = [a_fund(i, f"Now{i} Ventures LP", [f"founder {i}"], on=date(2026, 3, 1), amount=(0 if i < 4 else 2e6)) for i in range(6)]
+    data = stub(companies=comps, investors=invs, rounds=rs, funds=funds, links=[link(2, "co1", date(2026, 3, 1))])
+    res = ins.run_engine(data, ins.fact_families(data) + [cand(rows(80), rows(40)), cand(rows(100, flagged=60), rows(100, flagged=30, prefix="e"), "proportion", cid="t.share")])
+    assert {i["id"] for i in res["insights"]} >= {"awards.list.texas", "funds.filed.texas.12m", "syndicates.leads.texas", "syndicates.pairs.texas", "newcomers.2026.texas", "t.one", "t.share"}
+    for i in res["insights"]:
+        assert ins.counts_not_reproduced(i) == [], i["id"]
+        wrong = {**i, "finding": re.sub(r"\b(\d+) (tracked|Texas funds|pairings|investors based)", lambda m: f"{int(m.group(1)) + 1000} {m.group(2)}", i["finding"], count=1)}
+        if wrong["finding"] != i["finding"]:
+            assert ins.counts_not_reproduced(wrong), i["id"]
+
+
+def test_the_build_stops_if_a_sentence_states_a_count_that_is_not_in_its_records(monkeypatch):
+    monkeypatch.setitem(ins.TEMPLATES, "change.raises", "{scope}: {a} tracked startups raised, {dir} from {b}, out of 5,000 tracked.")
+    with pytest.raises(ValueError, match="5000"):
+        ins.run_engine(stub(), [cand(rows(80), rows(40))])
+
+
+def test_dollars_dates_percentages_and_names_are_not_read_as_counts():
+    rec = {"finding": "8VC Capital leads 3 rounds of 2 startups worth $1.2B (51%) in the 24 months to June 1, 2026, 4.0 times the 2021 figure, and 9 in 10 lasted 35 months.",
+           "filled": {}, "ranking": [{"names": ["8VC Capital"]}],
+           "sides": {"a": {"rows": [["r1", "c1", None, None], ["r2", "c1", None, None], ["r3", "c2", None, None]]}, "b": None, "also": {}}}
+    assert ins.counts_not_reproduced(rec) == []
+    assert ins.counts_not_reproduced({**rec, "finding": rec["finding"].replace("3 rounds", "7 rounds")}) == [7]
+
+
+# ---- the loader, on a made-up database ----------------------------------------------------------------------------------
+def made_up_database():
+    duckdb = pytest.importorskip("duckdb")
+    con = duckdb.connect(":memory:")
+    for schema in ("analytics", "clean", "raw"):
+        con.execute(f"CREATE SCHEMA {schema}")
+    con.execute("""CREATE TABLE analytics.company AS SELECT * FROM (VALUES
+        ('mapped', 'Mapped Made-Up', 'austin', ['ai-software'], 'CONFIRMED', 'active', 0.0, 2e6, 0, 1, false, true, 30.2),
+        ('unmapped', 'Unmapped Made-Up', NULL, ['space'], 'LIKELY', 'active', 0.0, 3e6, 0, 1, false, true, NULL),
+        ('untracked', 'Untracked Made-Up', 'austin', ['space'], 'LIKELY', 'active', 0.0, 3e6, 0, 1, false, false, 30.2))
+        t(company_id, name, metro, industries, label, status, equity_total, grant_total, n_rounds, n_grants, moved_out, tracked, lat)""")
+    con.execute("""CREATE TABLE analytics.round AS SELECT * FROM (VALUES
+        ('mapped:r1', 'mapped', DATE '2026-05-01', 1e9, 'equity', NULL, '[{"type": "round", "source_url": "u"}]', '["news:1", "formd:1"]', true, true))
+        t(round_id, company_id, date, amount, amount_kind, stage, sources, event_ids, has_formd, has_announcement)""")
+    con.execute("""CREATE TABLE clean.event AS SELECT * FROM (VALUES
+        ('news:1', 'round', 'm1', 'equity', DATE '2026-05-01', 1e9, 'u', '{"notes": "month only. 775M primary plus 225M secondary purchase"}'),
+        ('formd:1', 'formd', 'm2', 'equity', DATE '2026-05-12', 775e6, 'u', '{"filed": "2026-05-20", "history": [["2026-05-20", 775000000]]}'))
+        t(event_id, type, mention_id, amount_kind, event_date, amount, source_url, detail)""")
+    con.execute("CREATE TABLE analytics.entity_map AS SELECT * FROM (VALUES ('m1', 'mapped'), ('m2', 'mapped')) t(mention_id, entity_id)")
+    con.execute("CREATE TABLE clean.mention AS SELECT DATE '2026-12-28' AS retrieved_at")
+    con.execute("CREATE TABLE analytics.participation (investor_id VARCHAR, company_id VARCHAR, relation VARCHAR, round_id VARCHAR, date DATE)")
+    con.execute("CREATE TABLE analytics.investor (investor_id VARCHAR, name VARCHAR, region VARCHAR, tx_based BOOLEAN, type VARCHAR)")
+    con.execute("CREATE TABLE analytics.grant (grant_id VARCHAR, company_id VARCHAR, date DATE, amount DOUBLE, source VARCHAR, subtype VARCHAR, source_url VARCHAR)")
+    con.execute("""CREATE TABLE analytics.fund AS SELECT * FROM (VALUES
+        ('9001', 'Alder Fund LP', 'Austin', 'austin', DATE '2026-01-10', 0, NULL, 'u'), ('9001', 'Alder Fund LP', 'Austin', 'austin', DATE '2026-06-10', 5000000, NULL, 'u'),
+        ('9002', 'Birch Fund LP', 'Austin', 'austin', DATE '2026-02-01', 0, NULL, 'u')) t(cik, name, city, metro, date, amount, target, source_url)""")
+    con.execute("""CREATE TABLE raw.formd AS SELECT * FROM (VALUES
+        ('9001', 'Pat  Example|Sam Sample', 'Venture Capital Fund', 'TX', DATE '2026-01-10'), ('9002', 'PAT EXAMPLE', 'Venture Capital Fund', 'TX', DATE '2026-09-30'))
+        t(cik, people, fund_type, state, filing_date)""")
+    return con
+
+
+def test_the_loader_keeps_a_startup_without_coordinates_and_counts_each_fund_once():
+    data = ins.load(made_up_database())
+    assert set(data.companies) == {"mapped", "unmapped"} and not data.companies["unmapped"]["on_map"] and data.companies["mapped"]["on_map"]
+    assert [(f["cik"], f["date"], f["amount"]) for f in data.funds] == [("9001", date(2026, 1, 10), 5000000), ("9002", date(2026, 2, 1), 0)]
+    assert data.funds[0]["people"] == {"pat example", "sam sample"} and data.funds[0]["manager"] == data.funds[1]["manager"]      # one manager: they share a signer
+    r = data.rounds[0]
+    assert (r["precision"], r["secondary"], r["amount"], r["formd_amount"], r["formd_date"]) == ("month", True, 1e9, 775e6, date(2026, 5, 12))
+    i, _ = fact(data, "awards.list.texas")
+    assert i["finding"].startswith("1 tracked Texas startups hold") and i["records"]["companies"] == ["unmapped"]
 
 
 # ---- the shuffle ------------------------------------------------------------------------------------------------------
@@ -347,12 +578,92 @@ def test_first_raise_is_a_fact_about_the_record_and_survives_the_shuffle():
     assert {o["event"] for o in mixed.offerings if o["first"]} == firsts and [o["date"] for o in mixed.offerings] != [o["date"] for o in offs]
 
 
+def a_fund(i, name, people, on=date(2025, 1, 1), metro="austin", amount=1e6):
+    return {"cik": str(i), "name": name, "city": "Austin", "metro": metro, "date": on + timedelta(days=i % 300), "amount": amount, "target": None, "url": "u",
+            "people": frozenset(people)}
+
+
 def test_fund_managers_first_filing_is_marked_once():
-    funds = [{"cik": str(i), "name": n, "city": "Austin", "metro": "austin", "date": date(2025, 1, 1) + timedelta(days=i), "amount": 1e6, "target": None, "url": "u"}
-             for i, n in enumerate(["Made-Up Ventures I LP", "Made-Up Ventures II LP", "Other Invented Fund LP", "Deal A, a series of Made-Up Master LLC"])]
+    funds = [a_fund(0, "Made-Up Ventures I LP", ["pat example"]), a_fund(1, "Made-Up Ventures II LP", ["pat example", "sam sample"]),
+             a_fund(2, "Other Invented Fund LP", ["lee nobody"]), a_fund(3, "Deal A, a series of Unrelated Master LLC", ["sam sample"])]
     data = stub(funds=funds)
     assert [f["first"] for f in data.funds] == [True, False, True, False]
     assert [f["first"] for f in ins.shuffled(data, "period", 1).funds if f["cik"] in "02"] == [True, True]
+
+
+def test_one_person_behind_seven_fund_names_is_one_manager():
+    """The first word of a fund's name is not a manager. Seven funds under seven names signed by one person are one manager;
+    two funds that share a first word but no person are two."""
+    seven = [a_fund(i, f"{w} Fund LP", ["pat example"]) for i, w in enumerate(["Alder", "Birch", "Cedar", "Dogwood", "Elm", "Fir", "Ginkgo"])]
+    namesakes = [a_fund(7, "Texas Seed Fund LP", ["lee nobody"]), a_fund(8, "Texas Growth Partners LP", ["kim invented"])]
+    key, shared = ins.fund_managers(seven + namesakes)
+    assert len({key[f["cik"]] for f in seven}) == 1 and key["7"] != key["8"] and not shared
+    assert len({ins.fund_family_key(f["name"]) for f in seven}) == 7 and len({ins.fund_family_key(f["name"]) for f in namesakes}) == 1
+
+
+def test_managers_are_joined_along_a_chain_of_shared_people():
+    funds = [a_fund(0, "Alder I LP", ["pat example"]), a_fund(1, "Alder II LP", ["pat example", "sam sample"]), a_fund(2, "Birch LP", ["sam sample", "lee nobody"]),
+             a_fund(3, "Cedar LP", ["kim invented"])]
+    key, _ = ins.fund_managers(funds)
+    assert key["0"] == key["1"] == key["2"] != key["3"] and all(re.fullmatch(r"m\d+", k) for k in key.values())
+
+
+def administrator(n, start=100, on=date(2026, 1, 1)):
+    """n unrelated single-deal vehicles, each under its own name with its own sponsor, all signed by one fund administrator."""
+    return [a_fund(start + i, f"Vehicle{i} SPV LLC", ["admin co llc", f"sponsor {i}"], on=on) for i in range(n)]
+
+
+def test_an_administrator_who_signs_for_many_unrelated_funds_joins_nothing():
+    funds = administrator(40) + [a_fund(0, "Alder I LP", ["pat example"]), a_fund(1, "Alder II LP", ["pat example"])]
+    key, shared = ins.fund_managers(funds)
+    assert shared == {"admin co llc": 40} and len({key[str(100 + i)] for i in range(40)}) == 40 and key["0"] == key["1"]
+    at_the_cap = administrator(ins.SHARED_FILER_CAP)                          # ten names is still a manager with many funds
+    key, shared = ins.fund_managers(at_the_cap)
+    assert not shared and len(set(key.values())) == 1
+    data = stub(funds=funds)
+    assert sum(f["shared_filer"] for f in data.funds) == 40 and not [f for f in data.funds if f["shared_filer"] and f["cik"] in "01"]
+
+
+def new_managers(funds):
+    data = stub(funds=funds)
+    c = next(c for c in ins.funds_family(data) if c.id == "funds.new_managers.texas.texas.12m")
+    res = ins.run_engine(data, [c])
+    return (res["insights"] or [None])[0], (res["rejected"] or [None])[0]
+
+
+def test_a_fund_finding_must_hold_without_the_largest_shared_filer():
+    """70 new managers against 30 looks like a jump. 40 of the 70 are vehicles one administrator filed for. Without them it
+    is 30 against 30, so the finding fails the one-company gate."""
+    real_now = [a_fund(i, f"Now{i} Ventures LP", [f"founder {i}"], on=date(2025, 11, 1)) for i in range(30)]
+    real_then = [a_fund(50 + i, f"Then{i} Ventures LP", [f"partner {i}"], on=date(2024, 11, 1)) for i in range(30)]
+    ok, no = new_managers(real_now + real_then + administrator(40, on=date(2025, 11, 1)))
+    assert ok is None and "one_company" in no["failed_gates"].split("|") and "shared filer" in no["reason"]
+    more_now = [a_fund(300 + i, f"Also{i} Ventures LP", [f"principal {i}"], on=date(2025, 11, 1)) for i in range(40)]
+    # the same jump made by 70 real managers; three vehicles that share a signer are one more manager, not three
+    ok, no = new_managers(real_now + real_then + more_now + administrator(3, on=date(2025, 11, 1)))
+    assert no is None and ok["tests"]["one_company"]["status"] == "pass" and ok["finding"].startswith("71 Texas fund managers")
+    assert "officers and directors" in ok["finding"]
+
+
+def test_no_signers_name_is_published():
+    funds = [a_fund(i, f"Now{i} Ventures LP", ["zebediah quuxworth"], on=date(2026, 3, 1), amount=(0 if i < 4 else 2e6)) for i in range(6)]
+    data = stub(funds=funds)
+    res = ins.run_engine(data, ins.funds_family(data) + [c for c in ins.fact_families(data) if c.family == "funds"])
+    out = json.dumps({"i": res["insights"], "r": res["rejected"], "l": ins._lookup(data, res["insights"])}, default=str).lower()
+    assert "zebediah" not in out and "quuxworth" not in out and res["insights"]
+
+
+def test_funds_are_counted_once_and_the_sentence_claims_no_managers():
+    filings = [{"cik": "1", "name": "Alder Fund LP", "city": "Austin", "metro": "austin", "date": date(2026, 1, 10), "amount": 0, "target": None, "url": "u"},
+               {"cik": "1", "name": "Alder Fund LP", "city": "Austin", "metro": "austin", "date": date(2026, 6, 10), "amount": 5e6, "target": None, "url": "u"},
+               {"cik": "2", "name": "Birch SPV LLC", "city": "Austin", "metro": "austin", "date": date(2026, 2, 1), "amount": 0, "target": None, "url": "u"},
+               {"cik": "3", "name": "Cedar SPV LLC", "city": "Austin", "metro": "austin", "date": date(2026, 2, 2), "amount": 1e6, "target": None, "url": "u"}]
+    funds = ins.funds_once(filings, {"1": {"pat example"}})
+    assert [f["cik"] for f in funds] == ["1", "2", "3"] and funds[0]["date"] == date(2026, 1, 10) and funds[0]["amount"] == 5e6      # the running total, not a sum
+    data = stub(funds=funds)
+    i = ins.run_engine(data, [c for c in ins.fact_families(data) if c.id == "funds.filed.texas.12m"])["insights"][0]
+    assert i["finding"].startswith("3 Texas funds and single-deal vehicles") and "1 of them had reported $0 sold; the others had reported $6M in all" in i["finding"]
+    assert "manager" not in i["finding"] and i["records"]["funds"] == ["1", "2", "3"]
 
 
 def test_group_shuffle_deals_metros_across_startups_and_funds_together():
@@ -400,16 +711,20 @@ def test_the_published_file_adds_up_and_opens_its_records():
     look = json.loads((config.SITE_DATA / d["lookup_file"]).read_text())
     core = json.loads((config.SITE_DATA / "core.json").read_text())
     known = {r[0] for r in core["companies"]["rows"]}
+    same_build = len(known) == d["built_on"]["startups_in_core"]       # core.json may be left from an older build; then ids cannot be compared
     for i in d["insights"]:
         assert all(g["status"] != "fail" for g in i["tests"].values()) and set(i["tests"]) == set(d["gates"]), i["id"]
         assert set(i["alternatives"]) <= set(d["alternatives"]) and i["finding"] and i["sources"], i["id"]
         assert (i["kind"] == "single_fact") == (i["label"] == "Single fact") and "all startups" not in i["finding"].lower()
         for kind in ("companies", "rounds", "investors", "funds"):
             assert set(i["records"][kind]) <= set(look[kind]), (i["id"], kind)
-        assert set(i["records"]["companies"]) <= known, i["id"]
+        assert not same_build or set(i["records"]["companies"]) <= known | set(look["companies_not_in_core"]), i["id"]
+        assert not ins.counts_not_reproduced(i), i["id"]
         if i["kind"] == "comparison":
             e = i["effect"]
             assert e["p_adjusted"] <= d["thresholds"]["false_discovery_rate"] and min(i["sample"].values()) >= d["thresholds"]["min_records_each_side"]
             assert not (e["low"] <= (0 if e["unit"] == "percentage_points" else 1) <= e["high"]), i["id"]
     rejected = (config.ROOT / "ops" / "insights" / "rejected.csv").read_text().strip().splitlines()
     assert len(rejected) - 1 == c["rejected"]
+    if not same_build:
+        pytest.skip(f"core.json holds {len(known)} startups and insights.json was built on {d['built_on']['startups_in_core']}: run build-db, then this test also checks every id")

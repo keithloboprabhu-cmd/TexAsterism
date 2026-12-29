@@ -27,7 +27,7 @@ When A finishes: merge `stream/correctness` here, rebuild, publish `CORRECTIONS.
 ## Research, all batches checked
 
 Committed on `claude/caprock` and merged here; results per batch in `ops/research/LEDGER.md`. A trial rebuild gives
-3,114 tracked startups against 2,966 on the site now. **Rebuilt on 29 Dec with every correction: 3,448 tracked, $58.8B equity, $3.2B kind not stated.**
+3,114 tracked startups against 2,966 on the site now. **Rebuilt on 29 Dec with every correction: 3,444 tracked, $59.4B equity, $3.4B kind not stated.**
 
 - Funding news 2025-26 failed its first check (14.5%), was re-read in full, and passed the second at 5.0%.
 - Coverage on four lists we never collect from, before and after the research: MassChallenge Austin 2019 5 to 7 of

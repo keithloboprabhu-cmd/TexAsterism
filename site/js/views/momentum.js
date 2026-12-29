@@ -14,8 +14,8 @@ export async function render(main) {
     base.push({ c, rec, sig: { recency: last == null ? 0 : .5 ** (last / 365), size: rec > 0 ? cl((Math.log10(rec) - 5) / 3) : 0, step_up: !rec ? 0 : !bef ? .5 : cl(.5 + Math.log10(rec / bef) / 2), grants: Math.min(1, gs.filter(g => ago(g.date) <= 730).length / 5), backers: Math.min(1, new Set(c.links.filter(l => l.roundRow?.date && l.roundRow.date <= lastF).map(l => l.inv)).size / 8) } });
   }
   const page = document.createElement('div'); page.className = 'page'; main.append(page);
-  page.innerHTML = head('Momentum')
-    + `<div class="mom"><div><div data-t></div></div><aside><div class="side-card"><h3>Weights</h3>${Object.entries(SIG).map(([k, [l, d]]) => `<label class="wt"><span><b>${l}</b><output>${W[k]}</output></span><input type="range" min="0" max="60" step="5" value="${W[k]}" data-w="${k}"><small>${d}</small></label>`).join('')}<button class="linkbtn" data-r>Reset weights</button></div></aside></div><div class="stack" style="margin-top:20px"></div>`;
+  page.innerHTML = `<div class="page-head"><div><h1>Momentum</h1></div><div class="tools"></div></div>
+      <div class="mom"><div><div data-t></div></div><aside><div class="side-card"><h3>Weights</h3>${Object.entries(SIG).map(([k, [l, d]]) => `<label class="wt"><span><b>${l}</b><output>${W[k]}</output></span><input type="range" min="0" max="60" step="5" value="${W[k]}" data-w="${k}"><small>${d}</small></label>`).join('')}<button class="linkbtn" data-r>Reset weights</button></div></aside></div><div class="stack" style="margin-top:20px"></div>`;
   const t = page.querySelector('[data-t]'), draw = () => {
     const tot = sum(Object.values(W), x => x) || 1; base.forEach(b => { b.s = 100 * sum(Object.keys(W), k => b.sig[k] * W[k]) / tot; }); t.innerHTML = '';
     dataTable(t, { name: 'momentum', page: 25, sort: 0, rows: base, cols: [{ label: 'Score', val: b => +b.s.toFixed(1), num: true }, { label: 'Startup', val: b => b.c.name, html: b => `${coLink(b.c)} ${b.c.label ? badge(b.c) : ''}<div class="d">${esc(b.c.city || '')} · ${esc(b.c.inds.map(indName).join(', '))}</div>` },

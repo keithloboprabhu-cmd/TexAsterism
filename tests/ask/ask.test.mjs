@@ -648,3 +648,12 @@ test('real data: parsing stays fast with the full vocabulary', () => {
   for (let k = 0; k < 200; k++) parse('Houston climate startups that raised over $5M since 2024 with no Texas investor backed by nobody we know', RV, asOf);
   assert.ok((performance.now() - t) / 200 < 5, 'more than 5 ms per request');
 });
+
+test('an industry word reads the same in the singular and the plural', () => {
+  for (const [q, ind] of [['robot companies in Dallas', 'robotics-manufacturing'], ['robots in Dallas', 'robotics-manufacturing'], ['robotics startups in Dallas', 'robotics-manufacturing'], ['chip startups', 'semiconductors'], ['semiconductors startups', 'semiconductors']]) {
+    const r = read(q); assert.deepEqual(r.filters.inds, [ind], q); assert.deepEqual(r.unread, [], q);
+  }
+  assert.deepEqual(read('robot companies in Dallas').filters.metros, ['dfw']);
+  // a word that already means something else keeps its meaning
+  assert.equal(read('seed startups').filters.inds, undefined);
+});

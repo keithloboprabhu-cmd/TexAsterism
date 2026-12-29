@@ -1,11 +1,11 @@
 # Insights: what the engine writes and what the page may do with it
 
 Written by `pipeline/wildcatter/insights.py`, a pipeline step that runs after `export`
-(`PYTHONPATH=pipeline python3 -m wildcatter insights`, and inside `build-db`). No network, no model, about 8 seconds.
+(`PYTHONPATH=pipeline python3 -m wildcatter insights`, and inside `build-db`). No network, no model, about 15 seconds.
 
 | File | What it is |
 |---|---|
-| `site/data/insights.json` | Everything below. About 210 KB (45 KB gzipped). Load it when the reader opens insights, not on first load. |
+| `site/data/insights.json` | Everything below. About 670 KB (160 KB gzipped). Load it when the reader opens insights, not on first load. |
 | `site/data/insights_records.json` | Names, dates, amounts and source links for every record an insight points at. Load it when a reader opens a finding's records. |
 | `ops/insights/rejected.csv` | Every candidate that did not ship, with the gate that stopped it. |
 | `ops/insights/shuffle.md` | The shuffle test (`python3 -m wildcatter insights-shuffle`). Slow, so it is not part of `build-db`. |
@@ -14,19 +14,21 @@ The output has no clock time in it: the same database gives the same files.
 
 ## Rules for the page
 
-1. Show `finding` word for word. It is a template filled with computed values. Do not rewrite, shorten or join findings.
+1. Show `headline` and `finding` word for word. Both are templates filled with computed values. Do not rewrite, shorten or join them. The headline is the short form (90 characters at most); the finding states every condition, and must be one step away wherever a headline is shown.
 2. When `label` is `"Single fact"`, show that label next to the sentence. A single fact lists records; it was not tested as a comparison.
 3. Show the alternatives. `alternatives` holds keys; the sentences are in the top-level `alternatives` map. They are chosen by rule from that fixed list.
 4. "Every number opens its records": `sides.a.rows`, `sides.b.rows` and each list in `sides.also` are the records behind each number, and `records` lists the same ids by type. The build stops if a sentence states a count that these lists do not reproduce (see "Counts in sentences").
 5. Publish the counts (`counts.tried`, `counts.shipped`, `counts.rejected`) wherever insights are shown.
 6. `benchmarks` are descriptions, not findings. Do not present a benchmark row as an insight.
 7. Never add a cause, a forecast or advice around a finding.
+8. Order findings by `rank` (1 first). `insights` is already in that order.
+9. Explain specialist words with the finding's own `terms`, word for word.
 
 ## Top level of `insights.json`
 
 | Key | Meaning |
 |---|---|
-| `method_version` | Version of the rules below. Changes when a gate or a definition changes. 1.1 is the first after an independent check: fund managers by shared signers, records on primary money, lists that say what they leave out. |
+| `method_version` | Version of the rules below. Changes when a gate or a definition changes. 1.1 is the first after an independent check: fund managers by shared signers, records on primary money, lists that say what they leave out. 2.0 adds headlines, terms and rank, eight families of questions that follow records forward in time, and a stricter gate 4 for sectors. |
 | `as_of` | Newest retrieval date in the build. News and investor links run to here. |
 | `form_d_through` | Last filing date in the SEC Form D extract. Every Form D window ends here, not today. |
 | `thresholds` | `ratio` 1.5, `points` 10, `min_records_each_side` 20, `false_discovery_rate` 0.05, `correction_budget_usd` 400000000. |
@@ -35,7 +37,7 @@ The output has no clock time in it: the same database gives the same files.
 | `filing_lag` | Days from a Form D's date of first sale to its first filing: `n`, `median_days`, `p90_days`, `p95_days`, share filed `within_15_days`, `within_90_days`, `within_180_days`, and the `basis` and `note` in words. |
 | `named_investor_share` | `numerator` / `denominator` = share of tracked equity rounds that name any investor (under a fifth). |
 | `alternatives` | key -> sentence. The fixed list of other explanations. |
-| `insights` | The shipped findings. Comparisons first, smallest adjusted p-value first, then single facts. |
+| `insights` | The shipped findings, in `rank` order (see "Rank"). |
 | `benchmarks` | Reference tables of round sizes (see the end). |
 | `lookup_file` | Name of the records file. |
 | `built_on` | `tracked_startups` the engine counted, and `startups_in_core`, how many of them `core.json` from the same build holds (those with a known location). If `core.json` has a different number, the two files are from different builds. |
@@ -54,13 +56,17 @@ intervals. `rejected_by_first_failed_gate` counts rejections by the first gate t
 | Field | Meaning |
 |---|---|
 | `id` | Stable id: `family.metric.scope_type.scope_key.window`. |
-| `family` | `change`, `size`, `awards`, `funds`, `backers`, `stage`, `quiet`, `newcomers`, `syndicates`, `records`. |
+| `family` | `change`, `size`, `awards`, `funds`, `backers`, `stage`, `quiet`, `newcomers`, `syndicates`, `records`; since 2.0 also `again`, `gaps`, `awardraise`, `programs`, `quietmoney`, `notexas`, `beside`, `followon`. |
 | `kind` | `comparison` (tested) or `single_fact`. |
 | `label` | `"Single fact"` or null. |
 | `audience` | Any of `vc`, `founder`, `reporter`. |
 | `question` | The question the finding answers, in words. |
-| `finding` | The sentence. `template` names the template and `filled` holds the formatted values that went into it. |
-| `scope` | `type` (`texas`, `metro`, `sector`), `key`, `name`. |
+| `headline` | One sentence of at most 90 characters, true on its own, with no brackets, from a headline template filled with the same computed values. It may leave out a condition that `finding` states. See "Headlines". |
+| `finding` | The full sentence. `template` names the template and `filled` holds the formatted values that went into it. |
+| `terms` | Specialist word -> plain explanation of 15 words or fewer, for each such word the headline or finding uses. From a fixed glossary (`TERMS` in `insights.py`). |
+| `rank` | Position on the page, 1 first. See "Rank". |
+| `names` | The company and investor names the sentence states, if any. |
+| `scope` | `type` (`texas`, `metro`, `sector`; in rejected candidates also `program` and `investor`), `key`, `name`. |
 | `window` | `months` and `recent` [start, end]; for period comparisons also `earlier` and `earlier_counted_as_of`. Starts are exclusive, ends inclusive. Some facts carry `through`, `year`, `record_since` or `gaps_from_raises_before` instead. |
 | `test` | `count_ratio`, `proportion`, `median_ratio`, `sum_ratio`, or null for a single fact. |
 | `numbers` | The unformatted numbers: `n_a`, `n_b`, `value_a`, `value_b`, `x_a`, `x_b` for shares, and any extra computed values (for example `p90_days`). |
@@ -70,7 +76,7 @@ intervals. `rejected_by_first_failed_gate` counts rejections by the first gate t
 | `sources` | Names of the sources used. |
 | `seen` | Share of the relevant records the finding could see: `share` (null when it cannot be known), `numerator`, `denominator`, and `what` in words. |
 | `method_version` | As above. |
-| `sides` | `a`, `b` and `also`. `a` and `b` each have `label`, `n`, `value` and `rows`. `also` maps a plain name to another list of rows that the sentence counts, in the same shape: what a list leaves out (`left_out_moved_sold_public_or_closed`, `left_out_later_or_undated_round`, `first_time_investors_with_no_known_headquarters`, `named_rounds_with_no_usable_date`), what it rests on (`rounds_the_pairs_come_from`, `rounds_naming_a_lead`), and one `led_by:<investor id>` list per tied lead. A row is `[record_id, company_id or manager key, amount used or null, flag or null]`. The flag marks the records counted in a share. Amounts on the earlier side of a period comparison are the amounts reported by that side's own cut-off date, so they can be lower than today's. |
+| `sides` | `a`, `b` and `also`. `a` and `b` each have `label`, `n`, `value` and `rows`. `also` maps a plain name to another list of rows that the sentence counts, in the same shape: what a list leaves out (`left_out_moved_sold_public_or_closed`, `left_out_later_or_undated_round`, `first_time_investors_with_no_known_headquarters`, `named_rounds_with_no_usable_date`), what it rests on (`rounds_the_pairs_come_from`, `rounds_naming_a_lead`), and one `led_by:<investor id>` list per tied lead. A row is `[record_id, company_id or manager key, amount used or null, flag or null]`. The flag marks the records counted in a share. In `again` rows the third value is days to the next raise, and in `gaps_measured` rows it is the length of the gap in days; neither is a dollar amount. Amounts on the earlier side of a period comparison are the amounts reported by that side's own cut-off date, so they can be lower than today's. |
 | `record_type` | What `record_id` is: `rounds` (analytics round id), `companies`, `funds` (SEC CIK), `investors`, `pairs` (`investorA|investorB`). |
 | `records` | Ids by type: `companies`, `rounds`, `investors`, `funds`. Company ids match `core.json`, except those listed in the records file under `companies_not_in_core`: tracked startups with no known location, which count but have no place on the map. |
 | `ranking` | Syndicate facts only: the top ten pairs or leads, with ids, names and counts. |
@@ -94,8 +100,13 @@ earlier period counted as its filings stood at its own end.
    would need resampling, which can only make the correction stricter. A survivor's interval is then recomputed at the level
    `1 - 0.05 x survivors / tried` (Benjamini and Yekutieli's adjustment for intervals reported after selection), exact
    (Clopper-Pearson) for counts and by 20,000-draw bootstrap otherwise, and must exclude no difference.
-4. **collecting.** Pass if the finding is computed on SEC Form D alone, or is recomputed on Form D alone and still has the
-   same direction, still clears gate 1 and has a 95% interval that excludes no difference. A comparison that rests on news
+4. **collecting.** Pass if the finding is computed on SEC Form D alone (or on Form D and public award records alone, both
+   read in bulk), or is recomputed on Form D alone and still has the same direction, still clears gate 1 and has a 95%
+   interval that excludes no difference. Since 2.0, a comparison between sectors in which one side counts whether a startup
+   has a Form D at all (`awards`, `awardraise`) must pass the same three tests again with each startup's sector worked out by
+   the same keyword rules without the Form D industry group: that group helps make the tag, so having filed could otherwise
+   make the difference. The engine rebuilds every published tag from the stored records first and stops if one differs.
+   Program lists count as unevenly collected, like portfolio pages. A comparison that rests on news
    or portfolio pages and cannot be recomputed that way fails. A single fact in that position ships only with the limit
    written into its sentence (`disclosed`).
 5. **one_company.** The largest record on the stronger side is removed; the effect must keep its direction and still clear
@@ -125,7 +136,92 @@ earlier period counted as its filings stood at its own end.
 | `syndicates` | fact | The pairs named together in the most startups (every tie is counted; up to five tied pairs are named; rounds with no date count), pairs new in 12 months with the rounds and startups they come from, and the investors named as lead most often in 24 months (every tie named, with rounds and startups). A round whose date is not exact enough to fall clearly inside a window is left out of that window and counted. |
 | `records` | fact | The largest tracked equity raise in Texas or a metro, if its first sale was in the past 12 months. The holder's amount is what it reported selling on Form D (money raised by the company, with a full date). Every other startup's round is compared at the larger of its announced and filed size. It must be 1.5 times the next and more than $400M clear. "First round of a given size" is no longer tried. Not tried by sector: one wrong tag would change the answer. |
 
+| `again` | comparison and fact | Startups whose first Form D equity raise was first sold more than 24 and at most 84 months before `form_d_through`: the share with another Form D equity offering first sold more than 30 days and at most 24 months later. Each metro and sector against the rest; one fact for Texas. |
+| `gaps` | comparison and fact | Days between consecutive Form D equity raises of one startup (the quiet list's gaps). The comparison counts each startup once, at the median of its own gaps, by metro and sector against the rest; one fact with the statewide median and nine-in-ten mark and the startups now between their sector's two marks. |
+| `awardraise` | comparison and fact | Startups whose first public award is in 2015 to 2023 and that had no Form D equity raise in that year or before: the share with one in the two calendar years after. Each metro and sector against the rest; one fact for Texas; one fact naming the investors in those startups' rounds of those years (3 startups or more). |
+| `programs` | comparison and fact | Startups in a program cohort dated 2015 to 2023: the share with a Form D equity raise in the two calendar years after the cohort year. Each program with 20 or more against other programs of its type in the same years (gate 4 stops these); one fact for all. |
+| `quietmoney` | fact | Startups with a Form D equity raise in the 24 months to `form_d_through` and no announced round at any time, their raises and the dollars their filings report sold. |
+| `notexas` | comparison and fact | Rounds in the 24 months to `as_of` whose named investors all have a known headquarters: the share naming no Texas-based investor. By metro and sector (gate 4 stops these); one fact for Texas. |
+| `beside` | comparison and fact | Rounds naming an out-of-state investor that is new to these records this year: how many also name a Texas-based investor, and which. One comparison against the year's other rounds with an out-of-state investor (gate 4). |
+| `followon` | comparison and fact | First cheques by Texas-based investors and whether a later round followed within 24 months. Each investor with 20 or more against its peers, and Texas-based against others (gate 4 stops these); one fact for Texas. |
+
 Scopes named "Other" or "rest of Texas" are never a scope.
+
+## The second set, exactly (method version 2.0)
+
+Written so that each number can be made again from the tables without this code. Reasons are in DECISIONS.md 87 to 98.
+
+Shared terms. A *headline startup* is `analytics.company` with `tracked` and `label` not `UNCONFIRMED`. A *Form D equity
+offering* is a `clean.event` of type `formd` and `amount_kind` `equity` with an `event_date`, mapped by `analytics.entity_map`
+to the startup, whose round in `analytics.round` (the one listing the event in `event_ids`) has `amount_kind` `equity`. Its date
+is `event_date`, the first sale. `C` is `form_d_through`. "N months before D" keeps the day of the month (September 30, 2026
+less 24 months is September 30, 2024). A *named round* is a row of `analytics.round` with at least one investor in
+`analytics.participation` for its `round_id`. An investor is *Texas-based* when `tx_based` or `region` is `Texas`, and has a
+*known headquarters* when it is Texas-based or `region` is neither null nor `Unknown`. A round's date is exact to the month or
+year when the collector's note says so ("Dates that are not exact"); its *latest possible day* is then the last day of that
+month or year.
+
+- **again.** Cohort: headline startups whose earliest Form D equity offering has a date D0 with C - 84 months < D0 <= C - 24
+  months. Flag: another offering of the same startup, in a different round, with D0 + 30 days < date <= D0 + 24 months. The
+  median wait is the median over flagged startups of days to the earliest such offering, divided by 30.44 and rounded.
+- **gaps.** For each headline startup, order its offerings by date. A gap is two neighbours A then B with A <= C - 60 months
+  and 30 <= B - A <= (C - (C - 60 months)) days. Median is the value at position floor(n / 2) of the sorted gaps (counting from
+  0) and the nine-in-ten mark the value at floor(0.9 n); months are days / 30.44, rounded. A sector has its own marks when it
+  has 20 or more gaps and is not Other; otherwise the statewide marks apply. Listed: headline startups, `status` `active` and
+  not `moved_out`, whose largest offering is $1M or more, whose days from their last offering to C are more than their
+  median mark and at most their nine-in-ten mark (and at most the 60-month cap), and that have no other round of any kind in
+  `analytics.round` that is undated or whose latest possible day is after that last offering. Those with such a round are
+  the left-out list.
+- **awardraise.** Y is the earliest year of any dated row in `analytics.grant` for a headline startup. Cohort: 2015 <= Y <=
+  2023 (the last full Form D year less two), no undated grant, and no offering dated in year Y or earlier. A startup with
+  an offering before Y is in "raised before"; one with an offering in Y and none before is in "raised in it". Flag: an
+  offering dated in year Y + 1 or Y + 2. `awardraise.investors`: for flagged startups, named rounds dated in Y + 1 or Y + 2;
+  investors are ranked by distinct startups.
+- **programs.** Places: `analytics.program_membership` rows with a `year`, headline startups, at the earliest year per startup
+  and program, 2015 to 2023. Fact: each startup once at its earliest year over all programs; flag: an offering dated in the
+  one or two calendar years after. Comparison for program P (20 or more startups): P's startups at their P year, against
+  startups in other programs with the same `raw.program_index.type` and a year between P's first and last, at their
+  earliest such year, leaving out startups that are in P.
+- **quietmoney.** Rounds in `analytics.round` with `amount_kind` `equity`, `has_formd`, not `has_announcement`, and C - 24
+  months < `date` <= C, of headline startups that have no round with `has_announcement` at any date and are `active` and not
+  `moved_out`. The amount is the largest amount among the round's Form D equity offerings. Startups with an announced
+  round at another time, and startups not active or moved out, are the two left-out lists. Ships only if the total is at
+  least $600M.
+- **notexas.** Named rounds of headline startups dated after `as_of` - 24 months (a month-only or year-only date must lie
+  wholly after it; otherwise the round is in "no exact date", as is an undated round). Usable when every named investor
+  has a known headquarters. Flag: no Texas-based investor named. The left-out list of rounds with an investor of unknown
+  headquarters flags those that do name a Texas-based investor.
+- **beside.** Newcomers: investors with a known headquarters outside Texas, every one of whose rows in
+  `analytics.participation` with a headline startup has a `round_id` and a `date` in the year of `as_of`. Rows: the rounds
+  those links point to. Flag: the round also names a Texas-based investor. A Texas-based investor is named in the sentence
+  only if it is in 3 or more of those rounds.
+- **followon.** For each headline startup, take its dated rounds in order. The first that names an investor is that
+  investor's first cheque there. It is used when its date is exact to the day or month and its latest possible day A is at
+  most C - 24 months. Flag: another round of the startup with `amount_kind` `equity`, `mixed` or `undisclosed`, dated after A,
+  whose latest possible day is at most A + 24 months. "A different lead": one of those later rounds has a `round_lead` who is
+  not that investor. The fact counts first cheques by Texas-based investors.
+
+## Headlines
+
+`HEADLINES` in `insights.py` and `insight_questions.py` gives each sentence template one or more headline templates. The first
+whose filled text is 90 characters or fewer and has no brackets is used; a later one leaves out a long name. If none fits,
+the build stops. A headline may leave out a condition only where the sentence stays true without it and `finding` states it.
+The headline of a single fact that claims no comparison may not contain a word of comparison (than, against, more, most,
+elsewhere and so on; `COMPARISON_WORDS`), and the build stops if it does. Counts in a headline are checked like counts in the
+finding ("Counts in sentences").
+
+## Rank
+
+Fixed before any finding of the second set was computed (DECISIONS.md 97):
+
+1. tested comparisons, smallest adjusted p-value first;
+2. single facts whose sentence names a company or an investor (`names` is not empty);
+3. findings whose family is new in this method version;
+4. the rest. Ties are broken by `id`.
+
+Then, walking that order, a finding joins the first six only while fewer than two of its family are already there; the
+findings held back follow the sixth in the same order. With fewer than three families among the candidates for the first
+six, a third finding of one family can still land at position six.
 
 ## Fund managers
 
@@ -144,7 +240,7 @@ of the window's edge. A round with no date is never placed. No record or "first"
 
 ## Counts in sentences
 
-Every whole-number count in a `finding` must equal a count that can be made from that finding's own lists: a list's rows,
+Every whole-number count in a `finding` or a `headline` must equal a count that can be made from that finding's own lists: a list's rows,
 its distinct records, its distinct startups, its flagged or unflagged rows, its rows with an amount, or the rows that share
 one record id. Dollar amounts, percentages, dates, lengths of time, ratios and names are not counts. The engine checks this
 for every finding and stops the build on a miss (`counts_not_reproduced` in `insights.py`).

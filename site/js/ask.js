@@ -89,7 +89,8 @@ function shift(day, n, unit) {            // unit > 0: that many months per step
 const TOKEN = /(\d{4})-(\d{2})(?:-(\d{2}))?(?![\d-])|(\d{1,2})\/(\d{1,2})\/(\d{4})(?!\d)|(\$\s?)?(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(k|mm|mn|mil|m|bn|b)?(?![\p{L}\p{N}])|[\p{L}\p{N}]+(?:['’][\p{L}]+)*|[<>]=?|[^\s\p{L}\p{N},.;:!?()"'“”‘’\-–—/&]/giu;
 // Words with their place in the text. Numbers keep their value, unit and whether they are written as money.
 export function tokens(text) {
-  return [...text.matchAll(TOKEN)].map(m => {
+  // a plus inside a name ("Bio+Health") joins two words; after a number ("$5M+") it still means "or more"
+  return [...text.matchAll(TOKEN)].filter(m => m[0] !== '+' || !/\p{L}\+\p{L}/u.test(text.slice(m.index - 1, m.index + 2)) || /\d[kmb]$/i.test(text.slice(0, m.index))).map(m => {
     const k = { s: m.index, e: m.index + m[0].length, t: m[0].normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’']s$/, '').replace(/’/g, "'") };
     const day = (y, mo, d) => { if (mo >= 1 && mo <= 12 && d >= 1 && d <= monthEnd(y, mo)) k.span = { from: iso(y, mo, d), to: iso(y, mo, d) }; };
     if (m[3]) day(+m[1], +m[2], +m[3]); else if (m[1]) { if (+m[2] >= 1 && +m[2] <= 12) k.span = months(+m[1], +m[2], +m[2]); }
@@ -114,6 +115,11 @@ export function vocabulary(D) {
   };
   for (const [k, s] of Object.entries(FIXED)) { const [kind, v] = k.split(' '); s.split('|').forEach(p => add(p, kind, v === 'true' ? true : v)); }
   for (const i of D.industries) { names.inds[i.key] = i.label; add(i.label, 'inds', i.key); (INDUSTRY[i.key] || '').split('|').filter(Boolean).forEach(p => add(p.replace('~', ''), 'inds', i.key, p[0] === '~' ? { narrow: true } : {})); }
+  // An industry word answers in the singular and the plural alike ("robot companies", "chips", "drone"), unless the
+  // other form already means something else. Added after the fixed words so that none of them is displaced.
+  for (const [p, es] of [...phrases]) { if (!es.every(e => e.kind === 'inds')) continue; const w = p.split(' ').at(-1); if (w.length < 5) continue;
+    const other = /(ss|ics|us|is)$/.test(w) ? null : w.endsWith('ies') ? null : w.endsWith('s') ? p.slice(0, -1) : /(tech|bio|care|ware|ing|al|ty|gy|ai|ml)$/.test(w) ? null : p + 's';
+    if (other && !phrases.has(other)) phrases.set(other, es.map(e => ({ ...e, narrow: true }))); }
   for (const s of D.stages) { names.stages[s.key] = s.label; add(s.label, 'stages', s.key); (STAGE[s.key] || '').split('|').filter(Boolean).forEach(p => add(p.replace('^', ''), 'stages', s.key, p.endsWith('^') ? { noun: true } : {})); }
   for (const [k, s] of Object.entries(TYPE)) s.split('|').forEach(p => add(p, 'types', k));
   for (const m of D.metros) { names.metros[m.key] = m.name; [m.name, ...m.name.split(/[–—]/), ...(METRO[m.key] || '').split('|').filter(Boolean)].forEach(p => add(p, 'metros', m.key)); }

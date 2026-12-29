@@ -64,12 +64,12 @@ def test_site_never_says_all_startups():
 
 
 def test_a_company_excluded_by_a_written_rule_has_a_page_and_is_not_on_the_site(core):
-    """DECISIONS 111: property and single-project developers (A), groups a private equity owner builds by purchase (B), financial issuers (C)."""
+    """DECISIONS 137: property and single-project developers (A), groups a private equity owner builds by purchase (B), financial issuers (C)."""
     import csv
 
     from wildcatter.names import normalize_name
     with (config.CURATED / "exclusions.csv").open(newline="", encoding="utf-8") as fh:
-        ruled = [r for r in csv.DictReader(fh) if "in DECISIONS 111" in r["reason"]]
+        ruled = [r for r in csv.DictReader(fh) if "in DECISIONS 137" in r["reason"]]
     names = {normalize_name(c["name"]) for c in core["companies"]}
     assert len(ruled) >= 9
     for r in ruled:

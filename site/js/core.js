@@ -107,7 +107,7 @@ export const notVenture = { listed_sale: 'Sale by a listed company', no_new_mone
 export const kindLabel = { undisclosed: 'equity or debt not stated', mixed: 'equity and debt together', listed_sale: 'sale by a listed company', no_new_money: 'no new money', outside_texas: 'raised outside Texas', unconfirmed_amount: 'amount not confirmed' };
 export const signalLabel = { portfolio: 'Listed in an investor’s portfolio', announced_round: 'Announced a round', formd_equity: 'Filed a Form D equity raise', sbir: 'Won an SBIR or STTR award', state_award: 'Won a state award', program: 'Took part in a tracked program', university_spinout: 'University spinout' };
 export const statusLabel = { active: 'No exit found', acquired: 'Acquired', public: 'Went public', shut_down: 'Shut down', moved_out: 'HQ left Texas', exited: 'Listed as exited' };
-export const HASH = () => { const [path, q] = location.hash.replace(/^#\/?/, '').split('?'); return { path: path || 'sky', q: new URLSearchParams(q || '') }; };
+export const HASH = () => { const [path, q] = location.hash.replace(/^#\/?/, '').split('?'); return { path: path || 'tonight', q: new URLSearchParams(q || '') }; };
 export function href(path, extra = {}) {
   const p = new URLSearchParams({ ...filterParams(), ...(document.body.classList.contains('embed') ? { embed: 1 } : {}), ...extra });
   const s = p.toString().replace(/%2C/g, ','); return `#/${path}${s ? '?' + s : ''}`;

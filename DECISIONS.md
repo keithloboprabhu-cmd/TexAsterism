@@ -120,3 +120,17 @@ Choices made while building, newest last. Each says what was chosen, why, and wh
 91. **Lines in the sky mean "these match" and nothing more.** They are drawn only up to 64 stars (40 on a phone). Past that, the page gives the count and says why there is no figure.
 
 92. **No map service is contacted.** Street tiles came from an outside server. Boundaries and roads now come only from Census files served with the site; the browser check fails on any request to another host.
+
+93. **The front of the site is rebuilt on the Almanac design.** Tonight keeps one claim in large type over the sky, with only its subject lit. A star opens beside the claim with its raises climbing a dated line. The page is dark unless the reader chose light on this device; the device's own setting is not followed. Light is warm paper.
+
+94. **Every list has an address, and every list behind "n of m" marks the n.** A list opens under `rec=` in the address, counted rows come first under their own heading, and a list with $0 rows says that $0 means nothing was reported sold on the filing day.
+
+95. **An amount is linked to the source it came from.** When the filing and the news give different sums for one round, the first link is the source of the sum shown and the second link names the other sum. The build writes `site/data/round_sources.json` for this.
+
+96. **A request that cannot be read is declined.** If no condition in a typed request is understood, Explore answers nothing and says which words it could not read. Notes under the sentence are counted inside the sentence's own set, so they cannot disagree with the count above them.
+
+97. **The questions that did not hold are listed.** The build writes `site/data/rejected.json` from `ops/insights/rejected.csv`; an opened finding says how findings are chosen and opens that list, grouped by the test that stopped each.
+
+98. **Coverage, About and the Data destination are removed (owner's instruction).** Old links open Tonight. What "tracked" means is said on the count it belongs to, and nothing from those pages is restated elsewhere. Momentum has no introduction and no "Does it work?" box (owner's instruction).
+
+99. **Investors can be set side by side.** `#/compare/a,b[,c]` gives the same measures for each and the startups they share by name. The lead rate everywhere is "lead in X of the Y rounds that name a lead".

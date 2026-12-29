@@ -20,7 +20,7 @@ const GLOSS = { tracked: 'found in public sources: SEC filings, news, award reco
 function terms(x) {
   const t = x.terms, list = !t ? [] : Array.isArray(t) ? t.map(e => Array.isArray(e) ? e : [e.term ?? e.word ?? e.name, e.text ?? e.means ?? e.meaning ?? e.definition ?? e.explanation]) : Object.entries(t);
   const said = `${x.headline || ''} ${x.finding}`; for (const [k, v] of Object.entries(GLOSS)) if (said.includes(k) && !list.some(e => String(e[0]).toLowerCase() === k.toLowerCase())) list.push([k, v]);
-  return list.filter(e => e[0] && e[1]).map(([k, v]) => `<p class="term"><b>${esc(k)}</b>: ${esc(String(v).replace(/^[A-Z](?=[a-z])/, m => m.toLowerCase()))}</p>`).join('');
+  return list.filter(e => e[0] && e[1]).map(([k, v]) => `<p class="term"><b>${esc(k[0].toUpperCase() + k.slice(1))}</b>: ${esc(String(v).replace(/^[A-Z](?=[a-z])/, m => m.toLowerCase()))}</p>`).join('');
 }
 const split = s => { const m = s.match(/^(.+?[.!?])\s+(?=[A-Z0-9])(.*)$/s); return m && m[1].length > 40 ? [m[1], m[2]] : [s, '']; };
 // The counts inside the sentence open their records. The words are never changed.

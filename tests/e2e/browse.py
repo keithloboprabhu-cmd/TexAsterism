@@ -58,7 +58,7 @@ top_inv = max(core["investors"]["rows"], key=lambda r: r[icols.index("n_tx")])
 ins = json.loads((SITE / "data" / "insights.json").read_text())
 cap = next(r for r in core["investors"]["rows"] if r[icols.index("id")] == "liveoak-ventures") if any(r[icols.index("id")] == "liveoak-ventures" for r in core["investors"]["rows"]) else top_inv
 ASK = "explore?ask=Houston+energy+startups+that+raised+over+%245M+since+2024+and+are+profitable"
-NEW = ["tonight", f"tonight/{ins['insights'][0]['id']}?count=1", "tonight/all", "explore", ASK, "explore?a.metro=houston&lens=map", "explore?a.metro=houston&lens=table", "explore?ask=Austin+Series+A+rounds+since+2023&lens=sizes", f"explore?at={big[0]}", f"investor/{top_inv[0]}", "compare/liveoak-ventures,silverton-partners", "match", "match?ask=Austin+software+startup+raising+a+%2410M+Series+A", "tonight/no.such.finding"]
+NEW = ["tonight", f"tonight/{ins['insights'][0]['id']}?count=1", "tonight/all", "explore", ASK, "explore?a.metro=houston&lens=map", "explore?a.metro=houston&lens=table", "explore?ask=Austin+Series+A+rounds+since+2023&lens=sizes", f"explore?at={big[0]}", f"investor/{top_inv[0]}", "compare/liveoak-ventures,silverton-partners", "path", "path/investor:liveoak-ventures,investor:8vc", "match", "match?ask=Austin+software+startup+raising+a+%2410M+Series+A", "tonight/no.such.finding"]
 VIEWS = [*NEW, "map", "insights", "flow", "investors", "network", "industries", "metros", "momentum", "pulse", "stories", "story/outside-money", "story/defense-and-space",
          "story/semiconductors", "story/three-metros", "story/overlooked-regions", f"startup/{big[0]}"]
 READY = "document.body.classList.contains('ready') && document.querySelector('#main').children.length > 0"
@@ -555,6 +555,45 @@ with sync_playwright() as p:
     page.wait_for_function("document.querySelector('.command li')?.textContent.startsWith('Investors in rounds like')")
     page.keyboard.press("Enter")
     page.wait_for_function("location.hash.startsWith('#/match') && document.querySelector('[data-w=metros]')?.value === 'dfw'")
+    # ---- paths through shared rounds -------------------------------------------------------------------
+    INVS = core["investors"]["rows"]
+    joined = [r for r in RR if r[RC["investors"]] and r[RC["kind"]] != "grant" and CR[r[0]][cols.index("label")] < 2 and not (r[1] and r[1] > core["meta"]["as_of"])]
+
+    def steps_between(x, y):               # the fewest shared rounds between two investors, walked over the raw rows
+        seen, edge, n = {x}, {x}, 0
+        while edge and y not in seen:
+            edge = {i for r in joined if edge & set(r[RC["investors"]]) for i in r[RC["investors"]]} - seen
+            seen |= edge
+            n += 1
+        return n if y in seen else None
+
+    page.goto(BASE + f"#/investor/{cap[0]}")
+    page.click(".acts a >> text=Path to")
+    page.wait_for_selector(".ends input[name=b]")
+    check(page.input_value(".ends input[name=a]") == cap[1], "a path started from an investor's page does not start at that investor")
+    page.fill(".ends input[name=b]", "8VC")
+    page.keyboard.press("Enter")
+    page.wait_for_selector(".chain .hop")
+    want_n = steps_between(ix[cap[0]], ix["8vc"]) if "8vc" in ix else None
+    check(want_n is None or page.locator(".chain .hop").count() == want_n, f"the path has {page.locator('.chain .hop').count()} steps, the data allows {want_n}")
+    check(page.locator(".chain .hop .src").count() == page.locator(".chain .hop").count(), "a step of a path has no source")
+    check(page.inner_text(".path").count("not proof that people know each other") == 1, "the path does not say once that a shared round proves no acquaintance")
+    page.wait_for_timeout(1200)
+    drawn = page.evaluate("(async () => { const { stage } = await import('/js/stage.js'); return stage.T.extras.filter(x => x.kind === 'investor' && x.a1 > 0).length; })()")
+    check(want_n is None or drawn == want_n + 1, f"the path draws {drawn} investors")
+    page.click(".path [data-rec]")
+    page.wait_for_selector(".records[open] li")
+    page.keyboard.press("Escape")
+    page.wait_for_function("!location.hash.includes('rec=')")
+    alone = next(v for k, v in enumerate(INVS) if not any(k in r[RC["investors"]] for r in joined))
+    page.goto(BASE + f"#/path/investor:{alone[0]},investor:{cap[0]}")
+    page.wait_for_function("document.querySelector('.path .lead')?.textContent.includes('No chain')")
+    check(page.locator(".chain").count() == 0 and "named in no tracked round" in page.inner_text(".path .dbody"), "a pair with no path is not told so")
+    page.keyboard.press("Control+k")
+    page.fill(".command input", "path from LiveOak to Saronic")
+    page.wait_for_function("document.querySelector('.command li')?.textContent.startsWith('Path: ')")
+    page.keyboard.press("Enter")
+    page.wait_for_function("location.hash.includes('startup:saronic') && document.querySelector('.chain .startup')")
     # the phone
     ph_ctx = b.new_context(viewport={"width": 360, "height": 740}, is_mobile=True, has_touch=True)
     ph = ph_ctx.new_page()

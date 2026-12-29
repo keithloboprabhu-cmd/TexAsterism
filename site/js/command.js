@@ -1,15 +1,17 @@
 // One box for finding a name and for asking. Names come first; a request that the parser can read is offered as one.
 import { SKY, loadSky } from './sky.js';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-let box, items = [], at = 0, C, A, V, ctx, early = false;       // early: Enter was pressed before every name was loaded
+let box, items = [], at = 0, C, A, N, V, ctx, early = false;       // early: Enter was pressed before every name was loaded
 const rank = (n, t) => { n = n.toLowerCase(); return n === t ? 0 : n.startsWith(t) ? 1 : n.includes(' ' + t) ? 2 : n.includes(t) ? 3 : 9; };
 // Features with no place in the menu: found by their name or by the words a reader would use for them.
 const MORE = [['Round sizes', 'how big are rounds median typical benchmark compare', 'Explore', '#/explore?a.subject=rounds&lens=sizes'],
-  ['Investors in rounds like yours', 'match raising raise who invests funds founder find', 'Investors', '#/match']];
+  ['Investors in rounds like yours', 'match raising raise who invests funds founder find', 'Investors', '#/match'],
+  ['A path between two investors or startups', 'paths chain connect connection shortest shared rounds route', 'Investors', '#/path']];
 // A typed line that reads as a question one of them answers. Each gives an item or nothing.
 const ASKS = [
   (text, p) => { if (!/\b(sizes?|big|median|typical|average|benchmarks?|compares?)\b/i.test(text) || !p.filters.stages && !p.filters.inds) return null; const f = { ...p.filters, subject: 'rounds' }; delete f.order; delete f.limit; return { t: `Round sizes: ${text}`, k: 'Median and middle half', go: '#/explore?' + new URLSearchParams({ ...A.toParams(f), lens: 'sizes' }) }; },
   (text, p) => /\b(raising|raise|who (invests|backs|funds)|investors? (for|in|like)|looking for)\b/i.test(text) && !/\braised\b/i.test(text) && ['metros', 'cities', 'inds', 'stages'].some(k => p.filters[k]) ? { t: `Investors in rounds like: ${text}`, k: 'Investors', go: '#/match?ask=' + encodeURIComponent(text) } : null,
+  text => { const ends = N?.readPath(text); return ends ? { t: `Path: ${ends[0].x.name} to ${ends[1].x.name}`, k: 'Through shared rounds', go: N.pathHref(...ends) } : null; },
 ];
 function find() {
   const text = box.querySelector('input').value.trim(), t = text.toLowerCase(); items = [];
@@ -32,6 +34,6 @@ export async function open(c, typed = () => ['', false]) {
     box.onclose = () => { early = false; }; box.onclick = e => { if (e.target === box) return box.close(); const li = e.target.closest('[data-i]'); if (li) run(+li.dataset.i); };
   }
   const [text, enter] = typed(), inp = box.querySelector('input'); inp.value = text; box.showModal(); early = enter && !!text; await loadSky(); if (box.open) find();
-  if (!V) { [C, A] = await Promise.all([ctx.core(), import('./ask.js')]); V = A.vocabulary(C.D); if (box.open) find(); }
+  if (!V) { [C, A] = await Promise.all([ctx.core(), import('./ask.js')]); N = await import('./path.js'); V = A.vocabulary(C.D); if (box.open) find(); }
   if (box.open && early) { early = false; run(at); }
 }

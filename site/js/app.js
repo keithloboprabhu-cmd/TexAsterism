@@ -8,9 +8,9 @@ export const SUB = {
   investors: [['investors', 'Directory'], ['network', 'Co-investors'], ['flow', 'Capital flow']],
   issues: [['pulse', 'Latest rounds'], ['insights', 'Briefing'], ['stories', 'Stories']],
 };
-const HOME = { issues: 'pulse' }, OWNER = { startup: 'explore', investor: 'investors', compare: 'investors', match: 'investors', story: 'issues' };
+const HOME = { issues: 'pulse' }, OWNER = { startup: 'explore', investor: 'investors', compare: 'investors', match: 'investors', path: 'investors', story: 'issues' };
 for (const [k, l] of Object.entries(SUB)) l.forEach(([v]) => { OWNER[v] = k; });
-const FILE = { map: 'home', startup: 'profile', investor: 'dossier', investors: 'directory', story: 'stories' }, NEW = new Set(['tonight', 'explore', 'investor', 'compare', 'match']);
+const FILE = { map: 'home', startup: 'profile', investor: 'dossier', investors: 'directory', story: 'stories' }, NEW = new Set(['tonight', 'explore', 'investor', 'compare', 'match', 'path']);
 let current = null, token = 0, coreP, oldP;
 
 export const core = () => coreP ||= import('./core.js').then(async m => { await m.load(); m.D.ready = true; window.__wc = m; return m; });

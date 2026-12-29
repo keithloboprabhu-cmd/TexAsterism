@@ -4,6 +4,7 @@ import { companyFacts } from '../insights.js';
 const context = fs => fs.length ? `<section class="context"><h2>In context</h2><ul>${fs.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>` : '';
 import { D, HASH, REPO, badge, coLink, day, detail, esc, group, href, indName, invLink, metroName, num, safeUrl, signalLabel, stageName, statusLabel, sum, typeLabel, usd } from '../core.js';
 import { bare, openRec, recKey, records, report, shut } from '../records.js';
+import { usable } from '../path.js';
 import { benchHtml, benchOpen } from '../bench.js';
 import { cardCite, climb } from '../card.js';
 import { cite, citeBtn } from '../cite.js';
@@ -37,7 +38,7 @@ export async function render(main, id) {
     ${benchHtml(c, (k, t) => `<button class="num" data-rec="bench.${k}">${t}</button>`, innerWidth < 700 ? innerWidth - 32 : 800)}
     <figure class="minisky" hidden><div data-sky></div><figcaption>Where it sits among tracked startups: metros west to east, higher for more equity raised. <a href="${href('sky')}">Open the night sky</a></figcaption></figure>
     <section><h2>Timeline <span class="c">${ev.length} dated facts</span></h2><ol class="tl">${ev.map(e => `<li><span class="when">${e.yearOnly && e.date ? e.date.slice(0, 4) : day(e.date)}</span><span class="mk ${e.k}"></span><span class="what"><b>${esc(e.t)}</b><span class="sub"> ${e.s.filter(Boolean).join(' · ')}</span></span><span class="amt">${esc(e.amt || '')}</span></li>`).join('') || '<li><span></span><span></span><span class="what">No dated events in the sources read so far.</span></li>'}</ol></section>
-    ${d.investors.length ? `<section><h2>Investors and programs <span class="c">${kind.size}</span></h2><div class="kv-list">${[...kind].map(([i, xs]) => `<a href="${href('investor/' + i)}"><b>${esc(xs[0].name)}</b><span>${[...new Set(xs.map(x => REL[x.relation]))].join(', ')}</span></a>`).join('')}</div></section>` : ''}
+    ${d.investors.length ? `<section><h2>Investors and programs <span class="c">${kind.size}</span></h2><div class="kv-list">${[...kind].map(([i, xs]) => `<a href="${href('investor/' + i)}"><b>${esc(xs[0].name)}</b><span>${[...new Set(xs.map(x => REL[x.relation]))].join(', ')}</span></a>`).join('')}</div>${c.rounds.some(usable) ? `<p class="more"><a href="#/path/startup:${encodeURIComponent(c.id)}">Trace a path from here to an investor or another startup</a></p>` : ''}</section>` : ''}
     <section><h2>Where it has been <span class="c">as stated in filings, awards and listings</span></h2><ol class="tl">${d.locations.slice(-8).reverse().map(l => `<li><span class="when">${l.dated ? day(l.date) : 'undated'}</span><span class="mk loc"></span><span class="what">${esc([l.city, l.state].filter(Boolean).join(', '))}<span class="sub"> ${BASIS[l.basis] || ''} · ${src(l.url, l.source)}</span></span></li>`).join('')}</ol></section>
   </div><aside>
     <div class="side-card"><dl><dt>Equity raised</dt><dd>${c.equity ? usd(c.equity) : 'none found'}</dd>${c.unstated ? `<dt>Kind not stated</dt><dd>${usd(c.unstated)}</dd>` : ''}<dt>Awards</dt><dd>${c.grants ? usd(c.grants) : 'none found'}</dd><dt>Founded</dt><dd>${c.founded || 'not known'}</dd><dt>First seen here</dt><dd>${c.first_seen || 'undated'}</dd><dt>Website</dt><dd>${c.domain ? src('https://' + c.domain, c.domain) : 'not known'}</dd></dl></div>

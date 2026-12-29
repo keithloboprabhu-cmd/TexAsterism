@@ -4,10 +4,12 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': 
 let box, items = [], at = 0, C, A, V, ctx, early = false;       // early: Enter was pressed before every name was loaded
 const rank = (n, t) => { n = n.toLowerCase(); return n === t ? 0 : n.startsWith(t) ? 1 : n.includes(' ' + t) ? 2 : n.includes(t) ? 3 : 9; };
 // Features with no place in the menu: found by their name or by the words a reader would use for them.
-const MORE = [['Round sizes', 'how big are rounds median typical benchmark compare', 'Explore', '#/explore?a.subject=rounds&lens=sizes']];
+const MORE = [['Round sizes', 'how big are rounds median typical benchmark compare', 'Explore', '#/explore?a.subject=rounds&lens=sizes'],
+  ['Investors in rounds like yours', 'match raising raise who invests funds founder find', 'Investors', '#/match']];
 // A typed line that reads as a question one of them answers. Each gives an item or nothing.
 const ASKS = [
   (text, p) => { if (!/\b(sizes?|big|median|typical|average|benchmarks?|compares?)\b/i.test(text) || !p.filters.stages && !p.filters.inds) return null; const f = { ...p.filters, subject: 'rounds' }; delete f.order; delete f.limit; return { t: `Round sizes: ${text}`, k: 'Median and middle half', go: '#/explore?' + new URLSearchParams({ ...A.toParams(f), lens: 'sizes' }) }; },
+  (text, p) => /\b(raising|raise|who (invests|backs|funds)|investors? (for|in|like)|looking for)\b/i.test(text) && !/\braised\b/i.test(text) && ['metros', 'cities', 'inds', 'stages'].some(k => p.filters[k]) ? { t: `Investors in rounds like: ${text}`, k: 'Investors', go: '#/match?ask=' + encodeURIComponent(text) } : null,
 ];
 function find() {
   const text = box.querySelector('input').value.trim(), t = text.toLowerCase(); items = [];

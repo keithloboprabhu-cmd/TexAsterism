@@ -58,7 +58,7 @@ top_inv = max(core["investors"]["rows"], key=lambda r: r[icols.index("n_tx")])
 ins = json.loads((SITE / "data" / "insights.json").read_text())
 cap = next(r for r in core["investors"]["rows"] if r[icols.index("id")] == "liveoak-ventures") if any(r[icols.index("id")] == "liveoak-ventures" for r in core["investors"]["rows"]) else top_inv
 ASK = "explore?ask=Houston+energy+startups+that+raised+over+%245M+since+2024+and+are+profitable"
-NEW = ["tonight", f"tonight/{ins['insights'][0]['id']}?count=1", "tonight/all", "explore", ASK, "explore?a.metro=houston&lens=map", "explore?a.metro=houston&lens=table", "explore?ask=Austin+Series+A+rounds+since+2023&lens=sizes", f"explore?at={big[0]}", f"investor/{top_inv[0]}", "compare/liveoak-ventures,silverton-partners", "tonight/no.such.finding"]
+NEW = ["tonight", f"tonight/{ins['insights'][0]['id']}?count=1", "tonight/all", "explore", ASK, "explore?a.metro=houston&lens=map", "explore?a.metro=houston&lens=table", "explore?ask=Austin+Series+A+rounds+since+2023&lens=sizes", f"explore?at={big[0]}", f"investor/{top_inv[0]}", "compare/liveoak-ventures,silverton-partners", "match", "match?ask=Austin+software+startup+raising+a+%2410M+Series+A", "tonight/no.such.finding"]
 VIEWS = [*NEW, "map", "insights", "flow", "investors", "network", "industries", "metros", "momentum", "pulse", "stories", "story/outside-money", "story/defense-and-space",
          "story/semiconductors", "story/three-metros", "story/overlooked-regions", f"startup/{big[0]}"]
 READY = "document.body.classList.contains('ready') && document.querySelector('#main').children.length > 0"
@@ -520,6 +520,41 @@ with sync_playwright() as p:
     page.keyboard.press("Enter")
     page.wait_for_selector(".sizes .pickline")
     check("a.stage=seed" in page.url and "lens=sizes" in page.url, "the search box does not open round sizes")
+    # ---- investors in rounds like yours ----------------------------------------------------------------
+    page.goto(BASE + "#/investors")
+    page.click(".ways a >> text=Find investors for a raise")
+    page.wait_for_selector(".match .ask-line input")
+    page.fill(".match .ask-line input", "We are a Houston energy startup raising a $5M seed round")
+    page.keyboard.press("Enter")
+    page.wait_for_selector(".mlist li")
+    hou = [m["key"] for m in core["metros"]].index("houston")
+    fit = [r for r in like("seed", "energy-climate", 1990, 2100) if CR[r[0]][cols.index("metro")] == hou and 2.5e6 <= r[RC["amount"]] <= 1e7]
+    names = {}
+    for r in fit:
+        for i in r[RC["investors"]]:
+            names.setdefault(core["investors"]["rows"][i][1], set()).add(CR[r[0]][1])
+    check(num(page.inner_text(".match .dbody h2").split(" investor")[0]) == len(names), f"the match names a different number of investors from the data ({len(names)})")
+    for li in page.locator(".mlist li").all()[:12]:
+        who, cs = li.locator(".mwho a").inner_text(), set(li.locator(".mcos a:not(.src)").all_inner_texts())
+        check(names.get(who) == cs, f"the startups beside {who} are not the ones that put it there")
+    t = page.inner_text(".match")
+    check("Ordered by" in t and ("missing" in t or "names an investor" in t), "the match does not print its order, or does not speak of unnamed rounds")
+    check(not re.search(r"\bscore\b|\bbest\b|%", t), "the match shows a score, a percentage or a best")
+    page.click(".mlist .mn .num >> nth=0")
+    page.wait_for_selector(".records[open] li")
+    page.keyboard.press("Escape")
+    page.wait_for_function("!location.hash.includes('rec=')")
+    page.select_option('[data-w="stages"]', "")
+    page.wait_for_function("location.hash.includes('metro=houston') && !location.hash.includes('stage=')")
+    check(page.locator(".mlist li").count() > 0, "taking the stage out of a match empties it")
+    page.goto(BASE + "#/match?ask=I+need+money")
+    page.wait_for_selector(".match .lead.small")
+    check(page.locator(".mlist li").count() == 0 and "need money" in page.inner_text(".who"), "a line with nothing readable in it still names investors")
+    page.keyboard.press("Control+k")
+    page.fill(".command input", "raising $3M seed for fintech in Dallas")
+    page.wait_for_function("document.querySelector('.command li')?.textContent.startsWith('Investors in rounds like')")
+    page.keyboard.press("Enter")
+    page.wait_for_function("location.hash.startsWith('#/match') && document.querySelector('[data-w=metros]')?.value === 'dfw'")
     # the phone
     ph_ctx = b.new_context(viewport={"width": 360, "height": 740}, is_mobile=True, has_touch=True)
     ph = ph_ctx.new_page()

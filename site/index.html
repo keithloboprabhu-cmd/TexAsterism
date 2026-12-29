@@ -24,7 +24,7 @@
     document.documentElement.dataset.theme = t;
     if (t === 'light') document.querySelector('meta[name="theme-color"]').content = '#f7f3e9';
     // pages that need every record ask for it at once, beside the code
-    if (/^#\/?(explore|investor|startup|compare|sky|startups)/.test(location.hash)) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'fetch'; l.href = 'data/core.json'; l.crossOrigin = 'anonymous'; document.head.appendChild(l); }
+    if (/^#\/?(explore|investor|startup|compare|match|sky|startups)/.test(location.hash)) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'fetch'; l.href = 'data/core.json'; l.crossOrigin = 'anonymous'; document.head.appendChild(l); }
   })();
 </script>
 </head>

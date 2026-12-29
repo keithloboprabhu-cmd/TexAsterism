@@ -198,6 +198,21 @@ def test_contact_blocks_that_settle_nothing(block):
     assert read("<p>Robots.</p>" + FOOT, block + FOOT)[1] is None
 
 
+@pytest.mark.parametrize("block", [
+    "<h4>United States</h4><p>HQ</p><p>+1 (877) 555-0100</p><h4>United Kingdom</h4>",                      # the label belongs to the office above
+    "<h4>Headquarters</h4><p>1 King Street</p><p>1-416-555-0100</p><p>London</p>",
+    "<h4>Headquarters</h4><p>New York, NY and Miami, FL</p>",
+    "<p>Influence network targets the 2027 US Midterms, Israel's election</p>",                            # a headline
+    "<p>Jersey City, USA</p><p>Athens, Greece</p>",
+])
+def test_labels_and_lists_that_settle_nothing(block):
+    assert read("<p>Robots.</p>" + FOOT, block + FOOT)[1] is None
+
+
+def test_canadian_headquarters_label():
+    assert place(read("<p>Robots.</p>" + FOOT, "<h4>Headquarters</h4><p>1 King Street</p><p>Toronto, ON M5H 3T9, Canada</p><h4>London</h4>" + FOOT)) == ("Toronto", None, "Canada", "sentence")
+
+
 def test_a_sold_company_needs_its_own_sentence():
     def sold(body):
         return hq_web.decide("acme.test", ["Acme"], [hq_web.read_page(f"<title>Acme</title><body>{body}</body>", "https://acme.test/", "home", "2026-12-29")], exited=True)

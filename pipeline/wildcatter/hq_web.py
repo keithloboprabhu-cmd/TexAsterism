@@ -223,7 +223,7 @@ def us_addresses(line: str, above: str = "") -> list[Address]:
         if not city:
             continue
         before, after = line[:m.start() + len(raw) - len(city)], line[m.end():]
-        if city == "York" and re.search(r"\bNew$", above):                           # "New" ended the line above
+        if city.lower() == "york" and st == "NY" and zip_ != "14592":                # "16th FloorNew York", or "New" ended the line above
             city = "New York"
         alone = not re.search(r"\w", re.sub(r"^.*\d.*$", "", before)) and not re.search(r"\w", re.sub(r"(?i)\b(usa|us|united states|u\.s\.a?\.?)\b", "", after))
         name = _title(city)
@@ -238,11 +238,18 @@ def other_places(line: str) -> list[Address]:
     for m in CITY_COUNTRY.finditer(line):
         co = COUNTRIES[m.group(2)]
         city = m.group(1)
-        if re.search(r"\d", line) or not re.search(r"\w", line[:m.start()] + line[m.end():]):
+        before, after = line[:m.start()], line[m.end():]
+        ends = not re.search(r"\w", after) and len(line) <= 160                      # an address ends with its country; a headline goes on
+        if ends and (re.search(r"\d", before) or not re.search(r"\w", before)):
             out.append(Address((_title(city), None, co), True, f"{_title(city)}, {co}"))
         else:
             out.append(Address((None, None, co), False, co))
+    for m in CITY_PROVINCE.finditer(line):
+        if CA_POSTCODE.search(line[m.end():m.end() + 12]):
+            out.append(Address((_title(m.group(1)), None, "Canada"), len(line) <= 160, f"{_title(m.group(1))}, Canada"))
     if not out:
+        if (m := re.search(rf"\b({WORD}(?: {WORD})?), (?:USA|U\.S\.A?\.?|United States)\W*$", line)) and m.group(1) not in STATES and m.group(1) not in ABBR and not us_addresses(line):
+            out.append(Address((None, None, "US"), False, line[-40:]))                # "Jersey City, USA": some place in the U.S., state not given
         if m := re.search(rf"(?<![\w-])(?<!New )({_COUNTRY_RX})(?![\w])", line):
             out.append(Address((None, None, COUNTRIES[m.group(1)]), False, COUNTRIES[m.group(1)]))
         elif UK_POSTCODE.search(line) and not re.search(r"\b\d{5}\b", line):
@@ -578,10 +585,18 @@ def claims_in(page: Page, name_rx: str) -> tuple[list[Claim], bool]:
             for j, x in enumerate(near):
                 if j and re.search(r"\b(offices?|headquarters|hq)\b", x, re.I):
                     break
-                got = place_at(x) if len(x) < 60 else None
-                hit = [a.loc for a in us_addresses(x) if a.theirs] or ([got[0]] if got and not re.search(r"[a-z]{3}", x[got[1]:]) else [])
+                abroad = [a for a in other_places(x) if a.loc[2] != "US" or a.loc[1]]
+                hit = [a.loc for a in us_addresses(x) if a.theirs] or [a.loc for a in abroad if a.firm and a.loc[0]]
+                bare = place_at(x) if len(x) < 60 else None
+                if not hit and j < 2 and bare and bare[0][0] and not re.search(r"[A-Za-z]{3}", x[bare[1]:]):      # "Headquarters / San Francisco"
+                    hit = [bare[0]]
                 if not hit and j + 1 < len(near) and x[:1].isupper():      # city and state split over two lines
                     hit = [a.loc for a in us_addresses(f"{x} {near[j + 1]}") if a.theirs]
+                if not hit and (abroad or re.search(r"@|\d{3}[)\s.-]+\d{3}[\s.-]\d{4}", x)):       # the next office, or past the address
+                    break
+                if len({where(x_) for x_ in hit}) > 1:
+                    muddled = True
+                    break
                 if hit:
                     out.append(Claim(hit[0], _scrub(f"{line[:m.start('rest')].strip(' :|-') or 'Headquarters'}: {hit[0][0] or ''}, {hit[0][1] or hit[0][2]}")[:160], page.url, page.retrieved_at))
                     break

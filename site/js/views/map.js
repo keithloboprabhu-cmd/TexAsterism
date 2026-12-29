@@ -16,8 +16,6 @@ const fc = f => ({ type: 'FeatureCollection', features: f });
 const SIDE = { dfw: ['right', [-30, -6]], austin: ['right', [-34, 0]], 'san-antonio': ['right', [-26, 4]], 'killeen-temple': ['right', [-12, -4]], waco: ['left', [10, -4]], 'college-station': ['left', [18, -10]], houston: ['left', [34, 8]], beaumont: ['left', [10, -8]], 'corpus-christi': ['left', [10, 2]], rgv: ['left', [12, 2]], laredo: ['right', [-10, 2]] };
 const TX = [[-106.7, 25.8], [-93.4, 36.6]];
 
-// Street, water and place context comes from OpenFreeMap when it can be reached. The map works without it.
-const TILES = 'https://tiles.openfreemap.org/planet';
 function style(geo) {
   const v = css, base = [
     { id: 'bg', type: 'background', paint: { 'background-color': v('--map-water') } },
@@ -25,19 +23,6 @@ function style(geo) {
     { id: 'county', type: 'line', source: 'county', paint: { 'line-color': v('--map-line'), 'line-width': .5, 'line-opacity': ['interpolate', ['linear'], ['zoom'], 6.5, 0, 9, .8] } },
     { id: 'txl', type: 'line', source: 'tx', paint: { 'line-color': v('--map-edge'), 'line-width': 1 } }];
   return { version: 8, sources: { tx: { type: 'geojson', data: geo.tx }, county: { type: 'geojson', data: geo.countyLines } }, layers: base };
-}
-async function addTiles() {
-  try {
-    const r = await fetch(TILES); if (!r.ok) return; const tj = await r.json(); if (!map || map.getSource('ofm')) return;
-    map.addSource('ofm', { type: 'vector', tiles: tj.tiles, maxzoom: tj.maxzoom, attribution: tj.attribution || '© OpenMapTiles, © OpenStreetMap contributors' });
-    const under = 'cz';
-    map.setGlyphs('https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf');
-    map.addLayer({ id: 'street-names', type: 'symbol', source: 'ofm', 'source-layer': 'transportation_name', minzoom: 13, layout: { 'symbol-placement': 'line', 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 11 }, paint: { 'text-color': css('--ink-2'), 'text-halo-color': css('--map-land'), 'text-halo-width': 1.4 } });
-    map.addLayer({ id: 'water', type: 'fill', source: 'ofm', 'source-layer': 'water', minzoom: 6, paint: { 'fill-color': css('--map-water') } }, under);
-    map.addLayer({ id: 'river', type: 'line', source: 'ofm', 'source-layer': 'waterway', minzoom: 7, paint: { 'line-color': css('--map-water'), 'line-width': 1.2 } }, under);
-    for (const [id, cls, w0, w1, z] of [['r3', ['tertiary', 'minor'], .3, 2, 11], ['r2', ['secondary', 'primary'], .4, 3, 9], ['r1', ['trunk', 'motorway'], .6, 4, 6]])
-      map.addLayer({ id, type: 'line', source: 'ofm', 'source-layer': 'transportation', minzoom: z, filter: ['in', ['get', 'class'], ['literal', cls]], paint: { 'line-color': css('--map-road'), 'line-width': ['interpolate', ['exponential', 1.4], ['zoom'], z, w0, 16, w1] } }, under);
-  } catch { /* offline or blocked: the plain map stands on its own */ }
 }
 function diamond(color, edge) {
   const n = 28, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d');
@@ -183,7 +168,7 @@ export async function render(main) {
     map.on('moveend', () => { tags(); declutter(); tell('caprock:view'); map.once('idle', tags); });   // again once the rings for this zoom have drawn
     // close in, the statewide headline would sit on top of the streets
     map.on('zoom', () => el.classList.toggle('zoomed', map.getZoom() > 8.5));
-    addRoads(); vis(); paint(); addTiles(); el.dataset.ready = 1; tell('caprock:view');
+    addRoads(); vis(); paint(); el.dataset.ready = 1; tell('caprock:view');
     const want = HASH().q.get('at'), hit = want && (D.byId.get(want) || D.invById.get(want));
     if (hit?.lat) { if (!hit.addr && hit.was) { layers.old = true; el.querySelector('[data-l="old"]').checked = true; paint(); } map.jumpTo({ center: posOf(hit), zoom: hit.addr || hit.was ? 15.5 : 11.5 }); popup(posOf(hit), hit.typeName === undefined ? coCard(hit) : invCard(hit)); }
   });

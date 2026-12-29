@@ -16,7 +16,8 @@ let current = null, token = 0, coreP, oldP;
 
 export const core = () => coreP ||= import('./core.js').then(async m => { await m.load(); m.D.ready = true; return m; });
 const script = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
-const sheet = href => new Promise(ok => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; l.onload = l.onerror = ok; document.head.insertBefore(l, $('link[href="css/almanac.css"]')); });
+const sheet = href => new Promise(ok => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; oldCss = l; l.onload = l.onerror = ok; document.head.insertBefore(l, $('link[href="css/almanac.css"]')); });
+let oldCss;
 const old = () => oldP ||= Promise.all([script('vendor/d3.min.js'), sheet('css/app.css'), import('./filters.js'), import('./ui.js')]).then(([, , f, u]) => ({ f, u }));
 const parts = () => { const [path, q] = location.hash.replace(/^#\/?/, '').split('?'); return { path: path || 'tonight', q: new URLSearchParams(q || '') }; };
 
@@ -37,7 +38,7 @@ async function route() {
   const sub = $('#sub'), items = SUB[dest]; sub.hidden = !(legacy && items); if (!sub.hidden) { $('#subnav').innerHTML = items.map(([k, l]) => `<a href="${C.href(k)}" ${k === view || (view === 'story' && k === 'stories') ? 'aria-current="page"' : ''}>${l}</a>`).join(''); o.f.filterBar({ startup: 'about', story: 'stories' }[view] || view, setFilters); }
   const key = view + '/' + (view === 'tonight' || view === 'explore' ? '' : id || ''), mod = await import(`./views/${FILE[view] || view}.js`); if (me !== token) return;
   const main = $('#main'); if (current?.key === key && current.mod.update) { current.mod.update(main, id, q); return; }
-  current?.mod.leave?.(); o?.u.closeLedger(); const same = current?.key === key, y = main.scrollTop; current = { key, mod }; main.innerHTML = ''; main.className = 'v-' + view + (legacy ? ' old' : '');
+  current?.mod.leave?.(); o?.u.closeLedger(); const same = current?.key === key, y = main.scrollTop; current = { key, mod }; main.innerHTML = ''; if (oldCss) oldCss.disabled = !legacy; main.className = 'v-' + view + (legacy ? ' old' : '');
   const name = SUB[dest]?.find(v => v[0] === view)?.[1] || DEST.find(d => d[0] === dest)[1]; document.title = `${name} · Asterism`;
   await mod.render(main, id, q); main.scrollTop = same ? y : 0;
   const only = q.get('chart'); if (only) { const c = document.getElementById('chart-' + only); if (c) { main.replaceChildren(c); c.classList.add('solo'); } }

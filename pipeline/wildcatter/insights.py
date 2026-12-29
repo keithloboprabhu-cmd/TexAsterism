@@ -1576,7 +1576,8 @@ def shuffled(data: Data, mode: str, seed: int) -> Data:
             that span, keeping its own filing lag and amendment history. No period then differs from another
             except by chance.
     group   sector is dealt out again at random among startups, and metro among startups and funds together, so
-            no group differs from the rest, and funds sit no differently from startups, except by chance.
+            no group differs from the rest, and funds sit no differently from startups, except by chance. A cohort
+            place gets another place's program, and an investor another investor's headquarters and type.
     """
     g = np.random.default_rng([st.SEED, seed, len(mode)])
     if mode == "period":
@@ -1595,12 +1596,19 @@ def shuffled(data: Data, mode: str, seed: int) -> Data:
         return replace(data, offerings=offerings, funds=funds)
     if mode == "group":
         ids = sorted(data.companies)
-        sectors = [data.companies[ids[j]]["sector"] for j in g.permutation(len(ids))]
         metros = [data.companies[k]["metro"] for k in ids] + [f["metro"] for f in data.funds]
         metros = [metros[j] for j in g.permutation(len(metros))]
-        comps = {k: {**data.companies[k], "metro": metros[n], "sector": sectors[n]} for n, k in enumerate(ids)}
+        order = g.permutation(len(ids))                    # the tag made without Form D travels with the published one
+        sectors = [(data.companies[ids[j]]["sector"], data.companies[ids[j]].get("sector_blind", data.companies[ids[j]]["sector"])) for j in order]
+        comps = {k: {**data.companies[k], "metro": metros[n], "sector": sectors[n][0], "sector_blind": sectors[n][1]} for n, k in enumerate(ids)}
         funds = [{**f, "metro": metros[len(ids) + n]} for n, f in enumerate(data.funds)]
-        return replace(data, companies=comps, funds=funds)
+        # which program a cohort place belongs to, and where an investor is based and of what type, are dealt out again too
+        labels = [(p["program"], p["type"], p["name"]) for p in data.programs]
+        programs = [{**p, "program": labels[j][0], "type": labels[j][1], "name": labels[j][2]} for p, j in zip(data.programs, g.permutation(len(labels)))]
+        inv_ids = sorted(data.investors)
+        based = [(data.investors[k]["tx"], data.investors[k]["region"], data.investors[k]["type"]) for k in inv_ids]
+        investors = {k: {**data.investors[k], "tx": based[j][0], "region": based[j][1], "type": based[j][2]} for k, j in zip(inv_ids, g.permutation(len(inv_ids)))}
+        return replace(data, companies=comps, funds=funds, programs=programs, investors=investors)
     raise ValueError(mode)
 
 
@@ -1642,7 +1650,13 @@ SHUFFLE_NOTES = [
     "## Run again after the independent check (method version 1.1)", "",
     "An independent check changed how fund managers are told apart (by the officers and directors their filings share, not by the first word of a fund's name) "
     "and what several single facts count. The mark for a manager's first filing is still made once, from the real dates, on the new key. "
-    "The table above is from the engine as it stands after those changes.", ""]
+    "The table above is from the engine as it stands after those changes.", "",
+    "## Run again for the second set of questions (method version 2.0)", "",
+    "Eight families were added and 88 more comparisons are tried in each run, all between groups. The group shuffle now also deals out which program a cohort place "
+    "belongs to and where each investor is based and of what type, so that the new comparisons between programs and between Texas-based and other investors are "
+    "made meaningless too. One thing it does not shuffle: a comparison of one named investor against its peers keeps that investor's own rounds. Those comparisons "
+    "rest on news and are stopped by gate 4 whatever they show, so none can ship on real or shuffled data. A duplicated program place (one startup dealt the same "
+    "program twice) can occur in shuffled data and not in real data; it counts the startup once.", ""]
 
 
 def write_shuffle(con, runs: int = 20) -> dict:
@@ -1655,7 +1669,7 @@ def write_shuffle(con, runs: int = 20) -> dict:
              "A sound engine ships almost none. Single facts list records and test nothing, so they are not part of this count.", "",
              "| Labels shuffled | Comparisons tried per run | Shipped on the real data | Shipped across all shuffled runs | Shuffled runs with any |", "|---|---|---|---|---|"]
     names = {"period": "Period (each filing gets a random date in the 48 months the windows cover)",
-             "group": "Group (sector dealt out again among startups; metro dealt out again among startups and funds together)"}
+             "group": "Group (sector dealt out again among startups; metro among startups and funds together; program among cohort places; headquarters and type among investors)"}
     for mode, r in res["modes"].items():
         lines.append(f"| {names[mode]} | {r['comparisons_tried_per_run']} | {r['shipped_on_real_data']} | {r['total_shipped_in_shuffled_runs']} | {r['runs_with_any']} of {runs} |")
     lines += [""]

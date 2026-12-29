@@ -73,7 +73,7 @@ ALTERNATIVES = {
     "amount_reported": "A Form D reports the amount sold when it was filed; later sales appear only if the issuer amends.",
 }
 SOURCES = {"formd": "SEC Form D data sets", "awards": "SBIR.gov, NIH RePORTER, NSF, USAspending and State of Texas award records",
-           "news": "News and press releases", "portfolio": "Investors' own portfolio pages", "adv": "SEC Form ADV", "census": "U.S. Census Bureau"}
+           "news": "News and press releases", "programs": "Accelerator, incubator and competition lists", "portfolio": "Investors' own portfolio pages", "adv": "SEC Form ADV", "census": "U.S. Census Bureau"}
 
 
 # ---- small helpers -----------------------------------------------------------------------------------
@@ -229,6 +229,7 @@ class Candidate:
     seen: Callable | None = None         # measure -> coverage dict
     since: str = "1.1"               # the method version in which this family was first tried
     even_source: str | None = None   # gate 4: what evenly collected source the measure is computed on, when not Form D alone
+    uneven: str | None = None        # gate 4: why the measure rests on unevenly collected sources, when the usual sentence does not fit
     blind_sector: bool = False       # gate 4: one side counts whether a startup has a Form D at all, so a sector scope is also tested on tags made without Form D
 
 
@@ -489,7 +490,7 @@ def run_gates(c: Candidate, m: Measure, s: dict) -> dict:
             g["collecting"] = gate(PASS if h else FAIL, f"On Form D alone the effect is {e4:.2f} {unit} (95% interval {s4['low']:.2f} to {s4['high']:.2f}).",
                                    effect=e4, low=s4["low"], high=s4["high"], n_a=s4["n_a"], n_b=s4["n_b"])
     else:
-        g["collecting"] = gate(FAIL, "Rests on sources collected unevenly (news, portfolio pages) and cannot be recomputed on Form D or another evenly collected source. A comparison in that position does not ship.")
+        g["collecting"] = gate(FAIL, c.uneven or "Rests on sources collected unevenly (news, portfolio pages) and cannot be recomputed on Form D or another evenly collected source. A comparison in that position does not ship.")
     if g["collecting"]["status"] == PASS and c.blind_sector and c.scope["type"] == "sector":
         # the sector rules read the Form D industry group, so a startup with a Form D is likelier to have a named sector at all
         mb = c.measure(View(blind_sector=True))
@@ -1080,7 +1081,9 @@ def fact_families(data: Data) -> list[Candidate]:
 
 
 def all_candidates(data: Data) -> list[Candidate]:
-    return [*change_family(data), *size_family(data), *awards_family(data), *funds_family(data), *backers_family(data), *stage_family(data), *fact_families(data)]
+    from . import insight_questions as second          # the second set of questions (method version 2.0); it registers its own templates
+    return [*change_family(data), *size_family(data), *awards_family(data), *funds_family(data), *backers_family(data), *stage_family(data), *fact_families(data),
+            *second.families(data)]
 
 
 # ---- sentences: fixed templates filled with computed values -----------------------------------------------
@@ -1224,6 +1227,10 @@ def values(c: Candidate, m: Measure, s: dict | None, data: Data) -> tuple[str, d
             v["vintage"] = day(date.fromisoformat(c.window["earlier_counted_as_of"]))
         if c.family == "stage":
             v.update(stage={"seed": "seed", "series-a": "Series A", "series-b": "Series B"}[c.scope["stage"]], end=day(data.as_of))
+        if c.describe:
+            more = dict(c.describe(m, s, data))
+            tpl = more.pop("_template", tpl)
+            v.update(more)
         return tpl, v
     x, rows = m.extra, m.a.rows
     lists = x.get("lists", {})
@@ -1266,6 +1273,10 @@ def values(c: Candidate, m: Measure, s: dict | None, data: Data) -> tuple[str, d
                  where="in Texas" if c.scope["type"] == "texas" else f"in the {c.scope['name']} area",
                  ratio=times(top["formd_amount"] / bound), prev_company=data.companies[prev["company"]]["name"], prev_amount=usd(bound), prev_year=prev["date"].year)
         v["_names"] = [v["company"], v["prev_company"]]
+    if c.describe:
+        more = dict(c.describe(m, s, data))
+        tpl = more.pop("_template", tpl)
+        v.update(more)
     return tpl, v
 
 
@@ -1298,6 +1309,8 @@ def _records_of(c: Candidate, m: Measure) -> dict:
     for k, r in extra_rows:                    # the lists a sentence counts besides its two sides
         if c.record_type != "funds":
             out["companies"] = sorted(set(out["companies"]) | {r[1]})
+        if str(r[0]) == str(r[1]) or (k == "programs_with_a_dated_cohort"):
+            continue                           # a row about a startup, or a program's name beside a startup
         if ":" in str(r[0]) and "|" not in str(r[0]):
             out["rounds"] = sorted(set(out["rounds"]) | {str(r[0])})
         elif c.record_type == "investors":

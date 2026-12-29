@@ -117,6 +117,34 @@ def secondary_of(e) -> int | str | None:
     return None if not m else ("unknown" if m.group(1) == "unknown" else int(m.group(1)))
 
 
+def date_precision(note: str) -> str:
+    """How exact a collected round's date is, from the collector's note. The loader stores every date as a full day."""
+    t = (note or "").lower()
+    if "year only" in t or "year approximate" in t:
+        return "year"
+    return "month" if "month only" in t or "month precision" in t else "day"
+
+
+def _notes(e: dict) -> str:
+    d = e.get("detail")
+    d = json.loads(d) if isinstance(d, str) and d else (d or {})
+    return d.get("notes") or ""
+
+
+def round_date(reports: list[dict], filings: list[dict]) -> date | None:
+    """The date of a round: the earliest its reports give, where a less exact date never beats a more exact one.
+    A year alone gives way to any other date, the first sale on a filing included; "May 2021" gives way to a day in May 2021."""
+    dated = [(e["event_date"], date_precision(_notes(e))) for e in reports if e["event_date"]]
+    sale = min((f["event_date"] for f in filings if f["event_date"]), default=None)
+    closer = [x for x in dated if x[1] != "year"]
+    if not closer:
+        return sale or min((d for d, _ in dated), default=None)
+    first, how = min(closer)
+    if how == "month":
+        first = min((d for d, p in closer if p == "day" and (d.year, d.month) == (first.year, first.month)), default=first)
+    return first
+
+
 def event_ref(e: dict) -> str:
     """How round_decisions.csv names an event: a Form D by its first accession number, an announcement by its
     date and amount as they stand in data/curated/rounds (`news:2025-05-01:50000000`, `news:nd:6000000` when undated,
@@ -207,8 +235,7 @@ def reconcile(company_id: str, events: list[dict], decisions: list[dict] | None 
         g["amount"] = max(amts) if amts else None
         reports = sorted((x for p in g["parts"] for x in p), key=key)
         g["stage"] = next((x["subtype"] for x in reports if x["subtype"]), None)
-        days = [x["event_date"] for x in reports if x["event_date"]]
-        g["date"] = min(days) if days else None
+        g["date"] = round_date(reports, g["fd"])
 
     # ---- reports of the same announcement --------------------------------------------------------------
     groups: list[dict] = []
@@ -327,11 +354,6 @@ def reconcile(company_id: str, events: list[dict], decisions: list[dict] | None 
             g["date"] = min(days) if days else None
 
     # ---- rule 8: an announcement with no date is the dated round of the same amount ---------------------
-    def notes_of(e):
-        d = e.get("detail")
-        d = json.loads(d) if isinstance(d, str) and d else (d or {})
-        return d.get("notes") or ""
-
     def reported(g):
         """Every amount a source gave for this round, and the years it spans."""
         amts = [x["amount"] for x in members(g) if x["amount"]]
@@ -344,7 +366,7 @@ def reconcile(company_id: str, events: list[dict], decisions: list[dict] | None 
         return amts, ({x.year for x in days} if days else set())
 
     for u in [g for g in groups if g["parts"] and not g["fd"] and g["date"] is None and g["amount"]]:
-        years = {int(y) for x in members(u) for y in YEAR.findall(notes_of(x))}
+        years = {int(y) for x in members(u) for y in YEAR.findall(_notes(x))}
         best = None
         for g in groups:
             if g is u or g["date"] is None or any(kept_apart(x, g) for x in members(u)):

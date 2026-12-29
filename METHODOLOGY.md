@@ -49,6 +49,7 @@ Equity, debt, grants, contracts, fund raises and sale prices are kept apart. "Ra
 - Where no rule can decide whether two records are the same money, a person reads the sources and the decision, with its reason, is recorded in `data/curated/round_decisions.csv`.
 - A round's amount is stored once, on the round. It is never split or credited in full to an investor.
 - An announcement with no date is the same round as a dated round of the same company when the amounts agree within 1% and any year it names is within a year of that round.
+- When sources give one round dates of different exactness, the exact day is used before the month, and the month before the year. A source that names only a year never replaces a day another source gives.
 - Rounds with no date are listed on profiles and left out of totals.
 
 ## Labels

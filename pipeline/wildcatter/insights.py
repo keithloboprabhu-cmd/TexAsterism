@@ -35,6 +35,7 @@ from . import insight_stats as st
 from .build import _js, _records
 from .classify import TAXONOMY
 from .export import stage_bucket
+from .rounds import date_precision
 
 METHOD_VERSION = "1.1"
 MIN_N = 20                      # gate 2
@@ -237,7 +238,9 @@ def load(con) -> Data:
                                   "headline": c["label"] != "UNCONFIRMED", "status": c["status"], "equity": c["equity_total"] or 0,
                                   "grants": c["grant_total"] or 0, "moved_out": bool(c["moved_out"]), "on_map": bool(c["on_map"])}
     rounds, round_of_event = [], {}
-    notes = {e: (_js(d).get("notes") or "") for e, d in con.execute("SELECT event_id, detail FROM clean.event WHERE type = 'round'").fetchall()}
+    notes, told = {}, {}
+    for e, day_, d in con.execute("SELECT event_id, event_date, detail FROM clean.event WHERE type = 'round'").fetchall():
+        notes[e], told[e] = _js(d).get("notes") or "", day_
     names = defaultdict(list)
     for p in _records(con, "SELECT investor_id, round_id, relation FROM analytics.participation WHERE round_id IS NOT NULL"):
         names[p["round_id"]].append((p["investor_id"], p["relation"] == "round_lead"))
@@ -245,12 +248,14 @@ def load(con) -> Data:
         if r["company_id"] not in comps:
             continue
         srcs = json.loads(r["sources"])
-        said = []
+        said, dated_by = [], []
         for e in json.loads(r["event_ids"]):
             round_of_event[e] = (r["round_id"], r["amount_kind"])
             if e in notes:
                 said.append(notes[e])
-        rounds.append({"precision": max((date_precision(n) for n in said), key=["day", "month", "year"].index, default="day"),
+                if r["date"] and told[e] == r["date"]:        # only a source that gives the round its date says how exact that date is
+                    dated_by.append(notes[e])
+        rounds.append({"precision": min((date_precision(n) for n in dated_by), key=["day", "month", "year"].index, default="day"),
                        "secondary": any(re.search(r"\bsecondar", n, re.I) for n in said), "formd_amount": None,
                        "id": r["round_id"], "company": r["company_id"], "date": r["date"], "amount": r["amount"], "kind": r["amount_kind"],
                        "stage": stage_bucket(r["stage"]), "formd": bool(r["has_formd"]), "announced": bool(r["has_announcement"]),
@@ -607,14 +612,6 @@ def awards_family(data: Data) -> list[Candidate]:
                              seen=lambda m: {"share": None, "numerator": m.a.n + m.b.n, "denominator": None,
                                              "what": "tracked startups with $1M or more in public awards; equity is seen only where a Form D or a collected news item shows it"}))
     return out
-
-
-def date_precision(note: str) -> str:
-    """How exact a collected round's date is, from the collector's note. The loader stores every date as a full day."""
-    t = (note or "").lower()
-    if "year only" in t or "year approximate" in t:
-        return "year"
-    return "month" if "month only" in t or "month precision" in t else "day"
 
 
 def latest_possible(r: dict) -> date | None:

@@ -543,6 +543,19 @@ def made_up_database():
     return con
 
 
+def test_a_source_that_gives_only_a_year_does_not_blur_the_exact_day_another_gives():
+    con = made_up_database()
+    con.execute("""INSERT INTO analytics.round VALUES
+        ('mapped:r2', 'mapped', DATE '2022-03-02', 17e6, 'equity', NULL, '[{"type": "round", "source_url": "u"}]', '["news:2", "news:3"]', false, true),
+        ('mapped:r3', 'mapped', DATE '2021-01-01', 2e6, 'equity', NULL, '[{"type": "round", "source_url": "u"}]', '["news:4"]', false, true)""")
+    con.execute("""INSERT INTO clean.event VALUES
+        ('news:2', 'round', 'm1', 'equity', NULL, 17e6, 'u', '{"notes": "year only: 2022"}'),
+        ('news:3', 'round', 'm1', 'equity', DATE '2022-03-02', 17e6, 'u', '{"notes": ""}'),
+        ('news:4', 'round', 'm1', 'equity', DATE '2021-01-01', 2e6, 'u', '{"notes": "year only"}')""")
+    got = {r["id"]: r["precision"] for r in ins.load(con).rounds}
+    assert got == {"mapped:r1": "month", "mapped:r2": "day", "mapped:r3": "year"}
+
+
 def test_the_loader_keeps_a_startup_without_coordinates_and_counts_each_fund_once():
     data = ins.load(made_up_database())
     assert set(data.companies) == {"mapped", "unmapped"} and not data.companies["unmapped"]["on_map"] and data.companies["mapped"]["on_map"]

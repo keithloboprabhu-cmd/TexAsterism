@@ -12,7 +12,7 @@ from wildcatter.fetch import Fetcher
 from wildcatter.momentum import auc, score, signals
 from wildcatter.names import normalize_domain, normalize_name
 from wildcatter.resolve import ACCEPT, prepare, score_investor_pair, score_pair
-from wildcatter.rounds import event_ref, load_decisions, priced_stage, reconcile
+from wildcatter.rounds import event_ref, load_decisions, priced_stage, reconcile, round_date
 from wildcatter.sources.adv import match_key
 from wildcatter.sources.curated import investor_names
 from wildcatter.sources.formd import amount_kind, collapse_offerings
@@ -483,6 +483,19 @@ def test_two_records_a_person_found_to_be_different_companies_stay_apart():
 
 
 # ---- rule 8: an undated report of a dated round ------------------------------------------------------------
+def test_the_exact_day_beats_a_month_and_a_month_beats_a_year():
+    said = lambda d, note="": {"event_date": d, "detail": {"notes": note}}  # noqa: E731
+    year, month = said(date(2021, 1, 1), "year only: 2021"), said(date(2021, 6, 1), "month only")
+    day_, late, sale = said(date(2021, 6, 15)), said(date(2021, 8, 2)), {"event_date": date(2021, 5, 28), "detail": {}}
+    assert round_date([year, day_], []) == date(2021, 6, 15) and round_date([day_, year, month], []) == date(2021, 6, 15)
+    assert round_date([year, month], []) == date(2021, 6, 1)
+    assert round_date([year], [sale]) == date(2021, 5, 28)                       # the filing gives the day of first sale
+    assert round_date([said(None, "year only: 2021")], [sale]) == date(2021, 5, 28)
+    assert round_date([month, late], []) == date(2021, 6, 1)                     # a later article does not move a round out of its month
+    assert round_date([month], [sale]) == date(2021, 6, 1)                       # announced in June, first sold in May: the announcement stays
+    assert round_date([year], []) == date(2021, 1, 1) and round_date([said(None)], []) is None
+
+
 def test_an_undated_report_of_the_same_amount_is_the_dated_round():
     """Made-up rows. A year list repeats a round that a filing or a dated article already records."""
     def undated(amt, note, kind="undisclosed", n=0):

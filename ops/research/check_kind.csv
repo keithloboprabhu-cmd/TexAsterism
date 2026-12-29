@@ -1,0 +1,51 @@
+company,date,verdict,recorded,yours,quote,note
+Volusion,2015-01-01,ok,undisclosed,undisclosed,raised $55 million in January 2015,
+Ospri,2025-08-01,ok,undisclosed,undisclosed,raised $30M,"Newsletter also lists acquisitions and strategic deals, so its 'Venture Deals' heading does not settle the kind."
+ActivTrak,2020-11-17,ok,equity,equity,Series B round,
+SparkCognition,2017-06-26,ok,equity,equity,Series B,Page says 'the company’s $32.5 million Series B last summer'.
+Shipwell,2019-10-24,ok,equity,equity,$35 million in Series B funding,
+Enseo,2021-06-22,ok,debt,debt,the investment comes in the form of a floating rate form,"Borderline: page never says loan, and its footer says the list 'excludes acquisitions and debt financing'. Search results for the Prospect Capital release of 2021-06-22 call it a 'first lien senior secured floating rate term loan', so debt is right."
+Overhaul,2021-06-08,ok,equity,equity,Series B,
+Everly Health,2019-04-16,ok,equity,equity,Series A,Page calls the company EverlyWell.
+Turnkey Vacation Rentals,2019-07-23,ok,undisclosed,undisclosed,it has unlocked $48 million in funding,
+The Zebra,2021-04-12,ok,equity,equity,$150 million Series D round,
+Anaconda,2025-08-01,ok,equity,equity,has raised more than $150 million in a Series C funding round,Page says 'more than' $150M.
+A Cloud Guru,2019-04-29,ok,undisclosed,undisclosed,a $33 million round,
+Quali,2021-01-19,ok,undisclosed,undisclosed,$54 million raise,Borderline: lead-in says 'January was a successful month for venture funding' but does not say the list holds only venture raises.
+Ojo Labs,2019-03-19,ok,equity,equity,Series C,
+The Wildcard Alliance,2022-06-14,ok,undisclosed,undisclosed,$46 million,Borderline: lead-in says 'VC funding provided a boost to a wide variety of Dallas–Fort Worth companies in June. The top five funding rounds...' but does not say the list holds only venture raises.
+ICON Technology,2020-08-19,ok,equity,equity,Series A,Visible text does not name ICON; the link under 'Series A' goes to icon-raises-35m-hiring.
+Base Power,2025-04-01,ok,equity,equity,raised $200 million in Series B funding,Page dated 2025-04-09; recorded as month only.
+Zilliant,2017-04-05,ok,undisclosed,undisclosed,made its first investment in Austin-based,
+Disco,2019-01-24,ok,undisclosed,undisclosed,raising a whopping $83 million,
+Axiom Space,2026-06-01,not_on_page,mixed; 175000000; 2026-06-01,"page: mixed, $350M, 2026-02-12; the $175M add-on: undisclosed",The financing includes both equity and debt components,"The page read is the 2026-02-12 release about the $350M; it mentions neither $175M nor June. Company's 2026-06-04 release (axiomspace.com/release/axiom-space-closes-oversubscribed-financing-at-525m) gives the add-on and names no instrument, so 'mixed' is inferred from the February part. Not in the equity total either way."
+Fervo Energy,2025-06-01,ok,mixed,mixed,$100 million in project-level preferred equity,Plus $60M added to a loan facility and $45.6M bridge debt = $205.6M. Page dated 2025-06-11; recorded as month only.
+UpEquity,2021-10-20,ok,equity,equity,$50 million in Series A funding,
+Invicti Security,2021-10-20,ok,undisclosed,undisclosed,Summit will hold a majority stake,Purchase of control; new money to the company not stated.
+Hypergiant,2023-07-24,ok,contract,contract,a three-year contract with a potential value of $61 million,Not a raise.
+The Zebra,2017-09-19,ok,equity,equity,$40 million Series B,
+Agora Data,2023-08-01,ok,debt,debt,private term financing,Borderline: page never says loan or notes; 'term financing' normally means term debt.
+Base Power,2025-10-08,ok,equity,equity,has raised $1 billion in a Series C funding round,
+Restream,2020-08-27,ok,equity,equity,Series A,Built In's 2020 year list calls it Series B; equity either way.
+Elevate Brands,2021-07-12,ok,mixed,mixed,$250 million in debt and equity funding in July 2021,"Day (July 12) comes from Built In's 2021 year list, not this page."
+Arrive Logistics,2021-04-28,wrong_kind,undisclosed,equity (new-money share unknown),Because this latest funding comes in the form of equity,"Page also says 'through primary and secondary equity', split not given. Kind is stated; what is unknown is how much was new money. Keeping it out of the equity total is right."
+CesiumAstro,2026-11-06,wrong_field,date 2026-11-06,date 2026-11-05,in addition to $630M in equity financing,"Kind and amount are right for the equity part. Page says it closed the round 'Thursday', which is 2026-11-05; the page's own displayed date is November 5, updated November 6. One day out."
+Eagle Eye Networks,2020-10-26,ok,equity,equity,Series E round,
+Outdoorsy,2019-01-16,ok,equity,equity,Series C,
+Yendo,2026-02-01,ok,debt,debt,USD 200 million warehouse facility from i80 Group,Page dated 2026-02-25; recorded as month only.
+Literati,2021-01-27,ok,equity,equity,Series B,
+M-Files,,ok,equity,equity,First-quarter venture capital investments in Dallas-Fort Worth companies,"Amount: 'landed $36 million'. Page gives first quarter 2016; recorded with no date, year in the note."
+Ojo Labs,2020-06-24,ok,equity,equity,Series D funding,Visible text does not name Ojo Labs; the link goes to ojo-labs-raises-62m-buys-movoto-series-d.
+Hedera Hashgraph,,wrong_field,amount 124000000 as one round,amount for one round not stated; 124000000 is a total to date,Hedera has raised $124 million in funding,"Kind is right. $124M is a total since the August 2017 launch, not one round; recorded as a single undated 2018 round. Site also shows Form D sales of $104.5M (2018-07-31), which the total may overlap."
+Bold,2021-01-19,ok,equity,equity,"To date, Bold’s equity funding totals $44 million",Page names it Bold Commerce; round is a Series B.
+Atmospheretv,2023-02-07,could_not_check,equity; 65000000; 2023-02-07,,,HTTP 403 from axios.com; not read another way. Recorded equity rests only on 'series-d' in the page address.
+Vapor IO,2020-01-22,ok,equity,equity,extended Series C,
+Phunware,2018-02-07,ok,equity,page: undisclosed; Form D: equity,117 undisclosed investors,"Page row ($26.7M, 2018-02-07, undisclosed) is recorded faithfully in curated data. The site shows equity because it is merged into the Form D/A filed 2018-02-07 (equity, $46,093,950 sold, 117 investors; read from the repo's local Form D table, SEC page refused by robots.txt). 46.09M less the 19.34M sold by 2015 = 26.75M, so the merge is sound."
+SparkCognition,2019-10-08,ok,equity,equity,thanks to the Series C round,
+Billd,2019-01-28,ok,equity,equity,Series A,
+Gradalis,,ok,undisclosed,undisclosed,has raised $43.9 million as it develops treatments,"Row matches the page, but the site shows this round twice: the repo's Form D table has Gradalis selling $43,936,167 of equity from 2018-03-16, listed beside this undated $43.9M undisclosed row."
+Island,2022-02-01,ok,undisclosed,undisclosed,this funding,
+SpareFoot,2015-03-01,ok,undisclosed,undisclosed,$33 million funding in March,
+Mythic,2021-05-12,ok,equity,equity,Series C funding round,
+Olea Edge Analytics,2021-10-06,ok,equity,equity,Series C round,
+BorrowersFirst,2017-01-17,ok,undisclosed,undisclosed,secured $100 million in capital from Waterfall Asset Management,

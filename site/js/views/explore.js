@@ -8,6 +8,7 @@ import { edit, sentence } from '../request.js';
 import { bare, openRec, recKey, records, save, shut, sources } from '../records.js';
 import { cardCite, cardHtml, cardRecords, trail } from '../card.js';
 import { cite, citeBtn } from '../cite.js';
+import { MIN, RULE, around, benchItem, benchRecords, fits, groupFor, groupKey, groupName, industry, period, pool, readGroup, sizes, strip } from '../bench.js';
 import { loadInsights } from './tonight.js';
 
 let V, root, S = null, Q, geoP, roadsP, seq = 0, timer = 0, dlg, editing = null, tblN = 100, typing = false, spots, SRC = null, yearsOpen = false, pushedAt = false;
@@ -15,24 +16,24 @@ const $ = s => root.querySelector(s), phone = () => innerWidth < 860, plural = (
 const STATUS = { active: 'No exit found', acquired: 'Acquired', public: 'Went public', shut_down: 'Closed', moved_out: 'HQ left Texas', exited: 'Listed as exited' };
 
 // ---- the address holds the whole state ---------------------------------------------------------------
-const KEEP = ['lens', 'ink', 'at', 'pin', 'finding', 'zoom', 'cols', 'sort', 'year', 'embed'];
 function read(q) {
-  const s = { text: q.get('ask') || '', lens: ['map', 'table'].includes(q.get('lens')) ? q.get('lens') : 'sky' }; s.parsed = s.text ? parse(s.text, V) : null; s.f = s.parsed ? s.parsed.filters : fromParams(q);
+  const s = { text: q.get('ask') || '', lens: ['map', 'table', 'sizes'].includes(q.get('lens')) ? q.get('lens') : 'sky' }; s.parsed = s.text ? parse(s.text, V) : null; s.f = s.parsed ? s.parsed.filters : fromParams(q);
   // A request in which no condition could be read is declined: every startup is not an answer to it.
   s.declined = !!s.parsed && s.parsed.unread.length > 0 && !Object.keys(s.f).some(k => k !== 'subject');
   for (const k of ['backed', 'led']) if (s.f[k]) { s.f[k] = s.f[k].filter(i => D.invById.has(i)); if (!s.f[k].length) delete s.f[k]; }
-  s.ink = q.get('ink') === '1'; s.at = D.byId.has(q.get('at')) ? q.get('at') : null; s.pins = (q.get('pin') || '').split(',').filter(i => D.invById.has(i)).slice(0, 3); s.finding = q.get('finding'); s.zoom = q.get('zoom'); s.cols = (q.get('cols') || '').split(',').filter(Boolean); s.sort = q.get('sort') || ''; s.year = +q.get('year') || 0; if (!(s.year >= D.minYear && s.year < D.maxYear) || s.lens !== 'sky') s.year = 0; s.rec = q.get('rec') || ''; return s;
+  s.ink = q.get('ink') === '1'; s.at = D.byId.has(q.get('at')) ? q.get('at') : null; s.pins = (q.get('pin') || '').split(',').filter(i => D.invById.has(i)).slice(0, 3); s.finding = q.get('finding'); s.zoom = q.get('zoom'); s.cols = (q.get('cols') || '').split(',').filter(Boolean); s.sort = q.get('sort') || ''; s.size = s.lens === 'sizes' && readGroup(q.get('size')) ? q.get('size') : ''; s.year = +q.get('year') || 0; if (!(s.year >= D.minYear && s.year < D.maxYear) || s.lens !== 'sky') s.year = 0; s.rec = q.get('rec') || ''; return s;
 }
 export function url(s) {
   const p = new URLSearchParams(s.text ? { ask: s.text } : toParams(s.f)), put = (k, v) => v && p.set(k, v);
-  put('lens', s.lens !== 'sky' && s.lens); put('ink', s.ink && '1'); put('at', s.at); put('pin', s.pins?.join(',')); put('finding', s.finding); put('zoom', s.zoom); put('cols', s.cols?.join(',')); put('sort', s.sort); put('year', s.lens === 'sky' && s.year); put('rec', s.rec); if (document.body.classList.contains('embed')) p.set('embed', '1');
+  put('lens', s.lens !== 'sky' && s.lens); put('ink', s.ink && '1'); put('at', s.at); put('pin', s.pins?.join(',')); put('finding', s.finding); put('zoom', s.zoom); put('cols', s.cols?.join(',')); put('sort', s.sort); put('size', s.lens === 'sizes' && s.size); put('year', s.lens === 'sky' && s.year); put('rec', s.rec); if (document.body.classList.contains('embed')) p.set('embed', '1');
   const t = p.toString().replace(/%7C/g, '|').replace(/%2C/g, ','); return '#/explore' + (t ? '?' + t : '');
 }
 const go = (ch, replace) => { const to = url({ ...S, rec: '', ...ch }); if (to === location.hash) return; if (!replace) pushedAt = !!ch.at && !S.at && Object.keys(ch).length === 1; if (replace) { history.replaceState(null, '', to); update(null, null, new URLSearchParams(to.split('?')[1] || '')); } else location.hash = to; };
 // A star opens with one step of history and closes by taking that step back, so Back never reopens it.
 const openAt = id => { if (!id || id === S.at) return closeAt(); S.at ? go({ at: id }, true) : go({ at: id }); };
 const closeAt = () => { if (!S.at) return; if (pushedAt && history.length > 1) { pushedAt = false; history.back(); } else go({ at: null }, true); };
-const setF = f => go({ f, text: '', at: null, zoom: null, year: 0, declined: false });
+const setF = f => go({ f, text: '', at: null, zoom: null, year: 0, size: '', declined: false });
+const flat = () => S.lens === 'table' || S.lens === 'sizes';       // the two arrangements that are text, not a canvas
 
 // ---- the answer --------------------------------------------------------------------------------------
 const coOf = (s, x) => s === 'rounds' ? x.co : x;
@@ -76,8 +77,8 @@ function result() {
   const n = Q.rows.length, s = S.f.subject, eq = sum(Q.equity, r => r.amount), un = sum(Q.unstated, r => r.amount), cut = Q.rows.matched && Q.rows.matched !== n && !Q.finding ? ` of ${num(Q.rows.matched)} that match` : '';
   const span = rs => { const y = rs.map(r => r.year), a = Math.min(...y), b = Math.max(...y); return a === b ? ` in ${a}` : ` from ${a} to ${b}`; };
   $('.result').innerHTML = `<p class="tally" aria-live="polite">${n ? `<button class="num" data-open="rows">${plural(n, s)}</button>${cut}${s === 'rounds' ? ` at <button class="num" data-open="cos">${plural(Q.cos.length, 'startups')}</button>` : s === 'investors' ? ` behind <button class="num" data-open="cos">${plural(Q.cos.length, 'startups')}</button>` : ''}${eq ? `, <button class="num" data-open="eq">${usd(eq)}</button> ${phone() ? 'equity' : 'in equity rounds'}${span(Q.equity)}` : ''}${un ? `<span class="beside">${phone() ? 'and' : 'and beside it'} <button class="num" data-open="un">${usd(un)}</button> ${phone() ? 'kind not stated' : 'of a kind the source does not state'}</span>` : ''}${filtered() || S.finding ? '' : '<span class="beside tracked">Tracked means found in public sources, not every startup in Texas.</span>'}<span class="beside asof" ${S.year && S.lens === 'sky' ? '' : 'hidden'}>${S.year ? `The sky stands at the end of ${S.year}; these totals are today’s.` : ''}</span>` : '<b>No tracked record matches.</b>'}</p>
-    <div class="tools">${S.lens === 'table' ? `<button class="plain" data-cols aria-haspopup="dialog">Columns</button><button class="plain" data-csv>${phone() ? 'CSV' : 'Download CSV'}</button>` : `<button class="plain" data-ink aria-pressed="${S.ink}">${S.ink ? 'One color' : phone() ? 'Colors' : 'Color by industry'}</button>${S.lens === 'sky' && !phone() ? `<button class="plain" data-play aria-pressed="${!!S.year || yearsOpen}">${S.year || yearsOpen ? 'Back to today' : 'Replay the years'}</button>` : ''}`}${n ? citeBtn('plain') : ''}</div>
-    <div class="lenses" role="radiogroup" aria-label="Arrange as">${[['sky', 'Sky'], ['map', 'Map'], ['table', 'Table']].map(([k, l]) => `<button role="radio" aria-checked="${S.lens === k}" data-lens="${k}">${l}</button>`).join('')}</div>`;
+    <div class="tools">${S.lens === 'table' ? `<button class="plain" data-cols aria-haspopup="dialog">Columns</button><button class="plain" data-csv>${phone() ? 'CSV' : 'Download CSV'}</button>` : S.lens === 'sizes' ? '' : `<button class="plain" data-ink aria-pressed="${S.ink}">${S.ink ? 'One color' : phone() ? 'Colors' : 'Color by industry'}</button>${S.lens === 'sky' && !phone() ? `<button class="plain" data-play aria-pressed="${!!S.year || yearsOpen}">${S.year || yearsOpen ? 'Back to today' : 'Replay the years'}</button>` : ''}`}${n ? citeBtn('plain') : ''}</div>
+    <div class="lenses" role="radiogroup" aria-label="Arrange as">${[['sky', 'Sky'], ['map', 'Map'], ['table', 'Table'], ['sizes', 'Sizes']].map(([k, l]) => `<button role="radio" aria-checked="${S.lens === k}" data-lens="${k}">${l}</button>`).join('')}</div>`;
 }
 function empty() {
   const e = $('.nothing'), i = S.declined ? -1 : Q.steps.findIndex(p => !p.n); e.hidden = i < 0; if (i < 0) return; const p = Q.steps[i], was = Q.steps[i - 1];
@@ -136,7 +137,7 @@ function camFor() {                 // the metro asked for fills the frame
   const c = layout(FULL()).byM.get(i); if (!c) return null; const w = c.hw * 2.7; return { u0: c.x - w / 2, u1: c.x + w / 2, v0: LO, v1: fullCam().v1 };
 }
 function caption() {
-  const c = $('.cap'), bits = [], n = S._lit?.size || 0, ik = inks(S._lit); if (S.lens === 'table') { c.innerHTML = ''; return; }
+  const c = $('.cap'), bits = [], n = S._lit?.size || 0, ik = inks(S._lit); if (flat()) { c.innerHTML = ''; return; }
   if (S.pins.length) bits.push(S.pins.map((id, i) => `<span class="k" style="--c:var(${['--brand', '--sage', '--violet'][i]})">${esc(D.invById.get(id).name)}<button class="x" data-unpin="${id}" aria-label="Remove the figure of ${esc(D.invById.get(id).name)}">×</button></span>`).join('') + (S._drawn?.some(x => !x) ? 'Some figures have too many stars to draw as lines. ' : '') + 'Lines join startups with the same investor on record.');
   else if (S._drawn?.[0]) bits.push('Lines join the stars that match. They do not mean the startups work together.');
   else if (filtered() && n > 1 && n <= 400 && !S.ink && S.f.subject === 'startups') { const k = [...S._lit].filter(i => SKY.stars[i].eq > 0).length; if (k > (phone() ? 40 : 64)) bits.push(`${num(k)} stars are too many to join as a figure. Add a part to draw one.`); else if (k > 1) bits.push('These stars stand too close together to join as a figure.'); }
@@ -146,8 +147,8 @@ function caption() {
   if (!bits.length) bits.push('Across: metros, west to east. Up: equity raised. Brighter: active more recently. Ring: an exit.'); c.innerHTML = bits.join(' ');
 }
 async function draw(ms, play) {
-  const me = ++seq, wide = $('.field'); clearTimeout(timer); root.dataset.lens = S.lens; $('.table').hidden = S.lens !== 'table'; wide.hidden = S.lens === 'table'; $('.nothing').hidden = true;
-  if (S.lens === 'table') { $('.result').classList.remove('wait'); request(); table(); caption(); empty(); return; }
+  const me = ++seq, wide = $('.field'); clearTimeout(timer); root.dataset.lens = S.lens; $('.table').hidden = S.lens !== 'table'; $('.sizes').hidden = S.lens !== 'sizes'; wide.hidden = flat(); $('.nothing').hidden = true;
+  if (flat()) { $('.result').classList.remove('wait'); request(); S.lens === 'table' ? table() : sized(); caption(); empty(); return; }
   if (S.lens === 'map') { await (geoP ||= (() => { const p = fetch('geo/texas.json').then(r => r.json()).then(v => (p.v = v)); return p; })()); if (me !== seq) return; }
   request(play ? 0 : 99); stage.mount(wide, S.lens === 'map' ? 'Map of Texas. Each point is a startup in the answer. Arrow keys move between stars, N goes to the next largest, Enter opens one, plus and minus zoom.' : 'The sky. Each point is a tracked startup: left to right are metros from west to east, higher has raised more equity. Lit stars are in the answer. Arrow keys move between stars, N goes to the next largest, Enter opens one, plus and minus zoom, 0 goes back to Texas.'); wide.classList.add('interactive');
   const steps = Q.steps, show = (p, final, t) => { const sc = scene(p, final), want = camFor(); if (want) { if (S.lens === 'map') { sc.map = { x: want.x, y: want.y, k: base() * want.z }; } else sc.cam = want; } stage.show(sc, t); };
@@ -180,6 +181,24 @@ function table() {
 }
 function csv() { const all = COLS[S.f.subject], ks = [...new Set([...cols(), ...Object.keys(all)])]; save(toText(S.f, V), [ks.map(k => all[k][0]), ...sorted()[0].map(x => ks.map(k => { const v = all[k][2](x); return v; }))]); }
 
+// ---- round sizes: the rounds of this answer, lit among every tracked round of one stage, industry and period ------
+const group = () => S.size ? readGroup(S.size) : groupFor(S.f, Q.equity);
+function sizeOf(g) { const s = sizes(pool(g)), mine = new Set(Q.equity.filter(r => s.rows.includes(r))); return { s, mine }; }
+let sizeN = 40;
+function sized() {
+  const el = $('.sizes'), g = !S.declined && Q.rows.length ? group() : null; if (S.declined || !Q.rows.length) { el.innerHTML = ''; return; }
+  if (!g) { el.innerHTML = `<p class="lede">${Q.equity.length ? `None of the ${plural(Q.equity.length, 'equity rounds')} in this answer states its stage` : 'This answer holds no equity round with an amount and a date'}, so there is nothing fair to compare.</p><p class="soft">${RULE()}</p>`; return; }
+  const { s, mine } = sizeOf(g), W = Math.min(980, el.clientWidth - (phone() ? 32 : 80)), btn = (k, t) => `<button class="num" data-open="size-${k}">${t}</button>`, few = s.n < MIN, now = +D.meta.as_of.slice(0, 4), spans = new Map();
+  spans.set(`${g.from}.${g.to}`, period(g).replace(/^from |^in /, '')); if (S.f.date) { const d = groupFor(S.f, Q.equity); if (d) spans.set(`${d.from}.${d.to}`, period(d).replace(/^from |^in /, '')); } for (let y = now - 1; y >= 2011; y--) { const a = around(y), k = `${a.from}.${a.to}`; if (!spans.has(k)) spans.set(k, `${y - 1} to ${y + 1}`); }
+  const sel = (n, l, opts, cur) => `<select data-size="${n}" aria-label="${l}">${opts.map(([k, t]) => `<option value="${esc(k)}" ${k === cur ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
+  const list = (few ? s.rows : s.rows.filter(r => mine.has(r))).slice().reverse(), srcs = r => /^https?:/.test(r.url || '') ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">source</a>` : '', under = r => s.rows.filter(x => x.amount < r.amount).length;
+  el.innerHTML = `<p class="pickline">${sel('stage', 'Stage', D.stages.filter(x => !['unstated', 'other'].includes(x.key)).map(x => [x.key, x.label]), g.stage)} rounds in ${sel('ind', 'Industry', [['any', 'any industry'], ...D.industries.filter(i => i.key !== 'other').map(i => [i.key, i.label])], g.ind)} dated ${sel('span', 'Period', [...spans], `${g.from}.${g.to}`)}</p>
+    <p class="lede">${!s.n ? 'No tracked round fits this.' : few ? `Only ${btn('all', num(s.n))} tracked ${s.n === 1 ? 'round fits' : 'rounds fit'} this: too few to compare. ${s.n === 1 ? 'It is' : 'They are'} listed below.` : `${btn('all', plural(s.n, 'rounds'))} across Texas. The median is ${btn('median', usd(s.median))}; the middle half runs from ${btn('half', `${usd(s.q1)} to ${usd(s.q3)}`)}. ${mine.size ? `${btn('mine', num(mine.size))} of them ${mine.size === 1 ? 'is' : 'are'} in this answer, lit below.` : 'None of them is in this answer.'}`}</p>
+    ${few ? '' : `<figure>${strip(s, { w: W, lit: r => mine.has(r), pick: true })}<figcaption>One point for each round, by size on a log scale. The band is the middle half.</figcaption></figure>`}
+    ${list.length ? `<ol class="slist">${list.slice(0, sizeN).map(r => `<li class="${r.co.id === S.at ? 'on' : ''}"><button class="rowlink" data-at="${r.co.id}">${esc(r.co.name)}</button><span>${day(r.date)}</span><em>${few ? (mine.has(r) && Q.steps.length > 1 ? 'in this answer' : '') : `larger than ${num(under(r))} of the other ${num(s.n - 1)}`} ${srcs(r)}</em><b>${usd(r.amount)}</b></li>`).join('')}</ol>${list.length > sizeN ? `<p class="more"><button class="btn" data-moresize>Show ${num(Math.min(100, list.length - sizeN))} more of ${num(list.length)}</button></p>` : ''}` : ''}<p class="soft">${RULE()}</p>`;
+  el.onchange = e => { const k = e.target.dataset.size; if (!k) return; const n = { ...g }; if (k === 'span') [n.from, n.to] = e.target.value.split('.'); else n[k] = e.target.value; sizeN = 40; go({ size: groupKey(n) }, true); requestAnimationFrame(() => root?.querySelector(`[data-size="${k}"]`)?.focus()); };
+}
+
 // ---- one startup, beside the lens --------------------------------------------------------------------
 const site = u => /^https?:/.test(u || '') ? u : '';
 async function panel() {
@@ -211,6 +230,7 @@ const recs = { rows: () => S.f.subject === 'rounds' ? ['Rounds in this answer', 
 function showRec() {
   const k = S.rec; if (!k) return shut();
   if (k.startsWith('card-')) { const c = S.at && D.byId.get(S.at), got = c && cardRecords(c, k.slice(5)); return got ? records(got[0], got[1], got[2], { key: k }) : shut(); }
+  if (k.startsWith('size-')) { const g = S.lens === 'sizes' && !S.declined && group(), z = g && sizeOf(g); if (!z?.s.n) return shut(); if (k === 'size-mine') return records('Rounds of this answer in the comparison', groupName(g), z.s.rows.filter(r => z.mine.has(r)).reverse().map(r => benchItem(r)), { key: k, note: 'Largest first.' }); const [t, items, note, groups] = benchRecords(k.slice(5), g, z.s); return records(t, sayAll(), items, { key: k, note, groups }); }
   if (!recs[k] || S.declined) return shut(); const [title, items, note] = recs[k](); if (!items.length) return shut(); records(title, sayAll(), items, { key: k, note });
 }
 
@@ -228,34 +248,35 @@ const asof = () => { const e = $('.tally .asof'); if (e) { e.hidden = !(S.year &
 // what "Cite this" copies for the answer on screen
 function citeParts() {
   const n = Q.rows.length, s = S.f.subject, eq = sum(Q.equity, r => r.amount), un = sum(Q.unstated, r => r.amount), b = [...root.querySelectorAll('.notes li')].map(li => li.textContent.trim());
+  const g = S.lens === 'sizes' && group(), z = g && sizeOf(g); if (z) return { sentence: z.s.n < MIN ? `${groupName(g)}: only ${plural(z.s.n, 'tracked rounds')}, too few to compare.` : `${groupName(g)}: the median of ${plural(z.s.n, 'tracked rounds')} is ${usd(z.s.median)}, and the middle half runs from ${usd(z.s.q1)} to ${usd(z.s.q3)}.`, numbers: [`rounds: ${num(z.s.n)}`, z.s.n >= MIN && `median: ${Math.round(z.s.median).toLocaleString('en-US')} dollars`, z.mine.size && `of them in “${sayAll()}”: ${num(z.mine.size)}`], counted: `${RULE()} About a quarter of the rounds are below the middle half and about a quarter above it. A startup in two industries counts in both.`, sources: ['news and press releases', 'SEC Form D filings'], asOf: D.meta.as_of, link: location.href.split('#')[0] + bare(url(S)) };
   return { sentence: `${sayAll()}: ${plural(n, s)}${eq ? `, ${usd(eq)} in ${plural(Q.equity.length, 'equity rounds')}` : ''}${un ? `, and beside it ${usd(un)} in ${plural(Q.unstated.length, 'rounds')} of a kind the source does not state` : ''}.`,
     numbers: Q.steps.map(p => `${p.text}: ${num(p.n)} left`), counted: `Tracked Texas startups only${S.f.conf === 'all' ? ', with the unconfirmed ones' : '; unconfirmed ones are left out'}. Equity is summed from dated equity rounds with a stated amount; debt, grants and money of an unstated kind are kept apart. ${b.join(' ')}`.trim(),
     sources: ['SEC Form D filings', 'news and press releases', 'investors’ own portfolio pages', 'public award records'], asOf: D.meta.as_of, link: location.href.split('#')[0] + bare(url(S)) };
 }
 function click(e) {
-  const t = e.target.closest('button, a'); if (!t || t.tagName === 'A' && !t.dataset.at) return; const d = t.dataset;
+  const t = e.target.closest('button, a, circle[data-at]'); if (!t || t.tagName === 'A' && !t.dataset.at) return; const d = t.dataset;
   if (d.k) openEditor(d.k, t); else if ('type' in d) { typing = true; request(); const i = $('.ask-line input'); i.focus(); i.select(); } else if ('untype' in d) { typing = false; request(); }
   else if (d.lens) go({ lens: d.lens }); else if ('ink' in d) go({ ink: !S.ink }); else if ('play' in d) { if (yearsOpen || S.year) { years(false); if (location.hash.includes('year=')) go({ year: 0 }, true); else { S.year = 0; result(); draw(500); } } else { years(true, 0, true); result(); asof(); } } else if (d.at) openAt(d.at); else if ('shut' in d) closeAt(); else if (d.card) openRec('card-' + d.card); else if ('cite' in d) cite(t, t.closest('.card') ? cardCite(D.byId.get(S.at), location.href.split('#')[0] + bare(url(S))) : citeParts()); else if (d.pin) go({ pins: S.pins.includes(d.pin) ? S.pins.filter(i => i !== d.pin) : [...S.pins, d.pin].slice(-3) }); else if (d.unpin) go({ pins: d.unpin === 'all' ? [] : S.pins.filter(i => i !== d.unpin) });
-  else if (d.open) openRec(d.open); else if ('cols' in d) openEditor('cols', t); else if ('csv' in d) csv(); else if ('more' in d) { tblN += 200; table(); } else if (d.sort) { const [k, dir] = S.sort.split('.'), num1 = COLS[S.f.subject][d.sort][3]; const cur = sorted(); go({ sort: `${d.sort}.${cur[1] === d.sort ? (cur[2] > 0 ? 'd' : 'a') : num1 ? 'd' : 'a'}` }, true); }
+  else if (d.open) openRec(d.open); else if ('cols' in d) openEditor('cols', t); else if ('csv' in d) csv(); else if ('more' in d) { tblN += 200; table(); } else if ('moresize' in d) { sizeN += 100; sized(); } else if (d.sort) { const [k, dir] = S.sort.split('.'), num1 = COLS[S.f.subject][d.sort][3]; const cur = sorted(); go({ sort: `${d.sort}.${cur[1] === d.sort ? (cur[2] > 0 ? 'd' : 'a') : num1 ? 'd' : 'a'}` }, true); }
   else if (d.without) { const f = { ...S.f }; delete f[d.without]; setF(f); } else if ('home' in d) { S._cam = null; if (S.zoom) go({ zoom: null }); else stage.home(); } else if (d.z) { const T = stage.T, k = d.z === 'in' ? 1.7 : 1 / 1.7; if (T.scene.mode === 'map') stage.zoomTo({ ...T.map, k: Math.max(mapHome().k * .8, T.map.k * k) }, 350); else { const c = T.cam, u = (c.u0 + c.u1) / 2, v = (c.v0 + c.v1) / 2, a = Math.min(1, (c.u1 - c.u0) / k) / 2, f = fullCam(), b = Math.min(f.v1 - f.v0, (c.v1 - c.v0) / k) / 2; stage.zoomTo({ u0: u - a, u1: u + a, v0: v - b, v1: v + b }, 350); } setTimeout(homeBtn, 400); }
   else if (d.alt) { const [k, v, k2, v2] = d.alt.split('|'), f = structuredClone(S.f); f[k] = f[k].filter(x => x !== v); if (!f[k].length) delete f[k]; f[k2] = [...(f[k2] || []), v2]; setF(f); }
 }
 const sayAll = () => Q.steps.map(p => p.text).join(' ');
-function keys(e) { if (!root || e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || document.querySelector('dialog[open]')) return; const l = { 1: 'sky', 2: 'map', 3: 'table' }[e.key]; if (l) go({ lens: l }); else if (e.key === 'Escape' && S.at) closeAt(); else if (e.key === 'Escape' && S.pins.length) go({ pins: [] }); }
+function keys(e) { if (!root || e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || document.querySelector('dialog[open]')) return; const l = { 1: 'sky', 2: 'map', 3: 'table', 4: 'sizes' }[e.key]; if (l) go({ lens: l }); else if (e.key === 'Escape' && S.at) closeAt(); else if (e.key === 'Escape' && S.pins.length) go({ pins: [] }); }
 
 async function load(q) { S = read(q); Q = { finding: null }; if (S.finding) { const ins = await loadInsights(); Q.finding = ins.insights.find(x => x.id === S.finding) || null; if (!Q.finding) S.finding = null; } Object.assign(Q, answer(S)); if (S.declined) { const p = Q.steps[0]; Object.assign(Q, { steps: [{ ...p, rows: [], cos: [], n: 0 }], rows: [], cos: [], equity: [], unstated: [] }); } }
 export async function render(main, id, q) {
-  await loadSky(); V ||= vocabulary(D); typing = false; tblN = 100;
-  main.innerHTML = `<section class="explore"><h1 class="sr">Explore the tracked startups</h1><header class="request"></header><div class="result"></div><div class="stagewrap"><div class="field"></div><div class="table" hidden></div><div class="nothing" hidden></div><div class="years" hidden></div><div class="zoomer"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-home hidden>All of Texas</button></div><aside class="card" hidden aria-label="Selected"></aside></div><footer class="under-stage"><p class="cap" aria-live="polite"></p><nav aria-label="Other ways to read these records">${[['industries', 'Industries'], ['metros', 'Metros'], ['momentum', 'Momentum'], ['map', 'Street map']].map(([k, l]) => `<a href="#/${k}">${l}</a>`).join('')}</nav></footer></section>`; root = main.firstElementChild;
+  await loadSky(); V ||= vocabulary(D); typing = false; tblN = 100; sizeN = 40;
+  main.innerHTML = `<section class="explore"><h1 class="sr">Explore the tracked startups</h1><header class="request"></header><div class="result"></div><div class="stagewrap"><div class="field"></div><div class="table" hidden></div><div class="sizes" hidden></div><div class="nothing" hidden></div><div class="years" hidden></div><div class="zoomer"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-home hidden>All of Texas</button></div><aside class="card" hidden aria-label="Selected"></aside></div><footer class="under-stage"><p class="cap" aria-live="polite"></p><nav aria-label="Other ways to read these records">${[['industries', 'Industries'], ['metros', 'Metros'], ['momentum', 'Momentum'], ['map', 'Street map']].map(([k, l]) => `<a href="#/${k}">${l}</a>`).join('')}</nav></footer></section>`; root = main.firstElementChild;
   root.onclick = click; root.addEventListener('submit', e => { e.preventDefault(); const t = e.target.t?.value.trim(); if (t == null) return; typing = false; if (!t) return setF({ subject: 'startups' }); const to = url({ ...S, f: { subject: 'startups' }, text: t, at: null, pins: [], zoom: null, year: 0, finding: null, cols: [], sort: '' }); if (to === location.hash) request(); else location.hash = to; });
   document.addEventListener('keydown', keys); pushedAt = false; yearsOpen = false; await load(q); result(); panel(); await draw(0, (!!S.text && !S.declined) || S.finding); if (!root) return; if (S.year) years(true, S.year, false); showRec();
 }
 export async function update(main, id, q) {
   const was = S; if (was && bare(url(was)) === bare(url(read(q)))) { S.rec = q.get('rec') || ''; return showRec(); }           // only a list opened or closed
   const cam = stage.T.cam && was?.lens === 'sky' ? { ...stage.T.cam } : was?._cam, map = stage.T.map && was?.lens === 'map' ? { ...stage.T.map } : was?._map; clearInterval(years.t); await load(q); if (!root) return; typing = false; if (!S.at) pushedAt = false; S._cam = was.zoom && !S.zoom ? null : cam; S._map = (was.zoom && !S.zoom) || String(was.f.metros) !== String(S.f.metros) ? null : map; tblN = S.lens === was.lens ? tblN : 100;
-  const same = JSON.stringify(was.f) === JSON.stringify(S.f) && was.finding === S.finding; tip(null); result(); panel(); await draw(was.lens !== S.lens ? 1000 : same ? 500 : 750, !same && !was.quietNext && !!S.text && !S.declined); if (!root) return;
+  if (was.lens !== S.lens) sizeN = 40; const same = JSON.stringify(was.f) === JSON.stringify(S.f) && was.finding === S.finding; tip(null); result(); panel(); await draw(was.lens !== S.lens ? 1000 : same ? 500 : 750, !same && !was.quietNext && !!S.text && !S.declined); if (!root) return;
   years(!!S.year, S.year, false); showRec();
   if (S.at && S.at !== was.at && !dlg?.open) $('.card h2')?.focus({ preventScroll: true });
-  else if (was.at && !S.at && (document.activeElement === document.body || !document.activeElement || $('.card').contains(document.activeElement))) { const st = SKY.byId.get(was.at); if (S.lens !== 'table' && stage.canvas) { stage.canvas.focus({ preventScroll: true }); if (st) { stage.T.focus = st; stage.redraw(); } } else root.querySelector(`[data-at="${CSS.escape(was.at)}"]`)?.focus({ preventScroll: true }); }
+  else if (was.at && !S.at && (document.activeElement === document.body || !document.activeElement || $('.card').contains(document.activeElement))) { const st = SKY.byId.get(was.at); if (!flat() && stage.canvas) { stage.canvas.focus({ preventScroll: true }); if (st) { stage.T.focus = st; stage.redraw(); } } else root.querySelector(`[data-at="${CSS.escape(was.at)}"]`)?.focus({ preventScroll: true }); }
 }
 export function leave() { document.removeEventListener('keydown', keys); clearInterval(years.t); shut(); clearTimeout(timer); seq++; dlg?.open && dlg.close(); root = null; stage.leave(); }

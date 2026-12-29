@@ -3,11 +3,15 @@ import { miniSky } from '../minisky.js';
 import { companyFacts } from '../insights.js';
 const context = fs => fs.length ? `<section class="context"><h2>In context</h2><ul>${fs.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>` : '';
 import { D, HASH, REPO, badge, coLink, day, detail, esc, group, href, indName, invLink, metroName, notVenture, num, safeUrl, signalLabel, stageName, statusLabel, sum, typeLabel, usd } from '../core.js';
-import { report } from '../records.js';
+import { bare, openRec, recKey, records, report, shut } from '../records.js';
+import { starBtn } from '../star.js';
+import { usable } from '../path.js';
+import { benchHtml, benchOpen } from '../bench.js';
 import { cardCite, climb } from '../card.js';
 import { cite, citeBtn } from '../cite.js';
 import { bars, dataTable, openLedger, opener } from '../ui.js';
 
+let was = '', here = null;
 const src = (u, t = 'source') => u ? `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : '';
 const REL = { portfolio: 'Portfolio page', cohort: 'Program', round_participant: 'Joined a round', round_lead: 'Led a round' };
 const BASIS = { stated_hq: 'stated headquarters', listing: 'listed on a page', award_address: 'award address', filing_address: 'SEC filing address' };
@@ -28,13 +32,15 @@ export async function render(main, id) {
   page.innerHTML = `<div class="crumbs"><a href="${href('startups')}">Startups</a> / ${esc(metroName(c.metroKey))}</div>
   <div class="profile"><div>
     <h1>${esc(c.name)}</h1><div class="where">${c.addr ? `${esc(c.addr)} <a href="#/map?at=${c.id}">Show on map</a> <span class="src">(${src(c.addr_url, c.addr_src)})</span>` : esc([c.city, 'Texas'].filter(Boolean).join(', '))}${!c.addr && c.was ? ` <span class="src">Last filed from ${esc(c.was[2])} (${src(c.was[4], c.was[3])}). <a href="#/map?at=${c.id}">Show on map</a></span>` : ''} ${badge(c)} ${c.status ? `<span class="tag">${esc(statusLabel[c.statusName])}</span>` : ''}${c.moved_in ? '<span class="tag">Moved to Texas</span>' : ''}</div>
+    <div class="starrow">${starBtn('startup', c.id, c.name)}</div>
     ${d.description ? `<p class="desc">${esc(tidy(d.description))}</p><div class="src">${d.description_family === 'federal_awards' ? 'Title of a federal award' : 'As described on'} ${src(d.description_source, d.description_family === 'federal_awards' ? 'see award data' : 'this page')}</div>` : '<p class="src" style="margin-top:12px">No public description found yet.</p>'}
     <div style="margin-top:10px">${c.inds.map(i => `<a class="tag" href="${href('industries', { i: D.industries[i].key })}">${esc(indName(i))}</a>`).join('')}</div>
     ${context(companyFacts(c))}
     ${climb(c, innerWidth < 700 ? {} : { w: 640, h: 190 })}
+    ${benchHtml(c, (k, t) => `<button class="num" data-rec="bench.${k}">${t}</button>`, innerWidth < 700 ? innerWidth - 32 : 800)}
     <figure class="minisky" hidden><div data-sky></div><figcaption>Where it sits among tracked startups: metros west to east, higher for more equity raised. <a href="${href('sky')}">Open the night sky</a></figcaption></figure>
     <section><h2>Timeline <span class="c">${ev.length} dated facts</span></h2><ol class="tl">${ev.map(e => `<li><span class="when">${e.yearOnly && e.date ? e.date.slice(0, 4) : day(e.date)}</span><span class="mk ${e.k}"></span><span class="what"><b>${esc(e.t)}</b><span class="sub"> ${e.s.filter(Boolean).join(' · ')}</span></span><span class="amt">${esc(e.amt || '')}</span></li>`).join('') || '<li><span></span><span></span><span class="what">No dated events in the sources read so far.</span></li>'}</ol></section>
-    ${d.investors.length ? `<section><h2>Investors and programs <span class="c">${kind.size}</span></h2><div class="kv-list">${[...kind].map(([i, xs]) => `<a href="${href('investor/' + i)}"><b>${esc(xs[0].name)}</b><span>${[...new Set(xs.map(x => REL[x.relation]))].join(', ')}</span></a>`).join('')}</div></section>` : ''}
+    ${d.investors.length ? `<section><h2>Investors and programs <span class="c">${kind.size}</span></h2><div class="kv-list">${[...kind].map(([i, xs]) => `<a href="${href('investor/' + i)}"><b>${esc(xs[0].name)}</b><span>${[...new Set(xs.map(x => REL[x.relation]))].join(', ')}</span></a>`).join('')}</div>${c.rounds.some(usable) ? `<p class="more"><a href="#/path/startup:${encodeURIComponent(c.id)}">Trace a path from here to an investor or another startup</a></p>` : ''}</section>` : ''}
     <section><h2>Where it has been <span class="c">as stated in filings, awards and listings</span></h2><ol class="tl">${d.locations.slice(-8).reverse().map(l => `<li><span class="when">${l.dated ? day(l.date) : 'undated'}</span><span class="mk loc"></span><span class="what">${esc([l.city, l.state].filter(Boolean).join(', '))}<span class="sub"> ${BASIS[l.basis] || ''} · ${src(l.url, l.source)}</span></span></li>`).join('')}</ol></section>
   </div><aside>
     <div class="side-card"><dl><dt>Equity raised</dt><dd>${c.equity ? usd(c.equity) : d.undated?.equity ? 'none with a date' : 'none found'}</dd>${d.undated?.equity ? `<dt>Equity with no date, not in the total</dt><dd>${usd(d.undated.equity)}</dd>` : ''}${c.unstated ? `<dt>Kind not stated</dt><dd>${usd(c.unstated)}</dd>` : ''}${d.undated?.unstated ? `<dt>Kind and date not stated</dt><dd>${usd(d.undated.unstated)}</dd>` : ''}<dt>Awards</dt><dd>${c.grants ? usd(c.grants) : 'none found'}</dd><dt>Founded</dt><dd>${c.founded || 'not known'}</dd><dt>First seen here</dt><dd>${c.first_seen || 'undated'}</dd><dt>Website</dt><dd>${c.domain ? src('https://' + c.domain, c.domain) : 'not known'}</dd></dl></div>
@@ -44,6 +50,7 @@ export async function render(main, id) {
     <div class="side-card"><h3>Similar tracked startups</h3><div class="kv-list">${sim.map(x => `<a href="${href('startup/' + x.id)}"><b>${esc(x.name)}</b><span>${esc(x.city || '')}</span></a>`).join('')}</div></div>
     <p class="citerow">${citeBtn()} <a class="btn" href="${esc(report(c.name, c.id))}" target="_blank" rel="noopener">Suggest a correction</a></p></aside></div>`;
   page.querySelector('[data-cite]').onclick = e => cite(e.currentTarget, cardCite(c, location.href));
+  here = c; was = bare(); page.addEventListener('click', e => { const b = e.target.closest('[data-rec]'); if (b) openRec(b.dataset.rec); }); showRec();
   sky(page, { company: c });
 }
 // its place in the night sky; the figure stays hidden when there is nothing to draw
@@ -55,4 +62,6 @@ function similar(c) {
   const words = s => new Set((s || '').toLowerCase().match(/[a-z]{5,}/g) || []); const w = words(c.desc);
   return D.companies.filter(x => x !== c && x.label < 2 && x.inds.some(i => c.inds.includes(i))).map(x => { let s = x.inds.filter(i => c.inds.includes(i)).length * 2 + (x.inds[0] === c.inds[0] ? 2 : 0) + (x.metro === c.metro ? 1 : 0); for (const t of words(x.desc)) if (w.has(t)) s += 1.5; s += x.investors.filter(i => c.investors.includes(i)).length * 1.5; return [s, x]; }).sort((a, b) => b[0] - a[0] || b[1].equity - a[1].equity).slice(0, 6).map(x => x[1]);
 }
-export const update = async (main, id) => { const y = main.scrollTop; main.innerHTML = ''; await render(main, id); main.scrollTop = y; };
+function showRec() { const k = recKey(), o = k?.startsWith('bench.') && here && benchOpen(here, k.slice(6)); if (!o) return shut(); records(o[0], here.name, o[1], { key: k, note: o[2], groups: o[3] }); }
+export function leave() { here = null; shut(); }
+export const update = async (main, id) => { if (here?.id === id && bare() === was) return showRec(); const y = main.scrollTop; main.innerHTML = ''; await render(main, id); main.scrollTop = y; };

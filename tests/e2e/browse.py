@@ -58,7 +58,7 @@ top_inv = max(core["investors"]["rows"], key=lambda r: r[icols.index("n_tx")])
 ins = json.loads((SITE / "data" / "insights.json").read_text())
 cap = next(r for r in core["investors"]["rows"] if r[icols.index("id")] == "liveoak-ventures") if any(r[icols.index("id")] == "liveoak-ventures" for r in core["investors"]["rows"]) else top_inv
 ASK = "explore?ask=Houston+energy+startups+that+raised+over+%245M+since+2024+and+are+profitable"
-NEW = ["tonight", f"tonight/{ins['insights'][0]['id']}?count=1", "tonight/all", "explore", ASK, "explore?a.metro=houston&lens=map", "explore?a.metro=houston&lens=table", f"explore?at={big[0]}", f"investor/{top_inv[0]}", "compare/liveoak-ventures,silverton-partners", "tonight/no.such.finding"]
+NEW = ["tonight", f"tonight/{ins['insights'][0]['id']}?count=1", "tonight/all", "explore", ASK, "explore?a.metro=houston&lens=map", "explore?a.metro=houston&lens=table", "explore?ask=Austin+Series+A+rounds+since+2023&lens=sizes", f"explore?at={big[0]}", f"investor/{top_inv[0]}", "compare/liveoak-ventures,silverton-partners", "funds", "funds?period=2021&turn=first", "programs", "programs?years=5", "watch", f"watch?s={big[0]}&i=liveoak-ventures|{top_inv[0]}&since=2026-01-15", "path", "path/investor:liveoak-ventures,investor:8vc", "match", "match?ask=Austin+software+startup+raising+a+%2410M+Series+A", "tonight/no.such.finding"]
 VIEWS = [*NEW, "map", "insights", "flow", "investors", "network", "industries", "metros", "momentum", "pulse", "stories", "story/outside-money", "story/defense-and-space",
          "story/semiconductors", "story/three-metros", "story/overlooked-regions", f"startup/{big[0]}"]
 READY = "document.body.classList.contains('ready') && document.querySelector('#main').children.length > 0"
@@ -487,6 +487,228 @@ with sync_playwright() as p:
         page.click("[data-cite] >> nth=0")
         page.wait_for_selector(".cited textarea")
         check("Data as of" in page.input_value(".cited textarea") and v.split("?")[0] in page.input_value(".cited textarea"), f"{v}: Cite this is missing or has no link")
+    # ---- round sizes, counted again here from the raw rows -------------------------------------------
+    CR, RR, RC = core["companies"]["rows"], core["rounds"]["rows"], {k: n for n, k in enumerate(core["rounds"]["cols"])}
+    IND = [i["key"] for i in core["industries"]]
+    at_co = {r[0]: n for n, r in enumerate(CR)}
+
+    def like(stage, ind, y0, y1):          # tracked equity rounds of one stated stage, industry and span of years
+        return [r for r in RR if r[RC["kind"]] == "equity" and r[RC["amount"]] and r[1] and f"{y0}" <= r[1][:4] <= f"{y1}" and r[1] <= core["meta"]["as_of"] and r[RC["stage"]] == stage and CR[r[0]][cols.index("label")] < 2 and (ind is None or IND.index(ind) in CR[r[0]][cols.index("inds")])]
+
+    page.goto(BASE + "#/explore?a.subject=rounds&a.metro=austin&a.stage=series-a&a.industry=ai-software&a.date=2023-01-01..&lens=sizes")
+    page.wait_for_selector(".sizes [data-open=size-all]")
+    peers = like("series-a", "ai-software", 2023, 2026)
+    check(num(page.inner_text("[data-open=size-all]")) == len(peers) >= 20, "round sizes counts a different number of rounds from the data")
+    check(page.locator(".strip circle").count() == len(peers), "the figure of round sizes does not hold one point for each round")
+    amounts = sorted(r[RC["amount"]] for r in peers)
+    middle = (amounts[(len(amounts) - 1) // 2] + amounts[len(amounts) // 2]) / 2
+    shown = float(re.sub(r"[^\d.]", "", page.inner_text("[data-open=size-median]")))
+    check(abs(shown * 1e6 - middle) < 6e4, f"the median reads {shown}M, the data gives {middle / 1e6:.2f}M")
+    for k in ("all", "median", "half", "mine"):
+        page.click(f"[data-open=size-{k}]")
+        page.wait_for_selector(".records[open] li")
+        rows = page.locator(".records li:not(.rgroup)").count()
+        check(rows == (num(page.inner_text(f"[data-open=size-{k}]")) if k in ("all", "mine") else rows) and rows > 0, f"the number for {k} opens {rows} rounds")
+        page.keyboard.press("Escape")
+        page.wait_for_function("!location.hash.includes('rec=')")
+    page.select_option('[data-size="ind"]', "agtech")
+    page.wait_for_function("document.querySelector('.sizes').textContent.includes('too few to compare') || document.querySelector('.sizes').textContent.includes('No tracked round')")
+    check(page.locator(".sizes .slist li").count() == len(like("series-a", "agtech", 2023, 2026)) and page.locator(".strip, [data-open=size-median]").count() == 0, "under 20 rounds are still given a median, or are not listed")
+    few_co = next(r for r in RR if r[RC["kind"]] == "equity" and r[RC["amount"]] and r[1] and CR[r[0]][0] == "saronic" and r[RC["stage"]] == "series-b") if "saronic" in at_co else None
+    if few_co:
+        page.goto(BASE + "#/startup/saronic")
+        page.wait_for_selector(".benches .bench")
+        k = len(like("series-b", IND[CR[few_co[0]][cols.index("inds")][0]], int(few_co[1][:4]) - 1, int(few_co[1][:4]) + 1)) - 1
+        box_t = plain(next(t for t in page.locator(".bench").all_inner_texts() if t.startswith("Series B")))
+        check((f"Only {k} other" in box_t and "too few to compare" in box_t) if k < 20 else f"of the {k} other" in box_t, f"a startup's page compares its round with the wrong number of rounds: {box_t[:90]}")
+        page.click(".bench .num >> nth=0")
+        page.wait_for_selector(".records[open] li")
+        page.keyboard.press("Escape")
+        page.wait_for_function("!location.hash.includes('rec=')")
+    page.keyboard.press("/")
+    page.fill(".command input", "median Austin seed rounds in fintech")
+    page.wait_for_function("document.querySelector('.command li')?.textContent.startsWith('Round sizes')")
+    page.keyboard.press("Enter")
+    page.wait_for_selector(".sizes .pickline")
+    check("a.stage=seed" in page.url and "lens=sizes" in page.url, "the search box does not open round sizes")
+    # ---- investors in rounds like yours ----------------------------------------------------------------
+    page.goto(BASE + "#/investors")
+    page.click(".ways a >> text=Find investors for a raise")
+    page.wait_for_selector(".match .ask-line input")
+    page.fill(".match .ask-line input", "We are a Houston energy startup raising a $5M seed round")
+    page.keyboard.press("Enter")
+    page.wait_for_selector(".mlist li")
+    hou = [m["key"] for m in core["metros"]].index("houston")
+    fit = [r for r in like("seed", "energy-climate", 1990, 2100) if CR[r[0]][cols.index("metro")] == hou and 2.5e6 <= r[RC["amount"]] <= 1e7]
+    names = {}
+    for r in fit:
+        for i in r[RC["investors"]]:
+            names.setdefault(core["investors"]["rows"][i][1], set()).add(CR[r[0]][1])
+    check(num(page.inner_text(".match .dbody h2").split(" investor")[0]) == len(names), f"the match names a different number of investors from the data ({len(names)})")
+    for li in page.locator(".mlist li").all()[:12]:
+        who, cs = li.locator(".mwho a").inner_text(), set(li.locator(".mcos a:not(.src)").all_inner_texts())
+        check(names.get(who) == cs, f"the startups beside {who} are not the ones that put it there")
+    t = page.inner_text(".match")
+    check("Ordered by" in t and ("missing" in t or "names an investor" in t), "the match does not print its order, or does not speak of unnamed rounds")
+    check(not re.search(r"\bscore\b|\bbest\b|%", t), "the match shows a score, a percentage or a best")
+    page.click(".mlist .mn .num >> nth=0")
+    page.wait_for_selector(".records[open] li")
+    page.keyboard.press("Escape")
+    page.wait_for_function("!location.hash.includes('rec=')")
+    page.select_option('[data-w="stages"]', "")
+    page.wait_for_function("location.hash.includes('metro=houston') && !location.hash.includes('stage=')")
+    check(page.locator(".mlist li").count() > 0, "taking the stage out of a match empties it")
+    page.goto(BASE + "#/match?ask=I+need+money")
+    page.wait_for_selector(".match .lead.small")
+    check(page.locator(".mlist li").count() == 0 and "need money" in page.inner_text(".who"), "a line with nothing readable in it still names investors")
+    page.keyboard.press("Control+k")
+    page.fill(".command input", "raising $3M seed for fintech in Dallas")
+    page.wait_for_function("document.querySelector('.command li')?.textContent.startsWith('Investors in rounds like')")
+    page.keyboard.press("Enter")
+    page.wait_for_function("location.hash.startsWith('#/match') && document.querySelector('[data-w=metros]')?.value === 'dfw'")
+    # ---- paths through shared rounds -------------------------------------------------------------------
+    INVS = core["investors"]["rows"]
+    joined = [r for r in RR if r[RC["investors"]] and r[RC["kind"]] != "grant" and CR[r[0]][cols.index("label")] < 2 and not (r[1] and r[1] > core["meta"]["as_of"])]
+
+    def steps_between(x, y):               # the fewest shared rounds between two investors, walked over the raw rows
+        seen, edge, n = {x}, {x}, 0
+        while edge and y not in seen:
+            edge = {i for r in joined if edge & set(r[RC["investors"]]) for i in r[RC["investors"]]} - seen
+            seen |= edge
+            n += 1
+        return n if y in seen else None
+
+    page.goto(BASE + f"#/investor/{cap[0]}")
+    page.click(".acts a >> text=Path to")
+    page.wait_for_selector(".ends input[name=b]")
+    check(page.input_value(".ends input[name=a]") == cap[1], "a path started from an investor's page does not start at that investor")
+    page.fill(".ends input[name=b]", "8VC")
+    page.keyboard.press("Enter")
+    page.wait_for_selector(".chain .hop")
+    want_n = steps_between(ix[cap[0]], ix["8vc"]) if "8vc" in ix else None
+    check(want_n is None or page.locator(".chain .hop").count() == want_n, f"the path has {page.locator('.chain .hop').count()} steps, the data allows {want_n}")
+    check(page.locator(".chain .hop .src").count() == page.locator(".chain .hop").count(), "a step of a path has no source")
+    check(page.inner_text(".path").count("not proof that people know each other") == 1, "the path does not say once that a shared round proves no acquaintance")
+    page.wait_for_timeout(1200)
+    drawn = page.evaluate("(async () => { const { stage } = await import('/js/stage.js'); return stage.T.extras.filter(x => x.kind === 'investor' && x.a1 > 0).length; })()")
+    check(want_n is None or drawn == want_n + 1, f"the path draws {drawn} investors")
+    page.click(".path [data-rec]")
+    page.wait_for_selector(".records[open] li")
+    page.keyboard.press("Escape")
+    page.wait_for_function("!location.hash.includes('rec=')")
+    alone = next(v for k, v in enumerate(INVS) if not any(k in r[RC["investors"]] for r in joined))
+    page.goto(BASE + f"#/path/investor:{alone[0]},investor:{cap[0]}")
+    page.wait_for_function("document.querySelector('.path .lead')?.textContent.includes('No chain')")
+    check(page.locator(".chain").count() == 0 and "named in no tracked round" in page.inner_text(".path .dbody"), "a pair with no path is not told so")
+    page.keyboard.press("Control+k")
+    page.fill(".command input", "path from LiveOak to Saronic")
+    page.wait_for_function("document.querySelector('.command li')?.textContent.startsWith('Path: ')")
+    page.keyboard.press("Enter")
+    page.wait_for_function("location.hash.includes('startup:saronic') && document.querySelector('.chain .startup')")
+    # ---- the watchlist ----------------------------------------------------------------------------------
+    page.goto(BASE + "#/watch")
+    page.wait_for_selector(".watch h1")
+    check("Nothing is starred" in page.inner_text(".watch .lead >> nth=0"), "an empty watchlist does not say so")
+    page.goto(BASE + f"#/startup/{big[0]}")
+    page.click(".starrow [data-star]")
+    page.wait_for_selector('.starrow [data-star][aria-pressed="true"]')
+    page.goto(BASE + f"#/investor/{cap[0]}")
+    page.click(".acts [data-star]")
+    page.wait_for_selector('.acts [data-star][aria-pressed="true"]')
+    page.click(".acts .seelist")
+    page.wait_for_selector(".watch .mlist li")
+    check(page.locator(".watch .mlist li").count() == 2 and "nothing to compare yet" in page.inner_text(".watch .lead >> nth=0"), "two starred names do not make a list of two")
+    # an earlier visit: the same list as it would have been kept on older data, before this year's facts
+    page.evaluate("""async y => { const W = await import('/js/watch.js'); const l = JSON.parse(localStorage.getItem('asterism-watch')); for (const x of l) { x.base = null; x.now = { d: y + '-01-01', f: W.facts(x.k, x.id).filter(f => !f.date || f.date <= y + '-01-01').map(f => f.key) }; } localStorage.setItem('asterism-watch', JSON.stringify(l)); }""", YEAR)
+    page.reload()
+    page.wait_for_selector(".watch .mlist li")
+    since = [r for r in RR if r[1] and f"{YEAR}-01-01" < r[1] <= core["meta"]["as_of"]]
+    mine_n = {big[1]: len([r for r in since if CR[r[0]][0] == big[0]]) + sum(1 for k in ("grants", "exits") for r in core[k]["rows"] if CR[r[0]][0] == big[0] and (r[core[k]["cols"].index("date")] or "") > f"{YEAR}-01-01"),
+              cap[1]: len([r for r in since if ix[cap[0]] in r[RC["investors"]] and CR[r[0]][cols.index("label")] < 2])}
+    for li in page.locator(".watch .mlist li").all():
+        who = li.locator(".mwho a").inner_text()
+        got_n = num(li.locator(".mcos .num").inner_text()) if li.locator(".mcos .num").count() else li.locator(".mcos > span:not(.soft)").count()
+        check(got_n == mine_n[who], f"the watchlist shows {got_n} new facts for {who}, the data holds {mine_n[who]}")
+    was_t = page.inner_text(".watch .dbody")
+    page.reload()
+    page.wait_for_selector(".watch .mlist li")
+    check(page.inner_text(".watch .dbody") == was_t, "a reload on the same data loses what is new")
+    page.goto(BASE + "#/tonight")
+    page.wait_for_selector(".more .seelist")
+    page.goto(BASE + "#/watch")
+    page.click(".watch [data-link]")
+    page.wait_for_selector(".cited textarea")
+    link = page.input_value(".cited textarea")
+    check(f"since={core['meta']['as_of']}" in link and big[0] in link and cap[0] in link, f"the watchlist's link does not carry it: {link}")
+    shy = b.new_context(viewport={"width": 1280, "height": 800})           # a browser that refuses storage
+    shy.add_init_script("Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('refused', 'SecurityError'); } });")
+    sp = shy.new_page()
+    watch(sp, "no storage")
+    sp.goto(link.replace(core["meta"]["as_of"], f"{YEAR}-01-01"))
+    sp.wait_for_selector(".watch .mlist li")
+    check(sp.locator(".watch .mlist li").count() == 2 and "from a link" in sp.inner_text(".watch h1"), "a watchlist does not open from its link where storage is refused")
+    check("does not allow saving" in sp.inner_text(".watch .who"), "a refused store is not mentioned")
+    sp.click("[data-keep]")
+    sp.wait_for_function("document.querySelector('.watch h1')?.textContent === 'Watchlist' && document.querySelectorAll('.watch .mlist li').length === 2")
+    shy.close()
+    page.click("[data-drop] >> nth=0")
+    page.wait_for_function("document.querySelectorAll('.watch .mlist li').length === 1")
+    page.keyboard.press("Control+k")
+    page.fill(".command input", "watchlist")
+    page.wait_for_timeout(300)
+    check(page.inner_text(".command li >> nth=0").startswith("Watchlist"), "the search box does not find the watchlist")
+    page.keyboard.press("Escape")
+    # ---- funds that filed to raise, and program outcomes -------------------------------------------------
+    FC, FR = core["funds"]["cols"], core["funds"]["rows"]
+    fd = FC.index("date")
+    newest = max(r[fd] for r in FR)
+    year_back = f"{int(newest[:4]) - 1}{newest[4:]}"
+    page.goto(BASE + "#/investors")
+    page.click(".ways a >> text=Funds that filed to raise")
+    page.wait_for_selector(".flist li")
+    groups = [num(page.inner_text(f".who [data-rec={k}]")) if page.locator(f".who [data-rec={k}]").count() else 0 for k in ("all", "single", "first", "later", "unstated")]
+    check(groups[0] + groups[1] == sum(1 for r in FR if year_back < r[fd] <= newest) and sum(groups[2:]) == groups[0], f"the fund page counts {groups}, which is not every filing of the twelve months once")
+    check(page.locator(".radar svg path").count() == groups[0], "the figure of fund filings does not hold one mark for each")
+    check(page.locator(".flist .src").count() == page.locator(".flist li").count(), "a fund filing has no link to its source")
+    for k, at_ in (("single", 1), ("first", 2)):
+        page.click(f".who [data-rec={k}]")
+        page.wait_for_selector(".records[open] li")
+        check(page.locator(".records li").count() == min(100, groups[at_]), f"the number for {k} fund filings opens a different number")
+        page.keyboard.press("Escape")
+        page.wait_for_function("!location.hash.includes('rec=')")
+    page.select_option('[data-f="turn"]', "first")
+    page.wait_for_function("location.hash.includes('turn=first')")
+    check(page.locator(".flist li").count() == min(40, groups[2]), "the first funds alone are a different number")
+    page.click(".funds .acts a >> text=Program outcomes")
+    page.wait_for_selector(".plist li")
+    MC, MR = core["memberships"]["cols"], core["memberships"]["rows"]
+    name0 = page.inner_text(".plist .pn b >> nth=0")
+    key0 = next(q["key"] for q in core["programs"] if q["name"] == name0)
+    yr_of = {}
+    for r in MR:
+        if r[MC.index("program")] == key0 and r[MC.index("year")]:
+            c0 = r[MC.index("c")]
+            yr_of[c0] = min(yr_of.get(c0, 9999), r[MC.index("year")])
+    done = {c0: y for c0, y in yr_of.items() if 2009 <= y <= int(YEAR) - 4}
+    after = sum(any(r[0] == c0 and r[RC["kind"]] == "equity" and r[1] and y < int(r[1][:4]) <= y + 3 for r in RR) for c0, y in done.items())
+    line = plain(page.inner_text(".plist .pc p >> nth=0"))
+    check(line == f"{after:,} of {len(done):,}", f"{name0}: the page says {line}, the data gives {after} of {len(done)}")
+    check(page.locator(".plist li >> nth=0").locator(".marks i").count() == len(done), "a program does not show one mark for each member")
+    check("does not show that a program led to a raise" in page.inner_text(".programs") and "%" not in page.inner_text(".programs"), "program outcomes read as a claim")
+    page.click(".plist .pc .num >> nth=0")
+    page.wait_for_selector(".records[open] li")
+    check(page.locator(".records li:not(.rgroup)").count() == min(100, after), "a program's raises open a different number of startups")
+    page.keyboard.press("Escape")
+    page.wait_for_function("!location.hash.includes('rec=')")
+    page.select_option("[data-y]", "1")
+    page.wait_for_function("location.hash.includes('years=1')")
+    for typed_, says, to in (("fund radar", "Texas funds", "#/funds"), ("program outcomes", "Program outcomes", "#/programs"), ("round sizes", "Round sizes", "lens=sizes")):
+        page.keyboard.press("Control+k")
+        page.fill(".command input", typed_)
+        page.wait_for_function("t => document.querySelector('.command li[data-i]')?.textContent.startsWith(t)", arg=says)
+        page.keyboard.press("Enter")
+        page.wait_for_function("w => location.hash.includes(w)", arg=to)
+    check(page.locator(".dest a").count() == 4, "the main menu has grown")
     # the phone
     ph_ctx = b.new_context(viewport={"width": 360, "height": 740}, is_mobile=True, has_touch=True)
     ph = ph_ctx.new_page()

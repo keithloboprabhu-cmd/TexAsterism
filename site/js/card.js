@@ -5,6 +5,7 @@ import { LO, lv } from './sky.js';
 import { py } from './stage.js';
 import { sourced } from './records.js';
 import { citeBtn } from './cite.js';
+import { starBtn } from './star.js';
 
 const STATUS = { active: 'No exit found', acquired: 'Acquired', public: 'Went public', shut_down: 'Closed', moved_out: 'HQ left Texas', exited: 'Listed as exited' };
 const plural = (n, w) => `${num(n)} ${n === 1 ? w : w + 's'}`, site = u => /^https?:/.test(u || '') ? u : '';
@@ -53,7 +54,7 @@ export function cardHtml(c, S, { note = '', backer = () => '', compact = false }
     <dl><dt>Equity raised</dt><dd>${c.equity ? `<button class="num" data-card="eq">${usd(c.equity)}</button> in ${plural(k.eq.length, 'round')}` : k.eq.length ? `<button class="num" data-card="eq">${plural(k.eq.length, 'round')}</button>, amount not stated` : 'no equity round found'}</dd>${k.un.length ? `<dt>Kind not stated</dt><dd><button class="num" data-card="un">${unAmt ? usd(unAmt) : plural(k.un.length, 'round')}</button>${unAmt ? ` in ${plural(k.un.length, 'round')}` : ''}, beside equity and not in it</dd>` : ''}${k.debt.length ? `<dt>Debt</dt><dd>${sum(k.debt, r => r.amount) ? usd(sum(k.debt, r => r.amount)) : 'amount not stated'}</dd>` : ''}${c.grantRows.length ? `<dt>Public awards</dt><dd><button class="num" data-card="aw">${usd(c.grants)}</button> in ${plural(c.grantRows.length, 'award')}</dd>` : ''}<dt>First seen</dt><dd>${c.first_seen || 'not known'}</dd></dl>
     ${rs.length && !compact ? `<h3>Rounds</h3><ol class="rounds">${rs.slice(0, 4).map(r => `<li><span>${day(r.date)}</span><b>${r.amount ? usd(r.amount) : 'amount not stated'}</b><em>${[r.kind === 'undisclosed' ? 'Kind not stated' : r.kind === 'equity' ? '' : r.kind === 'mixed' ? 'Equity and debt together' : r.kind[0].toUpperCase() + r.kind.slice(1), r.stage !== 'unstated' ? stageName(r.stage) : ''].filter(Boolean).join(', ')} ${srcOf(r)}</em></li>`).join('')}</ol>${rs.length > 4 ? `<p class="soft">${rs.length - 4} more in the full record</p>` : ''}` : ''}
     <h3>Investors on record</h3>${inv.length ? `<ul class="backers">${inv.slice(0, 6).map(v => `<li><a href="#/investor/${v.id}">${esc(v.name)}</a>${backer(v)}</li>`).join('')}</ul>${inv.length > 6 ? `<p class="soft">${inv.length - 6} more in the full record</p>` : ''}` : '<p class="soft">None. A Form D filing never names investors.</p>'}
-    <p class="acts"><a class="btn" href="#/startup/${c.id}">Full record and sources</a>${citeBtn()}</p>`;
+    <p class="acts"><a class="btn" href="#/startup/${c.id}">Full record and sources</a>${starBtn('startup', c.id, c.name)}${citeBtn()}</p>`;
 }
 // what "Cite this" copies for one startup
 export function cardCite(c, link) {

@@ -174,6 +174,7 @@ a.name:hover { text-decoration: underline; text-decoration-color: color-mix(in s
 .dock-head { padding: 20px 20px 0; flex: none; }
 .dock-head h2 { font-size: 15px; margin-top: 16px; }
 .dock-head p { color: var(--ink-3); font-size: 13px; margin-top: 2px; line-height: 1.45; }
+.dock-head .night-apart { margin-top: 10px; }
 .dock-head .seg { display: flex; margin-top: 16px; } .dock-head .seg button { flex: 1; text-align: center; }
 .dock-head .find { width: 100%; margin-top: 12px; }
 .dock-list { list-style: none; margin: 14px 0 0; padding: 0; overflow: auto; flex: 1 1 auto; min-height: 0; border-top: 1px solid var(--line); }

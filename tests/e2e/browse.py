@@ -127,6 +127,8 @@ with sync_playwright() as p:
     want = sum(1 for r in core["companies"]["rows"] if r[cols.index("label")] < 2)
     stars = int(page.inner_text('.night .stats [data-o="c"] b').replace(",", ""))
     check(stars == want, f"the sky shows {stars} startups, the data has {want} verified and likely")
+    apart = page.inner_text('.night-apart button'); page.click('.night-apart button'); page.wait_for_selector("text=Announced money, kind not stated")
+    check(apart.startswith("$") and apart.endswith("B"), "money whose kind no source states is not shown beside equity"); page.keyboard.press("Escape"); page.wait_for_timeout(300)
     page.click('.night .stats [data-o="c"]')
     page.wait_for_selector(".ledger .rec")
     check(int(page.inner_text(".ledger-tools span").split()[0].replace(",", "")) == stars, "the sky's table twin has a different count")

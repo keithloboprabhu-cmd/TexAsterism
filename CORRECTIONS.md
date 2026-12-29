@@ -16,6 +16,8 @@ What was wrong in the money data, what was changed, and what each change did to 
 
 The headline fell by $5.19B. Nothing was estimated. Where a source does not say what a sum was, the sum is kept, shown, and counted apart.
 
+**The build on the site** also carries research that was checked after these corrections (investor portfolios, programs, 2025 and 2026 funding news, headquarters from company sites), one more filing rule (an amendment belongs to the offering whose first sale it states) and new sources for 49 Austin rounds. It shows 3,329 tracked startups, $58,912,417,825 of equity since 2015, and $3,059,510,000 in 110 rounds whose kind no source states. The table above isolates what the corrections alone did.
+
 ## Where the $5.19B went
 
 Measured one step at a time, each on a full build.

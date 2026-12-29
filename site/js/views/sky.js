@@ -173,7 +173,9 @@ function readout() {
   root.querySelectorAll('.scrub-bars i').forEach(b => b.classList.toggle('on', +b.dataset.y <= year));
   const fresh = vis.filter(s => s.c.first_seen === year).length;
   root.querySelector('.ct').textContent = `${num(fresh)} first seen, ${usd(sum(rs.filter(r => r.year === year), r => r.amount))} raised${year === D.maxYear ? ' so far' : ''}`;
-  root._open = { c: () => openLedger('companies', vis.map(s => s.c), 'Tracked startups in the sky', year < F.y1 ? `First seen by ${year}` : 'The same records as the stars'), r: () => openLedger('rounds', rs, 'Equity raised'), i: () => openLedger('investors', inv.map(i => D.investors[i]), 'Investors linked to these startups') };
+  const apart = S.unstated.filter(r => r.year <= year && byI.has(r.co.i)), line = root.querySelector('.night-apart'); line.hidden = !apart.length;
+  line.innerHTML = `<button class="linkbtn" data-o="u">${usd(sum(apart, r => r.amount))}</button> more has no source saying it was equity. It is not in the total.`;
+  root._open = { u: () => openLedger('rounds', apart, 'Announced money, kind not stated', 'No source says equity or debt'), c: () => openLedger('companies', vis.map(s => s.c), 'Tracked startups in the sky', year < F.y1 ? `First seen by ${year}` : 'The same records as the stars'), r: () => openLedger('rounds', rs, 'Equity raised'), i: () => openLedger('investors', inv.map(i => D.investors[i]), 'Investors linked to these startups') };
 }
 function dock() {
   const list = root.querySelector('.night-list'), q = find.trim().toLowerCase();
@@ -216,6 +218,7 @@ export async function render(main) {
       <div class="night-tip tip" hidden></div><div class="night-card" hidden></div></div>
     <aside class="dock night-dock" aria-label="Year, constellations and latest raises"><div class="dock-head">
       <div class="scrub"><div class="scrub-top"><span class="yr"></span><span class="ct" aria-live="polite"></span><button class="btn small play">Play</button></div><div class="scrub-bars" aria-hidden="true"></div><input type="range" aria-label="Year" min="${F.y0}" max="${F.y1}" step="1"><div class="scrub-axis"><span>${F.y0}</span><span>Equity raised by year</span><span>${F.y1}</span></div></div>
+      <p class="night-apart" hidden></p>
       <div class="seg" role="group" aria-label="List"><button data-tab="con">Constellations</button><button data-tab="raise">Latest raises</button></div>
       <input class="find night-find" type="search" placeholder="Find an investor" aria-label="Find an investor">
       <p class="night-note" aria-live="polite"></p></div>
@@ -227,7 +230,7 @@ export async function render(main) {
   canvas.onpointerleave = () => { hover = null; draw(); tip(); };
   canvas.onclick = e => { picked = near(e); hover = null; tip(); card(); draw(); };
   root.querySelector('.night-card').onclick = e => { if (e.target.closest('.x')) { picked = null; card(); draw(); } const b = e.target.closest('[data-v]'); if (b) { tab = 'con'; pin(+b.dataset.v); } };
-  root.querySelector('.stats').onclick = e => { const b = e.target.closest('[data-o]'); if (b) root._open[b.dataset.o](); };
+  root.querySelector('.stats').onclick = root.querySelector('.night-apart').onclick = e => { const b = e.target.closest('[data-o]'); if (b) root._open[b.dataset.o](); };
   root.querySelector('.sky-metros').onclick = e => { const b = e.target.closest('[data-m]'); if (b) window.wc.setFilters(f => { f.metros.has(b.dataset.m) ? f.metros.delete(b.dataset.m) : f.metros.add(b.dataset.m); }); };
   const rng = root.querySelector('.scrub input'); rng.oninput = () => { stop(); setYear(+rng.value); };
   root.querySelector('.play').onclick = () => timer ? stop() : play();

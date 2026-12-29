@@ -70,12 +70,13 @@ export function sel() {
   const cs = new Set(companies);
   rounds = rounds.filter(r => cs.has(r.co) || !fullSpan());
   const equity = rounds.filter(r => r.kind === 'equity' && r.amount && r.year != null);
+  const unstated = rounds.filter(r => r.kind === 'undisclosed' && r.announced && r.amount && r.year != null);   // no source says equity or debt: shown beside equity, never in it
   const grants = D.grants.filter(g => cs.has(g.co) && inYears(g.year));
   const exits = D.exits.filter(x => cs.has(x.co) && (inYears(x.year) || (fullSpan() && x.year == null)));
   const links = D.links.filter(l => cs.has(l.co) && (fullSpan() || l.year == null || inYears(l.year)) && (!F.stages.size || (l.roundRow && F.stages.has(l.roundRow.stage))));
   const funds = D.funds.filter(f => inYears(f.year) && (!F.metros.size || F.metros.has(f.metroKey)));
   const invs = new Set(links.map(l => l.inv));
-  cache = { companies, cs, rounds, equity, grants, exits, links, funds, investors: [...invs] };
+  cache = { companies, cs, rounds, equity, unstated, grants, exits, links, funds, investors: [...invs] };
   return cache;
 }
 // One investor backing one startup counts once, however many rounds or pages mention it.

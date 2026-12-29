@@ -18,14 +18,17 @@ def core():
 
 
 def test_company_totals_equal_their_rounds_and_awards(core):
-    eq, gr = {}, {}
+    eq, gr, un = {}, {}, {}
     for r in core["rounds"]:
         if r["kind"] == "equity":
             eq[r["c"]] = eq.get(r["c"], 0) + (r["amount"] or 0)
+        if r["kind"] == "undisclosed" and r["announced"]:    # announced money no source calls equity or debt: kept, counted apart
+            un[r["c"]] = un.get(r["c"], 0) + (r["amount"] or 0)
     for g in core["grants"]:
         gr[g["c"]] = gr.get(g["c"], 0) + (g["amount"] or 0)
     for i, c in enumerate(core["companies"]):
         assert abs(c["equity"] - eq.get(i, 0)) < 2, c["name"]
+        assert abs(c["unstated"] - un.get(i, 0)) < 2, c["name"]
         assert abs(c["grants"] - gr.get(i, 0)) < 2, c["name"]
 
 

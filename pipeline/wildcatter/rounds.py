@@ -23,6 +23,9 @@ Rules
        c. it is within 120 days after the latest filing and the two amounts are within 1.25x of each other; or
        d. it comes within a year after the first sale and announces, to within 2%, the total the filing said
           was being offered: the filing was an early close of the round the news reports complete.
+     A filing that ticks no security type (not equity, option or debt) is never counted as equity. When
+     an announcement for an amount within 1.25x falls in its selling period, or within 45 days either side,
+     it is the same raise: the filing is listed as a source of that round and adds nothing to it.
      An announcement inside two offerings' periods goes to the one it sits inside, then the nearer first
      sale, then the nearer amount. Under (b), (c) and (d) a filing joins the closest round; under (c) and (d)
      only a round that has no filing yet.
@@ -36,6 +39,10 @@ Rules
   5. Decisions a rule cannot make are read from data/curated/round_decisions.csv (see `load_decisions`):
      'same' joins two records, 'part_of' joins them and ignores the first one's amount (it is inside the
      second's), 'different' keeps them apart.
+  6. A round is equity only on evidence: a source that says equity or venture (the curated row's
+     amount_kind is 'equity'), a stated priced stage (pre-seed, seed, Series A and so on), or an equity
+     Form D matched to it. Otherwise it is 'undisclosed': it keeps its amount and is counted apart from
+     equity in every total. The kind is never inferred from the size of the amount or an investor's name.
 Only equity-like events are reconciled; debt, grants and fund raises never merge with equity.
 """
 from __future__ import annotations
@@ -73,6 +80,12 @@ def _stage_key(s: str | None) -> str:
 
 def _stage_ok(a: str | None, b: str | None) -> bool:
     return not a or not b or _stage_key(a) == _stage_key(b)
+
+
+def priced_stage(stage: str | None) -> bool:
+    """True when the stage a source states is a priced equity stage: pre-seed, seed, Series A and so on."""
+    t = (stage or "").lower().replace("_", "-")
+    return bool(re.search(r"\bseed\b|\bseries[- ]?[a-k]\b|\bseries[- ]?[a-k][- ]?\d\b|pre-series", t)) and "debt" not in t
 
 
 def event_ref(e: dict) -> str:
@@ -280,17 +293,34 @@ def reconcile(company_id: str, events: list[dict], decisions: list[dict] | None 
             days = [x["event_date"] for x in g["fd"] if x["event_date"]]
             g["date"] = min(days) if days else None
 
+    # ---- filings that tick no security type (rule 3, last paragraph) -----------------------------------
+    for f in sorted([e for e in other if e["type"] == "formd" and e["amount_kind"] == "undisclosed" and e["amount"] and e["event_date"]], key=key):
+        first, last = _span(f)
+        best = None
+        for g in groups:
+            if not g["parts"] or not g["date"] or not g["amount"] or kept_apart(f, g):
+                continue
+            outside = 0 if first <= g["date"] <= last else min(abs((g["date"] - first).days), abs((g["date"] - last).days))
+            if outside <= ANNOUNCE_WINDOW_DAYS and max(f["amount"], g["amount"]) <= FORMD_MAX_RATIO * min(f["amount"], g["amount"]):
+                if best is None or outside < best[0]:
+                    best = (outside, g)
+        if best:
+            best[1].setdefault("also", []).append(f)
+            other = [e for e in other if e is not f]
+
     out = []
     for n, g in enumerate(sorted(groups, key=lambda g: (g["date"] or EPOCH, min(x["event_id"] for x in members(g))))):
         reports = sorted((x for p in g["parts"] for x in p), key=key)
-        evs = reports + sorted(g["fd"], key=key)
+        evs = reports + sorted(g["fd"] + g.get("also", []), key=key)
         fa = [x["amount"] for x in g["fd"] if x["amount"] and x["event_id"] not in included]
         filed = max(fa) if fa else None
         amount, basis = g["amount"], "announced"
         if not reports or (filed and (not amount or filed > FORMD_MAX_RATIO * amount)):
             amount, basis = filed, "form_d_total_sold"
         kinds = {x["amount_kind"] for x in reports} - {None}
-        kind = "equity" if amount else ("undisclosed" if not kinds or kinds == {"undisclosed"} else sorted(kinds)[0])
+        # rule 6: equity only on evidence. Never because there is an amount, never from its size or the investor's name.
+        says_equity = "equity" in kinds or bool(g["fd"]) or any(priced_stage(x["subtype"]) for x in reports)
+        kind = "equity" if says_equity else "undisclosed"
         if "mixed" in kinds and basis == "announced":
             sold = [x["amount"] for x in g["fd"] if x["amount"] and x["amount_kind"] == "equity" and x["event_id"] not in included]
             if sold:                       # rule 4: the filing says how much of an equity-and-debt announcement was equity
@@ -303,7 +333,7 @@ def reconcile(company_id: str, events: list[dict], decisions: list[dict] | None 
             "n_sources": len(evs),
             "sources": [{"type": x["type"], "source": x["source"], "source_url": x["source_url"], "date": x["event_date"],
                          "amount": x["amount"], "stage": x["subtype"], "retrieved_at": x["retrieved_at"]} for x in evs],
-            "event_ids": [x["event_id"] for x in evs], "has_formd": bool(g["fd"]), "has_announcement": bool(reports),
+            "event_ids": [x["event_id"] for x in evs], "has_formd": bool(g["fd"] or g.get("also")), "has_announcement": bool(reports),
             "confidence": max(x["confidence"] or 0 for x in evs),
         })
     for n, e in enumerate(sorted(other, key=key)):

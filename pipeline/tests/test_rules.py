@@ -11,7 +11,7 @@ from wildcatter.fetch import Fetcher
 from wildcatter.momentum import auc, score, signals
 from wildcatter.names import normalize_domain, normalize_name
 from wildcatter.resolve import ACCEPT, prepare, score_investor_pair, score_pair
-from wildcatter.rounds import event_ref, load_decisions, reconcile
+from wildcatter.rounds import event_ref, load_decisions, priced_stage, reconcile
 from wildcatter.sources.adv import match_key
 from wildcatter.sources.curated import investor_names
 from wildcatter.sources.formd import amount_kind, collapse_offerings
@@ -180,6 +180,33 @@ def test_curated_decisions_join_and_separate_rounds():
     # two filings of one offering count once
     f1, f2 = offering(date(2026, 7, 14), 27.9e6, n=1), offering(date(2026, 7, 16), 27.9e6, n=2)
     assert len(reconcile("x", [f1, f2])) == 2 and amounts(reconcile("x", [f1, f2], [decide(event_ref(f1), event_ref(f2), "same")])) == [27.9e6]
+
+
+def test_a_filing_with_no_security_type_joins_the_news_of_the_same_raise():
+    untyped = {**offering(date(2019, 9, 24), 3.2e6, (date(2019, 10, 8), 3.2e6)), "amount_kind": "undisclosed"}
+    r = reconcile("x", [untyped, money("round", date(2019, 9, 25), 3e6, stage="seed")])
+    assert len(r) == 1 and r[0]["amount"] == 3e6 and r[0]["amount_kind"] == "equity" and r[0]["has_formd"] and r[0]["n_sources"] == 2
+    r = reconcile("x", [untyped])                                                   # alone it is still not equity
+    assert len(r) == 1 and r[0]["amount_kind"] == "undisclosed"
+    r = reconcile("x", [untyped, money("round", date(2019, 9, 25), 2e7)])           # a different size: not the same raise
+    assert len(r) == 2
+
+
+def test_a_round_is_equity_only_on_evidence():
+    kind = lambda *evs: [(r["amount_kind"], r["amount"]) for r in reconcile("x", list(evs))]  # noqa: E731
+    ann = lambda **kw: money("round", date(2021, 4, 28), 3e8, **{"kind": "undisclosed", **kw})  # noqa: E731
+    assert kind(ann()) == [("undisclosed", 3e8)]                                    # an amount alone says nothing; the amount is kept
+    assert kind(ann(kind="equity")) == [("equity", 3e8)]                            # the source says equity or venture
+    assert kind(ann(stage="series-c")) == [("equity", 3e8)]                         # a priced stage
+    assert kind(ann(stage="Seed")) == [("equity", 3e8)]
+    assert kind(ann(), offering(date(2021, 4, 20), 2.9e8)) == [("equity", 3e8)]     # an equity Form D matched to it
+    assert kind(ann(n=1), {**ann(n=2), "amount_kind": "equity", "event_date": date(2021, 5, 3)}) == [("equity", 3e8)]   # one of two reports says equity
+    for vague in ("growth", "strategic", "bridge", "venture debt", "private placement", "follow-on"):
+        assert kind(ann(stage=vague)) == [("undisclosed", 3e8)], vague             # not a priced stage
+    untyped = {**offering(date(2021, 4, 20), 2.9e8), "amount_kind": "undisclosed"}
+    assert kind(ann(), untyped) == [("undisclosed", 3e8)]                           # a filing with no security type is no evidence
+    assert kind(ann(kind="mixed")) == [("mixed", 3e8)]
+    assert [priced_stage(x) for x in ("pre-seed", "seed plus", "Series B extension", "series-c-1", "pre-series-a", "series a1", None, "seedling fund debt", "angel", "growth")] == [True, True, True, True, True, True, False, False, False, False]
 
 
 def test_one_notice_filed_twice_counts_once():

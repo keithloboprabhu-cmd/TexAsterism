@@ -788,7 +788,7 @@ def test_every_template_has_a_headline_and_every_term_is_fifteen_words_or_fewer(
 def test_a_headline_is_short_has_no_brackets_and_carries_the_terms_it_uses():
     shipped, _, _ = run_one(cand(rows(100, flagged=60), rows(100, flagged=30, prefix="e"), "proportion", cid="t.share"))
     assert len(shipped["headline"]) <= 90 and not re.search(r"[()\[\]]", shipped["headline"])
-    assert shipped["headline"] == "Texas: no equity round seen for 60% with $1M+ in awards; 30% in the rest of Texas."
+    assert shipped["headline"] == "$1M+ award winners with no equity round seen: 60% in Texas, 30% in the rest of Texas."
     assert set(shipped["terms"]) == {"public awards", "tracked", "equity"}
     assert "Form D" in ins.terms_for("A raise reported on SEC Form D.") and "lead" not in ins.terms_for("A misleading word.")
 

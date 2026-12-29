@@ -1,0 +1,5 @@
+company_name,company_url,hq_city,hq_state,status,description,sector,first_investment_year,source_url,retrieved_at,extraction
+RepeatMD,https://www.repeatmd.com/,,,unknown,,,,https://www.centana.com/portfolio/repeatmd,2026-12-29,ai_extracted
+SpyCloud,https://spycloud.com/,,,unknown,,,,https://www.centana.com/portfolio/spycloud,2026-12-29,ai_extracted
+The Helper Bees,https://www.thehelperbees.com/,,,unknown,,,,https://www.centana.com/portfolio/the-helper-bees/,2026-12-29,ai_extracted
+Vividly,https://www.govividly.com/,,,unknown,,,,https://www.centana.com/portfolio/vividly,2026-12-29,ai_extracted

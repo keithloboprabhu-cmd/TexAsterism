@@ -1,0 +1,8 @@
+company_name,company_url,hq_city,hq_state,status,description,sector,first_investment_year,source_url,retrieved_at,extraction
+1AU,https://www.1autechnologies.com/,,,unknown,,,2026,https://lsvp.com/companies/1au,2026-12-29,ai_extracted
+Base Power,https://www.basepowercompany.com/,,,unknown,,,2025,https://lsvp.com/companies/base-power,2026-12-29,ai_extracted
+Mstack,https://mstack.ai/,,,unknown,,,2022,https://lsvp.com/companies/mstack,2026-12-29,ai_extracted
+SailPoint,https://sailpoint.com/,,,unknown,,,2005,https://lsvp.com/companies/sailpoint,2026-12-29,ai_extracted
+Saronic,https://saronic.com/,,,unknown,,,2023,https://lsvp.com/companies/saronic,2026-12-29,ai_extracted
+Wheel,https://wheel.com/,,,unknown,,,2021,https://lsvp.com/companies/wheel-3,2026-12-29,ai_extracted
+Waveset,,,,unknown,,,,https://lsvp.com/companies/waveset,2026-12-29,ai_extracted

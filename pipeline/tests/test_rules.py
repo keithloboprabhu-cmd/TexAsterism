@@ -393,6 +393,7 @@ def test_standby_equity_lines_are_not_counted_as_raised():
     big = dict(total_sold=3e8, total_offering=3e8, n_investors=2)
     assert collapse_offerings([filing(**big)])[0]["amount"] is None
     assert collapse_offerings([filing(**{**big, "n_investors": 40})])[0]["amount"] == 3e8
+    assert collapse_offerings([filing(total_sold=1.45e8, total_offering=1.45e8, n_investors=1)])[0]["amount"] is None      # the written rule asks for no round figure
 
 
 def test_added_records_without_a_location_are_held_to_a_stricter_match():

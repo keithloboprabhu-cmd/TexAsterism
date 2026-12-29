@@ -199,7 +199,7 @@ def collapse_offerings(filings: list[dict]) -> list[dict]:
         amount = sold[-1] if sold else None
         # A round $100M or more "sold in full" to one or two buyers is usually a standby equity line: a promise to buy shares
         # over time, not cash raised. The filing stays on the profile, its amount stays out of totals.
-        standby = bool(amount and amount >= 1e8 and amount % 1e7 == 0 and amount == last.get("total_offering") and (last.get("n_investors") or 9) <= 2)
+        standby = bool(amount and amount >= 1e8 and amount == last.get("total_offering") and (last.get("n_investors") or 9) <= 2)
         out.append({"standby": standby, "first": first, "last": last, "date": when, "filed": d, "amount": None if standby else amount,
                     "n_filings": len(o), "history": [[str(r["filing_date"]), r["total_sold"]] for r in o]})
     return out

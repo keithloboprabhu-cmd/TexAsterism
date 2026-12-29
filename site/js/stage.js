@@ -175,7 +175,8 @@ function paint(t) {
   const was = prev === S.mode ? 1 : e; if (S.mode === 'sky' && S.frame !== false) axis(was); if (S.mode === 'map') land(was);
   S.under?.(e, pen);
   if (T.figs) T.figs.forEach(f => figure(f, 1 - (1 - clamp(t * 1.6 - .6, 0, 1)) ** 3));
-  if (T.dark) g.globalCompositeOperation = 'lighter';
+  // On the map many stars share one town. Added light would burn a city to a white blot, so there each star covers the last.
+  if (T.dark && S.mode !== 'map') g.globalCompositeOperation = 'lighter';
   const tops = []; for (const s of SKY.stars) { const q = at(s, t); s.x = q.x; s.y = q.y; s.a = q.a; s.r = q.r; if (q.a < .015 || q.x < -12 || q.x > W + 12 || q.y < -12 || q.y > H + 12) continue; if (s.on && S.lit) tops.push(s); else star(s, q); }
   for (const s of tops) star(s, s);
   g.globalCompositeOperation = 'source-over';

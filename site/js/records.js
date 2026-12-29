@@ -18,7 +18,7 @@ function closed() { if (quiet) return; shownKey = null; const [p, q] = split(); 
 // ---- which source a figure came from ------------------------------------------------------------------
 // A round can rest on a filing and on a news item that state different sums. The link beside a figure must be the
 // source that states it; the other source follows as a second link with its own figure.
-const sources = () => SRC ||= fetch('data/round_sources.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
+export const sources = () => SRC ||= fetch('data/round_sources.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
 const KIND = { formd: 'Form D', news: 'announcement' };
 export function sourced(S, rk, amount, url) {
   const e = S?.[rk]; if (!e) return url ? [{ url, label: /sec\.gov/.test(url) ? 'Form D' : 'source' }] : [];

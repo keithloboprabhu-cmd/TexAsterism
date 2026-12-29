@@ -114,6 +114,11 @@ export function vocabulary(D) {
   };
   for (const [k, s] of Object.entries(FIXED)) { const [kind, v] = k.split(' '); s.split('|').forEach(p => add(p, kind, v === 'true' ? true : v)); }
   for (const i of D.industries) { names.inds[i.key] = i.label; add(i.label, 'inds', i.key); (INDUSTRY[i.key] || '').split('|').filter(Boolean).forEach(p => add(p.replace('~', ''), 'inds', i.key, p[0] === '~' ? { narrow: true } : {})); }
+  // An industry word answers in the singular and the plural alike ("robot companies", "chips", "drone"), unless the
+  // other form already means something else. Added after the fixed words so that none of them is displaced.
+  for (const [p, es] of [...phrases]) { if (!es.every(e => e.kind === 'inds')) continue; const w = p.split(' ').at(-1); if (w.length < 5) continue;
+    const other = /(ss|ics|us|is)$/.test(w) ? null : w.endsWith('ies') ? null : w.endsWith('s') ? p.slice(0, -1) : /(tech|bio|care|ware|ing|al|ty|gy|ai|ml)$/.test(w) ? null : p + 's';
+    if (other && !phrases.has(other)) phrases.set(other, es.map(e => ({ ...e, narrow: true }))); }
   for (const s of D.stages) { names.stages[s.key] = s.label; add(s.label, 'stages', s.key); (STAGE[s.key] || '').split('|').filter(Boolean).forEach(p => add(p.replace('^', ''), 'stages', s.key, p.endsWith('^') ? { noun: true } : {})); }
   for (const [k, s] of Object.entries(TYPE)) s.split('|').forEach(p => add(p, 'types', k));
   for (const m of D.metros) { names.metros[m.key] = m.name; [m.name, ...m.name.split(/[–—]/), ...(METRO[m.key] || '').split('|').filter(Boolean)].forEach(p => add(p, 'metros', m.key)); }

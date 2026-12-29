@@ -157,14 +157,14 @@ async function scene(ms) {
   stage.T.scene = stage.T.scene || common; const c = stage.T.cam; stage.T.cam = fullCam(); const was0 = stage.T.scene; stage.T.scene = common; const foot = py(LO) + (W < 700 ? 26 : 36), blue = fundMarks(x, foot, common.full); stage.T.scene = was0; stage.T.cam = c || fullCam();
   const few = lit.size > 0 && lit.size <= 60, f = x.filled || {}, two = W >= 860 && x.test === 'proportion' && x.sides.b && x.scope?.type !== 'metro' ? ` ${esc(cap0(x.sides.a.label))} ${esc(f.pa || '')}, against ${esc(f.pb || '')} of ${esc(x.sides.b.label)}.` : '';
   cap.innerHTML = (lit.size ? `<i class="dot g"></i>Lit: ${lit.size === 1 ? 'the startup' : `the ${num(lit.size)} startups`} this is about.${two}${blue.length ? ` <i class="dot b"></i>Blue: ${blueSay(x, blue)}.` : ''}` : blue.length ? `<i class="dot b"></i>Blue, under the horizon: ${blueSay(x, blue)}.` : 'The whole sky.') + '<button class="plain" data-home hidden>All of Texas</button>'; home();
-  stage.show({ ...common, lit: lit.size ? lit : null, faint: .34, extras: blue, drop: blue.length ? 24 : 0, names: W < 860 ? (few ? 4 : 3) : few ? 12 : 9, figures: null, boost: few ? 1.5 : 1.2, cityFigs: underCities(x), interactive: zoomed, oncam: home }, ms);
+  stage.show({ ...common, lit: lit.size ? lit : null, faint: .34, extras: blue, drop: blue.length ? 24 : 0, names: W < 860 ? (few ? 4 : 3) : few ? 12 : 9, figures: null, boost: few ? 1.5 : 1.2, cityFigs: underCities(x), interactive: zoomed, oncam: home, get avoid() { return over && picked?.x ? [[picked.x - 48, 0, picked.x + 8, stage.T.H]] : []; } }, ms);
 }
 const cap0 = s => s ? s[0].toUpperCase() + s.slice(1) : '';
 const home = () => { const b = root?.querySelector('[data-home]'), c = stage.T.cam; if (b) b.hidden = !zoomed || !c || c.u1 - c.u0 > .98; };
 const blueSay = (x, blue) => { const n = x.sides.a.n, miss = n - blue.length; return `${num(n)} ${x.sides.a.label.startsWith('the') ? 'fund managers' : x.sides.a.label} under their own metro${miss > 0 ? `, less ${num(miss)} with no metro on record` : ''}`; };
 
 // ---- a star, opened in place -------------------------------------------------------------------------------------
-function openStar(id) { if (id === star) return closeStar(); pushedStar = true; location.hash = here({ at: id }); }
+function openStar(id) { if (id === star) return closeStar(); if (star) { history.replaceState(null, '', here({ at: id })); return dispatchEvent(new HashChangeEvent('hashchange')); } pushedStar = true; location.hash = here({ at: id }); }
 function closeStar() { const to = here({ at: null }); if (pushedStar && history.length > 1) { pushedStar = false; history.back(); } else { history.replaceState(null, '', to); dispatchEvent(new HashChangeEvent('hashchange')); } }
 async function card(focus) {
   const el = root.querySelector('.tcard'); root.classList.toggle('carded', !!star); if (!star) { const had = !el.hidden; el.hidden = true; el.innerHTML = ''; if (had && focus) { const s = SKY.byId.get(focus); stage.canvas.focus({ preventScroll: true }); if (s) { stage.T.focus = s; stage.redraw(); } } return; }

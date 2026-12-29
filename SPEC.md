@@ -21,7 +21,10 @@ A record is a **tracked startup** when all of T1–T4 hold. Code: `pipeline/wild
 | T4 Venture or growth signal | At least one of: (a) equity Form D raise ≥ $250k; (b) listed in a tracked investor's public portfolio; (c) member of a tracked accelerator, incubator or competition cohort; (d) SBIR/STTR award; (e) state innovation award (CPRIT product development, TSIF, Texas Space Commission, ETF); (f) announced priced round in news or a press release; (g) on a university spinout list. | `len(signals) >= 1`, each signal typed and sourced. |
 
 Excluded on purpose: ordinary small businesses with no T4 signal, real-estate vehicles, funds,
-oil-and-gas drilling programs, restaurants and franchises, law and medical practices, and companies
+oil-and-gas drilling programs, restaurants and franchises, law and medical practices, developers of
+property (data centers included) or of a single storage, pipeline or power project, groups a private equity
+owner builds by buying existing local businesses or operators, companies that raise money under a bank or
+trust charter to finance their own holdings (named in `data/curated/exclusions.csv`), and companies
 older than the age rule (long-running SBIR contractors are kept in the database as
 `research_contractor` but are not counted as startups).
 

@@ -134,6 +134,20 @@ class Fetcher:
             url = target
         raise requests.TooManyRedirects(url)
 
+    def _follow(self, url: str, headers, timeout: int) -> requests.Response:
+        """GET that follows redirects one at a time: every address on the way must be one we may read."""
+        for _ in range(10):
+            r = self.session.get(url, headers=headers, timeout=timeout, allow_redirects=False)
+            if r.status_code not in (301, 302, 303, 307, 308) or not r.headers.get("location"):
+                return r
+            url = urljoin(url, r.headers["location"])
+            if self.denied(url):
+                raise Blocked(f"redirects to a deny-listed host: {url}")
+            if not self.allowed_by_robots(url):
+                raise Blocked(f"robots.txt disallows: {url}")
+            self._wait(urlparse(url).netloc)
+        raise requests.TooManyRedirects(url)
+
     def get(self, url: str, *, method: str = "GET", json_body=None, max_age_days: float | None = 30,
             headers: dict | None = None, timeout: int = 60, stay_on: str | None = None) -> Response:
         if self.denied(url):
@@ -164,7 +178,7 @@ class Fetcher:
                 if method == "POST":
                     r = self.session.post(url, json=json_body, headers=headers, timeout=timeout)
                 else:
-                    r = self.session.get(url, headers=headers, timeout=timeout)
+                    r = self._follow(url, headers, timeout)
             except requests.RequestException:
                 if attempt == 3:
                     raise

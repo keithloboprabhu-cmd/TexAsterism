@@ -141,7 +141,7 @@ def test_program_fact_uses_the_first_cohort_year_and_only_dated_cohorts_through_
     assert [(r[1], bool(r[3])) for r in m.a.rows] == [("co0", True), ("co1", False)]
     assert i["finding"].startswith("1 of 2 tracked startups listed in a dated cohort of 2 Texas-based programs from 2015 to 2023")
     assert "Left out: 1 programs recorded as based in another state and 2 with no recorded base." in i["finding"]
-    assert i["headline"] == "1 of 2 startups in Texas-based program cohorts filed a Form D raise within 2 years."
+    assert i["headline"] == "1 of 2 startups in Texas-based programs raised on Form D in the next 2 calendar years."
     assert i["tests"]["collecting"]["status"] == "disclosed" and "list_survivors" in i["alternatives"] and "selection" in i["alternatives"]
 
 
@@ -174,7 +174,7 @@ def test_quiet_money_counts_startups_and_raises_and_gives_no_dollar_figure():
     assert [r[1] for r in m.a.rows] == ["co0", "co1", "co1"]
     assert i["finding"].startswith("2 tracked Texas startups reported 3 equity raises on SEC Form D in the 24 months to September 30, 2026 that we found no funding announcement for")
     assert "1 of the startups are on an investor's portfolio page" in i["finding"] and "Left out: 1 more unannounced raises" in i["finding"] and "and 1 by startups a source shows" in i["finding"]
-    assert i["headline"] == "2 Texas startups filed Form D raises that we found no announcement for."
+    assert i["headline"] == "In 24 months, 2 Texas startups filed Form D raises that we found no announcement for."
     assert "$" not in i["finding"] + i["headline"] and i["names"] == []      # no dollar figure and no named raise: the total halved when more was read
     small, _ = one(stub(companies=comps, rounds=rs[1:]), q.quietmoney_family, "quietmoney.texas")
     assert small["id"] == "quietmoney.texas" and "stopped_by" not in small       # a count needs no dollar floor

@@ -373,7 +373,7 @@ def test_quiet_list_leaves_out_a_startup_with_a_later_round_in_any_source():
     i = ins.run_engine(data, [c])["insights"][0]
     assert i["finding"].startswith("2 tracked Texas startups that raised $1M or more in a single Form D filing") and "Left out: 2 more" in i["finding"] and "gaps between Form D raises" in i["finding"]
     assert "gaps of more than five years are not measured, and two filings less than 30 days apart are read as one raise" in i["finding"] and "The records do not say why" in i["finding"]
-    assert i["headline"] == "2 Texas startups have gone unusually long without a new Form D raise; reasons unknown."
+    assert i["headline"] == "2 Texas startups have gone unusually long, up to 5 years, without a new Form D raise."
     assert "last raise" not in i["finding"] and "raisers" not in i["finding"]
 
 

@@ -4,6 +4,8 @@ import { companyFacts } from '../insights.js';
 const context = fs => fs.length ? `<section class="context"><h2>In context</h2><ul>${fs.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>` : '';
 import { D, HASH, REPO, badge, coLink, day, detail, esc, group, href, indName, invLink, metroName, num, safeUrl, signalLabel, stageName, statusLabel, sum, typeLabel, usd } from '../core.js';
 import { report } from '../records.js';
+import { cardCite, climb } from '../card.js';
+import { cite, citeBtn } from '../cite.js';
 import { bars, dataTable, openLedger, opener } from '../ui.js';
 
 const src = (u, t = 'source') => u ? `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : '';
@@ -29,6 +31,7 @@ export async function render(main, id) {
     ${d.description ? `<p class="desc">${esc(tidy(d.description))}</p><div class="src">${d.description_family === 'federal_awards' ? 'Title of a federal award' : 'As described on'} ${src(d.description_source, d.description_family === 'federal_awards' ? 'see award data' : 'this page')}</div>` : '<p class="src" style="margin-top:12px">No public description found yet.</p>'}
     <div style="margin-top:10px">${c.inds.map(i => `<a class="tag" href="${href('industries', { i: D.industries[i].key })}">${esc(indName(i))}</a>`).join('')}</div>
     ${context(companyFacts(c))}
+    ${climb(c, innerWidth < 700 ? {} : { w: 640, h: 190 })}
     <figure class="minisky" hidden><div data-sky></div><figcaption>Where it sits among tracked startups: metros west to east, higher for more equity raised. <a href="${href('sky')}">Open the night sky</a></figcaption></figure>
     <section><h2>Timeline <span class="c">${ev.length} dated facts</span></h2><ol class="tl">${ev.map(e => `<li><span class="when">${e.yearOnly && e.date ? e.date.slice(0, 4) : day(e.date)}</span><span class="mk ${e.k}"></span><span class="what"><b>${esc(e.t)}</b><span class="sub"> ${e.s.filter(Boolean).join(' · ')}</span></span><span class="amt">${esc(e.amt || '')}</span></li>`).join('') || '<li><span></span><span></span><span class="what">No dated events in the sources read so far.</span></li>'}</ol></section>
     ${d.investors.length ? `<section><h2>Investors and programs <span class="c">${kind.size}</span></h2><div class="kv-list">${[...kind].map(([i, xs]) => `<a href="${href('investor/' + i)}"><b>${esc(xs[0].name)}</b><span>${[...new Set(xs.map(x => REL[x.relation]))].join(', ')}</span></a>`).join('')}</div></section>` : ''}
@@ -39,7 +42,8 @@ export async function render(main, id) {
     <details class="side-card"><summary><h3>Records merged into this profile <span class="muted">${d.evidence.length}</span></h3></summary><ul>${d.evidence.map(e => `<li>${src(e.url, e.source)}: “${esc(e.seen_as)}”${e.where ? ', ' + esc(e.where) : ''}</li>`).join('')}</ul></details>
     ${d.conflicts.length ? `<div class="side-card"><h3>Sources disagree</h3><ul>${d.conflicts.map(k => `<li>${{ hq: 'Headquarters', founded_year: 'Founding year', website: 'Website' }[k.attribute] || esc(k.attribute)}: showing <b>${esc(k.shown)}</b>. Also seen: ${[...new Set(k.candidates.map(x => String(x.value)))].filter(v => v !== String(k.shown)).slice(0, 4).map(esc).join('; ') || 'older entries'}.</li>`).join('')}</ul></div>` : ''}
     <div class="side-card"><h3>Similar tracked startups</h3><div class="kv-list">${sim.map(x => `<a href="${href('startup/' + x.id)}"><b>${esc(x.name)}</b><span>${esc(x.city || '')}</span></a>`).join('')}</div></div>
-    <a class="btn" href="${esc(report(c.name, c.id))}" target="_blank" rel="noopener">Suggest a correction</a></aside></div>`;
+    <p class="citerow">${citeBtn()} <a class="btn" href="${esc(report(c.name, c.id))}" target="_blank" rel="noopener">Suggest a correction</a></p></aside></div>`;
+  page.querySelector('[data-cite]').onclick = e => cite(e.currentTarget, cardCite(c, location.href));
   sky(page, { company: c });
 }
 // its place in the night sky; the figure stays hidden when there is nothing to draw

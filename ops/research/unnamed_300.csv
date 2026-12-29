@@ -1,0 +1,301 @@
+rank,company,company_id,city,website,date,amount_usd,kind,stage,in_form_d,announced,round_source
+1,Vaxxinity,vaxxinity,Dallas,,2021-03-02,1352949307,undisclosed,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1851657/000185165721000002/0001851657-21-000002-index.htm
+2,Saronic,saronic,Austin,saronic.com,2026-03-27,1024204202,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/2033142/000089183626000030/0000891836-26-000030-index.htm
+3,Securonix,securonix,Addison,,2022-02-15,1000000000,equity,growth,0,1,https://builtin.com/articles/dallas-top-funding-rounds-february-2022
+4,Caris Life Sciences,caris-life-sciences,Irving,,2021-05-11,830000000,equity,growth,0,1,https://builtin.com/dallas-fort-worth/largest-dallas-startup-funding-rounds-2021
+5,Asset Entities,asset-entities,Dallas,,2025-05-26,750329019,undisclosed,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1920406/000178623625000022/0001786236-25-000022-index.htm
+6,Hedera Hashgraph,hedera-hashgraph,Dallas,,2019-02-18,696150671,undisclosed,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1747972/000174797219000001/0001747972-19-000001-index.htm
+7,CesiumAstro,cesiumastro,Austin,cesiumastro.com,2026-11-05,630000000,equity,series-d-plus,0,1,https://payloadspace.com/cesiumastro-raises-730m-reaches-valuation-above-4-5b/
+8,Fab2,fab2,Austin,,2026-08-21,556021222,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/2151752/000215175226000002/0002151752-26-000002-index.htm
+9,Apptronik,apptronik,Austin,apptronik.com,2025-01-31,403042193,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1918029/000191802925000004/0001918029-25-000004-index.htm
+10,Beneficient,beneficient,Dallas,,2021-12-07,383686422,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1775734/000177573422000002/0001775734-22-000002-index.htm
+11,BetterUp,betterup,Austin,betterup.com,2021-09-24,338999960,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1664032/000166403221000003/0001664032-21-000003-index.htm
+12,Arrive Logistics,arrive-logistics,Austin,,2021-04-28,300000000,undisclosed,unstated,0,1,https://www.builtinaustin.com/2021/04/28/arrive-logistics-300m-investment-austin-hiring
+13,ProbablyMonsters,probablymonsters,Fort Worth,probablymonsters.com,2021-06-15,250000000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1791784/000179178421000001/0001791784-21-000001-index.htm
+14,Elevate Brands,elevate-brands,Austin,sellerx.com,2021-07-12,250000000,mixed,unstated,0,1,https://www.builtinaustin.com/articles/biggest-austin-tech-fundings-2021
+15,Yesway,yesway,Fort Worth,,2020-10-01,235000000,equity,unstated,0,1,https://dallasinnovates.com/?p=168153
+16,Preventice Solutions,preventice-solutions,Houston,,2014-09-09,230336200,undisclosed,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1619391/000161939114000001/0001619391-14-000001-index.htm
+17,Infinitum Electric,infinitum-electric,Round Rock,infinitumelectric.com,2023-07-31,221000018,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1569941/000156994124000001/0001569941-24-000001-index.htm
+18,Aeglea Biotherapeutics,aeglea-biotherapeutics,Austin,aegleabio.com,2023-06-26,210000248,undisclosed,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1636282/000123191923000044/0001231919-23-000044-index.htm
+19,Fervo Energy,fervo-energy,Houston,fervoenergy.com,2025-06-11,205600000,mixed,unstated,0,1,https://techcrunch.com/2025/06/11/fervo-energy-lands-206m-in-financing-to-build-massive-geothermal-power-plant
+20,Zenbusiness,zenbusiness,Austin,zenbusiness.com,2021-11-09,200000000,equity,series-c,1,1,https://www.builtinaustin.com/articles/biggest-austin-tech-fundings-2021
+21,FreshRealm,freshrealm,Lancaster,,2025-03-01,200000000,equity,unstated,1,1,https://dallasventuredeals.beehiiv.com/p/dallas-venture-deals-march-2025
+22,Base Power,base-power,Austin,basepowercompany.com,2025-04-09,200000000,equity,series-b,0,1,https://www.citybiz.co/article/680818/base-power-raises-200m-in-series-b/
+23,Ontic,ontic,Austin,ontic.co,2025-10-14,196430327,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1808654/000180865425000004/0001808654-25-000004-index.htm
+24,Instil Bio,instil-bio,Dallas,,2020-12-30,185449881,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1789769/000178976921000001/0001789769-21-000001-index.htm
+25,ICON Technology,icon-technology,Austin,iconbuild.com,2022-02-18,185000000,equity,unstated,1,1,https://builtinaustin.com/2022/03/01/austin-top-funding-rounds-february-2022
+26,Aeglea Biotherapeutics,aeglea-biotherapeutics,Austin,aegleabio.com,2023-12-11,180000000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1636282/000120919123059745/0001209191-23-059745-index.htm
+27,Firefly Aerospace,firefly-aerospace,Cedar Park,fireflyspace.com,2023-02-02,179259400,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1860160/000186016024000001/0001860160-24-000001-index.htm
+28,Firefly Aerospace,firefly-aerospace,Cedar Park,fireflyspace.com,2024-10-31,175527885,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1860160/000186016024000003/0001860160-24-000003-index.htm
+29,Saronic,saronic,Austin,saronic.com,2024-06-28,175499911,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/2033142/000203314224000001/0002033142-24-000001-index.htm
+30,Hyla,hyla,Farmers Branch,,2011-11-08,171453228,undisclosed,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1534594/000153459411000001/0001534594-11-000001-index.htm
+31,Instil Bio,instil-bio,Dallas,,2020-06-30,170199973,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1789769/000178976920000003/0001789769-20-000003-index.htm
+32,Applied Blockchain,applied-blockchain,Dallas,,2024-09-05,160000013,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1144879/000149315224037662/0001493152-24-037662-index.htm
+33,Ollin Biosciences,ollin-biosciences,Austin,,2026-05-14,156249990,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/2141184/000214118426000002/0002141184-26-000002-index.htm
+34,The Zebra,the-zebra,Austin,thezebra.com,2021-04-12,150000000,equity,series-d-plus,0,1,https://www.builtinaustin.com/articles/biggest-austin-tech-fundings-2021
+35,Lancium Technologies,lancium-technologies,Houston,,2021-09-21,150000000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1886863/000188686321000002/0001886863-21-000002-index.htm
+36,RetailMeNot,retailmenot,Austin,retailmenot.com,2011-10-28,149999995,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1475274/000147527411000005/0001475274-11-000005-index.htm
+37,OneSource Virtual,onesource-virtual,Irving,,2015-06-04,149999994,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1524321/000152432115000005/0001524321-15-000005-index.htm
+38,Taysha Gene Therapies,taysha-gene-therapies,Dallas,tayshagtx.com,2023-08-16,149952767,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1806310/000123191923000063/0001231919-23-000063-index.htm
+39,Vascular Perfusion Solutions,vascular-perfusion-solutions,San Antonio,vascularperfusion.solutions,2025-05-16,147017491,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1779735/000128832025000004/0001288320-25-000004-index.htm
+40,BetterUp,betterup,Austin,betterup.com,2021-02-12,146749996,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1664032/000166403221000002/0001664032-21-000002-index.htm
+41,Bloem Life Enterprise,bloem-life-enterprise,Houston,,2021-10-13,145000000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1874574/000187457421000001/0001874574-21-000001-index.htm
+42,Homeward,homeward,Austin,homeward.com,2021-05-27,136499999,equity,unstated,1,1,https://www.builtinaustin.com/articles/austin-top-funding-rounds-may-2021
+43,VeraDermics,veradermics,San Antonio,,2025-10-14,134999978,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1827635/000123191925000361/0001231919-25-000361-index.htm
+44,Texas Stock Exchange,texas-stock-exchange,Dallas,txse.com,2024-03-19,132500000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/2017031/000201703124000002/0002017031-24-000002-index.htm
+45,Ambiq Micro,ambiq-micro,Austin,ambiq.com,2020-10-16,127276398,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1500412/000150041221000002/0001500412-21-000002-index.htm
+46,MicroSeismic,microseismic,Houston,microseismic.com,2010-12-28,125621146,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1509611/000150961111000002/0001509611-11-000002-index.htm
+47,Halcyon Tech,halcyon-tech,Austin,,2024-10-31,125276993,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1976365/000197636525000001/0001976365-25-000001-index.htm
+48,Hummingbird Bioscience,hummingbird-bioscience,Houston,,2021-05-17,125000000,equity,series-c,0,1,https://annualreportarchive.cprit.texas.gov/2021/media/ahkbw0s0/fy2021-product-development-milestones.pdf
+49,InsuranceZebra,insurancezebra,Austin,,2021-03-31,124999987,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1560429/000156042921000001/0001560429-21-000001-index.htm
+50,AlloVir,allovir,Houston,,2019-05-01,120000000,equity,series-b,1,1,https://houston.innovationmap.com/houston-sees-massive-growth-in-startup-venture-capital-investments-from-q1-to-q2-2639198837.html
+51,Colossal Biosciences,colossal-biosciences,Dallas,colossal.com,2025-09-01,120000000,equity,series-c,0,1,https://dallasventuredeals.beehiiv.com/p/dallas-venture-deals-september-2025
+52,ECPH,ecph,Dallas,,2021-05-06,115274999,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1702434/000170243421000001/0001702434-21-000001-index.htm
+53,Island,island,Dallas,island.io,2022-03-23,115000000,equity,series-b,0,1,https://builtin.com/dallas-fort-worth/dfw-top-funding-rounds-march-2022
+54,Zephyr AI,zephyr-ai,Dallas,,2023-10-27,111354487,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1915384/000191538424000001/0001915384-24-000001-index.htm
+55,Renibus Therapeutics,renibus-therapeutics,Southlake,renibus.com,2023-06-01,110895239,equity,unstated,1,1,https://dallasventuredeals.beehiiv.com/p/dallas-venture-deals-june-july-2023
+56,ScaleWith,scalewith,Allen,,2022-08-01,110290464,undisclosed,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1939603/000193960322000001/0001939603-22-000001-index.htm
+57,Hyla,hyla,Farmers Branch,,2013-10-25,105000020,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1534594/000131586313000504/0001315863-13-000504-index.htm
+58,Homeward,homeward,Austin,homeward.com,2020-05-14,105000000,equity,unstated,1,1,https://www.builtinaustin.com/2021/01/04/biggest-austin-tech-fundings-2020
+59,Hedera Hashgraph,hedera-hashgraph,Dallas,,2018-07-31,104467509,undisclosed,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1747972/000174797218000003/0001747972-18-000003-index.htm
+60,Compass Datacenters,compass-datacenters,Dallas,,2016-06-23,100673346,undisclosed,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1555595/000155559516000001/0001555595-16-000001-index.htm
+61,SparkCognition,sparkcognition,Austin,sparkcognition.com,2019-10-08,100000000,equity,series-c,0,1,https://www.builtinaustin.com/articles/biggest-austin-tech-funding-2019
+62,Axiom Space,axiom-space,Houston,axiomspace.com,2020-03-01,100000000,equity,series-a,0,1,https://houston.innovationmap.com/tag/vc
+63,Island,island,Dallas,island.io,2022-02-01,100000000,undisclosed,unstated,0,1,https://builtin.com/articles/dallas-top-funding-rounds-february-2022
+64,Apna Time,apna-time,Frisco,,2021-10-25,99999955,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1783127/000178312721000003/0001783127-21-000003-index.htm
+65,Taysha Gene Therapies,taysha-gene-therapies,Dallas,tayshagtx.com,2020-08-01,95999816,equity,series-b,1,1,https://dallasinnovates.com/?p=168153
+66,CoRegen,coregen,Houston,,2025-07-09,93390000,equity,unstated,1,1,https://www.biospace.com/press-releases/coregen-inc-closes-more-than-93-million-financing
+67,ZeroStack,zerostack,Dallas,,2026-07-20,92103510,undisclosed,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1790169/000091228226001016/0000912282-26-001016-index.htm
+68,Alleviant Medical,alleviant-medical,Austin,alleviantmedical.com,2024-12-19,90799983,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1727002/000172700225000001/0001727002-25-000001-index.htm
+69,Vapor IO,vapor-io,Austin,,2020-01-22,90000000,equity,series-c,0,1,https://www.builtinaustin.com/2021/01/04/biggest-austin-tech-fundings-2020
+70,Rarefied Atmosphere,rarefied-atmosphere,Austin,,2021-12-17,89999992,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1775418/000156761922000445/0001567619-22-000445-index.htm
+71,Armor Defense,armor-defense,Richardson,,2017-03-29,88883924,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1481353/000170367317000002/0001703673-17-000002-index.htm
+72,Infinitum Electric,infinitum-electric,Round Rock,infinitumelectric.com,2022-02-01,87924620,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1569941/000156994122000004/0001569941-22-000004-index.htm
+73,RetailMeNot,retailmenot,Austin,retailmenot.com,2010-11-24,87001833,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1475274/000147527413000003/0001475274-13-000003-index.htm
+74,Baicells Technologies,baicells-technologies,Plano,,2019-11-01,85000000,equity,series-c,0,1,https://dallasinnovates.com/startup-funding-who-got-the-money-in-2019/
+75,Coherent Logix,coherent-logix,Austin,coherentlogix.com,2023-03-07,85000000,equity,unstated,0,1,https://www.builtinaustin.com/articles/austin-top-funding-round-march-2023
+76,Harbor Health Team,harbor-health-team,Austin,harborhealth.com,2025-08-27,83690405,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1945095/000194509525000002/0001945095-25-000002-index.htm
+77,Ambiq Micro,ambiq-micro,Austin,ambiq.com,2023-08-31,83221578,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1500412/000150041224000003/0001500412-24-000003-index.htm
+78,Mirna Therapeutics,mirna-therapeutics,Austin,,2019-06-11,79999992,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1527599/000177754719000002/0001777547-19-000002-index.htm
+79,Nominal,nominal,Austin,,2026-02-13,79997926,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1956231/000195623126000001/0001956231-26-000001-index.htm
+80,ColubrisMX,colubrismx,Houston,,2021-04-16,76076973,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1694306/000169430621000002/0001694306-21-000002-index.htm
+81,NEXT Renewable Fuels,next-renewable-fuels,Houston,,2023-04-14,75000000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1755471/000110465923053263/0001104659-23-053263-index.htm
+82,ECPH,ecph,Dallas,,2022-05-16,74609369,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1702434/000170243426000001/0001702434-26-000001-index.htm
+83,Pallidus,pallidus,Houston,,2022-11-18,74089988,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1661152/000166115222000002/0001661152-22-000002-index.htm
+84,Cart.com,cart-com,Houston,cart.com,2025-04-11,73681890,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1856459/000200410925000007/0002004109-25-000007-index.htm
+85,Fabric.AI,fabric-ai,Round Rock,,2026-04-27,73075000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1086745/000149315226020911/0001493152-26-020911-index.htm
+86,MicroTransponder,microtransponder,Austin,microtransponder.com,2022-09-21,73000000,equity,series-d-plus,1,1,https://builtinaustin.com/articles/austin-top-funding-rounds-september-2022
+87,Hydra Host,hydra-host,Dallas,hydrahost.com,2026-03-04,70041369,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1847209/000184720926000001/0001847209-26-000001-index.htm
+88,Bestow,bestow,Dallas,bestow.com,2020-12-01,70000000,equity,series-c,1,1,https://dallasinnovates.com/?p=168153
+89,Apna Time,apna-time,Frisco,,2021-06-01,69999983,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1783127/000178312721000002/0001783127-21-000002-index.htm
+90,OncoNano Medicine,onconano-medicine,Southlake,onconano.com,2020-10-15,68407469,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1735726/000173572621000003/0001735726-21-000003-index.htm
+91,Pivot3,pivot3,Austin,,2016-02-23,67181719,undisclosed,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1316752/000131675217000001/0001316752-17-000001-index.htm
+92,VeraDermics,veradermics,San Antonio,,2024-11-25,66567075,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1827635/000182763524000001/0001827635-24-000001-index.htm
+93,Persona AI,persona-ai,Houston,personainc.ai,2026-08-28,65363626,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/2107493/000210749326000002/0002107493-26-000002-index.htm
+94,Rarefied Atmosphere,rarefied-atmosphere,Austin,,2022-11-16,64999940,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1775418/000177541823000001/0001775418-23-000001-index.htm
+95,Wander.com,wander-com,Austin,wander.com,2025-05-28,64099826,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1874698/000187469826000002/0001874698-26-000002-index.htm
+96,Quext,quext,Lubbock,onequext.com,2022-06-16,63000000,equity,unstated,0,1,https://www.finsmes.com/2022/06/quext-raises-63m-valued-at-350m.html
+97,Tango Networks,tango-networks,Frisco,,2017-11-21,62903829,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1459426/000145942621000001/0001459426-21-000001-index.htm
+98,EDST,edst,Lubbock,,2022-06-10,62776000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1935770/000089706922000441/0000897069-22-000441-index.htm
+99,Beneficient,beneficient,Dallas,,2024-03-06,62096231,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1775734/000177573424000010/0001775734-24-000010-index.htm
+100,Apollo Endosurgery,apollo-endosurgery,Austin,,2013-12-02,60727392,undisclosed,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1369432/000136943213000003/0001369432-13-000003-index.htm
+101,CS Disco,cs-disco,Austin,,2020-09-29,60000563,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1625641/000162564120000001/0001625641-20-000001-index.htm
+102,ScaleFactor,scalefactor,Austin,scalefactor.com,2019-08-08,60000000,equity,series-c,1,1,https://www.builtinaustin.com/articles/biggest-austin-tech-funding-2019
+103,TMGcore,tmgcore,Plano,tmgcore.com,2021-03-01,60000000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1850839/000185083921000001/0001850839-21-000001-index.htm
+104,Fetch,fetch,Austin,fetchpackage.com,2021-07-21,60000000,mixed,unstated,0,1,https://www.builtinaustin.com/articles/austin-top-funding-rounds-july-2021
+105,CesiumAstro,cesiumastro,Austin,cesiumastro.com,2022-03-02,60000000,equity,series-b,1,1,https://www.builtinaustin.com/articles/austin-top-funding-rounds-march-2022
+106,La La Land Kind Cafe,la-la-land-kind-cafe,Dallas,lalalandkindcafe.com,2023-06-01,60000000,equity,unstated,1,1,https://dallasventuredeals.beehiiv.com/p/dallas-venture-deals-june-july-2023
+107,Cornami,cornami,Dallas,,2024-12-12,59864330,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1554869/000155486924000002/0001554869-24-000002-index.htm
+108,ECPH,ecph,Dallas,,2018-12-21,58315569,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1702434/000170243419000002/0001702434-19-000002-index.htm
+109,VoltaGrid,voltagrid,Houston,,2020-11-13,57600000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1831962/000183196221000001/0001831962-21-000001-index.htm
+110,Source Donor,source-donor,Austin,,2023-11-27,57553358,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1887183/000196486924000002/0001964869-24-000002-index.htm
+111,ICON Technology,icon-technology,Austin,iconbuild.com,2025-01-30,56167980,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1751463/000175146325000001/0001751463-25-000001-index.htm
+112,Overhaul,overhaul,Austin,,2024-12-23,55000013,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1662428/000166242825000004/0001662428-25-000004-index.htm
+113,BigCommerce,bigcommerce,Austin,bigcommerce.com,2014-11-18,55000000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1626450/000162645014000002/0001626450-14-000002-index.htm
+114,Volusion,volusion,Austin,,2015-01-01,55000000,undisclosed,unstated,0,1,https://www.builtinaustin.com/articles/2015-annual-report
+115,Elevate Brands,elevate-brands,Austin,sellerx.com,2021-11-09,55000000,equity,unstated,0,1,https://www.builtinaustin.com/articles/biggest-austin-tech-fundings-2021
+116,Aravive,aravive,Houston,,2014-02-14,54999991,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1513818/000128864914000002/0001288649-14-000002-index.htm
+117,Workrise,workrise,Austin,workrise.com,2019-06-10,54998833,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1609236/000160923619000006/0001609236-19-000006-index.htm
+118,Apollo Endosurgery,apollo-endosurgery,Austin,,2016-12-29,54432580,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1369432/000136943217000001/0001369432-17-000001-index.htm
+119,Apollo Endosurgery,apollo-endosurgery,Austin,,2011-10-25,52724242,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1369432/000136943212000001/0001369432-12-000001-index.htm
+120,Royal Markets,royal-markets,Austin,royal.io,2021-11-10,52074996,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1874622/000187462221000009/0001874622-21-000009-index.htm
+121,Quaise Energy,quaise-energy,Houston,quaise.energy,2022-01-24,51990988,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1813993/000181399322000006/0001813993-22-000006-index.htm
+122,Topgolf,topgolf,Dallas,,2011-01-11,51713123,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1510734/000151073411000003/0001510734-11-000003-index.htm
+123,Fairway Energy Partners,fairway-energy-partners,Houston,,2015-07-08,51165400,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1647654/000164765415000001/0001647654-15-000001-index.htm
+124,Nominal,nominal,Austin,,2025-04-28,50849977,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1956231/000195623125000001/0001956231-25-000001-index.htm
+125,Indapta Therapeutics,indapta-therapeutics,Houston,indapta.com,2025-09-24,50800176,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1910175/000191017525000003/0001910175-25-000003-index.htm
+126,HiddenLayer,hiddenlayer,Leander,hiddenlayer.com,2023-07-21,50249922,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1931200/000094787124000171/0000947871-24-000171-index.htm
+127,Radiate,radiate,Fort Worth,,2018-01-24,50200000,undisclosed,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1698114/000169811418000001/0001698114-18-000001-index.htm
+128,Paradromics,paradromics,Austin,paradromics.com,2023-03-21,50141276,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1668302/000193459823000003/0001934598-23-000003-index.htm
+129,Bestow,bestow,Dallas,bestow.com,2020-02-01,50000000,equity,series-b,1,1,https://dallasinnovates.com/?p=168153
+130,Reata Pharmaceuticals,reata-pharmaceuticals,Plano,,2020-06-24,50000000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1358762/000135876220000001/0001358762-20-000001-index.htm
+131,UpEquity,upequity,Austin,upequity.com,2021-10-20,50000000,equity,series-a,0,1,https://builtinaustin.com/2021/11/01/austin-top-funding-rounds-october-2021
+132,Firefly Aerospace,firefly-aerospace,Cedar Park,fireflyspace.com,2022-03-22,50000000,undisclosed,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1860160/000186016022000001/0001860160-22-000001-index.htm
+133,Nauticus Robotics,nauticus-robotics,Webster,,2024-01-30,50000000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1849820/000121390024016284/0001213900-24-016284-index.htm
+134,Cart.com,cart-com,Houston,cart.com,2024-12-04,50000000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1856459/000185645924000003/0001856459-24-000003-index.htm
+135,Aceable,aceable,Austin,aceable.com,2020-12-15,49999999,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1653950/000165395020000001/0001653950-20-000001-index.htm
+136,CS Disco,cs-disco,Austin,,2019-01-15,49999998,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1625641/000162564119000002/0001625641-19-000002-index.htm
+137,FreshRealm,freshrealm,Lancaster,,2021-07-09,49925000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1863754/000143774922027420/0001437749-22-027420-index.htm
+138,VaaS International,vaas-international,Fort Worth,,2015-04-02,49500000,undisclosed,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1639818/000163981815000002/0001639818-15-000002-index.htm
+139,VaaS International,vaas-international,Fort Worth,,2015-04-08,49500000,undisclosed,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1639818/000163981815000003/0001639818-15-000003-index.htm
+140,WIN Reality,win-reality,Austin,,2022-05-04,48872625,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1929273/000192927322000001/0001929273-22-000001-index.htm
+141,Real Page,real-page,Richardson,realpage.com,2018-04-19,48033273,undisclosed,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1286225/000128622518000014/0001286225-18-000014-index.htm
+142,Turnkey Vacation Rentals,turnkey-vacation-rentals,Austin,turnkeyvr.com,2019-07-23,48000000,undisclosed,unstated,0,1,https://www.builtinaustin.com/articles/biggest-austin-tech-funding-2019
+143,Albedo,albedo,Austin,albedo.com,2022-09-07,48000000,equity,series-a,1,1,https://builtinaustin.com/articles/austin-top-funding-rounds-september-2022
+144,Recuro Health,recuro-health,Coppell,,2023-04-11,47000000,equity,series-b,0,1,https://dallasinnovates.com/recuro-health-secures-47m-in-series-b-funding-for-its-digital-medical-home/
+145,Shattuck Labs,shattuck-labs,Austin,,2018-05-15,46618910,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1680367/000168036718000003/0001680367-18-000003-index.htm
+146,Cornami,cornami,Dallas,,2021-10-06,46266028,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1554869/000155486921000003/0001554869-21-000003-index.htm
+147,Phunware,phunware,Austin,phunware.com,2015-12-30,46093950,equity,unstated,1,1,https://www.siliconhillsnews.com/2015/12/30/phunware-raises-19-3-million-of-49-9-million-offering/
+148,Dosh Holdings,dosh-holdings,Austin,dosh.com,2018-04-20,45078140,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1684539/000168453918000001/0001684539-18-000001-index.htm
+149,Xeris Pharmaceuticals,xeris-pharmaceuticals,Austin,xerispharma.com,2015-12-31,45005982,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1346302/000134630216000002/0001346302-16-000002-index.htm
+150,Ambiq Micro,ambiq-micro,Austin,ambiq.com,2022-02-08,44806764,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1500412/000150041222000002/0001500412-22-000002-index.htm
+151,ImmunoGenesis,immunogenesis,Houston,immunogenesis.com,2024-03-18,44426112,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/2018057/000201805724000001/0002018057-24-000001-index.htm
+152,Pattern Bioscience,pattern-bioscience,Austin,pattern.bio,2025-07-31,44221343,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1735812/000173581225000002/0001735812-25-000002-index.htm
+153,Aeglea Biotherapeutics,aeglea-biotherapeutics,Austin,aegleabio.com,2015-03-10,44000000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1636282/000163628215000001/0001636282-15-000001-index.htm
+154,Fabric.AI,fabric-ai,Round Rock,,2023-08-07,44000000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1086745/000149315223029700/0001493152-23-029700-index.htm
+155,Alleviant Medical,alleviant-medical,Austin,alleviantmedical.com,2023-01-24,43901405,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1727002/000172700223000003/0001727002-23-000003-index.htm
+156,Gradalis,gradalis,Dallas,gradalisinc.com,2018-03-16,43900000,equity,unstated,1,1,https://dallasinnovates.com/startup-funding-who-got-the-money-in-2018/
+157,InsuranceZebra,insurancezebra,Austin,,2019-10-09,43548749,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1560429/000156042920000001/0001560429-20-000001-index.htm
+158,Post Acute Analytics,post-acute-analytics,Lewisville,,2022-03-11,43055571,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1753008/000175300825000002/0001753008-25-000002-index.htm
+159,Blockmetrix,blockmetrix,Dallas,,2022-03-08,43000000,equity,series-b,1,1,https://builtin.com/dallas-fort-worth/dfw-top-funding-rounds-march-2022
+160,Gameto,gameto,Austin,,2024-05-20,42999962,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1901628/000190162824000001/0001901628-24-000001-index.htm
+161,MetOx International,metox-international,Houston,metoxtech.com,2023-10-02,42977071,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1997543/000199754323000001/0001997543-23-000001-index.htm
+162,Radiate,radiate,Fort Worth,,2017-02-01,42840000,undisclosed,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1698114/000169811417000001/0001698114-17-000001-index.htm
+163,AgVend,agvend,Austin,agvend.com,2025-01-30,42762363,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1733761/000173376125000001/0001733761-25-000001-index.htm
+164,La La Land Kind Cafe,la-la-land-kind-cafe,Dallas,lalalandkindcafe.com,2025-10-21,42299927,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1981765/000198176525000003/0001981765-25-000003-index.htm
+165,Halcyon Tech,halcyon-tech,Austin,,2023-04-19,42250000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1976365/000197636523000001/0001976365-23-000001-index.htm
+166,Liblab,liblab,Dallas,,2022-05-18,42000000,equity,unstated,1,1,https://dallasinnovates.com/follow-the-money-web3-infrastructure-startup-raises-66m-dallas-spac-set-to-take-bus-services-firm-public-fort-worth-vc-raises-4m-for-third-fund-and-more/
+167,Mirna Therapeutics,mirna-therapeutics,Austin,,2015-03-31,41789527,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1527599/000114036115017156/0001140361-15-017156-index.htm
+168,Aravive,aravive,Houston,,2022-10-27,41560000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1513818/000143774922025070/0001437749-22-025070-index.htm
+169,OncoResponse,oncoresponse,Houston,oncoresponseinc.com,2021-03-17,40625995,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1655774/000165577421000002/0001655774-21-000002-index.htm
+170,IntraBio,intrabio,Austin,,2023-11-07,40267575,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1730493/000173049324000002/0001730493-24-000002-index.htm
+171,InforMed Data Systems,informed-data-systems,Austin,,2019-09-16,40081663,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1644327/000164432719000003/0001644327-19-000003-index.htm
+172,Reliance Health,reliance-health,Austin,getreliancehealth.com,2022-01-25,40000008,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1908845/000190884522000002/0001908845-22-000002-index.htm
+173,Immatics,immatics,Houston,,2015-08-27,40000000,mixed,unstated,0,1,https://globalventuring.com/university/immatics-us-launches-with-40m/
+174,Molecular Templates,molecular-templates,Austin,,2017-08-01,40000000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1183765/000171369517000001/0001713695-17-000001-index.htm
+175,Alkami Technology,alkami-technology,Plano,alkami.com,2017-12-26,40000000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1529274/000120919118002883/0001209191-18-002883-index.htm
+176,REX,rex,Austin,rexhomes.com,2019-11-21,40000000,equity,series-c,0,1,https://www.siliconhillsnews.com/2019/11/21/rex-raises-40-million-to-disrupt-the-real-estate-buying-and-selling-process/
+177,Eagle Eye Networks,eagle-eye-networks,Austin,een.com,2020-10-26,40000000,equity,series-d-plus,0,1,https://www.builtinaustin.com/2020/11/02/austin-top-funding-rounds-october-2020
+178,Halcyon Tech,halcyon-tech,Austin,,2023-12-01,40000000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1976365/000197636523000002/0001976365-23-000002-index.htm
+179,Episode Six,episode-six,Austin,,2023-04-28,39999956,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1977257/000197725724000002/0001977257-24-000002-index.htm
+180,RapidDeploy,rapiddeploy,Austin,,2020-08-03,39963225,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1767525/000156761921015955/0001567619-21-015955-index.htm
+181,Cart.com,cart-com,Houston,cart.com,2021-12-31,39712048,undisclosed,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1856459/000185645922000001/0001856459-22-000001-index.htm
+182,Mythic,mythic,Austin,mythic-ai.com,2019-04-18,39369985,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1691217/000169121719000002/0001691217-19-000002-index.htm
+183,Infinitum Electric,infinitum-electric,Round Rock,infinitumelectric.com,2021-05-11,38591073,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1569941/000156994121000001/0001569941-21-000001-index.htm
+184,Source Donor,source-donor,Austin,,2026-04-07,38146710,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1887183/000188718326000002/0001887183-26-000002-index.htm
+185,Sporos Bioventures,sporos-bioventures,Houston,,2021-05-01,38100000,equity,series-a,0,1,https://houston.innovationmap.com/sporos-bioventures-peter-feinberg-series-a-2652965188.html
+186,Alkami Technology,alkami-technology,Plano,alkami.com,2016-07-06,38000000,equity,unstated,1,1,https://www.dmagazine.com/healthcare-business/2016/10/dallas-biotech-startup-peloton-therapeutics-raises-largest-q3-investment-in-texas/
+187,SigmaSense,sigmasense,Austin,sigmasense.com,2023-02-15,37920960,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1687685/000168768523000001/0001687685-23-000001-index.htm
+188,Beneficient,beneficient,Dallas,,2023-08-01,37689946,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1775734/000177573423000011/0001775734-23-000011-index.htm
+189,Infinity Stones,infinity-stones,Plano,,2022-02-09,37500000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1805214/000121390022014071/0001213900-22-014071-index.htm
+190,Forward Lending,forward-lending,Austin,,2024-05-10,37396294,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1955346/000195534625000001/0001955346-25-000001-index.htm
+191,WellAware,wellaware,San Antonio,,2014-04-14,37000000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1566486/000156648614000004/0001566486-14-000004-index.htm
+192,Fetch Package,fetch-package,Austin,,2021-07-19,36653332,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1817022/000181702221000006/0001817022-21-000006-index.htm
+193,D6,d6,Sulphur Springs,,2022-03-03,36374999,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1918955/000089706922000168/0000897069-22-000168-index.htm
+194,SafeRide,saferide,San Antonio,,2023-09-15,36291824,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1714532/000171453223000005/0001714532-23-000005-index.htm
+195,Source Donor,source-donor,Austin,,2023-01-03,36284309,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1887183/000188718323000001/0001887183-23-000001-index.htm
+196,M-Files,m-files,Dallas,,,36000000,equity,unstated,0,1,https://www.dmagazine.com/frontburner/2016/04/software-companies-boost-dfws-venture-capital-investments/
+197,Orchard,orchard,Austin,,2020-01-07,36000000,equity,unstated,0,1,https://www.builtinaustin.com/articles/austin-top-funding-rounds-january
+198,Stryve Foods,stryve-foods,Plano,,2022-01-06,35000002,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1691936/000089706922000006/0000897069-22-000006-index.htm
+199,Hyla,hyla,Farmers Branch,,2011-11-08,35000000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1534594/000153459411000002/0001534594-11-000002-index.htm
+200,Shipwell,shipwell,Austin,shipwell.com,2019-10-24,35000000,equity,series-b,0,1,https://builtinaustin.com/2019/11/01/austin-top-fundings-october
+201,Solutions by Text,solutions-by-text,Addison,,2021-11-30,35000000,equity,growth,0,1,https://builtin.com/articles/dfw-top-funding-rounds-november-2021
+202,Renibus Therapeutics,renibus-therapeutics,Southlake,renibus.com,2022-02-16,35000000,equity,series-a,1,1,https://dallasinnovates.com/startup-funding-who-got-the-money-in-2019/
+203,Medix Infusion,medix-infusion,Addison,,2023-01-10,35000000,equity,series-b,0,1,https://dallasinnovates.com/addisons-medix-infusion-nets-35m-series-b-funding-for-growth-acquisitions/
+204,SpyCloud,spycloud,Austin,spycloud.com,2023-08-16,34999998,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1990920/000199092023000001/0001990920-23-000001-index.htm
+205,Solidion Technology,solidion-technology,Dallas,,2026-06-09,34995000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1881551/000188155126000001/0001881551-26-000001-index.htm
+206,Olea Networks,olea-networks,Austin,,2021-09-15,34894186,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1703128/000120919121058024/0001209191-21-058024-index.htm
+207,InforMed Data Systems,informed-data-systems,Austin,,2020-08-21,34714995,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1644327/000164432720000001/0001644327-20-000001-index.htm
+208,PureNodal,purenodal,Irving,,2023-11-20,34347300,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/2011406/000201140624000002/0002011406-24-000002-index.htm
+209,Outdoor Voices,outdoor-voices,Austin,outdoorvoices.com,2018-03-02,34072808,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1573127/000157312718000002/0001573127-18-000002-index.htm
+210,Ambiq Micro,ambiq-micro,Austin,ambiq.com,2017-06-16,34060592,equity,unstated,1,1,https://www.builtinaustin.com/2017/06/23/austin-fundings-june-week
+211,Lumos Pharma,lumos-pharma,Austin,lumos-pharma.com,2016-04-04,33999991,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1596584/000159658416000002/0001596584-16-000002-index.htm
+212,Quotapath,quotapath,Austin,quotapath.com,2022-04-11,33999976,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1744807/000174480722000001/0001744807-22-000001-index.htm
+213,Slingshot Aerospace,slingshot-aerospace,Austin,slingshotaerospace.com,2022-07-29,33704999,undisclosed,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1893211/000189321122000002/0001893211-22-000002-index.htm
+214,Indapta Therapeutics,indapta-therapeutics,Houston,indapta.com,2022-01-28,33603097,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1910175/000191017522000001/0001910175-22-000001-index.htm
+215,Jask Labs,jask-labs,Austin,,2018-07-03,32999981,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1662381/000166238119000002/0001662381-19-000002-index.htm
+216,True Medicine,true-medicine,Austin,,2025-02-18,32646741,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/2004109/000200410925000002/0002004109-25-000002-index.htm
+217,Applied Blockchain,applied-blockchain,Dallas,,2021-07-30,32500000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1144879/000093244021000041/0000932440-21-000041-index.htm
+218,Doodles Super Holdco,doodles-super-holdco,Dallas,,2022-07-19,32500000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1937107/000101297522000323/0001012975-22-000323-index.htm
+219,MicroTransponder,microtransponder,Austin,microtransponder.com,2025-03-05,32499977,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1489993/000148999325000001/0001489993-25-000001-index.htm
+220,Horse Facts,horse-facts,Austin,gettelevet.com,2023-05-08,32472646,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1796043/000179604323000001/0001796043-23-000001-index.htm
+221,Infinity Stones,infinity-stones,Plano,,2021-11-24,32400000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1805214/000121390022009162/0001213900-22-009162-index.htm
+222,Setpoint Technologies,setpoint-technologies,Austin,,2022-11-23,32375000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1956104/000195610422000001/0001956104-22-000001-index.htm
+223,Carbon Removal Co.,carbon-removal-co,Houston,,2024-09-30,32274987,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1993665/000199366524000001/0001993665-24-000001-index.htm
+224,Pivot3,pivot3,Austin,,2014-08-04,31177922,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1316752/000131675215000004/0001316752-15-000004-index.htm
+225,AST & Science,ast-science,Midland,,2019-10-16,31000000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1746128/000089706919000497/0000897069-19-000497-index.htm
+226,EndoQuest Robotics,endoquest-robotics,Houston,,2025-05-19,30744999,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/2076098/000207609825000001/0002076098-25-000001-index.htm
+227,One Model,one-model,Austin,onemodel.co,2023-07-27,30683875,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1721327/000172132723000002/0001721327-23-000002-index.htm
+228,Niural,niural,Georgetown,,2025-06-16,30577463,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/2076036/000207603625000001/0002076036-25-000001-index.htm
+229,Shape Memory Medical,shape-memory-medical,College Station,shapemem.com,2024-02-06,30488499,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1630786/000163078624000001/0001630786-24-000001-index.htm
+230,Prometheus Hyperscale,prometheus-hyperscale,Houston,,2026-06-30,30336526,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/2145894/000214589426000002/0002145894-26-000002-index.htm
+231,Osteal Therapeutics,osteal-therapeutics,Dallas,ostealtx.com,2021-12-17,30248730,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1735936/000173593621000003/0001735936-21-000003-index.htm
+232,Pallidus,pallidus,Houston,,2023-12-05,30074991,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1661152/000166115223000001/0001661152-23-000001-index.htm
+233,Xeris Pharmaceuticals,xeris-pharmaceuticals,Austin,xerispharma.com,2017-05-17,30050443,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1346302/000134630217000002/0001346302-17-000002-index.htm
+234,AirStrip Technologies,airstrip-technologies,San Antonio,,2010-08-06,30000000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1499396/000149939610000003/0001499396-10-000003-index.htm
+235,iSIGHT Security,isight-security,Dallas,,2014-12-31,30000000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1578567/000157856715000001/0001578567-15-000001-index.htm
+236,AlloVir,allovir,Houston,,2018-09-17,30000000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1754068/000175406818000001/0001754068-18-000001-index.htm
+237,Eyevance Pharmaceuticals,eyevance-pharmaceuticals,Fort Worth,,2019-10-01,30000000,equity,unstated,1,1,https://dallasinnovates.com/startup-funding-who-got-the-money-in-2019/
+238,Solugen,solugen,Houston,solugentech.com,2020-04-01,30000000,equity,series-b,1,1,https://houston.innovationmap.com/gaurab-chakrabarti-solugen-raises-30-million-2646447371.html
+239,Coder,coder,Austin,coder.com,2020-04-15,30000000,equity,series-b,1,1,https://www.builtinaustin.com/2020/05/01/austin-top-funding-rounds-april
+240,Form Bio,form-bio,Austin,formbio.com,2022-09-27,30000000,equity,series-a,1,1,https://builtinaustin.com/articles/austin-top-funding-rounds-september-2022
+241,Taysha Gene Therapies,taysha-gene-therapies,Dallas,tayshagtx.com,2022-10-21,30000000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1806310/000180631022000001/0001806310-22-000001-index.htm
+242,Siepe,siepe,Dallas,,2024-08-22,30000000,equity,series-b,0,1,https://dallasinnovates.com/amid-private-credit-boom-dallas-fintech-siepe-lands-30m-series-b-to-expand-tech-enabled-solutions/
+243,Circuit,circuit,Austin,circuit.ai,2026-02-18,30000000,undisclosed,unstated,0,1,https://www.citybiz.co/article/808066/austin-ai-startup-circuit-raises-30m/
+244,Astromech,astromech,Dallas,astromech.com,2025-08-12,29999998,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/2081290/000208129025000001/0002081290-25-000001-index.htm
+245,VeraDermics,veradermics,San Antonio,,2026-05-01,29999997,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1827635/000182763526000020/0001827635-26-000020-index.htm
+246,CesiumAstro,cesiumastro,Austin,cesiumastro.com,2024-01-29,29999992,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1707363/000170736324000001/0001707363-24-000001-index.htm
+247,Higher Ed International,higher-ed-international,Dallas,,2020-11-10,29754747,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1848087/000184808721000001/0001848087-21-000001-index.htm
+248,Popspots,popspots,,,2022-04-14,29555553,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1796169/000179616922000003/0001796169-22-000003-index.htm
+249,OncoResponse,oncoresponse,Houston,oncoresponseinc.com,2015-09-30,29499000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1655774/000165577417000001/0001655774-17-000001-index.htm
+250,Albedo,albedo,Austin,albedo.com,2023-10-25,29363260,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1934425/000193442523000001/0001934425-23-000001-index.htm
+251,ECPH,ecph,Dallas,,2017-03-27,29309693,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1702434/000170243417000002/0001702434-17-000002-index.htm
+252,ScaleFactor,scalefactor,Austin,scalefactor.com,2018-12-21,29249989,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1737045/000173704519000001/0001737045-19-000001-index.htm
+253,Ambiq Micro,ambiq-micro,Austin,ambiq.com,2018-06-14,29050410,equity,unstated,1,1,https://www.builtinaustin.com/articles/austin-tech-funding-june-2018
+254,Fetch,fetch,Austin,fetchpackage.com,2022-02-08,29000000,equity,series-c,0,1,https://www.prnewswire.com/news-releases/fetch-grows-alongside-multifamily-package-volume-301477515.html?tc
+255,Vividly,vividly,Tomball,,2024-12-20,29000000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1854628/000185462825000001/0001854628-25-000001-index.htm
+256,Securonix,securonix,Addison,,2017-09-01,28999998,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1716775/000171677517000001/0001716775-17-000001-index.htm
+257,Texas Stock Exchange,texas-stock-exchange,Dallas,txse.com,2024-09-30,28750000,equity,unstated,1,1,https://dallasinnovates.com/the-last-word-governor-abbott-on-the-impact-of-the-dallas-based-texas-stock-exchange/
+258,Workrise,workrise,Austin,workrise.com,2020-03-09,28699542,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1609236/000160923620000001/0001609236-20-000001-index.htm
+259,CollabIP,collabip,Austin,,2016-01-29,28662504,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1572226/000157222620000002/0001572226-20-000002-index.htm
+260,Tiff's Treats,tiff-s-treats,Austin,,2021-11-15,28344496,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1641767/000164176721000002/0001641767-21-000002-index.htm
+261,Topgolf,topgolf,Dallas,,2011-01-10,28286876,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1510734/000151073411000002/0001510734-11-000002-index.htm
+262,Metatheory,metatheory,Galveston,metatheory.gg,2022-05-13,28257918,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1947631/000194763122000001/0001947631-22-000001-index.htm
+263,Paradromics,paradromics,Austin,paradromics.com,2021-01-15,28230600,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1668302/000166830221000003/0001668302-21-000003-index.htm
+264,CrowdStreet,crowdstreet,Austin,crowdstreet.com,2022-06-21,28194293,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1575074/000157507422000002/0001575074-22-000002-index.htm
+265,Expressable,expressable,Austin,,2024-05-03,28158177,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1857689/000185768924000004/0001857689-24-000004-index.htm
+266,MetOx International,metox-international,Houston,metoxtech.com,2021-11-01,28144500,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1293710/000129371022000001/0001293710-22-000001-index.htm
+267,CoRegen,coregen,Houston,,,28000000,equity,unstated,0,1,https://www.biospace.com/press-releases/coregen-inc-closes-more-than-93-million-financing
+268,Tvardi Therapeutics,tvardi-therapeutics,Houston,tvarditherapeutics.com,2024-12-30,28000000,equity,unstated,0,1,https://houston.innovationmap.com/tvardi-cara-therapeutics-merger-2670691868.html
+269,Silvercar,silvercar,,,2015-12-17,27984850,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1544457/000154445716000002/0001544457-16-000002-index.htm
+270,Equal Platform Solutions,equal-platform-solutions,Austin,,2025-11-18,27894992,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/2126948/000095010326007144/0000950103-26-007144-index.htm
+271,Infrastructure Networks,infrastructure-networks,Houston,inetlte.com,2018-09-14,27712848,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1590956/000159095618000001/0001590956-18-000001-index.htm
+272,ZS Pharma,zs-pharma,Coppell,,2012-10-09,27600001,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1459266/000145926612000002/0001459266-12-000002-index.htm
+273,Yalochat,yalochat,Houston,,2021-04-28,27499965,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1819234/000181923421000002/0001819234-21-000002-index.htm
+274,Atana Elements,atana-elements,Houston,atanaelements.com,2026-02-13,27499923,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/2117531/000211753126000001/0002117531-26-000001-index.htm
+275,Recuro Health,recuro-health,Coppell,,2022-08-15,27262308,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1879840/000187984022000001/0001879840-22-000001-index.htm
+276,Life by Spot,life-by-spot,Austin,,2022-05-11,27099985,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1761803/000176180322000004/0001761803-22-000004-index.htm
+277,Opcity,opcity,Austin,realtor.com,2017-05-10,27000000,equity,series-a,1,1,https://www.builtinaustin.com/2017/12/29/top-fundings-austin-tech-2017
+278,Interstate Equipment Co,interstate-equipment-co,Royse City,,2026-02-05,27000000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/2114440/000211444026000006/0002114440-26-000006-index.htm
+279,Verifiable,verifiable,Austin,verifiable.com,2023-04-24,26999987,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1873843/000187384323000003/0001873843-23-000003-index.htm
+280,Gameto,gameto,Austin,,2021-12-10,26999944,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1901628/000190162822000005/0001901628-22-000005-index.htm
+281,Vaxxinity,vaxxinity,Dallas,,2021-03-17,26960008,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1851657/000185165721000003/0001851657-21-000003-index.htm
+282,Fetch Package,fetch-package,Austin,,2022-02-01,26783269,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1817022/000181702222000002/0001817022-22-000002-index.htm
+283,Phunware,phunware,Austin,phunware.com,2014-03-14,26533257,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1603498/000160349814000001/0001603498-14-000001-index.htm
+284,Coya Therapeutics,coya-therapeutics,Houston,coyatherapeutics.com,2023-12-05,26484515,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1835022/000149315223045524/0001493152-23-045524-index.htm
+285,Topgolf,topgolf,Dallas,,2013-08-30,26360257,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1510734/000151073413000002/0001510734-13-000002-index.htm
+286,Fervo Energy,fervo-energy,Houston,fervoenergy.com,2021-03-18,26323996,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1853868/000185386821000001/0001853868-21-000001-index.htm
+287,RepeatMD,repeatmd,Houston,repeatmd.com,2023-06-02,26320000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1962782/000196278223000004/0001962782-23-000004-index.htm
+288,Kony,kony,Austin,,2018-07-25,26000000,equity,unstated,1,1,https://www.builtinaustin.com/2018/08/02/austin-funding-roundup-july-2018
+289,ClearDATA,cleardata,Austin,cleardata.com,2018-09-27,26000000,equity,unstated,1,1,https://www.builtinaustin.com/articles/austin-fundings-month-september-2018
+290,Cysiv,cysiv,Irving,,2020-02-01,26000000,equity,series-a,0,1,https://dallasinnovates.com/?p=168153
+291,iBio,ibio,Bryan,,2026-01-08,25985431,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1420720/000110465926005775/0001104659-26-005775-index.htm
+292,TFF Pharmaceuticals,tff-pharmaceuticals,Austin,tffpharma.com,2020-08-10,25913560,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1733413/000121390020022897/0001213900-20-022897-index.htm
+293,Shattuck Labs,shattuck-labs,Austin,,2020-01-31,25379957,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1680367/000168036720000002/0001680367-20-000002-index.htm
+294,Contractual Holdco Management,contractual-holdco-management,Fort Worth,,2023-10-10,25369491,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1998221/000199822124000002/0001998221-24-000002-index.htm
+295,Quantum Loophole,quantum-loophole,Austin,,2021-06-23,25291492,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1811035/000181103521000002/0001811035-21-000002-index.htm
+296,ZeroStack,zerostack,Dallas,,2025-09-26,25168106,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1790169/000091228225001058/0000912282-25-001058-index.htm
+297,ZS Pharma,zs-pharma,Coppell,,2014-02-28,25000000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1459266/000145926614000001/0001459266-14-000001-index.htm
+298,Armor Defense,armor-defense,Richardson,,2014-04-14,25000000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1481353/000148135314000001/0001481353-14-000001-index.htm
+299,ClearDATA,cleardata,Austin,cleardata.com,2015-05-08,25000000,equity,unstated,1,0,https://www.sec.gov/Archives/edgar/data/1521828/000152182815000001/0001521828-15-000001-index.htm
+300,Noveon Magnetics,noveon-magnetics,San Marcos,urbanminingco.com,2016-06-14,25000000,equity,series-a,0,1,https://www.siliconhillsnews.com/2016/06/14/urban-mining-gets-25-million-in-venture-capital/

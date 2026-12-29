@@ -89,7 +89,8 @@ function shift(day, n, unit) {            // unit > 0: that many months per step
 const TOKEN = /(\d{4})-(\d{2})(?:-(\d{2}))?(?![\d-])|(\d{1,2})\/(\d{1,2})\/(\d{4})(?!\d)|(\$\s?)?(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(k|mm|mn|mil|m|bn|b)?(?![\p{L}\p{N}])|[\p{L}\p{N}]+(?:['’][\p{L}]+)*|[<>]=?|[^\s\p{L}\p{N},.;:!?()"'“”‘’\-–—/&]/giu;
 // Words with their place in the text. Numbers keep their value, unit and whether they are written as money.
 export function tokens(text) {
-  return [...text.matchAll(TOKEN)].map(m => {
+  // a plus inside a name ("Bio+Health") joins two words; after a number ("$5M+") it still means "or more"
+  return [...text.matchAll(TOKEN)].filter(m => m[0] !== '+' || !/\p{L}\+\p{L}/u.test(text.slice(m.index - 1, m.index + 2)) || /\d[kmb]$/i.test(text.slice(0, m.index))).map(m => {
     const k = { s: m.index, e: m.index + m[0].length, t: m[0].normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’']s$/, '').replace(/’/g, "'") };
     const day = (y, mo, d) => { if (mo >= 1 && mo <= 12 && d >= 1 && d <= monthEnd(y, mo)) k.span = { from: iso(y, mo, d), to: iso(y, mo, d) }; };
     if (m[3]) day(+m[1], +m[2], +m[3]); else if (m[1]) { if (+m[2] >= 1 && +m[2] <= 12) k.span = months(+m[1], +m[2], +m[2]); }

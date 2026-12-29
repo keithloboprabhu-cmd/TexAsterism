@@ -97,7 +97,7 @@ for name, ids, amt, basis, day in con.execute("""SELECT c.name, r.event_ids, r.a
     ids = json.loads(ids)
     fds, news = [i for i in ids if i.startswith("formd:")], [i for i in ids if i.startswith("news:")]
     for f in fds:
-        new_pairs = [n for n in news if f in BEFORE and n in BEFORE and BEFORE[f] != BEFORE[n]]
+        new_pairs = [n for n in news if f in BEFORE and n in BEFORE and BEFORE[f] != BEFORE[n] and ev[n][2] is not None]
         if not new_pairs or (f, name) in listed or any(d["company"] == name and f in (d["a"], d["b"]) for d in DEC):
             continue
         det = json.loads(ev[f][4])
@@ -109,11 +109,23 @@ for name, ids, amt, basis, day in con.execute("""SELECT c.name, r.event_ids, r.a
                      "reason": f"The announcement falls in the offering's selling period (first sale to last filing, 45 days either side) or reports the amount offered; the old rule kept them apart because the amounts differed by more than 1.25x or the dates were measured only from the first sale. Round now: {day} {M(amt) if amt else 'no amount'} ({basis}).",
                      "source_url": ev[new_pairs[0]][5], "counted_before": "", "round_now": f"{day} {M(amt) if amt else 'no amount'} ({basis})"})
 
+# ---- rule 8: an undated announcement that is the dated round of the same amount ---------------------------------
+for name, ids, amt, basis, day in con.execute("""SELECT c.name, r.event_ids, r.amount, r.amount_basis, r.date FROM analytics.round r JOIN analytics.company c USING (company_id)
+                                                WHERE c.tracked AND r.date IS NOT NULL AND r.n_sources > 1 ORDER BY r.amount DESC NULLS LAST""").fetchall():
+    ids = json.loads(ids)
+    for u in [i for i in ids if i in ev and ev[i][1] == "round" and ev[i][2] is None and ev[i][3]]:
+        others = [i for i in ids if i != u]
+        rows.append({"set": "undated-report", "company": name, "record_a": f"news:nd:{int(ev[u][3])}", "record_b": others[0] if others[0].startswith("formd:") else f"news:{ev[others[0]][2]}:{int(ev[others[0]][3] or 0) or ''}",
+                     "a_detail": f"announced with no date, {M(ev[u][3])}", "b_detail": f"round dated {day}, {M(amt) if amt else 'no amount'}",
+                     "decision": "same money", "decided_by": "rule 8 (undated report of a dated round)",
+                     "reason": "A year list or quarterly report repeats, with no date, an amount that a dated source of the same company already records to within 1%, in the same year or the next. It was listed as a second round; it is now one more source of the dated round.",
+                     "source_url": ev[u][5], "counted_before": M(ev[u][3] + (amt or 0)), "round_now": f"{day} {M(amt) if amt else 'no amount'} ({basis})"})
+
 LEFT = [  # looked at, not joined
     ("TrueLeap", "formd, first sale 2025-09-15, $4.13M sold to 21 investors", "news:2026-01-01:3300000", "not decided: left as two rounds", "The article says a $3.3M seed round 'closed ... in January' 2026; the filing reported $4.13M sold four months earlier. The filing is larger than the round the news calls closed, so the two may be different securities. No page read settles it.", "https://energycapitalhtx.com/houston-energy-startups-q1-q2-2026-funding"),
     ("Astromech", "formd, first sale 2025-08-12 $30.0M and 2026-03-12 $10.5M", "news:2026-08-01:20000000", "not decided: left as three rounds", "The newsletter reports $20M in August 2026; neither filing matches it in amount or date and no source ties them.", "https://dallasventuredeals.beehiiv.com/p/dallas-venture-deals-august-2026"),
     ("Island", "news:2022-02-01:100000000", "news:2022-03-23:115000000", "different money", "Built In lists $100M on 1 February 2022 ('this funding', kind not stated) and a $115M Series B on 23 March 2022 as separate entries seven weeks apart. Kept as two; the February figure is not counted as equity because no source says what it was.", "https://builtin.com/articles/dallas-top-funding-rounds-february-2022"),
-    ("Kettle & Fire, Command Zero, BioGene Therapeutics, Apollo Information Systems and others", "Form D", "Form D", "not decided: left separate", "Pairs of filings with the same total but different dates of first sale (17 pairs under $10M). Whether the second is a new raise or a re-filed notice cannot be told from the filing index, and sec.gov pages are read only by the pipeline.", ""),
+    ("Kettle & Fire, Command Zero, BioGene Therapeutics, Apollo Information Systems and others", "Form D", "Form D", "not decided: left separate", "98 pairs of filings by one company report the same total sold within a year of each other with different dates of first sale ($59.7M at one of each pair; the largest is $8.0M). A company that raises the same round sum twice looks the same as a notice filed again, and the filing index does not say which; sec.gov pages are read only by the pipeline.", ""),
 ]
 for name, a, b, decision, why, src in LEFT:
     rows.append({"set": "found-later", "company": name, "record_a": a, "record_b": b, "a_detail": "", "b_detail": "", "decision": decision, "decided_by": "reading", "reason": why, "source_url": src, "counted_before": "", "round_now": ""})

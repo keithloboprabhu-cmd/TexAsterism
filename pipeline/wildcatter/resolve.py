@@ -145,7 +145,7 @@ def score_pair(a: dict, b: dict) -> tuple[float, str, dict]:
     score, rule, ev = _score_pair(a, b)
     if (a.get("renamed_to") == b["norm"] or b.get("renamed_to") == a["norm"]) and score >= ACCEPT:
         return max(score, 0.95), rule + "+reviewed_rename", ev     # a person or reviewer checked this pair of names
-    if score < ACCEPT or rule.startswith("shared_") or not (a.get("added") or b.get("added")):
+    if score < ACCEPT or rule.startswith("shared_") or rule == "own_website" or not (a.get("added") or b.get("added")):
         return score, rule, ev
     if rule == "domain+name":
         alike = (a["sq"] == b["sq"] or a["sqcore"] in b["sq"] or b["sqcore"] in a["sq"]
@@ -357,7 +357,7 @@ def run(con, kind: str = "company") -> dict:
     core_of = lambda ms: ([m for m in ms if m["source"] not in added and m["family"] != "company_site"]      # noqa: E731
                           or [m for m in ms if m["family"] != "company_site"] or ms)
     # earlier companies name themselves first, so their page addresses do not move
-    for root, members in sorted(groups.items(), key=lambda kv: (all(m["source"] in added or m["family"] == "company_site" for m in kv[1]), min(m["id"] for m in core_of(kv[1])))):
+    for root, members in sorted(groups.items(), key=lambda kv: (all(m["family"] == "company_site" for m in kv[1]), all(m["source"] in added or m["family"] == "company_site" for m in kv[1]), min(m["id"] for m in core_of(kv[1])))):
         everyone, members = members, list(core_of(members))
         members.sort(key=lambda m: (SOURCE_NAME_RANK.get(fam[m["id"]], 9), -len(m["name"]), m["id"]))
         # most common normalised form wins; ties go to the best-ranked source's spelling

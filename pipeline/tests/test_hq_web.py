@@ -112,6 +112,7 @@ def place(result):
     ("Acme Robotics is based in Tallinn, Estonia.", ("Tallinn", None, "Estonia")),
     ("Acme Robotics is based in Toronto, Ontario.", ("Toronto", None, "Canada")),
     ("We are based in the San Francisco Bay Area.", (None, "CA", "US")),
+    ("Based in South San Francisco, Acme Robotics builds arms.", ("South San Francisco", "CA", "US")),
     ("We are headquartered in Texas.", (None, "TX", "US")),
 ])
 def test_a_sentence_that_says_so(text, want):
@@ -187,6 +188,7 @@ def test_the_only_address_in_the_contact_block():
     "<p>2202 Oak Rd. PO Box 210129</p><p>Dallas, TX 75211</p>",                              # where payments go
     "<p>Mailing address</p><p>2 Oak Ave</p><p>Austin, TX 78701</p>",
     "<p>Returns: 2 Oak Ave</p><p>Austin, TX 78701</p>",
+    "<p>4 bed, 3484 sq ft</p><p>2912 Oak Pkwy, Flower Mound, TX 75022</p><p>View home</p>",    # something they sell
     "<p>2 Oak Ave, PMB 311</p><p>Austin, TX 78701</p>",                                      # a rented mailbox
     "<p>8 Oak Ave, Wilmington, DE 19801</p>",                                                # where companies register
     "<p>1 Oak Ave, Austin, TX 02110</p>",                                                    # ZIP and state disagree
@@ -239,6 +241,7 @@ def test_the_site_must_be_the_companys_own():
     page = "<p>We are headquartered in Austin, Texas.</p>"
     assert read(page, title="Big Parent", name="Widgetry", domain="bigparent.test")[0] == "not_named"
     assert read(page + "<p>Widgetry joined us in 2020.</p>", title="Big Parent", name="Widgetry", domain="bigparent.test")[0] == "not_named"
+    assert read(page, title="ACMETOTO Slot Online | Acme Robotics")[0] == "parked"
     assert read("<p>This domain is for sale. Austin, TX 78701</p>")[0] == "parked"
 
 
@@ -261,6 +264,12 @@ def test_a_website_joins_only_the_company_that_uses_it():
               site_rec(mention_id="c", domain=None, city="Austin", state="TX"), site_rec(mention_id="d", domain="acme.example")]
     recs = prepare(pd.DataFrame([site, *others]))
     assert [score_pair(recs[0], r)[0] >= ACCEPT for r in recs[1:]] == [True, False, False, False]
+
+
+def test_a_website_joins_a_company_from_an_added_out_of_state_list():
+    recs = prepare(pd.DataFrame([site_rec(mention_id="s", source="company_site", family="company_site", city="Austin", state="TX"), site_rec()]))
+    recs[1]["added"] = recs[1]["remote"] = True
+    assert score_pair(*recs)[:2] == (0.97, "own_website")
 
 
 def small_db(tmp_path, monkeypatch, rows, extra_locations=()):

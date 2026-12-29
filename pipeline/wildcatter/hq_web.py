@@ -111,7 +111,7 @@ def _title(city: str) -> str:
     c = " ".join(city.split()).strip(" ,.")
     if c.lower() == "new york city":
         return "New York"
-    return re.sub(r"(?<=[ -])(Of|The|On|In|Du|De|La)(?= )", lambda m: m.group(0).lower() if m.group(0) in ("Of", "On", "In") else m.group(0), c.title()) if c.isupper() or c.islower() else c
+    return re.sub(r"(?<=[ -])(Of|The|On|In|Du|De|La)(?= )", lambda m: m.group(0).lower() if m.group(0) in ("Of", "On", "In") else m.group(0), c.title()) if c.isupper() or re.search(r"(^| )(?!of |the |on |in |de |la |del |upon )[a-z]", c) else c
 
 
 Loc = tuple[str | None, str | None, str]          # city, two-letter state (US only), country
@@ -131,7 +131,7 @@ VAGUE = re.compile(r"\b(suburbs?|outskirts|outside|north of|south of|east of|wes
 
 def place_at(text: str) -> tuple[Loc, int] | None:
     """The place named at the very start of `text`, and where the name ends."""
-    lead = FILLER.match(text)
+    lead = None if _place_at(text) else FILLER.match(text)          # "South San Francisco" is a city, "sunny San Diego" is not its name
     start = lead.end() if lead else 0
     vague = bool(lead and VAGUE.search(lead.group(0)))
     if m := re.match(r"greater\s+|metro\s+", text[start:], re.I):
@@ -187,7 +187,7 @@ NOT_THEIRS = re.compile(
     r"548 market|2261 market|340 s\.? lemon|2093 philadelphia|1111b s\.? governors|113 barksdale|registered agent|\bpmb\b|440 n(orth|\.)? barranca|9450 s\.?w\.? gemini|"
     r"1178 broadway|228 park ave|99 wall st|244 (5th|fifth)|447 broadway|169 madison|5830 e(ast|\.)? 2nd|1910 thomes|312 w(est|\.)? 2nd|1621 central|300 delaware|4445 corporation l|"
     r"3 germay|600 n\.? broad|2055 limestone|1968 s\.? coast|1321 upland|2028 e(ast|\.)? ben white|3571 far west|815-?a brazos|5214f? diamond|3400 cottage way|7901 4th|1401 21st st|"
-    r"\bp\.? ?o\.? ?box|post office box|\bmail(?:ing)?\b(?! ?(?:us|:|to:|@))|\breturns?\b|\bremit|\bpayments?\b|\bwarehouse|\bfulfil|\bc/o\b|\bregistered (?:office|address)|\bunderwrit|\blockbox|\bfactory\b|"
+    r"\bp\.? ?o\.? ?box|post office box|\bmail(?:ing)?\b(?! ?(?:us|:|to:|@))|\breturns?\b|\bremit|\bpayments?\b|\bwarehouse|\bfulfil|\bc/o\b|\bregistered (?:office|address)|\bunderwrit|\blockbox|\bfactory\b|\bsq\.? ?ft\b|\b\d\.?\d? ?(?:beds?|baths?|bd|ba)\b|\bview (?:home|property|listing)|\bmove-in\b|"
     r"2443 fillmore|3739 balboa|336 e(ast|\.)? university p", re.I)
 # Many companies are registered in these states and based elsewhere, so an address there proves nothing by itself.
 REGISTRATION_STATES = {"DE", "WY"}
@@ -244,7 +244,7 @@ def other_places(line: str) -> list[Address]:
         co = COUNTRIES[m.group(2)]
         city = m.group(1)
         before, after = line[:m.start()], line[m.end():]
-        if len(city) < 3 or STREET_WORD.search(city):
+        if len(city) <= 3 or STREET_WORD.search(city):
             out.append(Address((None, None, co), False, co))                         # "Pembridge Road, United Kingdom": the city is not there
             continue
         ends = not re.search(r"\w", after) and len(line) <= 160                      # an address ends with its country; a headline goes on
@@ -402,6 +402,7 @@ def structured(orgs: list[dict]) -> list[Address]:
 # ---- who the site belongs to ----------------------------------------------------------------------------
 PARKED = re.compile(r"(domain|website)( name)? (is|may be) (for sale|available)|buy this domain|this domain (is|has|was)|domain (has )?expired|parked (free|domain)|hugedomains|sedo(parking)?\b|"
                     r"dan\.com|afternic|account (has been )?suspended|default web page|website coming soon|index of /|related searches|slot gacor|\btogel\b|\bjudi\b|situs slot|online casino", re.I)
+TAKEN_OVER = re.compile(r"\btoto\b|toto\b|\bslots?\b|\bgacor\b|\bjackpot\b|\bbetting\b|\bcasino|\bviagra\b", re.I)     # in the title: spam now sits on the site
 OWNED = re.compile(r"\b(?:is|are|now)( now)?( a)?( proud)? part of (?!the (?:solution|team|future|community|change|movement|process|conversation|problem)|our|your|a\b|an\b|every|this|something)|"
                    r"\b(?:was|been|is now|now) acquired by|\bacquired by [A-Z]|\bjoin(?:s|ed) forces with|\b(?:a|A) (?:wholly[- ]owned )?(?:subsidiary|division) of|"
                    r"\ban? (?:[A-Z][\w&.'-]+ ){1,3}(?:[Cc]ompany|[Bb]rand)\s*(?:$|\n|[.|©])", re.M)
@@ -654,7 +655,7 @@ def decide(domain: str, names: list[str], pages: list[Page], exited: bool = Fals
     if not pages:
         return "not_stated", None
     home = pages[0]
-    if PARKED.search(home.title) or (len(home.text) < 3000 and PARKED.search(home.text)):
+    if PARKED.search(home.title) or TAKEN_OVER.search(home.title) or (len(home.text) < 3000 and PARKED.search(home.text)):
         return "parked", None
     called = identify(domain, names, pages)
     if not called:

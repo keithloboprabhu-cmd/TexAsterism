@@ -124,7 +124,7 @@ When the subject is rounds, the date is the round's date.
   hint, because "Science startups" should not turn into a portfolio.
 - A short form counts only when one tracked investor alone answers to it: "Silverton" for Silverton Partners. Where
   two do, the span is unread and says so.
-- A name must stop at a comma, at the end, or at a word the parser knows. "backed by Cedar Ridge Partners LLC" is
+- A name must stop at a comma, at the end, or at a word the parser knows. "backed by Silverton Partners LLC" is
   some other firm and stays unread whole.
 - "backed by X and Y" needs both. "backed by X or Y" applies X and reports Y.
 - "with no Texas investor" is strict: the startup has at least one investor on record, every one of them has a

@@ -37,7 +37,7 @@ const start = { raised: { over: 5e6 }, round: { min: 1e7 }, awards: { min: 1e6 }
 
 // The editor under a part. `set(next)` hands back a whole filters object.
 export function edit(box, k, f, V, D, set, note) {
-  const s = f.subject || 'startups', cur = f[k], put = v => { const n = { ...f }; if (v == null || (Array.isArray(v) && !v.length)) delete n[k]; else n[k] = v; set(n); };
+  box.dataset.k = k; const s = f.subject || 'startups', cur = f[k], put = v => { const n = { ...f }; if (v == null || (Array.isArray(v) && !v.length)) delete n[k]; else n[k] = v; set(n); };
   const checks = (opts, one) => opts.map(([v, l]) => `<label><input type="${one ? 'radio' : 'checkbox'}" name="ed" value="${esc(v)}" ${(Array.isArray(cur) ? cur.includes(v) : cur === v) ? 'checked' : ''}><span>${esc(l)}</span></label>`).join('');
   const foot = k === 'subject' ? '' : `<div class="efoot"><button class="plain" data-drop>Remove this part</button></div>`, head = `<h3>${k === 'subject' ? 'What to list' : k === 'add' ? 'Add a condition' : NAME[k]}</h3>`;
   const list = (opts, one, many) => { box.innerHTML = head + `<div class="elist ${many ? 'two' : ''}">${checks(opts, one)}</div>` + (note ? `<p>${esc(note)}</p>` : '') + foot; box.onchange = () => { const v = [...box.querySelectorAll('input:checked')].map(i => i.value); one ? put(k === 'conf' || k === 'subject' ? v[0] : v) : put(v); }; };

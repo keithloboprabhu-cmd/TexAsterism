@@ -28,7 +28,8 @@ function mount(host, label) {
 function size(quiet) {
   if (!T.host) return; const b = T.host.getBoundingClientRect(), W = Math.round(b.width), H = Math.round(b.height), dpr = Math.min(2, devicePixelRatio || 1);
   if (!W || !H || (W === T.W && H === T.H && canvas.width === Math.round(W * dpr))) return;
-  T.W = W; T.H = H; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); canvas.style.width = W + 'px'; canvas.style.height = H + 'px'; T.haze = T.old = null;
+  const atHome = T.scene?.mode === 'map' && T.map && T.W && Math.abs(T.map.k / mapHome().k - 1) < .01;
+  T.W = W; T.H = H; if (atHome) T.map = T.scene.map = null; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); canvas.style.width = W + 'px'; canvas.style.height = H + 'px'; T.haze = T.old = null;
   if (!quiet && T.scene) { T.scene.onsize?.(); show(T.scene, 0); }
 }
 // ---- cameras ---------------------------------------------------------------------------------------
@@ -151,10 +152,10 @@ function axis(a) {
   g.globalAlpha = a; g.lineWidth = 1;
   for (let d = 4; d <= 10; d++) for (let k = 1; k < 10; k++) {
     const v = Math.log10(k) + d; if (v < Math.max(LO, T.cam.v0) || v > T.cam.v1) continue; const y = Math.round(py(v)) + .5; if (y > r.b || y < r.t - 1) continue;
-    if (k === 1 || (z < 1.3 && (k === 2 || k === 5))) { g.strokeStyle = C('--rule'); const q = S.quiet, from = q && y > q[1] && y < q[1] + q[3] ? q[0] + q[2] + 16 : r.l; g.beginPath(); g.moveTo(from, y); g.lineTo(r.r, y); g.stroke(); text(money(k * 10 ** d), X + dir * 12, y, { align: side === 'right' ? 'left' : 'right' }); }
+    if (k === 1 || (z < 1.3 && (k === 2 || k === 5))) { g.strokeStyle = C('--ink'); g.globalAlpha = a * (T.dark ? .085 : .12); const q = S.quiet, from = q && y > q[1] && y < q[1] + q[3] ? q[0] + q[2] + 16 : r.l; g.beginPath(); g.moveTo(from, y); g.lineTo(r.r, y); g.stroke(); g.globalAlpha = a; text(money(k * 10 ** d), X + dir * 12, y, { align: side === 'right' ? 'left' : 'right' }); }
     g.strokeStyle = C(k === 1 ? '--ink-3' : '--line'); g.beginPath(); g.moveTo(X, y); g.lineTo(X + dir * (k === 1 ? 7 : k === 5 ? 5 : 3), y); g.stroke();
   }
-  if (S.axisTitle !== false) text('Equity raised', side === 'right' ? T.W - 12 : 12, r.t - 16, { align: side === 'right' ? 'right' : 'left' });
+  if (S.axisTitle !== false) text('Equity raised', side === 'right' ? Math.min(T.W - 12, r.r + 82) : 12, r.t - 16, { align: side === 'right' ? 'right' : 'left' });
   if (hor <= T.H && foot >= r.t) { g.strokeStyle = C('--ink-3'); g.globalAlpha = a * .55; g.beginPath(); g.moveTo(0, Math.round(hor) + .5); g.lineTo(T.W, Math.round(hor) + .5); g.stroke(); g.globalAlpha = a; text(T.W < 700 ? 'none' : 'none known', X + dir * 12, foot + BAND() / 2 + 1, { align: side === 'right' ? 'left' : 'right' }); }
   g.strokeStyle = C('--ink-3'); for (const c of L().cols) { const x = px(c.x); if (x < r.l || x > r.r) continue; g.beginPath(); g.moveTo(x, r.b); g.lineTo(x, r.b + (c.n > 100 ? 7 : 4)); g.stroke(); }
   g.globalAlpha = 1;
@@ -182,7 +183,7 @@ function paint(t) {
   if (t >= 1) { prev = S.mode; names(); } S.over?.(e, pen, t); reticle();
 }
 function names() {
-  const S = T.scene; T.named = []; if (!S.names) return; const max = S.names === true ? (T.W < 700 ? 6 : 14) : S.names, r = box(), taken = (S.quiet ? [[S.quiet[0], S.quiet[1], S.quiet[0] + S.quiet[2], S.quiet[1] + S.quiet[3]]] : []).concat(S.avoid || []), size = 12.5; g.font = `500 ${size}px ${FONT}`;
+  const S = T.scene; T.named = []; T.taken = []; if (!S.names) return; const max = S.names === true ? (T.W < 700 ? 6 : 14) : S.names, r = box(), taken = (S.quiet ? [[S.quiet[0], S.quiet[1], S.quiet[0] + S.quiet[2], S.quiet[1] + S.quiet[3]]] : []).concat(S.avoid || []), size = 12.5; g.font = `500 ${size}px ${FONT}`;
   const near = new Map(), key = (x, y) => (x >> 5) + ',' + (y >> 5); for (const s of SKY.stars) if (s.a > .3) { const k = key(s.x, s.y); (near.get(k) || near.set(k, []).get(k)).push(s); }
   const busy = b => { let n = 0; for (let i = b[0] >> 5; i <= b[2] >> 5; i++) for (let j = b[1] >> 5; j <= b[3] >> 5; j++) for (const s of near.get(i + ',' + j) || []) if (s.x + s.r > b[0] && s.x - s.r < b[2] && s.y + s.r > b[1] && s.y - s.r < b[3]) n++; return n; };
   let list = SKY.stars.filter(s => s.a > .25 && s.x > r.l && s.x < r.r && s.y > r.t - 10 && s.y < r.b && (!S.lit || s.on) && !s.put); if (S.lit && list.length > 400) list = list.filter(s => s.eq > 0); list.sort((a, b) => (S.eq ? S.eq(b) - S.eq(a) : b.eq - a.eq));
@@ -190,6 +191,7 @@ function names() {
     if (T.named.length >= max) break; const w = g.measureText(s.name).width; if (w > 220) continue; const o = s.r + 6;
     for (const [x, y] of [[s.x + o, s.y], [s.x - o - w, s.y], [s.x - w / 2, s.y - o - 7], [s.x - w / 2, s.y + o + 7]]) { const b = [x - 2, y - 8, x + w + 2, y + 8]; if (b[0] < 6 || b[2] > r.r - 2 || b[1] < 4 || taken.some(q => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]) || busy(b)) continue; taken.push([b[0] - 6, b[1] - 3, b[2] + 6, b[3] + 3]); text(s.name, x, y, { size, weight: 500, color: '--ink-2' }); T.named.push(s); break; }
   }
+  T.taken = taken;
 }
 function reticle() {
   for (const s of new Set([T.scene.picked, T.focus, T.hover])) if (s && s.a > .01) { const x = s.xx ?? s.x, y = s.yy ?? s.y, r = Math.max(6, (s.r1 || s.r) + 5); g.globalAlpha = 1; g.strokeStyle = C('--ink'); g.lineWidth = 1.2; g.beginPath(); g.arc(x, y, r, 0, TAU); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { g.moveTo(x + dx * (r + 2), y + dy * (r + 2)); g.lineTo(x + dx * (r + 7), y + dy * (r + 7)); } g.stroke(); }
@@ -198,7 +200,8 @@ function reticle() {
 function labels() {
   const S = T.scene; if (S.mode !== 'sky' || S.frame === false) { layer.replaceChildren(); return; } const r = box(), placed = [], out = []; g.font = `500 13px ${FONT}`; const y = py(LO) + BAND() + (S.drop || 0); if (py(LO) + BAND() > T.H - 20) { layer.replaceChildren(); return; }
   for (const c of [...L().cols].sort((a, b) => b.n - a.n)) { const x = px(c.x); if (x < r.l || x > r.r + 1) continue; for (const nm of [c.m.name, c.m.short]) { const w = g.measureText(nm).width + 16, b = [x - w / 2, x + w / 2]; if (b[0] < 0 || b[1] > T.W || placed.some(p => b[0] < p[1] && b[1] > p[0])) continue; if (nm === c.m.short && c.n < 60) break; placed.push(b); out.push([c, nm, x]); break; } }
-  layer.innerHTML = out.sort((a, b) => a[2] - b[2]).map(([c, nm, x]) => `<button class="mlabel" data-metro="${c.m.key}" style="left:${x.toFixed(1)}px;top:${(y + 9).toFixed(1)}px" aria-label="${c.m.name}, ${c.n.toLocaleString('en-US')} startups. Zoom to it"><b>${nm}</b><span>${c.n.toLocaleString('en-US')}</span></button>`).join('');
+  const lit = S.tally && S.lit ? new Map() : null; if (lit) for (const n of S.lit) { const m = SKY.stars[n].m; lit.set(m, (lit.get(m) || 0) + 1); }
+  layer.innerHTML = out.sort((a, b) => a[2] - b[2]).map(([c, nm, x]) => `<button class="mlabel${lit && !lit.get(c.i) ? " off" : ""}" data-metro="${c.m.key}" style="left:${x.toFixed(1)}px;top:${(y + 9).toFixed(1)}px" aria-label="${c.m.name}, ${c.n.toLocaleString('en-US')} startups. Zoom to it"><b>${nm}</b><span>${lit ? `${(lit.get(c.i) || 0).toLocaleString('en-US')}${T.W < 700 ? '' : ' of '}` : ''}${lit && T.W < 700 ? '' : c.n.toLocaleString('en-US')}</span></button>`).join('');
 }
 const tipEl = document.createElement('div'); tipEl.className = 'stage-tip'; tipEl.hidden = true;
 export function tip(s) {

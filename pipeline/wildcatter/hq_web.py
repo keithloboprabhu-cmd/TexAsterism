@@ -109,6 +109,8 @@ def is_place(city: str, st: str) -> bool:
 
 def _title(city: str) -> str:
     c = " ".join(city.split()).strip(" ,.")
+    if c.lower() == "new york city":
+        return "New York"
     return re.sub(r"(?<=[ -])(Of|The|On|In|Du|De|La)(?= )", lambda m: m.group(0).lower() if m.group(0) in ("Of", "On", "In") else m.group(0), c.title()) if c.isupper() or c.islower() else c
 
 
@@ -232,6 +234,9 @@ def us_addresses(line: str, above: str = "") -> list[Address]:
     return out
 
 
+STREET_WORD = re.compile(r"\b(street|st|road|rd|avenue|ave|lane|ln|drive|square|house|floor|park|way|court|place|centre|center|building|tower|suite|county|region|province|po box|and|our|the)\b\.?$|^(floor|suite|unit|level)\b", re.I)
+
+
 def other_places(line: str) -> list[Address]:
     """Places outside the U.S. in a line, and well-known cities standing alone on it ("London" in a list of offices)."""
     out = []
@@ -239,6 +244,9 @@ def other_places(line: str) -> list[Address]:
         co = COUNTRIES[m.group(2)]
         city = m.group(1)
         before, after = line[:m.start()], line[m.end():]
+        if len(city) < 3 or STREET_WORD.search(city):
+            out.append(Address((None, None, co), False, co))                         # "Pembridge Road, United Kingdom": the city is not there
+            continue
         ends = not re.search(r"\w", after) and len(line) <= 160                      # an address ends with its country; a headline goes on
         if ends and (re.search(r"\d", before) or not re.search(r"\w", before)):
             out.append(Address((_title(city), None, co), True, f"{_title(city)}, {co}"))

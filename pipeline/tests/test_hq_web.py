@@ -203,6 +203,7 @@ def test_contact_blocks_that_settle_nothing(block):
     "<h4>Headquarters</h4><p>1 King Street</p><p>1-416-555-0100</p><p>London</p>",
     "<h4>Headquarters</h4><p>New York, NY and Miami, FL</p>",
     "<p>Influence network targets the 2027 US Midterms, Israel's election</p>",                            # a headline
+    "<p>11 Pembridge Road, United Kingdom</p>",
     "<p>Jersey City, USA</p><p>Athens, Greece</p>",
 ])
 def test_labels_and_lists_that_settle_nothing(block):

@@ -1132,7 +1132,7 @@ HEADLINES = {
                         "{scope}: median Form D raise {va}; {vb} in the rest of Texas."],
     "awards.no_equity": ["{scope}: {pa} of $1M+ award winners show no tracked equity round; {pb} elsewhere.",
                          "{scope}: no tracked equity for {pa} of $1M+ award winners; {pb} elsewhere.",
-                        "{scope}: {pa} of $1M+ award winners have no tracked equity; {pb} elsewhere."],
+                        "{scope}: {pa} with $1M+ in awards show no tracked equity; {pb} elsewhere."],
     "funds.new_managers": ["{a} new Texas venture fund managers filed a Form D, {dir} from {b} the window before."],
     "funds.presence": ["{scope} has {pa} of Texas venture fund managers and {pb} of startups that filed.",
                        "{scope}: {pa} of Texas fund managers, {pb} of startups that filed."],
@@ -1157,7 +1157,8 @@ HEADLINES = {
     "funds.filed": ["{n} Texas venture funds and single-deal vehicles first filed a Form D in 12 months."],
     "records.largest_round": ["{company} reported a {amount} raise on Form D, the largest tracked equity round {where}.",
                               "A {amount} raise reported on Form D is the largest tracked equity round {where}.",
-                        "A {amount} Form D raise is the largest tracked equity round {where}."],
+                        "A {amount} Form D raise is the largest tracked equity round {where}.",
+                        "{amount} on Form D: the largest tracked equity round {where}."],
 }
 # Words a single fact's headline may not use: it lists records and has tested no difference.
 COMPARISON_WORDS = re.compile(r"\b(than|against|versus|vs|compared|up from|down from|more|fewer|less|higher|lower|most|least|largest|smallest|elsewhere|rest of)\b", re.I)

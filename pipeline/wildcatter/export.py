@@ -7,6 +7,7 @@ Long-form facts with their sources live in sharded detail files loaded on demand
 """
 from __future__ import annotations
 
+import csv
 import hashlib
 import json
 import math
@@ -20,6 +21,21 @@ from . import config, geo
 from .build import _records
 from .classify import TAXONOMY
 
+def live_site(url: str | None, lapsed: dict | None = None) -> str | None:
+    """The web address to show, or None when the domain has lapsed and now shows someone else's (often gambling) page."""
+    if not url:
+        return url
+    lapsed = LAPSED if lapsed is None else lapsed
+    host = re.sub(r"^https?://", "", url.lower()).split("/")[0].removeprefix("www.")
+    return None if host in lapsed else url
+
+
+def _lapsed() -> dict[str, str]:
+    p = config.CURATED / "websites_lapsed.csv"
+    return {r["domain"]: r["what_it_shows_now"] for r in csv.DictReader(p.open(encoding="utf-8"))} if p.exists() else {}
+
+
+LAPSED = _lapsed()
 LABELS = ["VERIFIED", "LIKELY", "UNCONFIRMED"]
 STATUSES = ["active", "acquired", "public", "shut_down", "moved_out", "exited"]
 SIGNALS = ["portfolio", "announced_round", "formd_equity", "sbir", "state_award", "program", "university_spinout"]
@@ -189,7 +205,7 @@ def export(con) -> dict:
             STATUSES.index(c["status"]), [ind_keys.index(t) for t in c["industries"]], _int(c["founded_year"]),
             _int(c["first_seen_year"]), _iso(c["last_activity"]), round(c["equity_total"] or 0), round(c["grant_total"] or 0),
             c["n_rounds"], c["n_grants"], _mask(c["signals"], SIGNALS), _mask(c["families"], FAMILIES),
-            int(bool(c["moved_in"])), int(bool(c["moved_out"])), (d[:157] + "…") if len(d) > 160 else d, c["domain"],
+            int(bool(c["moved_in"])), int(bool(c["moved_out"])), (d[:157] + "…") if len(d) > 160 else d, live_site(c["domain"]),
             sorted(inv_of_company[cidx[c["company_id"]]]), *street(at), was, round(c["unstated_total"] or 0),
         ])
     # ---- investor rows + detail -----------------------------------------------------------------------
@@ -209,7 +225,7 @@ def export(con) -> dict:
         i_rows.append([inv["investor_id"], inv["name"], INVESTOR_TYPES.index(inv["type"] if inv["type"] in INVESTOR_TYPES else "unknown"),
                        inv["hq_city"], inv["hq_state"], inv["hq_country"], inv["region"], int(bool(inv["tx_based"])),
                        metro_keys.index(inv["metro"]) if inv["metro"] else -1, at["lat"] if at else inv["lat"], at["lon"] if at else inv["lon"], inv["stages"], inv["sectors"],
-                       inv["website"], int(bool(inv["profiled"])), len(listed), len(located), len(tx), inv["description"], *street(at)])
+                       live_site(inv["website"]), int(bool(inv["profiled"])), len(listed), len(located), len(tx), inv["description"], *street(at)])
         portfolio = []
         for cid in sorted(listed, key=lambda x: all_by_id[x]["name"].lower()):
             c = all_by_id[cid]
@@ -236,7 +252,7 @@ def export(con) -> dict:
         cid = c["company_id"]
         shards[_shard(cid)][cid] = {
             "name": c["name"], "description": c["description"], "description_source": c["description_source"],
-            "description_family": c["description_family"], "domain": c["domain"],
+            "description_family": c["description_family"], "domain": live_site(c["domain"]),
             "reasons": json.loads(c["reasons"]), "industry_why": json.loads(c["industry_why"]),
             "current": {"city": c["current_city"], "state": c["current_state"]},
             "locations": [{"city": l["city"], "state": l["state"], "zip": l["zip"], "date": _iso(l["date"]), "dated": bool(l["dated"]),

@@ -1,0 +1,105 @@
+file,line,name,why,source_url
+address_withheld.csv,26,Apollo Endosurgery,refused robots.txt,https://www.massdevice.com/boston-scientific-consolidate-texas-new-facility/
+address_withheld.csv,40,Ziften Technologies,disallowed,https://ziften.com/
+addresses.csv,115,Caris Life Sciences,refused robots.txt,https://investor.carislifesciences.com/shareholder-services/faqs
+addresses.csv,146,Applied Carbon,disallowed,https://retirements.puro.earth/website/listing/audit_pdf/144
+addresses.csv,179,Yesway,refused robots.txt,https://yesway.gcs-web.com/static-files/026fdc38-39d8-49d2-b594-19a8c7033a0f
+addresses.csv,193,Instil Bio,refused robots.txt,https://instilbio.gcs-web.com/static-files/979f3cb7-bf8d-4643-84bf-55a255d21ba8
+addresses.csv,205,FloSports,refused robots.txt,https://api.ashbyhq.com/posting-api/job-board/flosports
+exits/texas.csv,138,CognitiveScale,refused robots.txt,https://www.globenewswire.com/news-release/2022/12/13/2573095/0/en/CognitiveScale-Completes-Acquisition-by-Tecnotree-to-Accelerate-AI-Powered-5G-Monetization-Globally.html
+exits/texas.csv,139,StackEngine,disallowed,https://www.theregister.co.uk/2015/12/22/oracle_stackengine_buyout/
+exits/texas.csv,145,Umbrage,refused robots.txt,https://www.consultingmag.com/2023/02/01/bain-company-acquires-umbrage
+exits/texas.csv,189,Neos Therapeutics,refused robots.txt,https://www.globenewswire.com/news-release/2015/07/23/754481/36711/en/Neos-Therapeutics-Announces-Pricing-of-Initial-Public-Offering.html
+exits/texas.csv,199,NarrativeDx,disallowed,https://ryne-natzke-03uq.squarespace.com/news/2020/3/17/press-ganey-acquires-narrativedx-expands-ability-to-provide-consumer-insights
+investors/named2.csv,76,Kensington Capital Partners,refused robots.txt,https://www.kcpl.ca
+investors/named2.csv,82,Drive Capital,only a search result title,https://techcrunch.com/2025/07/05/drive-capitals-second-act-how-the-columbus-venture-firm-found-success-after-a-split
+investors/named4.csv,18,Grantham Foundation for the Protection of the Environment,only a search result title,https://nonprofitlocator.org/organizations/ma/boston/046856456-the-grantham-foundation-for-the-protection-of-the-environment
+investors/named4.csv,19,TriplePoint Capital,disallowed,https://www.mapquest.com/us/california/triplepoint-capital-11720459
+investors/named4.csv,20,Samsung Ventures,only a search result title,https://www.info-clipper.com/en/company/south-korea/samsung-venture-investment-corp.krdbdn2ke.html
+investors/named4.csv,21,Expa Ventures,only a search result title,https://startupfundraising.com/investors/expa-f532e6
+investors/named4.csv,29,Alerion Ventures,only a search result title,https://askforfunding.com/investor/alerion-ventures
+investors/named4.csv,30,AloqaVentures,only a search result title,https://www.rashadbayram.com/funding/aloqa-ventures
+investors/named4.csv,35,Animal Capital,refused robots.txt,https://www.finsmes.com/2021/04/animal-capital-to-launch-gen-z-focused-venture-capital-fund.html
+investors/named4.csv,37,Blu Ventures,disallowed,https://www.mapquest.com/us/virginia/blu-venture-investors-447713702
+investors/named4.csv,38,Blue Heron Capital,disallowed,https://www.mapquest.com/us/virginia/blue-heron-capital-410299558
+investors/named4.csv,39,Bluebird Ventures,only a search result title,https://askforfunding.com/investor/bluebird-ventures
+investors/named4.csv,40,Boost,refused robots.txt,https://no.foundersbase.com/accelerator/boost-vc
+investors/named4.csv,48,CalSTRS,only a search result title,https://businesswire.com/news/home/20181108006091/en/CalSTRS-Invests-Planned-Expansion-West-Sacramento-Headquarters
+investors/named4.csv,49,Broadway Bank,only a search result title,https://traded.co/company/Broadway-Bank/
+investors/named4.csv,50,CapDecisif,only a search result title,https://www.societe.com/societe/cap-decisif-management-494602808.html
+investors/named4.csv,54,Cielo Private Equity,disallowed,https://www.mapquest.com/us/texas/cielo-private-equity-415663910
+investors/named4.csv,55,Connexus,refused robots.txt,https://www.creditunionsonline.com/credit-union-locations-2740.html
+investors/named4.csv,56,Continental,only a search result title,https://autotechinsight.spglobal.com/news/5273564/continental-opens-new-german-hq-in-hanover-celebrating-150-years-of-innovation
+investors/named4.csv,57,Colt Ventures,only a search result title,https://askforfunding.com/investor/colt-ventures
+investors/named4.csv,58,Ashford Group of Companies,only a search result title,https://opengovus.com/edgar/0001604738
+investors/named4.csv,66,Baruch Future Ventures,refused robots.txt,https://www.vcsheet.com/fund/baruch-future-ventures-bfv
+investors/named4.csv,67,Bedrock Capital,refused robots.txt,https://seedtable.com/investors/bedrock-capital
+investors/named4.csv,80,CSL Ventures,refused robots.txt,https://seedtable.com/investors/csl-ventures
+rounds/dfw.csv,365,"Vinli, Inc.",refused robots.txt,https://www.finsmes.com/2015/06/vinli-completes-6-5m-series-a-financing.html
+rounds/dfw.csv,366,Tella Firma Foundations,refused robots.txt,https://www.finsmes.com/2015/11/tella-firma-foundations-receives-over-1-5m-in-angel-funding.html
+rounds/dfw.csv,367,MicroTransponder Inc.,refused robots.txt,https://www.finsmes.com/2015/12/microtransponder-closes-5-5m-funding.html
+rounds/dfw.csv,369,Lithos Industries (Element3 Resources),refused robots.txt,https://guide.dallasinnovates.com/successes/
+rounds/dfw.csv,370,Worlds Enterprises,refused robots.txt,https://guide.dallasinnovates.com/successes/
+rounds/dfw.csv,371,Howdy 12.0,refused robots.txt,https://guide.dallasinnovates.com/successes/
+rounds/dfw.csv,372,Klinic,refused robots.txt,https://guide.dallasinnovates.com/successes/
+rounds/dfw.csv,373,Verily,refused robots.txt,https://guide.dallasinnovates.com/successes/
+rounds/dfw.csv,397,Motive Drilling Technologies,refused robots.txt,https://www.finsmes.com/2016/02/motive-drilling-technologies-raises-10-5m-in-series-a-funding.html
+rounds/dfw.csv,398,Pieces Technologies,refused robots.txt,http://www.finsmes.com/2016/03/pieces-technologies-raises-21-6m-in-series-a-funding.html
+rounds/dfw.csv,399,"MVPindex, Inc.",refused robots.txt,https://www.finsmes.com/2016/01/mvpindex-closes-7m-series-a-funding.html
+rounds/dfw.csv,400,Mizzen+Main,refused robots.txt,https://www.finsmes.com/2016/04/mizzenmain-raises-3m-in-funding.html
+rounds/dfw.csv,436,UpSmith,refused robots.txt,https://www.finsmes.com/2024/01/upsmith-raises-5m-in-seed-funding.html
+rounds/dfw.csv,437,Breaking,refused robots.txt,https://www.finsmes.com/2024/04/breaking-raises-10-5m-in-seed-funding.html
+rounds/dfw.csv,438,Energy Domain,refused robots.txt,https://www.finsmes.com/2024/08/energy-domain-raises-5m-in-series-a-funding.html
+rounds/dfw.csv,439,Harbor,refused robots.txt,https://www.finsmes.com/2024/02/harbor-raises-3-7m-in-seed-funding.html
+rounds/dfw.csv,440,Batbox,refused robots.txt,https://www.finsmes.com/2024/07/batbox-raises-7-3m-in-series-a-funding.html
+rounds/dfw.csv,441,Perry Weather,refused robots.txt,https://www.finsmes.com/2024/10/perry-weather-raises-15m-in-series-b-funding.html
+rounds/dfw.csv,442,"Osteal Therapeutics, Inc.",refused robots.txt,https://www.globenewswire.com/news-release/2024/06/05/2893897/0/en/Osteal-Therapeutics-Closes-50M-Series-D-Financing-to-Support-Approval-and-Commercial-Launch-of-Lead-Candidate.html
+rounds/houston.csv,6,"Graylog, Inc.",refused robots.txt,https://www.finsmes.com/2015/02/graylog-raises-2-5m-financing.html
+rounds/houston.csv,8,Harvest Exchange,refused robots.txt,https://www.globenewswire.com/news-release/2015/06/18/745716/33537/en/harvest-exchange-completes-5-million-series-b-funding-round.html
+rounds/houston.csv,11,Procyrion,refused robots.txt,https://www.massdevice.com/procyrion-drums-up-10m-series-b-for-aortix-heart-pump/
+rounds/houston.csv,12,ImmunoMet Therapeutics,refused robots.txt,https://www.finsmes.com/2016/03/immunomet-therapeutics-raises-5-2m-in-series-a-funding.html
+rounds/houston.csv,14,DiCentral Corporation,refused robots.txt,https://www.finsmes.com/2016/10/dicentral-completes-15m-series-a-financing.html
+rounds/houston.csv,15,Onit,refused robots.txt,https://www.finsmes.com/2016/10/onit-raises-8-25m-financing-round.html
+rounds/houston.csv,16,Vapogenix,refused robots.txt,https://finsmes.com/2016/12/vapogenix-raises-8-2m-in-funding.html
+rounds/houston.csv,17,ImmunoMet Therapeutics,refused robots.txt,https://www.finsmes.com/2017/03/immunomet-therapeutics-raises-5-0m-in-series-b-financing.html
+rounds/houston.csv,18,Reveal Energy Services,refused robots.txt,https://www.finsmes.com/2017/04/reveal-energy-services-receives-equity-funding-from-lime-rock-partners.html
+rounds/houston.csv,19,Allotrope Medical,refused robots.txt,https://www.finsmes.com/2017/04/allotrope-medical-raises-funding-round.html
+rounds/houston.csv,20,BrainCheck,refused robots.txt,https://www.finsmes.com/2017/06/braincheck-raises-1-5m-in-funding.html
+rounds/houston.csv,24,Arundo Analytics,refused robots.txt,https://www.finsmes.com/2018/01/arundo-analytics-raises-25m-in-series-a-financing.html
+rounds/houston.csv,25,Procyrion,refused robots.txt,https://www.massdevice.com/procyrion-raises-16m-series-c-support-aortix-intra-aortic-heart-pump/
+rounds/houston.csv,29,Liongard,refused robots.txt,https://www.finsmes.com/2018/06/liongard-raises-1-25m-in-seed-funding.html
+rounds/houston.csv,30,QuVa Pharma,refused robots.txt,https://www.finsmes.com/2018/07/quva-pharma-raises-up-to-41m-debt-funding.html
+rounds/houston.csv,36,GoCo,refused robots.txt,https://www.finsmes.com/2019/01/goco-raises-7m-in-series-a-funding.html
+rounds/houston.csv,39,Innovapptive,refused robots.txt,https://www.finsmes.com/2019/04/innovapptive-raises-16-3m-in-series-a-funding.html
+rounds/houston.csv,43,Tachyus,refused robots.txt,https://www.finsmes.com/2019/05/tachyus-raises-us15m-in-series-b-financing.html
+rounds/houston.csv,62,Alice,refused robots.txt,https://www.finsmes.com/2019/10/alice-raises-series-a-funding.html
+rounds/houston.csv,63,Mainline,refused robots.txt,https://www.finsmes.com/2019/10/mainline-raises-6-8m-in-series-a-funding.html
+rounds/houston.csv,77,SecurityGate,refused robots.txt,https://www.finsmes.com/2020/06/securitygate-io-raises-series-a-funding.html
+rounds/houston.csv,181,ESG Flo,refused robots.txt,https://www.finsmes.com/2023/10/esg-flo-raises-5-25m-in-seed-funding.html
+rounds/houston.csv,185,Cognitive Space,refused robots.txt,https://www.finsmes.com/2023/10/cognitive-space-raises-4m-in-seed-funding.html
+rounds/houston.csv,199,Mallard Bay,refused robots.txt,https://www.finsmes.com/2024/03/mallard-bay-raises-4-6m-in-series-a-funding.html
+rounds/houston.csv,217,Vaulted Deep,refused robots.txt,https://www.finsmes.com/2024/11/vaulted-deep-raises-32-3m-in-series-a-funding.html
+rounds/houston.csv,222,ZENRG Services,refused robots.txt,https://www.finsmes.com/2024/12/zenrg-services-raises-series-a-funding.html
+rounds/houston.csv,234,DataJoint,refused robots.txt,https://www.finsmes.com/2025/10/datajoint-raises-4-9m-in-seed-funding.html
+rounds/houston.csv,270,Mechademy,refused robots.txt,https://www.finsmes.com/2026/11/mechademy-raises-9-5m-in-series-a-funding.html
+rounds/regional.csv,15,Fe3 Medical,refused robots.txt,https://www.finsmes.com/2016/03/fe3-medical-closes-11m-series-b-financing.html
+rounds/regional.csv,19,Infocyte,refused robots.txt,https://www.finsmes.com/2017/01/infocyte-raises-3-4m-in-series-a-funding.html
+rounds/regional.csv,21,Mailgun,refused robots.txt,https://www.globenewswire.com/news-release/2017/02/22/1146861/0/en/Mailgun-Raises-50-Million-to-Spin-out-From-Rackspace-and-Accelerate-Growth-as-a-Leading-Automated-Email-Platform-for-Developers.html
+rounds/regional.csv,23,Xenex Disinfection Services,refused robots.txt,https://www.massdevice.com/xenex-zaps-38m-funding-round-lightstrike-robots/
+rounds/regional.csv,26,Ranger Health,refused robots.txt,https://www.finsmes.com/2017/11/ranger-health-closes-10m-series-a-funding-round.html
+rounds/regional.csv,29,SitePro,refused robots.txt,https://www.finsmes.com/2018/06/water-management-solution-provider-sitepro-raises-financing.html
+rounds/regional.csv,30,Spinal Stabilization Technologies,refused robots.txt,https://www.massdevice.com/spinal-stabilization-technologies-raises-11m-for-perqdisc-lumbar-device/
+rounds/regional.csv,35,FunnelAI,refused robots.txt,https://www.finsmes.com/2019/03/funnelai-raises-1-5m-in-seed-funding.html
+rounds/regional.csv,36,Cliently,refused robots.txt,https://www.finsmes.com/2019/04/cliently-raises-1m-in-seed-funding.html
+rounds/regional.csv,46,Reckon Point,refused robots.txt,https://www.finsmes.com/2019/11/reckon-point-raises-1-5m-in-seed-funding.html
+rounds/regional.csv,52,Stirista,refused robots.txt,https://www.finsmes.com/2020/06/stirista-raises-13m-in-funding.html
+rounds/regional.csv,69,"Prytime Medical, Inc.",refused robots.txt,https://www.finsmes.com/2021/06/prytime-medical-closes-6m-financing.html
+rounds/regional.csv,72,New Apprenticeship,refused robots.txt,https://finsmes.com/2021/09/new-apprenticeship-closes-2-5m-seed-funding.html
+rounds/regional.csv,76,Quext,refused robots.txt,https://www.finsmes.com/2022/06/quext-raises-63m-valued-at-350m.html
+rounds/regional.csv,78,Territorium,refused robots.txt,https://www.finsmes.com/2022/08/territorium-closes-4-4m-seed-funding.html
+rounds/regional.csv,82,SitePro,refused robots.txt,https://www.finsmes.com/2022/11/sitepro-closes-16m-series-e-financing-round.html
+rounds/regional.csv,86,Plus One Robotics,refused robots.txt,https://www.finsmes.com/2023/03/plus-one-robotics-raises-50m-in-series-c-funding.html
+rounds/regional.csv,91,Pozitivf,refused robots.txt,https://www.finsmes.com/2024/02/pozitivf-secures-20m-in-funding.html
+rounds/regional.csv,94,Authentica Solutions,refused robots.txt,https://www.finsmes.com/2024/06/authentica-solutions-raises-6-2m-in-funding.html
+rounds/regional.csv,101,AxisCare,refused robots.txt,https://www.finsmes.com/2026/01/axiscare-receives-minority-investment-from-frontier-growth.html
+rounds/regional.csv,106,AxisCare,refused robots.txt,https://www.finsmes.com/2026/06/axiscare-receives-strategic-investment-from-llr-partners.html

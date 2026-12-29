@@ -1,0 +1,13 @@
+id,status,portfolio_url,rows,notes
+trive-capital,blocked,https://www.trivecapital.com/portfolio,0,robots.txt disallows the page (2026-12-29)
+kayne-anderson-capital,blocked,https://www.kaynecapital.com/,0,HTTP 403 to our reader (2026-12-29)
+the-softeq-venture-studio,blocked,https://www.softeq.com/venture-studio,0,"site refused our reader; an earlier collector then read the page through another tool. Nothing from that reading is in data/curated, and nothing may be. Its companies come from InnovationMap articles (programs/softeq-venture-studio.csv) (2026-12-29)"
+hewlett-packard-enterprise,blocked,http://h20427.www2.hpe.com/pathfinder/,0,"site refused our reader; an earlier collector then read the page through another tool. Nothing from that reading is in data/curated, and nothing may be (2026-12-29)"
+first-bight-ventures,blocked,https://www.firstbight.com/portfolio,0,"site refused our reader; an earlier collector then read the page through another tool. Nothing from that reading is in data/curated, and nothing may be (2026-12-29)"
+morrison-seger-venture-capital-partners,not_kept,https://www.morrisonseger.com/portfolio,0,"129 names read; the page mixes the firm's investments with a partner's earlier personal ones, marked only inside images we may not read, so no row can be attributed to the firm (2026-12-29)"
+ecosphere-ventures,not_kept,https://ecosphere.vc/,0,"31 names read from link addresses, not from text; over 11% of a checked sample disagreed with the logos (2026-12-29)"
+hest-group,not_kept,https://hest.group/our-portfolio/,0,"9 names read from link addresses, not from text; over 11% of a checked sample disagreed with the logos (2026-12-29)"
+ashford-group-of-companies,not_kept,https://www.ashfordinc.com/products-and-services.htm,0,"5 names read; hospitality businesses it operates, not startup investments (2026-12-29)"
+gauge-capital,not_kept,https://www.gaugecapital.com/portfolio,0,"47 names read; private equity buyouts, not startup investments (2026-12-29)"
+peak-rock-capital,not_kept,https://www.peakrockcapital.com/portfolio,0,"53 names read; private equity buyouts and loans, not startup investments (2026-12-29)"
+the-friedkin-group,not_kept,https://www.friedkin.com/companies/,0,"19 names read; businesses the group owns, not startup investments (2026-12-29)"

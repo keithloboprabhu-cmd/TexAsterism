@@ -47,7 +47,7 @@ cards 24px, gaps 16 to 32px.
 
 ## Layout
 
-- **Shell.** A sidebar with five labelled groups (Explore, Directory, Analysis, Updates, About the data) and a
+- **Shell.** A sidebar with four labelled groups (Explore, Directory, Analysis, Updates) and a
   top bar holding search, the command bar and the filters. A filter shows only its name until it is set.
   The sidebar folds to icons under 1240px; phones get a bottom bar of four views and a More sheet.
 - **Night sky.** Each startup is a point above the horizon: across is metro, west to east; up is equity

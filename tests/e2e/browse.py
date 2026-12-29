@@ -53,7 +53,7 @@ big = max(core["companies"]["rows"], key=lambda r: r[cols.index("equity")] if r[
 icols = core["investors"]["cols"]
 top_inv = max(core["investors"]["rows"], key=lambda r: r[icols.index("n_tx")])
 VIEWS = ["sky", "map", "insights", "flow", "investors", "startups", "network", "industries", "metros", "momentum", "pulse", "stories", "story/outside-money", "story/defense-and-space",
-         "story/semiconductors", "story/three-metros", "story/overlooked-regions", "coverage", "about", f"startup/{big[0]}", f"investor/{top_inv[0]}"]
+         "story/semiconductors", "story/three-metros", "story/overlooked-regions", f"startup/{big[0]}", f"investor/{top_inv[0]}"]
 problems, notes = [], {}
 
 
@@ -193,6 +193,11 @@ with sync_playwright() as p:
     check(page.locator("#chart-treemap .tbl tbody tr").count() >= 10, "table twin is empty")
     page.goto(BASE + "#/momentum")
     page.wait_for_selector("[data-w]")
+    check(page.evaluate("(w => w.scrollWidth <= w.clientWidth)(document.querySelector('.mom .tbl-wrap'))"), "the Momentum table is cut off at the right")
+    check("Does it work" not in page.inner_text("#main") and page.locator(".lede").count() == 0, "Momentum shows the introduction the owner removed")
+    for gone in ("coverage", "about"):         # removed pages: old links land on the sky, and nothing points to them
+        check(page.locator(f'a[href*="#/{gone}"]').count() == 0, f"the menu still lists {gone}")
+        old = ctx.new_page(); watch(old, gone); old.goto(BASE + "#/" + gone); old.wait_for_selector(".night", timeout=40000); old.close()
     first = page.inner_text(".mom .tbl tbody tr")
     page.eval_on_selector('[data-w="grants"]', "e => { e.value = 60; e.dispatchEvent(new Event('input', {bubbles: true})); }")
     page.eval_on_selector('[data-w="size"]', "e => { e.value = 0; e.dispatchEvent(new Event('input', {bubbles: true})); }")
@@ -277,7 +282,7 @@ with sync_playwright() as p:
     phone.wait_for_selector(".atlas-list li[data-i]", timeout=30000)
     check(phone.locator(".rail a:visible").count() == 4, "phone: the bar should show four views and More")
     phone.click(".rail .more")
-    check(phone.locator(".rail a:visible").count() == 14, "phone: More does not show every view")
+    check(phone.locator(".rail a:visible").count() == 12, "phone: More does not show every view")
     if OUT:
         phone.screenshot(path=str(OUT / "phone-more.jpg"), type="jpeg", quality=70)
     phone.keyboard.press("Escape")

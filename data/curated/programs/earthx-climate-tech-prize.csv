@@ -1,0 +1,5 @@
+company_name,company_url,hq_city,hq_state,cohort,year,description,sector,source_url,retrieved_at,extraction
+EnnoFlow Technologies,,Austin,TX,2025 semifinalist,2025,Edge AI that runs virtual power networks.,Energy,https://dallasinnovates.com/earthx-announces-2025-climate-tech-prize-semifinalists-ocean-exchange-pitch/,2026-12-29,ai_extracted
+HighGround Ranch Developers,,Plano,TX,2025 semifinalist,2025,Funds regenerative ranches and links them with farm technology.,Agtech,https://dallasinnovates.com/earthx-announces-2025-climate-tech-prize-semifinalists-ocean-exchange-pitch/,2026-12-29,ai_extracted
+Mithril Minerals,,Austin,TX,2025 semifinalist,2025,Robots that collect critical minerals from the ocean floor.,Critical minerals,https://dallasinnovates.com/earthx-announces-2025-climate-tech-prize-semifinalists-ocean-exchange-pitch/,2026-12-29,ai_extracted
+Zero Electric,,Austin,TX,2025 semifinalist,2025,Turns used EV batteries into storage for fast chargers.,Energy storage,https://dallasinnovates.com/earthx-announces-2025-climate-tech-prize-semifinalists-ocean-exchange-pitch/,2026-12-29,ai_extracted

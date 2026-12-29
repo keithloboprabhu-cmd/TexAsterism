@@ -58,7 +58,7 @@ top_inv = max(core["investors"]["rows"], key=lambda r: r[icols.index("n_tx")])
 ins = json.loads((SITE / "data" / "insights.json").read_text())
 cap = next(r for r in core["investors"]["rows"] if r[icols.index("id")] == "liveoak-ventures") if any(r[icols.index("id")] == "liveoak-ventures" for r in core["investors"]["rows"]) else top_inv
 ASK = "explore?ask=Houston+energy+startups+that+raised+over+%245M+since+2024+and+are+profitable"
-NEW = ["tonight", f"tonight/{ins['insights'][0]['id']}?count=1", "tonight/all", "explore", ASK, "explore?a.metro=houston&lens=map", "explore?a.metro=houston&lens=table", f"explore?at={big[0]}", f"investor/{top_inv[0]}", "compare/liveoak-ventures,silverton-partners", "tonight/no.such.finding"]
+NEW = ["tonight", f"tonight/{ins['insights'][0]['id']}?count=1", "tonight/all", "explore", ASK, "explore?a.metro=houston&lens=map", "explore?a.metro=houston&lens=table", "explore?ask=Austin+Series+A+rounds+since+2023&lens=sizes", f"explore?at={big[0]}", f"investor/{top_inv[0]}", "compare/liveoak-ventures,silverton-partners", "tonight/no.such.finding"]
 VIEWS = [*NEW, "map", "insights", "flow", "investors", "network", "industries", "metros", "momentum", "pulse", "stories", "story/outside-money", "story/defense-and-space",
          "story/semiconductors", "story/three-metros", "story/overlooked-regions", f"startup/{big[0]}"]
 READY = "document.body.classList.contains('ready') && document.querySelector('#main').children.length > 0"
@@ -476,6 +476,50 @@ with sync_playwright() as p:
         page.click("[data-cite] >> nth=0")
         page.wait_for_selector(".cited textarea")
         check("Data as of" in page.input_value(".cited textarea") and v.split("?")[0] in page.input_value(".cited textarea"), f"{v}: Cite this is missing or has no link")
+    # ---- round sizes, counted again here from the raw rows -------------------------------------------
+    CR, RR, RC = core["companies"]["rows"], core["rounds"]["rows"], {k: n for n, k in enumerate(core["rounds"]["cols"])}
+    IND = [i["key"] for i in core["industries"]]
+    at_co = {r[0]: n for n, r in enumerate(CR)}
+
+    def like(stage, ind, y0, y1):          # tracked equity rounds of one stated stage, industry and span of years
+        return [r for r in RR if r[RC["kind"]] == "equity" and r[RC["amount"]] and r[1] and f"{y0}" <= r[1][:4] <= f"{y1}" and r[1] <= core["meta"]["as_of"] and r[RC["stage"]] == stage and CR[r[0]][cols.index("label")] < 2 and (ind is None or IND.index(ind) in CR[r[0]][cols.index("inds")])]
+
+    page.goto(BASE + "#/explore?a.subject=rounds&a.metro=austin&a.stage=series-a&a.industry=ai-software&a.date=2023-01-01..&lens=sizes")
+    page.wait_for_selector(".sizes [data-open=size-all]")
+    peers = like("series-a", "ai-software", 2023, 2026)
+    check(num(page.inner_text("[data-open=size-all]")) == len(peers) >= 20, "round sizes counts a different number of rounds from the data")
+    check(page.locator(".strip circle").count() == len(peers), "the figure of round sizes does not hold one point for each round")
+    amounts = sorted(r[RC["amount"]] for r in peers)
+    middle = (amounts[(len(amounts) - 1) // 2] + amounts[len(amounts) // 2]) / 2
+    shown = float(re.sub(r"[^\d.]", "", page.inner_text("[data-open=size-median]")))
+    check(abs(shown * 1e6 - middle) < 6e4, f"the median reads {shown}M, the data gives {middle / 1e6:.2f}M")
+    for k in ("all", "median", "half", "mine"):
+        page.click(f"[data-open=size-{k}]")
+        page.wait_for_selector(".records[open] li")
+        rows = page.locator(".records li:not(.rgroup)").count()
+        check(rows == (num(page.inner_text(f"[data-open=size-{k}]")) if k in ("all", "mine") else rows) and rows > 0, f"the number for {k} opens {rows} rounds")
+        page.keyboard.press("Escape")
+        page.wait_for_function("!location.hash.includes('rec=')")
+    page.select_option('[data-size="ind"]', "agtech")
+    page.wait_for_function("document.querySelector('.sizes').textContent.includes('too few to compare') || document.querySelector('.sizes').textContent.includes('No tracked round')")
+    check(page.locator(".sizes .slist li").count() == len(like("series-a", "agtech", 2023, 2026)) and page.locator(".strip, [data-open=size-median]").count() == 0, "under 20 rounds are still given a median, or are not listed")
+    few_co = next(r for r in RR if r[RC["kind"]] == "equity" and r[RC["amount"]] and r[1] and CR[r[0]][0] == "saronic" and r[RC["stage"]] == "series-b") if "saronic" in at_co else None
+    if few_co:
+        page.goto(BASE + "#/startup/saronic")
+        page.wait_for_selector(".benches .bench")
+        k = len(like("series-b", IND[CR[few_co[0]][cols.index("inds")][0]], int(few_co[1][:4]) - 1, int(few_co[1][:4]) + 1)) - 1
+        box_t = plain(next(t for t in page.locator(".bench").all_inner_texts() if t.startswith("Series B")))
+        check((f"Only {k} other" in box_t and "too few to compare" in box_t) if k < 20 else f"of the {k} other" in box_t, f"a startup's page compares its round with the wrong number of rounds: {box_t[:90]}")
+        page.click(".bench .num >> nth=0")
+        page.wait_for_selector(".records[open] li")
+        page.keyboard.press("Escape")
+        page.wait_for_function("!location.hash.includes('rec=')")
+    page.keyboard.press("/")
+    page.fill(".command input", "median Austin seed rounds in fintech")
+    page.wait_for_function("document.querySelector('.command li')?.textContent.startsWith('Round sizes')")
+    page.keyboard.press("Enter")
+    page.wait_for_selector(".sizes .pickline")
+    check("a.stage=seed" in page.url and "lens=sizes" in page.url, "the search box does not open round sizes")
     # the phone
     ph_ctx = b.new_context(viewport={"width": 360, "height": 740}, is_mobile=True, has_touch=True)
     ph = ph_ctx.new_page()

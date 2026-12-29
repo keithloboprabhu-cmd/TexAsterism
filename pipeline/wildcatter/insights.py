@@ -36,7 +36,7 @@ from .build import _js, _records
 from .classify import TAXONOMY
 from .export import stage_bucket
 
-METHOD_VERSION = "1.1"
+METHOD_VERSION = "2.0"
 MIN_N = 20                      # gate 2
 RATIO, POINTS = 1.5, 10.0       # gate 1
 Q = 0.05                        # gate 3: false-discovery rate across everything tried
@@ -225,6 +225,9 @@ class Candidate:
     fact_gates: Callable | None = None   # single facts: measure -> {gate: (status, detail)}
     describe: Callable | None = None     # measure, stat -> dict of template values
     seen: Callable | None = None         # measure -> coverage dict
+    since: str = "1.1"               # the method version in which this family was first tried
+    even_source: str | None = None   # gate 4: what evenly collected source the measure is computed on, when not Form D alone
+    blind_sector: bool = False       # gate 4: one side counts whether a startup has a Form D at all, so a sector scope is also tested on tags made without Form D
 
 
 def load(con) -> Data:
@@ -1036,6 +1039,98 @@ TEMPLATES = {
     "records.largest_round": "{company}'s {amount} raise, reported on SEC Form D with a first sale on {date}, is the largest tracked equity round {where}, {ratio} the next largest by another startup ({prev_company}, {prev_amount}, {prev_year}). The amount is what the company itself reported selling; other rounds are compared at their full announced size.",
 }
 QUIET_CAP_MONTHS = 60
+
+# One sentence of at most HEADLINE_MAX characters for each finding, true on its own, with no brackets. Filled with the same
+# computed values as the sentence. The first template that fits is used; a later one leaves out a long name.
+HEADLINE_MAX = 90
+HEADLINES = {
+    "change.raises": ["{scope}: {a} startups raised on Form D, {dir} from {b} as first counted."],
+    "change.first_raises": ["{scope}: {a} first-time Form D raisers, {dir} from {b} as first counted."],
+    "change.median": ["{scope}: median Form D raise {va}, {dir} from {vb} as first counted."],
+    "change.dollars": ["{scope}: {va} of equity sold on Form D, {dir} from {vb} as first counted."],
+    "change.share_10m": ["{scope}: {pa} of Form D raises were $10M or more, {dir} from {pb}."],
+    "change.share_of_texas": ["{scope} had {pa} of Texas startups raising on Form D, {dir} from {pb}."],
+    "size.median": ["{scope}: median Form D raise {va}, against {vb} in the rest of Texas."],
+    "awards.no_equity": ["{scope}: {pa} of $1M+ award winners show no tracked equity round; {pb} elsewhere.",
+                         "{scope}: no tracked equity for {pa} of $1M+ award winners; {pb} elsewhere."],
+    "funds.new_managers": ["{a} new Texas venture fund managers filed a Form D, {dir} from {b} the window before."],
+    "funds.presence": ["{scope} has {pa} of Texas venture fund managers and {pb} of startups that filed.",
+                       "{scope}: {pa} of Texas fund managers, {pb} of startups that filed."],
+    "backers.linked": ["{scope}: {pa} of tracked startups have a tracked investor, against {pb} elsewhere.",
+                       "{scope}: {pa} have a tracked investor, against {pb} elsewhere."],
+    "stage.median": ["{scope}: median announced {stage} round {va}, against {vb} in the rest of Texas.",
+                     "{scope}: median announced {stage} round {va}, against {vb} elsewhere."],
+    "awards.list": ["{n} Texas startups hold $1M or more in public awards and show no tracked equity round."],
+    "quiet.list": ["{n} startups are past the point by which 9 in 10 gaps between raises in their sector closed.",
+                   "{n} startups are past the point by which 9 in 10 gaps between raises had closed."],
+    "newcomers.list": ["{n} out-of-state investors appear in a tracked Texas round for the first time in {year}."],
+    "newcomers.list.no_sector": ["{n} out-of-state investors appear in a tracked Texas round for the first time in {year}."],
+    "syndicates.pairs": ["{who} are named together in rounds of {each} tracked startups.",
+                         "One pair of investors is named together in rounds of {each} tracked startups."],
+    "syndicates.pairs.tie": ["{t} pairs of investors are each named together in rounds of {each} tracked startups."],
+    "syndicates.pairs.many": ["{t} pairs of investors are each named together in rounds of {each} tracked startups."],
+    "syndicates.new_pairs": ["{n} pairs of investors with earlier Texas rounds were first named together in 12 months."],
+    "syndicates.leads": ["{who} is named as lead in {each} tracked Texas rounds in 24 months.",
+                         "One investor is named as lead in {each} tracked Texas rounds in 24 months."],
+    "syndicates.leads.tie": ["{t} investors are each named as lead in {each} tracked Texas rounds in 24 months."],
+    "funds.filed": ["{n} Texas venture funds and single-deal vehicles first filed a Form D in 12 months."],
+    "records.largest_round": ["{company} reported a {amount} raise on Form D, the largest tracked equity round {where}.",
+                              "A {amount} raise reported on Form D is the largest tracked equity round {where}."],
+}
+# Words a single fact's headline may not use: it lists records and has tested no difference.
+COMPARISON_WORDS = re.compile(r"\b(than|against|versus|vs|compared|up from|down from|more|fewer|less|higher|lower|most|least|largest|smallest|elsewhere|rest of)\b", re.I)
+# Plain explanations of specialist words, 15 words at most. A finding carries the entries whose word it uses.
+TERMS = {
+    "Form D": (r"Form D", "A notice a company files with the SEC after selling securities without registering them."),
+    "public awards": (r"public award|award winner", "Government research grants and contracts, such as SBIR and STTR, CPRIT and Texas state funds."),
+    "lead": (r"\blead\b|\bled\b", "The investor an announcement names as leading the round, usually the one setting its terms."),
+    "first sale": (r"first sale|first sold", "The date a Form D gives for the first sale of securities in the offering."),
+    "tracked": (r"\btracked\b", "In the records collected here from public sources; not every startup or round."),
+    "median": (r"\bmedian\b", "The middle value: half are above it and half below."),
+    "single-deal vehicle": (r"single-deal vehicle", "A fund set up to make one investment, often filed under an administrator's name."),
+    "first cheque": (r"first cheque", "The earliest round of a startup in which a source names that investor."),
+    "cohort year": (r"cohort year", "The year a program's own list gives for a startup's class."),
+    "equity": (r"\bequity\b", "A sale of shares in the company, as opposed to debt, grants or contracts."),
+    "fund manager": (r"fund manager", "The firm behind one or more funds, told apart here by shared officers and directors."),
+    "out-of-state": (r"out-of-state|outside Texas|based elsewhere", "With a headquarters, as its own site or SEC registration states it, outside Texas."),
+}
+
+
+def headline_for(tpl: str, v: dict) -> str:
+    """The first headline template for this sentence that fits. No fit is a fault in the templates, so the build stops."""
+    for h in HEADLINES[tpl]:
+        try:
+            text = h.format(**v)
+        except KeyError:
+            continue
+        if "None" not in text and len(text) <= HEADLINE_MAX and not re.search(r"[()\[\]{}]", text):
+            return text
+    raise ValueError(f"{tpl}: no headline of {HEADLINE_MAX} characters or fewer can be made from {v}")
+
+
+def terms_for(*texts: str) -> dict:
+    return {term: plain for term, (pattern, plain) in TERMS.items() if any(re.search(pattern, t) for t in texts)}
+
+
+def ranked(shipped: list, new_families: set) -> list:
+    """The order for the page, by a rule fixed in advance: tested comparisons (smallest adjusted p-value first), then single
+    facts that name a company or an investor, then findings whose family is new in this method version, then the rest; ties
+    by id. Walking that order, a finding is held back from the first RANK_TOP while RANK_PER_FAMILY of its family are there."""
+    def tier(r):
+        return 0 if r["kind"] == "comparison" else 1 if r["names"] else 2 if r["family"] in new_families else 3
+    order = sorted(shipped, key=lambda r: (tier(r), (r["effect"] or {}).get("p_adjusted") or 0, r["id"]))
+    top = []
+    for r in order:
+        if len(top) < RANK_TOP and sum(1 for t in top if t["family"] == r["family"]) < RANK_PER_FAMILY:
+            top.append(r)
+    rest = [r for r in order if not any(r is t for t in top)]
+    out = top + rest
+    for n, r in enumerate(out, 1):
+        r["rank"] = n
+    return out
+
+
+RANK_TOP, RANK_PER_FAMILY = 6, 2
 NAME_UP_TO = 5      # tied pairs are named in the sentence up to this many; beyond it only their number is given
 
 
@@ -1065,6 +1160,7 @@ def values(c: Candidate, m: Measure, s: dict | None, data: Data) -> tuple[str, d
     v.update(n=num(len(rows)), named=pct(ns["share"] or 0))
     if c.template == "awards.list":
         v.update(top=data.companies[rows[0][1]]["name"], top_amount=usd(rows[0][2]), out=num(len(lists["left_out_moved_sold_public_or_closed"])))
+        v["_names"] = [v["top"]]
     elif c.template == "quiet.list":
         v.update(p90=round(x["p90_days"] / 30.44), cap=QUIET_CAP_MONTHS, since=num(len(lists["left_out_later_or_undated_round"])))
     elif c.template == "newcomers.list":
@@ -1076,6 +1172,7 @@ def values(c: Candidate, m: Measure, s: dict | None, data: Data) -> tuple[str, d
         tied = x["tied"]
         v.update(each=num(x["each"]), t=num(len(tied)), who="; ".join(f"{name(a)} and {name(b)}" for a, b in tied) if len(tied) <= NAME_UP_TO else None)
         tpl = c.template + ("" if len(tied) == 1 else ".tie" if len(tied) <= NAME_UP_TO else ".many")
+        v["_names"] = [name(i) for pair in tied for i in pair] if len(tied) <= NAME_UP_TO else []
     elif c.template == "syndicates.leads":
         tied = x["tied"]
         startups = lambda k: len({r[1] for r in lists[f"led_by:{k}"]})  # noqa: E731
@@ -1084,6 +1181,7 @@ def values(c: Candidate, m: Measure, s: dict | None, data: Data) -> tuple[str, d
                  s=num(startups(tied[0])),
                  who=name(tied[0]) if len(tied) == 1 else "; ".join(f"{name(k)} ({num(startups(k))} startups)" for k in tied))
         tpl = c.template + ("" if len(tied) == 1 else ".tie")
+        v["_names"] = [name(k) for k in tied]
     elif c.template == "syndicates.new_pairs":
         v.update(n=num(len({r[0] for r in rows})), s=num(len({r[1] for r in rows})), r=num(len(lists["rounds_the_pairs_come_from"])),
                  u=num(len(lists["named_rounds_with_no_usable_date"])), end=day(data.as_of))
@@ -1095,6 +1193,7 @@ def values(c: Candidate, m: Measure, s: dict | None, data: Data) -> tuple[str, d
         v.update(company=data.companies[top["company"]]["name"], amount=usd(top["formd_amount"]), date=day(top["formd_date"]),
                  where="in Texas" if c.scope["type"] == "texas" else f"in the {c.scope['name']} area",
                  ratio=times(top["formd_amount"] / bound), prev_company=data.companies[prev["company"]]["name"], prev_amount=usd(bound), prev_year=prev["date"].year)
+        v["_names"] = [v["company"], v["prev_company"]]
     return tpl, v
 
 
@@ -1203,9 +1302,10 @@ def run_engine(data: Data, cands: list[Candidate] | None = None, draws_final: in
         tpl, v = values(c, m, s, data)
         rec = {
             "id": c.id, "family": c.family, "kind": "single_fact" if c.kind == "fact" else "comparison", "label": "Single fact" if c.kind == "fact" else None,
-            "audience": c.audience, "question": c.question, "finding": TEMPLATES[tpl].format(**v), "template": tpl,
+            "audience": c.audience, "question": c.question, "headline": headline_for(tpl, v), "finding": TEMPLATES[tpl].format(**v), "template": tpl,
             "scope": c.scope, "window": c.window, "test": None if c.kind == "fact" else c.kind,
-            "numbers": _numbers(c, m, s), "filled": {k: v[k] for k in sorted(v) if v[k] is not None},
+            "numbers": _numbers(c, m, s), "filled": {k: v[k] for k in sorted(v) if v[k] is not None and not k.startswith("_")},
+            "names": sorted({str(x) for x in v.get("_names", []) if x}),
             "comparison": None, "effect": None, "sample": {"a": m.a.n, "b": m.b.n if m.b else None},
             "sources": [SOURCES[k] for k in c.sources],
             "seen": c.seen(m) if c.seen else None, "method_version": METHOD_VERSION,
@@ -1227,11 +1327,14 @@ def run_engine(data: Data, cands: list[Candidate] | None = None, draws_final: in
             rec["effect"] = {"unit": "ratio", "value": _r(top["formd_amount"] / bound)}
         if m.extra.get("ranking"):
             rec["ranking"] = [{"investors": ids, "names": [data.investors[i]["name"] for i in ids], "n": n, "companies": cos} for ids, n, cos in m.extra["ranking"]]
+        rec["terms"] = terms_for(rec["headline"], rec["finding"])
         wrong = counts_not_reproduced(rec)
         if wrong:                                  # a fault in the code, not a weak finding: stop the build
-            raise ValueError(f"{c.id}: the sentence gives {wrong}, which its record lists do not reproduce: {rec['finding']}")
+            raise ValueError(f"{c.id}: the sentence or headline gives {wrong}, which its record lists do not reproduce: {rec['headline']} | {rec['finding']}")
+        if rec["kind"] == "single_fact" and not rec["comparison"] and COMPARISON_WORDS.search(rec["headline"].replace(" or more", "")):
+            raise ValueError(f"{c.id}: a single fact's headline may not sound like a comparison: {rec['headline']}")
         shipped.append(rec)
-    shipped.sort(key=lambda r: (r["kind"] != "comparison", (r["effect"] or {}).get("p_adjusted") or 0, r["id"]))
+    shipped = ranked(shipped, {w["c"].family for w in work if w["c"].since == METHOD_VERSION})
     by_gate = Counter(r["stopped_by"] for r in rejected)
     counts = {"tried": len(work), "shipped": len(shipped), "rejected": len(rejected),
               "comparisons_tried": len(tested), "comparisons_shipped": sum(1 for r in shipped if r["kind"] == "comparison"),
@@ -1268,8 +1371,8 @@ def counts_not_reproduced(rec: dict) -> list:
     """The counts in a finding's sentence that its own record lists do not reproduce. Dollar amounts, percentages, dates,
     lengths of time, ratios and names are not counts; neither are numbers fixed in the template's own wording."""
     names = [str(rec["filled"][k]) for k in ("scope", "top", "company", "prev_company", "sector", "la", "lb") if k in rec["filled"]]
-    names += [n for r in rec.get("ranking", []) for n in r["names"]]
-    text = rec["finding"]
+    names += [n for r in rec.get("ranking", []) for n in r["names"]] + list(rec.get("names", []))
+    text = rec["finding"] + " " + rec.get("headline", "")
     for n in sorted(names, key=len, reverse=True):        # a name such as "8VC" or "Made-Up 7" is not a count
         text = text.replace(n, " ")
     said = [int(t.replace(",", "")) for t in re.findall(r"\d[\d,]*", _NOT_COUNTS.sub(" ", text))]

@@ -728,3 +728,60 @@ def test_the_published_file_adds_up_and_opens_its_records():
     assert len(rejected) - 1 == c["rejected"]
     if not same_build:
         pytest.skip(f"core.json holds {len(known)} startups and insights.json was built on {d['built_on']['startups_in_core']}: run build-db, then this test also checks every id")
+
+
+# ---- headlines, terms and order ----------------------------------------------------------------------------------------
+def a_fact(cid, family="test", template="awards.list", name="Acme Made-Up Robotics", **kw):
+    return Candidate(id=cid, family=family, audience=["vc"], question="?", template=template, kind="fact", scope=TEXAS, window={},
+                     measure=lambda v: Measure(Side("startups", [("acme", "acme", 3e6, None)]), extra={"with_awards": 4, "lists": {"left_out_moved_sold_public_or_closed": []}}),
+                     sources=["awards"], alternatives=["untracked_equity"], record_type="companies",
+                     fact_gates=lambda m: {"size": ("not_applicable", "-"), "noise": ("not_applicable", "-"), "one_company": ("not_applicable", "-"),
+                                           "collecting": ("disclosed", "-"), "time": ("not_applicable", "-"), "corrections": ("pass", "-")}, **kw)
+
+
+def test_every_template_has_a_headline_and_every_term_is_fifteen_words_or_fewer():
+    assert set(ins.HEADLINES) == set(ins.TEMPLATES)
+    for term, (pattern, plain) in ins.TERMS.items():
+        assert len(plain.split()) <= 15, term
+        re.compile(pattern)
+
+
+def test_a_headline_is_short_has_no_brackets_and_carries_the_terms_it_uses():
+    shipped, _, _ = run_one(cand(rows(100, flagged=60), rows(100, flagged=30, prefix="e"), "proportion", cid="t.share"))
+    assert len(shipped["headline"]) <= 90 and not re.search(r"[()\[\]]", shipped["headline"])
+    assert shipped["headline"] == "Texas: 60% of $1M+ award winners show no tracked equity round; 30% elsewhere."
+    assert set(shipped["terms"]) == {"public awards", "tracked", "equity"}
+    assert "Form D" in ins.terms_for("A raise reported on SEC Form D.") and "lead" not in ins.terms_for("A misleading word.")
+
+
+def test_a_headline_falls_back_when_a_name_is_too_long_and_the_build_stops_when_nothing_fits():
+    v = {"who": "A Very Long Made-Up Investor Name That Goes On And On And On Capital Partners", "each": "6"}
+    assert ins.headline_for("syndicates.leads", v) == "One investor is named as lead in 6 tracked Texas rounds in 24 months."
+    assert ins.headline_for("syndicates.leads", {**v, "who": "Made-Up Capital"}).startswith("Made-Up Capital is named as lead")
+    with pytest.raises(ValueError, match="no headline"):
+        ins.headline_for("awards.list", {"n": "9" * 40})
+
+
+def test_a_count_in_a_headline_must_be_in_the_records_too(monkeypatch):
+    monkeypatch.setitem(ins.HEADLINES, "change.raises", ["{scope}: {a} startups raised on Form D, among 5,000 tracked."])
+    with pytest.raises(ValueError, match="5000"):
+        ins.run_engine(stub(), [cand(rows(80), rows(40))])
+
+
+def test_a_single_facts_headline_may_not_sound_like_a_comparison(monkeypatch):
+    monkeypatch.setitem(ins.HEADLINES, "awards.list", ["{n} Texas startup holds more in public awards than any other."])
+    with pytest.raises(ValueError, match="comparison"):
+        ins.run_engine(stub(companies={"acme": {"name": "Acme Made-Up Robotics"}}), [a_fact("t.fact")])
+    assert not ins.COMPARISON_WORDS.search("261 Texas startups hold $1M or more in public awards.".replace(" or more", ""))
+
+
+def test_rank_puts_comparisons_first_then_named_facts_then_new_families_and_caps_a_family_in_the_first_six():
+    comps = {"acme": {"name": "Acme Made-Up Robotics"}}
+    named = [a_fact(f"t.named{i}", family="old") for i in range(4)]                       # four facts of one family that name a startup
+    new = a_fact("t.new", family="fresh", template="funds.filed", since=ins.METHOD_VERSION)
+    new = Candidate(**{**new.__dict__, "measure": lambda v: Measure(Side("funds", [("1", "m1", 2e6, False)]), extra={"sold": 2e6}), "record_type": "funds"})
+    plain = a_fact("t.plain", family="plain", template="funds.filed")
+    plain = Candidate(**{**plain.__dict__, "measure": new.measure, "record_type": "funds"})
+    res = ins.run_engine(stub(companies=comps), [plain, new, *named, cand(rows(80), rows(40))])
+    order = [(i["rank"], i["id"]) for i in res["insights"]]
+    assert order == [(1, "t.one"), (2, "t.named0"), (3, "t.named1"), (4, "t.new"), (5, "t.plain"), (6, "t.named2"), (7, "t.named3")]

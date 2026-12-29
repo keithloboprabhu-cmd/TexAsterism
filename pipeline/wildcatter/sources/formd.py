@@ -19,6 +19,7 @@ import json
 import re
 import time
 import zipfile
+from datetime import date
 
 import pandas as pd
 
@@ -158,12 +159,36 @@ def amount_kind(r: dict) -> str:
     return "undisclosed"
 
 
+def offering_keys(filings: list[dict]) -> list[str]:
+    """Which offering each notice belongs to: its SEC file number, unless the notice itself says otherwise.
+    Companies sometimes amend an old notice to report a new raise. Such an amendment states a first sale more than 180 days from
+    the old one. It belongs to the offering of the same company that has that first sale (within 7 days); with no such offering
+    it stands alone only when its total is lower than the total before it, since a higher one may still include the old money."""
+    nums = [r["file_num"] or r["accession"] for r in filings]
+    first: dict[str, date] = {}
+    for n, r in zip(nums, filings):
+        if r["sale_date"]:
+            first.setdefault(n, r["sale_date"])
+    keys, sold = [], {}
+    for n, r in zip(nums, filings):
+        key, s = n, r["sale_date"]
+        if s and n in first and abs((s - first[n]).days) > 180:
+            home = [m for m, d in first.items() if m != n and abs((s - d).days) <= 7]
+            if home:
+                key = home[0]
+            elif (r["total_sold"] or 0) < (sold.get(n) or 0):
+                key = f"{n}/{s.isoformat()}"
+        keys.append(key)
+        if r["total_sold"] is not None:
+            sold[key] = r["total_sold"]
+    return keys
+
+
 def collapse_offerings(filings: list[dict]) -> list[dict]:
-    """One dict per offering: amendments (same SEC file number) update the first notice.
-    `filings` are one issuer's, oldest first."""
+    """One dict per offering: amendments update the first notice. `filings` are one issuer's, oldest first."""
     by: dict[str, list[dict]] = {}
-    for r in filings:
-        by.setdefault(r["file_num"] or r["accession"], []).append(r)
+    for key, r in zip(offering_keys(filings), filings):
+        by.setdefault(key, []).append(r)
     out = []
     for o in by.values():
         first, last = o[0], o[-1]
@@ -227,7 +252,7 @@ def load(con) -> dict:
                 "event_date": o["date"], "date_precision": "day", "amount": o["amount"] or None, "amount_kind": kind,
                 "label": f"Form D notice (${(r['total_sold'] or 0) / 1e6:.0f}M standby line, not counted)" if o["standby"] else "Form D notice", "detail": json.dumps({
                     "industry_group": r["industry_group"], "pooled_fund": kind == "fund", "fund_type": r["fund_type"],
-                    "filed": str(o["filed"]), "n_filings": o["n_filings"], "total_offering": r["total_offering"],
+                    "filed": str(o["filed"]), "first_sale": str(first["sale_date"]) if first["sale_date"] else None, "n_filings": o["n_filings"], "total_offering": r["total_offering"],
                     "n_investors": int(r["n_investors"]) if r["n_investors"] is not None else None, "merger": bool(r["is_merger"]),
                     "history": o["history"], "over_five": "over" in (first["year_inc_choice"] or "").lower(), "revenue_range": first["revenue_range"]}),
                 "source": SOURCE, "source_url": filing_url(cik, r["accession"]), "source_date": o["filed"],

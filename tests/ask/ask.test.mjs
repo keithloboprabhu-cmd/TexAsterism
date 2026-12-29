@@ -617,6 +617,13 @@ test('real data: every tracked investor can be named in a request and comes back
   assert.deepEqual(lost, ['Kubera Venture Capital']);        // the data also holds "Kubera's Venture Capital"; the two read alike, so neither is guessed at
 });
 
+test('an investor whose name is also a word for a place is read by where it stands', { skip: !R.investors.some(v => v.name === 'HTX') }, () => {
+  const id = R.investors.find(v => v.name === 'HTX').id;
+  assert.deepEqual(parse('startups backed by HTX', RV, asOf).filters, { subject: 'startups', backed: [id] });
+  assert.deepEqual(parse('HTX startups', RV, asOf).filters, { subject: 'startups', metros: ['houston'] });
+  assert.deepEqual(parse('startups backed by HTX investors', RV, asOf).filters, parse('startups backed by Houston investors', RV, asOf).filters);
+});
+
 test('a link with a cut but no order drops the cut: no request can say it', () => {
   assert.deepEqual(fromParams({ 'a.top': '5' }), { subject: 'startups' });
   assert.deepEqual(fromParams({ 'a.top': '5', 'a.order': 'recent' }), { subject: 'startups', order: 'recent', limit: 5 });

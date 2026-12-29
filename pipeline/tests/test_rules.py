@@ -514,3 +514,18 @@ def test_rows_that_are_not_rounds_are_never_loaded():
         for row in csv.DictReader(f.open(newline="", encoding="utf-8")):
             if row["amount_kind"] in NOT_A_ROUND:
                 assert len(row["notes"]) >= 40, (f.name, row["company_name"], "a withdrawn row says why")
+
+
+def test_an_amendment_belongs_to_the_offering_whose_first_sale_it_states():
+    """Made-up filings. A company amends its 2016 notice to report raises that began in 2018 and 2019."""
+    from wildcatter.sources.formd import collapse_offerings
+    row = dict(form="D", total_offering=None, n_investors=5)
+    f = lambda acc, num, filed, sale, sold: {**row, "accession": acc, "file_num": num, "filing_date": filed, "sale_date": sale, "total_sold": sold}  # noqa: E731
+    old = [f("a", "1", date(2016, 3, 8), date(2016, 3, 1), 1e6), f("b", "1", date(2017, 5, 19), date(2016, 3, 1), 14e6)]
+    out = collapse_offerings([*old, f("c", "1", date(2018, 7, 26), date(2018, 6, 15), 4e6), f("d", "2", date(2019, 5, 24), date(2019, 5, 20), 36e6),
+                              f("e", "1", date(2019, 10, 31), date(2019, 5, 20), 38e6)])
+    assert sorted((o["first"]["accession"], o["amount"]) for o in out) == [("a", 14e6), ("c", 4e6), ("d", 38e6)]
+    # a higher total with a new date and no other offering to belong to may include the old money: one offering, counted once
+    assert [o["amount"] for o in collapse_offerings([*old, f("c", "1", date(2018, 7, 26), date(2018, 6, 15), 20e6)])] == [20e6]
+    # a small change of the stated date is a correction, not another raise
+    assert [o["amount"] for o in collapse_offerings([*old, f("c", "1", date(2018, 7, 26), date(2016, 4, 1), 3e6)])] == [3e6]

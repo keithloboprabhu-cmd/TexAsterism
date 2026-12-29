@@ -131,10 +131,12 @@ export function vocabulary(D) {
     for (const a of new Set([full, bare, full.replace(/^the /, ''), inside && phrase(inside), stem.join(' '), phrase(v.id.replace(/-/g, ' '))]))
       if (a && (a === full || !(a.length < 3 || FILL.has(a) || STOP.has(a)))) alias.set(a, alias.has(a) && alias.get(a) !== v.id ? null : v.id);
   }
+  // a name that is also an ordinary word here (the fund HTX, the nickname HTX) is that investor only straight after "backed by"
+  const shared = new Map([...alias].filter(([a, id]) => id && phrases.has(a) && a === phrase(names.investors[id])));
   const investors = new Map([...alias].filter(([a, id]) => id && !phrases.has(a) && !FILL.has(a))), unsure = new Map([...alias].filter(([, id]) => !id).map(([a]) => [a, true]));
   const share = (rows, test) => [rows.filter(test).length, rows.length];
   return {
-    phrases, investors, unsure, names, today: D.meta.as_of,
+    phrases, investors, shared, unsure, names, today: D.meta.as_of,
     maxLen: Math.max(...[...phrases.keys()].map(p => p.split(' ').length)), invLen: Math.max(1, ...[...investors.keys()].map(p => p.split(' ').length)),
     basis: {       // how many records each kind of condition can see
       led: share(D.rounds, r => r.leads.length), named: share(D.rounds, r => r.investors.length), linked: share(D.companies, c => c.links.length),
@@ -388,7 +390,8 @@ export function parse(text, V, today = V.today) {
     let j = i + m.n; const out = [];
     for (;;) {
       let k = j; while (out.length && (w(k) === 'and' || w(k) === 'plus')) k++;
-      const v = look(k, V.investors, V.invLen) || (w(k) === 'the' ? look(++k, V.investors, V.invLen) : null);
+      const same = look(k, V.shared, V.invLen);
+      const v = look(k, V.investors, V.invLen) || (same && look(k + same.n)?.hit[0].kind !== 'subject' ? same : null) || (w(k) === 'the' ? look(++k, V.investors, V.invLen) : null);
       if (!v || !edge(k + v.n)) break;              // a name that runs on past what is tracked is not that investor
       out.push([m.hit, v.hit, out.length ? k : i, k + v.n]); j = k + v.n;
     }

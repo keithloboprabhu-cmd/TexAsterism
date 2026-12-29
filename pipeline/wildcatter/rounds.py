@@ -245,7 +245,7 @@ def reconcile(company_id: str, events: list[dict], decisions: list[dict] | None 
     for f in fd:
         d = f.get("detail") or {}
         if f["amount"] and f["event_date"]:
-            sig[(f["event_date"], f["amount"], d.get("total_offering"), d.get("n_investors"))].append(f["event_id"])
+            sig[(f["event_date"], d.get("first_sale"), f["amount"], d.get("total_offering"), d.get("n_investors"))].append(f["event_id"])
     refiled = [(ids[0], y) for ids in sig.values() for y in ids[1:] if frozenset((ids[0], y)) not in apart]
     for x, y in forced + refiled:
         if x in fd_ids and y in fd_ids:                  # two filings a person found to be one offering: the later follows the earlier

@@ -371,7 +371,9 @@ def test_quiet_list_leaves_out_a_startup_with_a_later_round_in_any_source():
     assert sorted(r[1] for r in m.a.rows) == ["co30", "co33"]
     assert sorted(r[1] for r in m.extra["lists"]["left_out_later_or_undated_round"]) == ["co31", "co32"]
     i = ins.run_engine(data, [c])["insights"][0]
-    assert i["finding"].startswith("2 tracked startups") and "Left out: 2 more" in i["finding"] and "gaps between Form D raises" in i["finding"]
+    assert i["finding"].startswith("2 tracked Texas startups that raised $1M or more in a single Form D filing") and "Left out: 2 more" in i["finding"] and "gaps between Form D raises" in i["finding"]
+    assert "gaps of more than five years are not measured, and two filings less than 30 days apart are read as one raise" in i["finding"] and "The records do not say why" in i["finding"]
+    assert i["headline"] == "2 Texas startups: unusually long, up to 5 years, since a Form D raise; reasons unknown."
     assert "last raise" not in i["finding"] and "raisers" not in i["finding"]
 
 
@@ -392,19 +394,25 @@ def fact(data, cid):
     return (res["insights"] or res["rejected"])[0], c.measure(View())
 
 
-def test_awards_list_leaves_out_startups_that_moved_were_sold_or_went_public_and_says_so():
-    comps = made_up_startups(7, grants=3e6)
+def test_awards_list_leaves_out_startups_that_left_or_have_an_investor_or_a_round_of_unknown_kind_and_says_so():
+    comps = made_up_startups(10, grants=3e6)
     comps["co0"]["grants"] = 9e6
     comps["co1"].update(status="moved_out", moved_out=True)
     comps["co2"]["status"] = "acquired"
     comps["co3"]["status"] = "public"
     comps["co4"]["on_map"] = False                       # no coordinates: still a tracked startup, still counted
-    data = stub(companies=comps, rounds=[a_round("co6", 2e6, date(2024, 1, 1))])         # co6 has equity, so it is not on the list at all
+    rounds = [a_round("co6", 2e6, date(2024, 1, 1)),                                     # co6 has equity, so it is not on the list at all
+              a_round("co7", None, date(2024, 1, 1), kind="undisclosed")]                # a round of unstated kind: unknown, left out and counted
+    links = [{"investor": "inv0", "company": "co8", "relation": "portfolio", "round_id": None, "date": None},      # an investor lists it: left out and counted
+             {"investor": "inv1", "company": "co9", "relation": "cohort", "round_id": None, "date": None}]         # a program is not an investor: stays
+    data = stub(companies=comps, rounds=rounds, links=links)
     i, m = fact(data, "awards.list.texas")
-    assert [r[1] for r in m.a.rows] == ["co0", "co4", "co5"]
+    assert [r[1] for r in m.a.rows] == ["co0", "co4", "co5", "co9"]
     assert sorted(r[1] for r in m.extra["lists"]["left_out_moved_sold_public_or_closed"]) == ["co1", "co2", "co3"]
-    assert i["finding"] == ("3 tracked Texas startups hold $1M or more in public awards and show no tracked equity round. The largest is Made-Up 0, with $9M in awards. "
-                            "Left out of this list: 3 more that a source shows moved away, were sold, went public or closed.")
+    assert i["finding"] == ("4 tracked Texas startups hold $1M or more in public awards, and we found no equity round and no investor for them. The largest is Made-Up 0, with $9M in awards. "
+                            "Left out: 1 whose only tracked rounds are of mixed or unstated kind, 1 that an investor's portfolio page or a round ties to an investor, "
+                            "and 3 that a source shows moved away, were sold, went public or closed.")
+    assert i["headline"] == "4 Texas startups hold $1M+ in public awards; we found no equity round or investor."
     assert ins._lookup(data, [i])["companies_not_in_core"] == ["co4"]
 
 
@@ -430,11 +438,18 @@ def test_newcomers_name_the_most_common_named_sector_and_count_startups_and_unkn
              link(4, "co5", date(2026, 5, 1)), link(5, "co5", date(2026, 5, 1)),                                         # two investors, one software startup
              link(6, "co6", date(2026, 6, 1)), link(7, "co6", date(2026, 6, 1)), link(8, "co6", date(2026, 6, 1)),       # no known headquarters; a Texas firm
              link(9, "co7", date(2024, 1, 1)), link(9, "co5", date(2026, 5, 1))]                                         # seen in Texas before 2026
-    i, _ = fact(stub(companies=comps, investors=invs, links=links), "newcomers.2026.texas")
-    assert i["finding"].startswith("6 investors based outside Texas appear in a tracked Texas round for the first time in 2026: 7 pairings with 6 startups. "
-                                   "The most common named sector is Health & bio (2 pairings); 3 pairings are with startups that have no named sector. "
-                                   "Not counted: 2 more first-time investors with no known headquarters.")
+    rounds = [{**a_round(co, 1e6, on), "id": rid} for rid, co, on in sorted({(l["round_id"], l["company"], l["date"]) for l in links})]
+    i, _ = fact(stub(companies=comps, investors=invs, links=links, rounds=rounds), "newcomers.2026.texas")
+    assert i["finding"].startswith("At least 6 investors based outside Texas appear in a tracked Texas round for the first time in 2026: 7 pairings with 6 startups. "
+                                   "The most common named sectors are AI & software and Health & bio (2 pairings each); 3 pairings are with startups that have no named sector. "
+                                   "Not counted: 2 more first-time investors with no known headquarters, and any investor whose round a source dates before 2026.")
+    assert i["headline"] == "At least 6 out-of-state investors are new to our records of Texas rounds in 2026."
     assert "Other" not in i["finding"] and not ins.counts_not_reproduced(i)
+    # a round that any source dates before the year is not new in it, even when a later item repeats it (DECISIONS.md 127)
+    repeated = [{**r, "date": date(2025, 10, 1)} if r["company"] == "co3" else {**r, "dates": [date(2025, 12, 20), r["date"]]} if r["company"] == "co0" else r for r in rounds]
+    j, m = fact(stub(companies=comps, investors=invs, links=links, rounds=repeated), "newcomers.2026.texas")
+    assert {r[0] for r in m.a.rows} == {"inv1", "inv2", "inv4", "inv5"}
+    assert "The most common named sector is AI & software (2 pairings)" in j["finding"]
 
 
 def named_round(co, on, investors, leads=(), **kw):
@@ -449,12 +464,19 @@ def test_every_tied_lead_is_named_with_rounds_and_startups():
           named_round("co6", None, ["inv2"], ["inv2"]),                                           # a lead round with no date: not placed, and counted as such
           named_round("co7", date(2024, 12, 1), ["inv2"], ["inv2"], precision="month")]           # some day in the month the window opens: not placed either
     i, _ = fact(stub(companies=made_up_startups(8), investors=invs, rounds=rs), "syndicates.leads.texas")
-    assert i["finding"] == ("2 investors are each named as lead in 3 tracked Texas rounds in the 24 months to December 28, 2026, and no investor has more: "
-                            "Invented Capital 0 (2 startups); Invented Capital 1 (3 startups). 7 tracked rounds in that time name a lead; "
-                            "2 more could not be placed for lack of an exact date.")
+    assert i["stopped_by"] == "nothing_to_report" and "could put another investor level" in i["reason"]     # inv2 has 1 and 2 more that may be inside: it could tie
+    rs[5:] = [named_round("co4", date(2026, 3, 1), ["inv1"], ["inv1"]), named_round("co5", date(2026, 4, 1), ["inv2"], ["inv2"]),
+              named_round("co6", None, ["inv2"], ["inv2"]),
+              named_round("co7", date(2026, 5, 1), [], [])]                                       # a round that names no lead
+    i, _ = fact(stub(companies=made_up_startups(8), investors=invs, rounds=rs), "syndicates.leads.texas")
+    assert i["finding"] == ("2 investors are each named as lead in 3 tracked Texas rounds in the 24 months to December 28, 2026, and no investor we found has more: "
+                            "Invented Capital 0 (2 startups); Invented Capital 1 (3 startups). Of 8 tracked rounds in that time, 7 name a lead; "
+                            "1 more rounds that name a lead could not be placed for lack of an exact date.")
+    assert i["headline"] == "2 investors each lead 3 of the 7 Texas rounds in 24 months where we found a named lead."
     assert not ins.counts_not_reproduced(i)
     alone, _ = fact(stub(companies=made_up_startups(8), investors=invs, rounds=rs[:3] + rs[6:]), "syndicates.leads.texas")
     assert alone["finding"].startswith("Invented Capital 0 is named as lead in 3 tracked Texas rounds of 2 startups in the 24 months")
+    assert alone["headline"] == "Invented Capital 0 leads 3 of the 4 Texas rounds in 24 months where we found a named lead."
 
 
 def test_pairs_count_rounds_with_no_date_so_ties_are_not_missed():
@@ -661,7 +683,12 @@ def test_funds_are_counted_once_and_the_sentence_claims_no_managers():
     assert [f["cik"] for f in funds] == ["1", "2", "3"] and funds[0]["date"] == date(2026, 1, 10) and funds[0]["amount"] == 5e6      # the running total, not a sum
     data = stub(funds=funds)
     i = ins.run_engine(data, [c for c in ins.fact_families(data) if c.id == "funds.filed.texas.12m"])["insights"][0]
-    assert i["finding"].startswith("3 Texas funds and single-deal vehicles") and "1 of them had reported $0 sold; the others had reported $6M in all" in i["finding"]
+    assert i["finding"].startswith("3 Texas funds and single-deal vehicles") and "1 of them had reported nothing sold; the others had reported $6M in all" in i["finding"]
+    assert "0 had filed a Form D before without ticking venture capital" in i["finding"]
+    assert i["headline"] == "3 Texas funds and deal vehicles first filed as venture funds in 12 months; 1 sold $0."
+    funds[1]["filed_before"] = True
+    again = ins.run_engine(data, [c for c in ins.fact_families(data) if c.id == "funds.filed.texas.12m"])["insights"][0]
+    assert "1 had filed a Form D before without ticking venture capital" in again["finding"] and not ins.counts_not_reproduced(again)
     assert "manager" not in i["finding"] and i["records"]["funds"] == ["1", "2", "3"]
 
 
@@ -748,15 +775,15 @@ def test_every_template_has_a_headline_and_every_term_is_fifteen_words_or_fewer(
 def test_a_headline_is_short_has_no_brackets_and_carries_the_terms_it_uses():
     shipped, _, _ = run_one(cand(rows(100, flagged=60), rows(100, flagged=30, prefix="e"), "proportion", cid="t.share"))
     assert len(shipped["headline"]) <= 90 and not re.search(r"[()\[\]]", shipped["headline"])
-    assert shipped["headline"] == "Texas: 60% of $1M+ award winners show no tracked equity round; 30% elsewhere."
+    assert shipped["headline"] == "Texas: no equity round seen for 60% with $1M+ in awards; 30% in the rest of Texas."
     assert set(shipped["terms"]) == {"public awards", "tracked", "equity"}
     assert "Form D" in ins.terms_for("A raise reported on SEC Form D.") and "lead" not in ins.terms_for("A misleading word.")
 
 
 def test_a_headline_falls_back_when_a_name_is_too_long_and_the_build_stops_when_nothing_fits():
-    v = {"who": "A Very Long Made-Up Investor Name That Goes On And On And On Capital Partners", "each": "6"}
-    assert ins.headline_for("syndicates.leads", v) == "One investor is named as lead in 6 tracked Texas rounds in 24 months."
-    assert ins.headline_for("syndicates.leads", {**v, "who": "Made-Up Capital"}).startswith("Made-Up Capital is named as lead")
+    v = {"who": "A Very Long Made-Up Investor Name That Goes On And On And On Capital Partners", "each": "6", "with_lead": "178"}
+    assert ins.headline_for("syndicates.leads", v) == "One investor leads 6 of the 178 Texas rounds in 24 months where we found a named lead."
+    assert ins.headline_for("syndicates.leads", {**v, "who": "Made-Up Capital"}) == "Made-Up Capital leads 6 of the 178 Texas rounds in 24 months where we found a named lead."
     with pytest.raises(ValueError, match="no headline"):
         ins.headline_for("awards.list", {"n": "9" * 40})
 

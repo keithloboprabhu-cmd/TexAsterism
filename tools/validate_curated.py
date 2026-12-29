@@ -85,6 +85,36 @@ for d, name in (("investors", "investors.csv"), ("program_index", "programs.csv"
 for kind in ("portfolio", "programs", "rounds", "exits", "state"):
     for p in sorted((CUR / kind).glob("*.csv")):
         check(p, kind)
+def check_decisions(path: Path):
+    """round_decisions.csv: which records are (or are not) the same money, each with a reason a reader can check."""
+    want = "company,a,b,verdict,reason,source_url,decided_on".split(",")
+    if not path.exists():
+        return
+    with path.open(newline="", encoding="utf-8") as fh:
+        rd = csv.DictReader(fh)
+        if rd.fieldnames != want:
+            errors.append(f"{path.relative_to(ROOT)}: header mismatch\n   got  {rd.fieldnames}\n   want {want}")
+            return
+        for i, row in enumerate(rd, start=2):
+            where = f"{path.relative_to(ROOT)}:{i}"
+            if not row["company"].strip():
+                errors.append(f"{where}: empty company")
+            if row["verdict"] not in ("same", "part_of", "different"):
+                errors.append(f"{where}: verdict={row['verdict']!r} not in ['different', 'part_of', 'same']")
+            for col in ("a", "b"):
+                if not re.match(r"^(formd:\d{10}-\d{2}-\d{6}|news:(\d{4}-\d{2}-\d{2}|nd):\d*)$", row[col]):
+                    errors.append(f"{where}: {col}={row[col]!r} is not a Form D accession or news:<date>:<amount>")
+            if row["a"] == row["b"]:
+                errors.append(f"{where}: a and b are the same record")
+            if len(row["reason"]) < 40:
+                errors.append(f"{where}: the reason must say what the source shows")
+            if not row["source_url"].startswith("http") or any(d in row["source_url"] for d in DENY_HOSTS):
+                errors.append(f"{where}: missing or deny-listed source_url")
+            if not DATE.match(row["decided_on"]):
+                errors.append(f"{where}: decided_on must be YYYY-MM-DD")
+
+
+check_decisions(CUR / "round_decisions.csv")
 if errors:
     print("\n".join(errors[:200]))
     print(f"\n{len(errors)} problem(s)")

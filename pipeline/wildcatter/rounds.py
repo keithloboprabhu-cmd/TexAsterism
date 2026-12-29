@@ -6,7 +6,9 @@ Inputs are a company's raw money events:
 Rules
   1. Form D amendments of the same offering (same SEC file number) collapse to one filing-level event
      before this step (done in the Form D source). The event keeps the date of first sale, and the date
-     and running total of every filing in `detail.history`.
+     and running total of every filing in `detail.history`. Two notices of one company with the same date
+     of first sale, the same total sold, the same total offered and the same number of investors are one
+     notice filed twice (often under a second file number or by a parent and its subsidiary) and count once.
   2. Two announcements are the same round when they are within 45 days and their amounts agree
      within 10% (or one is undisclosed) and their stated stages do not contradict. Stage wording is
      compared without punctuation ("series-b-1" is "series-b1"), and two reports within 14 days of the
@@ -29,6 +31,8 @@ Rules
      The displayed amount is the announced one, unless a Form D in the round reports more than 1.25x
      that, in which case it is the Form D total sold: the news covered part of the offering.
      With no announced amount it is the Form D total sold. Every source value is kept in `sources`.
+     An announcement of equity and debt together ('mixed') is not counted as equity. When a Form D in the
+     same round reports equity sold, that total is the round's equity amount.
   5. Decisions a rule cannot make are read from data/curated/round_decisions.csv (see `load_decisions`):
      'same' joins two records, 'part_of' joins them and ignores the first one's amount (it is inside the
      second's), 'different' keeps them apart.
@@ -196,7 +200,13 @@ def reconcile(company_id: str, events: list[dict], decisions: list[dict] | None 
     # ---- Form D filings ----------------------------------------------------------------------------------
     fd_ids = {f["event_id"] for f in fd}
     twin_of, forced_fd = {}, defaultdict(list)
-    for x, y in forced:
+    sig = defaultdict(list)                              # rule 1: one notice filed twice
+    for f in fd:
+        d = f.get("detail") or {}
+        if f["amount"] and f["event_date"]:
+            sig[(f["event_date"], f["amount"], d.get("total_offering"), d.get("n_investors"))].append(f["event_id"])
+    refiled = [(ids[0], y) for ids in sig.values() for y in ids[1:] if frozenset((ids[0], y)) not in apart]
+    for x, y in forced + refiled:
         if x in fd_ids and y in fd_ids:                  # two filings a person found to be one offering: the later follows the earlier
             a, b = sorted((twin_of.get(x, x), twin_of.get(y, y)))
             if a != b:
@@ -282,7 +292,11 @@ def reconcile(company_id: str, events: list[dict], decisions: list[dict] | None 
         kinds = {x["amount_kind"] for x in reports} - {None}
         kind = "equity" if amount else ("undisclosed" if not kinds or kinds == {"undisclosed"} else sorted(kinds)[0])
         if "mixed" in kinds and basis == "announced":
-            kind = "mixed"
+            sold = [x["amount"] for x in g["fd"] if x["amount"] and x["amount_kind"] == "equity" and x["event_id"] not in included]
+            if sold:                       # rule 4: the filing says how much of an equity-and-debt announcement was equity
+                amount, basis = max(sold), "form_d_total_sold"
+            else:
+                kind = "mixed"
         out.append({
             "round_id": f"{company_id}:r{n + 1}:{(g['date'] or EPOCH).isoformat()}", "company_id": company_id,
             "date": g["date"], "amount": amount, "amount_kind": kind, "stage": g["stage"], "amount_basis": basis,

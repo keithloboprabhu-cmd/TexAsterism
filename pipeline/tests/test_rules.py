@@ -145,8 +145,13 @@ def test_a_mixed_announcement_does_not_hide_equity_a_filing_reports():
     f = offering(date(2019, 6, 13), None, (date(2019, 6, 20), 2.5e5), (date(2021, 3, 30), 3.245e6))
     r = reconcile("x", [f, money("round", date(2019, 11, 1), 9.45e5, "mixed")])
     assert len(r) == 1 and r[0]["amount"] == 3.245e6 and r[0]["amount_kind"] == "equity"
-    r = reconcile("x", [offering(date(2023, 6, 2), 26e6), money("round", date(2023, 6, 20), 5e7, "mixed")])
-    assert len(r) == 1 and r[0]["amount"] == 5e7 and r[0]["amount_kind"] == "mixed"              # the announced total stays out of equity
+    # an equity Form D says how much of an equity-and-debt announcement was equity
+    r = reconcile("x", [offering(date(2024, 12, 13), 135e6), money("round", date(2024, 12, 20), 255e6, "mixed")])
+    assert len(r) == 1 and r[0]["amount"] == 135e6 and r[0]["amount_kind"] == "equity" and r[0]["amount_basis"] == "form_d_total_sold"
+    # with no equity filing, the announced total stays out of equity (a filing for a merger is not reconciled at all)
+    other = {**offering(date(2023, 6, 2), 26e6), "amount_kind": "undisclosed"}
+    r = reconcile("x", [other, money("round", date(2023, 6, 20), 5e7, "mixed")])
+    assert sorted((x["amount"], x["amount_kind"]) for x in r) == [(26e6, "undisclosed"), (5e7, "mixed")]
 
 
 def decide(a, b, verdict):
@@ -173,8 +178,22 @@ def test_curated_decisions_join_and_separate_rounds():
     apart = [decide(event_ref(a), event_ref(b), "different"), decide(event_ref(f), event_ref(a), "different")]
     assert amounts(reconcile("x", [f, a, b], apart)) == [4.4e6, 7.5e6]
     # two filings of one offering count once
-    f1, f2 = offering(date(2026, 7, 14), 27.9e6, n=1), offering(date(2026, 7, 14), 27.9e6, n=2)
+    f1, f2 = offering(date(2026, 7, 14), 27.9e6, n=1), offering(date(2026, 7, 16), 27.9e6, n=2)
     assert len(reconcile("x", [f1, f2])) == 2 and amounts(reconcile("x", [f1, f2], [decide(event_ref(f1), event_ref(f2), "same")])) == [27.9e6]
+
+
+def test_one_notice_filed_twice_counts_once():
+    a = offering(date(2024, 10, 9), 3999998, (date(2024, 10, 22), 3999998), offered=3999998, n=1)
+    b = offering(date(2024, 10, 9), 3999998, (date(2024, 10, 22), 3999998), offered=3999998, n=2)
+    for f in (a, b):
+        f["detail"]["n_investors"] = 5
+    r = reconcile("x", [a, b])
+    assert len(r) == 1 and r[0]["amount"] == 3999998 and r[0]["n_sources"] == 2
+    b["detail"]["n_investors"] = 9                                                  # more investors: a later close, not a copy
+    assert len(reconcile("x", [a, b])) == 2
+    later = offering(date(2025, 1, 15), 3999998, (date(2025, 1, 22), 3999998), offered=3999998, n=3)
+    later["detail"]["n_investors"] = 5
+    assert len(reconcile("x", [a, later])) == 2                                     # same size, another day: another raise
 
 
 def test_a_decision_that_finds_no_record_is_reported():

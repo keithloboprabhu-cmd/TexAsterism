@@ -32,6 +32,7 @@ async function route() {
   if (HOME[view]) view = HOME[view]; if (!OWNER[view] && view !== 'tonight') { history.replaceState(null, '', '#/tonight'); return route(); } const dest = OWNER[view] || view;
   document.body.classList.toggle('embed', q.get('embed') === '1'); document.body.dataset.view = view;
   $('#dest').innerHTML = DEST.map(([k, l]) => `<a href="#/${k}" ${k === dest ? 'aria-current="page"' : ''}>${l}</a>`).join('');
+  if (view === 'explore' && !current && !window.__wc) dawn(me);
   if (view !== 'tonight') await core(); if (me !== token) return;
   let o = null; const legacy = !NEW.has(view); if (legacy || view === 'investors') o = await old(); if (me !== token) return;
   const C = view === 'tonight' ? null : await core(); if (C) { C.readFilters(q); C.invalidate(); }
@@ -42,6 +43,12 @@ async function route() {
   const name = SUB[dest]?.find(v => v[0] === view)?.[1] || DEST.find(d => d[0] === dest)[1]; document.title = `${name} · Asterism`;
   await mod.render(main, id, q); main.scrollTop = same ? y : 0;
   const only = q.get('chart'); if (only) { const c = document.getElementById('chart-' + only); if (c) { main.replaceChildren(c); c.classList.add('solo'); } }
+}
+// Explore needs every record. Until they arrive, the sky it opens on is already up, drawn from the small file.
+async function dawn(me) {
+  const [{ loadSky }, { stage, fullCam }] = await Promise.all([import('./sky.js'), import('./stage.js')]); await loadSky(); if (me !== token || current || window.__wc) return;
+  const main = $('#main'), narrow = innerWidth < 860; main.innerHTML = '<section class="explore dawn"><p class="request">Reading every tracked record…</p><div class="stagewrap"><div class="field"></div></div></section>'; stage.mount(main.querySelector('.field'), 'The sky, while the records load');
+  stage.show({ mode: 'sky', cam: fullCam(), full: narrow ? .92 : .8, rect: (W, H) => narrow ? { l: 14, r: W - 56, t: 34, b: H - 46 } : { l: 40, r: W - 92, t: 46, b: H - 56 }, names: true, lit: null }, 0);
 }
 async function setFilters(change) {
   const C = await core(); change(C.F); const { path, q } = parts(), extra = {}; for (const [k, v] of q) if (!['y', 'm', 'i', 's', 'v', 'c', 'embed'].includes(k)) extra[k] = v;

@@ -2,11 +2,9 @@
 // records it counts, one mark each, and opens them. Rounds are blue marks; startups are gold.
 import { D, day, detail, esc, group, indName, metroName, num, safeUrl, statusLabel, stageName, sum, typeLabel, usd } from '../core.js';
 import { SKY, loadSky } from '../sky.js';
-import { fullCam, readable, stage } from '../stage.js';
-import { records, save } from '../records.js';
+import { fullCam, readable, stage, starTip } from '../stage.js';
+import { records, report, save } from '../records.js';
 import { investorFacts } from '../insights.js';
-import { report } from './profile.js';
-import { starTip } from './tonight.js';
 
 let root, open = {}, v, cos;
 const plural = (n, w) => `${num(n)} ${n === 1 ? w : w + 's'}`, src = (u, t) => u ? ` <a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : '';

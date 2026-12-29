@@ -14,7 +14,7 @@ for (const [k, l] of Object.entries(SUB)) l.forEach(([v]) => { OWNER[v] = k; });
 const FILE = { map: 'home', startup: 'profile', investor: 'dossier', investors: 'directory', story: 'stories' }, NEW = new Set(['tonight', 'explore', 'investor']);
 let current = null, token = 0, coreP, oldP;
 
-export const core = () => coreP ||= import('./core.js').then(async m => { await m.load(); m.D.ready = true; return m; });
+export const core = () => coreP ||= import('./core.js').then(async m => { await m.load(); m.D.ready = true; window.__wc = m; return m; });
 const script = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
 const sheet = href => new Promise(ok => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; oldCss = l; l.onload = l.onerror = ok; document.head.insertBefore(l, $('link[href="css/almanac.css"]')); });
 let oldCss;
@@ -29,7 +29,7 @@ function moved(view, q) {
 }
 async function route() {
   const { path, q } = parts(); let [view, id] = path.split('/'); const me = ++token; const to = moved(view, q); if (to) { history.replaceState(null, '', to); return route(); }
-  if (HOME[view]) view = HOME[view]; if (!OWNER[view] && view !== 'tonight') view = 'tonight'; const dest = OWNER[view] || view;
+  if (HOME[view]) view = HOME[view]; if (!OWNER[view] && view !== 'tonight') { history.replaceState(null, '', '#/tonight'); return route(); } const dest = OWNER[view] || view;
   document.body.classList.toggle('embed', q.get('embed') === '1'); document.body.dataset.view = view;
   $('#dest').innerHTML = DEST.map(([k, l]) => `<a href="#/${k}" ${k === dest ? 'aria-current="page"' : ''}>${l}</a>`).join('');
   if (view !== 'tonight') await core(); if (me !== token) return;

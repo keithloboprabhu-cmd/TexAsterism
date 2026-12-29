@@ -17,3 +17,9 @@ export function save(title, rows) {
   const q = v => { const s = String(v ?? ''); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : (/^[=+\-@]/.test(s) && Number.isNaN(+s) ? "'" + s : s); };
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(q).join(',')).join('\n')], { type: 'text/csv' })); a.download = `asterism-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 60)}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
+const REPO = 'https://github.com/keithloboprabhu-cmd/wildcatter';
+// a correction opens as an issue with the record already named
+export function report(name, id) {
+  const body = `Record: ${name} (${id})\nPage: ${location.href}\n\nWhat is wrong:\n\nWhat it should say:\n\nPublic source (link):\n`;
+  return `${REPO}/issues/new?title=${encodeURIComponent('Correction: ' + name)}&labels=correction&body=${encodeURIComponent(body)}`;
+}

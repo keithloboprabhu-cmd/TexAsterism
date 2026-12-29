@@ -50,3 +50,9 @@ export function layout(full = .7) {
 }
 export const lv = eq => Math.log10(Math.max(10 ** LO, eq));
 export const topV = () => SKY.top ||= Math.log10(Math.max(1e9, ...SKY.stars.map(s => s.eq))) + .16;
+// Three to five for the night: tested comparisons first, then facts, one from each family of question so the pages differ.
+export function choose(list, max = 5) {
+  const out = [], fam = new Set(); for (const x of list) if (!fam.has(x.family) && out.length < max) { fam.add(x.family); out.push(x); }
+  for (const x of list) if (out.length < Math.min(3, list.length) && !out.includes(x)) out.push(x);
+  return out;
+}

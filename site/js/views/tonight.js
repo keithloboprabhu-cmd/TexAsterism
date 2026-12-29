@@ -1,7 +1,7 @@
 // Tonight: one dated page. A finding in large type over the empty west, its stars lit in the sky, and the next page.
 // "Count them" takes the same stars out of the chart and stands them in ranks (js/figures.js), with the evidence.
-import { SKY, loadSky, LO } from '../sky.js';
-import { stage, fullCam, py, tip } from '../stage.js';
+import { SKY, choose, loadSky, LO } from '../sky.js';
+import { stage, fullCam, py, starTip, tip } from '../stage.js';
 import { counted, fundMarks, inSky, usd } from '../figures.js';
 import { records } from '../records.js';
 
@@ -11,12 +11,6 @@ let INS, RECS, root, at = 0, open = false, plates = [], fig = null, shown = '';
 export const loadInsights = () => INS ||= fetch('data/insights.json').then(r => r.json());
 export const loadRecords = () => RECS ||= fetch('data/insights_records.json').then(r => r.json());
 
-// Three to five for the night: tested comparisons first, then facts, one from each family of question so the pages differ.
-export function choose(list, max = 5) {
-  const out = [], fam = new Set(); for (const x of list) if (!fam.has(x.family) && out.length < max) { fam.add(x.family); out.push(x); }
-  for (const x of list) if (out.length < Math.min(3, list.length) && !out.includes(x)) out.push(x);
-  return out;
-}
 const split = s => { const m = s.match(/^(.+?[.!?])\s+(?=[A-Z])(.*)$/s); return m && m[1].length > 40 ? [m[1], m[2]] : [s, '']; };
 // The counts inside the sentence open their records. The words are never changed.
 function live(text, x) {
@@ -81,7 +75,6 @@ const tipFor = R => s => {
   if (s.kind === 'investor') return `<b>${esc(R?.investors?.[s.id] || s.id)}</b><span>Investor</span>`; if (s.kind === 'pair') return `<b>${esc(s.id.split('|').map(i => R?.investors?.[i] || i).join(' and '))}</b>`; if (s.kind) return `<b>${esc(s.name || '')}</b>`;
   return starTip(s);
 };
-export const starTip = s => `<b>${esc(s.name)}</b><span>${s.eq ? `${usd(s.eq)} equity raised` : s.round ? 'a round on record, equity amount not known' : 'no equity round found'}</span><span>${esc([s.city, SKY.industries[s.inds[0]]?.label].filter(Boolean).join(', '))}${s.gone ? `, ${{ acquired: 'acquired', public: 'went public', shut_down: 'shut down', moved_out: 'HQ left Texas', exited: 'listed as exited' }[s.status]}` : ''}</span>`;
 function rects(W, H) {
   if (W < 860) return { sky: { l: 14, r: W - 56, t: 30, b: H - (plates[at]?.record_type === 'funds' ? 66 : 46) }, fig: { l: 20, r: W - 20, t: 8, b: H - 14 } };
   return { sky: { l: 40, r: W - 92, t: 44, b: H - 134 }, fig: { l: Math.max(560, W * .47), r: W - 64, t: Math.max(24, H * .05), b: H - 84 } };

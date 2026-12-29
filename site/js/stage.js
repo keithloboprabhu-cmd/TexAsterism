@@ -200,8 +200,8 @@ function reticle() {
 function labels() {
   const S = T.scene; if (S.mode !== 'sky' || S.frame === false) { layer.replaceChildren(); return; } const r = box(), placed = [], out = []; g.font = `500 13px ${FONT}`; const y = py(LO) + BAND() + (S.drop || 0); if (py(LO) + BAND() > T.H - 20) { layer.replaceChildren(); return; }
   for (const c of [...L().cols].sort((a, b) => b.n - a.n)) { const x = px(c.x); if (x < r.l || x > r.r + 1) continue; for (const nm of [c.m.name, c.m.short]) { const w = g.measureText(nm).width + 16, b = [x - w / 2, x + w / 2]; if (b[0] < 0 || b[1] > T.W || placed.some(p => b[0] < p[1] && b[1] > p[0])) continue; if (nm === c.m.short && c.n < 60) break; placed.push(b); out.push([c, nm, x]); break; } }
-  const lit = S.tally && S.lit ? new Map() : null; if (lit) for (const n of S.lit) { const m = SKY.stars[n].m; lit.set(m, (lit.get(m) || 0) + 1); }
-  layer.innerHTML = out.sort((a, b) => a[2] - b[2]).map(([c, nm, x]) => `<button class="mlabel${lit && !lit.get(c.i) ? " off" : ""}" data-metro="${c.m.key}" style="left:${x.toFixed(1)}px;top:${(y + 9).toFixed(1)}px" aria-label="${c.m.name}, ${c.n.toLocaleString('en-US')} startups. Zoom to it"><b>${nm}</b><span>${lit ? `${(lit.get(c.i) || 0).toLocaleString('en-US')}${T.W < 700 ? '' : ' of '}` : ''}${lit && T.W < 700 ? '' : c.n.toLocaleString('en-US')}</span></button>`).join('');
+  const yr = S.year, lit = S.tally && (S.lit || yr) ? new Map() : null; if (lit) for (const n of S.lit || SKY.stars.keys()) { if (SKY.stars[n].extra && !S.lit || yr && !yr(SKY.stars[n])) continue; const m = SKY.stars[n].m; lit.set(m, (lit.get(m) || 0) + 1); }
+  layer.innerHTML = out.sort((a, b) => a[2] - b[2]).map(([c, nm, x]) => `<button class="mlabel${lit && !lit.get(c.i) ? " off" : ""}" data-metro="${c.m.key}" style="left:${x.toFixed(1)}px;top:${(y + 9).toFixed(1)}px" aria-label="${c.m.name}, ${c.n.toLocaleString('en-US')} startups. Zoom to it"><b>${nm}</b><span>${lit ? `${(lit.get(c.i) || 0).toLocaleString('en-US')}${T.W < 700 || yr ? '' : ' of '}` : ''}${lit && (T.W < 700 || yr) ? '' : c.n.toLocaleString('en-US')}</span></button>`).join('');
 }
 const tipEl = document.createElement('div'); tipEl.className = 'stage-tip'; tipEl.hidden = true;
 export function tip(s) {
@@ -246,3 +246,6 @@ canvas.addEventListener('keydown', e => {
   else if (S.interactive && (e.key === '+' || e.key === '=' || e.key === '-')) { e.preventDefault(); zoomAt(f ? X(f) : T.W / 2, f ? Y(f) : T.H / 2, e.key === '-' ? 1 / 1.5 : 1.5); }
   else if (S.interactive && e.key === '0') home();
 });
+// what a star says of itself
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])), usd = n => n >= 1e9 ? `$${(n / 1e9).toFixed(1)}B` : n >= 1e6 ? `$${(n / 1e6).toFixed(n >= 1e8 ? 0 : 1).replace(/\.0$/, '')}M` : `$${Math.round(n / 1e3)}K`;
+export const starTip = s => `<b>${esc(s.name)}</b><span>${s.eq ? `${usd(s.eq)} equity raised` : s.round ? 'a round on record, equity amount not known' : 'no equity round found'}</span><span>${esc([s.city, SKY.industries[s.inds[0]]?.label].filter(Boolean).join(', '))}${s.gone ? `, ${{ acquired: 'acquired', public: 'went public', shut_down: 'shut down', moved_out: 'HQ left Texas', exited: 'listed as exited' }[s.status]}` : ''}</span>`;

@@ -3,10 +3,10 @@
 import { D, badge, day, detail, esc, indName, metroName, num, sum, typeLabel, usd } from '../core.js';
 import { apply, fromParams, label, parse, toParams, toText, vocabulary } from '../ask.js';
 import { SKY, addStar, layout, loadSky, lv, LO } from '../sky.js';
-import { INKS, fullCam, mapHome, mapXY, mapZoom, py, readable, stage, still, tip } from '../stage.js';
+import { INKS, fullCam, mapHome, mapXY, mapZoom, py, readable, stage, starTip, still, tip } from '../stage.js';
 import { edit, sentence } from '../request.js';
 import { records, save } from '../records.js';
-import { loadInsights, starTip } from './tonight.js';
+import { loadInsights } from './tonight.js';
 
 let V, root, S = null, Q, geoP, roadsP, seq = 0, timer = 0, dlg, editing = null, tblN = 100, typing = false, spots;
 const $ = s => root.querySelector(s), phone = () => innerWidth < 860, plural = (n, w) => `${num(n)} ${n === 1 ? w.replace(/ies$/, 'y').replace(/s$/, '') : w}`;
@@ -127,7 +127,7 @@ function caption() {
   const c = $('.cap'), bits = [], n = S._lit?.size || 0, ik = inks(S._lit); if (S.lens === 'table') { c.innerHTML = ''; return; }
   if (S.pins.length) bits.push(S.pins.map((id, i) => `<span class="k" style="--c:var(${['--brand', '--sage', '--violet'][i]})">${esc(D.invById.get(id).name)}<button class="x" data-unpin="${id}" aria-label="Remove the figure of ${esc(D.invById.get(id).name)}">×</button></span>`).join('') + (S._drawn?.some(x => !x) ? 'Some figures have too many stars to draw as lines. ' : '') + 'Lines join startups with the same investor on record.');
   else if (S._drawn?.[0]) bits.push('Lines join the stars that match. They do not mean the startups work together.');
-  else if (filtered() && n > 1 && n <= 400 && !S.ink && S.f.subject === 'startups') bits.push('Too many stars to join as a figure. Add a part to draw one.');
+  else if (filtered() && n > 1 && n <= 400 && !S.ink && S.f.subject === 'startups') { const k = [...S._lit].filter(i => SKY.stars[i].eq > 0).length; if (k > (phone() ? 40 : 64)) bits.push(`${num(k)} stars are too many to join as a figure. Add a part to draw one.`); else if (k > 1) bits.push('These stars stand too close together to join as a figure.'); }
   if (S.f.subject === 'investors' && S.lens === 'sky') { const o = outside(); bits.push(`Gold: the startups they back. Blue: investors under their own Texas metro${o ? `; ${num(o)} more are based elsewhere, or their place is not known, and are in the table` : ''}.`); }
   if (ik) bits.push(ik.key.map(([l, k, col]) => `<span class="k" style="--c:var(${col})">${esc(l)} ${num(k)}</span>`).join('') + (ik.rest > 0 ? `<span class="k" style="--c:var(--steel)">Other or not classified ${num(ik.rest)}</span>` : ''));
   if (S.lens === 'map') { const un = [...(S._lit || SKY.stars.filter(s => !s.extra).map(s => s.n))].filter(k => !D.byId.get(SKY.stars[k].id)?.addr).length; bits.push(`${num(un)} of these are known only to a ZIP code, a city or a metro, and stand in a disc around its center.`); }
@@ -135,15 +135,16 @@ function caption() {
 }
 async function draw(ms, play) {
   const me = ++seq, wide = $('.field'); clearTimeout(timer); root.dataset.lens = S.lens; $('.table').hidden = S.lens !== 'table'; wide.hidden = S.lens === 'table'; $('.nothing').hidden = true;
-  if (S.lens === 'table') { request(); table(); caption(); empty(); return; }
+  if (S.lens === 'table') { $('.result').classList.remove('wait'); request(); table(); caption(); empty(); return; }
   if (S.lens === 'map') { await (geoP ||= (() => { const p = fetch('geo/texas.json').then(r => r.json()).then(v => (p.v = v)); return p; })()); if (me !== seq) return; }
   request(play ? 0 : 99); stage.mount(wide, S.lens === 'map' ? 'Map of Texas. Each point is a startup in the answer. Arrow keys move between stars, N goes to the next largest, Enter opens one, plus and minus zoom.' : 'The sky. Each point is a tracked startup: left to right are metros from west to east, higher has raised more equity. Lit stars are in the answer. Arrow keys move between stars, N goes to the next largest, Enter opens one, plus and minus zoom, 0 goes back to Texas.'); wide.classList.add('interactive');
   const steps = Q.steps, show = (p, final, t) => { const sc = scene(p, final), want = camFor(); if (want) { if (S.lens === 'map') { sc.map = { x: want.x, y: want.y, k: base() * want.z }; } else sc.cam = want; } stage.show(sc, t); };
   if (play && steps.length > 1 && !still()) {
+    $('.result').classList.add('wait');
     for (let i = 0; i < steps.length; i++) { if (me !== seq || !root) return; request(i); show(steps[i], i === steps.length - 1, i ? 620 : ms); if (i < steps.length - 1) await new Promise(ok => { timer = setTimeout(ok, i ? 820 : 420); }); }
-    if (me !== seq || !root) return; caption(); empty(); homeBtn(); return;
+    if (me !== seq || !root) return; $('.result').classList.remove('wait'); caption(); empty(); homeBtn(); return;
   }
-  request(); const last = steps.at(-1), ghost = !last.n && steps.findLast(p => p.n); show(last, true, ms); if (ghost) { const g = starsOf(ghost.cos); stage.show({ ...stage.T.scene, lit: g, litFloor: .4, boost: 1, faint: .12, figures: null }, 0); S._lit = new Set(); } caption(); empty(); homeBtn();
+  $('.result').classList.remove('wait'); request(); const last = steps.at(-1), ghost = !last.n && steps.findLast(p => p.n); show(last, true, ms); if (ghost) { const g = starsOf(ghost.cos); stage.show({ ...stage.T.scene, lit: g, litFloor: .4, boost: 1, faint: .12, figures: null }, 0); S._lit = new Set(); } caption(); empty(); homeBtn();
 }
 
 // ---- the table ---------------------------------------------------------------------------------------

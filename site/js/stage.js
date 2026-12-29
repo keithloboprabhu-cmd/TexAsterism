@@ -44,24 +44,26 @@ const zoomed = () => T.scene.mode === 'map' ? T.map.k / mapHome().k : 1 / Math.m
 function targets() {
   const S = T.scene, lit = S.lit, small = T.W < 700, z = S.mode === 'map' ? zoomed() : Math.sqrt(zoomed()), grow = Math.min(1.9, 1 + Math.log2(Math.max(1, z)) * .28), LL = L();
   for (const s of SKY.stars) {
-    const on = !lit || lit.has(s.n), p = S.place?.get(s.n), hid = (s.extra && !on) || S.hide?.(s); let x, y, a, r = (s.eq > 0 ? .86 + (Math.log10(Math.max(1e5, s.eq)) - 5) * .5 : .8) * grow * (small ? .8 : 1);
+    const on = !lit || lit.has(s.n), p = S.place?.get(s.n), hid = (s.extra && !on) || S.hide?.(s); let x, y, a, r = (s.eq > 0 ? .86 + (Math.log10(Math.max(1e5, s.eq)) - 5) * .5 : .8) * grow * (small ? .7 : 1);
     if (p) { x = p.x; y = p.y; a = p.a ?? 1; r = p.r ?? r; } else {
       if (S.mode === 'map') { const q = S.at?.(s); if (q) { x = mx(q[0]); y = my(q[1]); } else { x = px(LL.u(s)); y = T.H + 40; } r *= .92; }
-      else { x = px(LL.u(s)); const e = S.eq ? S.eq(s) : s.eq; y = e > 0 ? py(lv(e)) : py(LO) + 7 + s.h * (BAND() - 11); if (S.eq && e > 0) r = (.86 + (Math.log10(Math.max(1e5, e)) - 5) * .5) * grow * (small ? .8 : 1); }
-      a = on ? (lit ? Math.max(S.litFloor ?? .62, s.b) : s.b) : s.b * (S.faint ?? .2);
+      else { x = px(LL.u(s)); const e = S.eq ? S.eq(s) : s.eq; y = e > 0 ? py(lv(e)) : py(LO) + 7 + s.h * (BAND() - 11); if (S.eq && e > 0) r = (.86 + (Math.log10(Math.max(1e5, e)) - 5) * .5) * grow * (small ? .7 : 1); }
+      const b = S.b ? S.b(s) : s.b; a = on ? (lit ? Math.max(S.litFloor ?? .62, b) : b) : b * (S.faint ?? .2);
       if (S.quiet && !(lit && on)) { const [qx, qy, qw, qh] = S.quiet, d = Math.max(qx - x, x - qx - qw, qy - y, y - qy - qh); a *= clamp(d / 40, .12, 1); }
       if (S.year && !S.year(s)) a = 0;
     }
     s.x1 = x; s.y1 = y; s.a1 = hid ? 0 : a; s.r1 = lit && on && !p ? r * (S.boost ?? 1.12) : r; s.on = on; s.put = !!p;
   }
 }
+const figs = () => { const f = T.scene.figures; T.figs = typeof f === 'function' ? f() : f || null; T.figs?.forEach(x => { x.edges = null; }); };
+export const mapXY = (lon, lat) => [mx(lon), my(lat)], mapZoom = () => T.map.k / mapHome().k;
 function show(scene, ms = 900) {
   const fresh = !T.scene; T.scene = scene; if (!T.W) return; if (still() || document.hidden) ms = 0;
   T.cam = scene.cam || T.cam || fullCam(); if (scene.mode === 'map') T.map = scene.map || T.map || mapHome();
   const now = performance.now(), k = T.dur ? clamp((now - T.t0) / T.dur, 0, 1) : 1;
   for (const s of SKY.stars) { const q = at(s, k); s.x0 = q.x; s.y0 = q.y; s.a0 = q.a; s.r0 = q.r; }
   for (const e of T.extras) { const q = at(e, k); e.x0 = q.x; e.y0 = q.y; e.a0 = q.a; e.r0 = q.r; }
-  targets();
+  targets(); figs();
   const was = new Map(T.extras.map(e => [e.key, e])), next = (typeof scene.extras === 'function' ? scene.extras() : scene.extras || []).map(e => { const o = was.get(e.key); was.delete(e.key); return { ...e, h: e.h ?? .5, x1: e.x, y1: e.y, a1: e.a ?? 1, r1: e.r ?? 3, x0: o ? o.x0 : e.fx ?? e.x, y0: o ? o.y0 : e.fy ?? e.y, a0: o ? o.a0 : 0, r0: o ? o.r0 : e.r ?? 3 }; });
   T.extras = [...next, ...[...was.values()].filter(e => e.a0 > .02).map(e => ({ ...e, a1: 0, dying: true }))];
   if (fresh || !ms) for (const s of SKY.stars) if (s.x0 == null || !ms) { s.x0 = s.x1; s.y0 = s.y1; s.a0 = s.a1; s.r0 = s.r1; }
@@ -106,7 +108,7 @@ function sprite(color, heat) {
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const d = Math.hypot(i - n / 2 + .5, j - n / 2 + .5) / (n / 2), core = Math.exp(-((d / .22) ** 2) * 1.15) * 1.12, halo = .2 * Math.exp(-((d / .5) ** 2) * 1.6) * Math.max(0, 1 - d), w = Math.exp(-((d / .15) ** 2)) * heat, o = (j * n + i) * 4; im.data[o] = R + (255 - R) * w; im.data[o + 1] = G + (250 - G) * w; im.data[o + 2] = B + (238 - B) * w; im.data[o + 3] = 255 * Math.min(1, core + halo); }
   x.putImageData(im, 0, 0); T.sprites.set(key, c); return c;
 }
-const inkOf = s => { const k = T.scene.ink?.(s); return k ? C(k) : C('--star'); };
+const inkOf = s => { const k = s.n >= 0 && T.scene.ink?.(s); return k ? C(k) : C('--star'); };
 const mix = (a, b, t) => { const p = rgb(a), q = rgb(b); return `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * t)).join(',')})`; };
 function star(s, q) {
   const col = inkOf(s);
@@ -171,12 +173,12 @@ function paint(t) {
   const e = ease(t); if (T.old) drawHaze(T.old, 1 - e); drawHaze(T.haze, T.old ? e : e);
   const was = prev === S.mode ? 1 : e; if (S.mode === 'sky' && S.frame !== false) axis(was); if (S.mode === 'map') land(was);
   S.under?.(e, pen);
-  if (S.figures) S.figures.forEach(f => figure(f, 1 - (1 - clamp(t * 1.6 - .6, 0, 1)) ** 3));
+  if (T.figs) T.figs.forEach(f => figure(f, 1 - (1 - clamp(t * 1.6 - .6, 0, 1)) ** 3));
   if (T.dark) g.globalCompositeOperation = 'lighter';
   const tops = []; for (const s of SKY.stars) { const q = at(s, t); s.x = q.x; s.y = q.y; s.a = q.a; s.r = q.r; if (q.a < .015 || q.x < -12 || q.x > W + 12 || q.y < -12 || q.y > H + 12) continue; if (s.on && S.lit) tops.push(s); else star(s, q); }
   for (const s of tops) star(s, s);
   g.globalCompositeOperation = 'source-over';
-  for (const x of T.extras) { const q = at(x, t); x.xx = q.x; x.yy = q.y; if (q.a < .015) continue; diamond(q.x, q.y, q.r, C(x.color || '--brand'), q.a, x.hollow); } g.globalAlpha = 1;
+  for (const x of T.extras) { const q = at(x, t); x.xx = q.x; x.yy = q.y; if (q.a < .015) continue; if (x.star) { if (T.dark) g.globalCompositeOperation = 'lighter'; star({ n: -1, gone: false }, q); g.globalCompositeOperation = 'source-over'; } else diamond(q.x, q.y, q.r, C(x.color || '--brand'), q.a, x.hollow); } g.globalAlpha = 1;
   if (t >= 1) { prev = S.mode; names(); } S.over?.(e, pen, t); reticle();
 }
 function names() {
@@ -207,7 +209,7 @@ layer.onclick = e => { const b = e.target.closest('[data-metro]'); if (b) T.scen
 const reach = s => s.a > (T.scene.lit ? .2 : .03);
 function near(e) { const b = canvas.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; let best = null, d = (e.pointerType === 'touch' ? 24 : 13) ** 2; for (const s of SKY.stars) { if (!reach(s)) continue; const q = (s.x - x) ** 2 + (s.y - y) ** 2 - (s.on && T.scene.lit ? 40 : 0); if (q < d) { d = q; best = s; } } for (const s of T.extras) { if (s.dying) continue; const q = (s.xx - x) ** 2 + (s.yy - y) ** 2; if (q < d) { d = q; best = s; } } return best; }
 const touches = new Map(); let drag = null, settle = 0;
-function live0() { targets(); for (const s of SKY.stars) { s.x0 = s.x1; s.y0 = s.y1; s.a0 = s.a1; s.r0 = s.r1; } if (typeof T.scene.extras === 'function') T.extras = T.scene.extras().map(e => ({ ...e, x1: e.x, y1: e.y, a1: e.a ?? 1, r1: e.r ?? 3, h: 0 })); T.scene.figures?.forEach(f => { f.edges = null; }); T.dur = 0; cancelAnimationFrame(T.raf); labels(); paint(1); clearTimeout(settle); settle = setTimeout(() => { if (!T.scene) return; if (T.scene.haze !== false) T.haze = haze(); T.scene.oncam?.(T.scene.mode === 'map' ? T.map : T.cam); paint(1); }, 140); }
+function live0() { targets(); for (const s of SKY.stars) { s.x0 = s.x1; s.y0 = s.y1; s.a0 = s.a1; s.r0 = s.r1; } if (typeof T.scene.extras === 'function') T.extras = T.scene.extras().map(e => ({ ...e, x1: e.x, y1: e.y, a1: e.a ?? 1, r1: e.r ?? 3, h: 0 })); figs(); T.dur = 0; cancelAnimationFrame(T.raf); labels(); paint(1); clearTimeout(settle); settle = setTimeout(() => { if (!T.scene) return; if (T.scene.haze !== false) T.haze = haze(); T.scene.oncam?.(T.scene.mode === 'map' ? T.map : T.cam); paint(1); }, 140); }
 function zoomAt(x, y, k) {
   const r = box(); if (T.scene.mode === 'map') { const m = T.map, h = mapHome(), n = clamp(m.k * k, h.k * .8, h.k * 900), lon = m.x + (x - (r.l + r.r) / 2) / .857 / m.k, lat = m.y - (y - (r.t + r.b) / 2) / m.k; T.map = { k: n, x: lon - (x - (r.l + r.r) / 2) / .857 / n, y: lat + (y - (r.t + r.b) / 2) / n }; return live0(); }
   const c = T.cam, f = fullCam(), a = (x - r.l) / (r.r - r.l), b = 1 - (y - r.t) / (r.b - BAND() - r.t), du = clamp((c.u1 - c.u0) / k, .004, 1), dv = clamp((c.v1 - c.v0) / k, .12, f.v1 - f.v0), u = c.u0 + a * (c.u1 - c.u0), v = c.v0 + b * (c.v1 - c.v0); T.cam = keep({ u0: u - a * du, u1: u - a * du + du, v0: v - b * dv, v1: v - b * dv + dv }); live0();

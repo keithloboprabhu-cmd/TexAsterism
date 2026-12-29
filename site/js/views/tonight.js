@@ -20,11 +20,11 @@ export function choose(list, max = 5) {
 const split = s => { const m = s.match(/^(.+?[.!?])\s+(?=[A-Z])(.*)$/s); return m && m[1].length > 40 ? [m[1], m[2]] : [s, '']; };
 // The counts inside the sentence open their records. The words are never changed.
 function live(text, x) {
-  let html = esc(text); const used = new Set(), wrap = (t, side) => { if (!t || used.has(side)) return; const re = new RegExp(`(^|[^\\d,.$])(${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?![\\d%]|,\\d)`); if (re.test(html)) { used.add(side); html = html.replace(re, (m, a, b) => `<span class="nw">${a}<button class="num ${kindOf(x, side)}" data-side="${side}">${b}</button></span>`); } };
-  const { a, b } = x.sides, N = x.numbers; if (N.x_a != null) { wrap(`${num(N.x_a)} of ${num(a.n)}`, 'a'); if (b) wrap(`${num(N.x_b)} of ${num(b.n)}`, 'b'); } else { if (a.n > 1) { wrap(num(a.n), 'a'); wrap(x.filled?.n, 'a'); } if (b && b.n > 1) wrap(num(b.n), 'b'); }
+  let html = esc(text).replace(/(January|February|March|April|May|June|July|August|September|October|November|December) (\d+), (\d{4})/g, '$1\u00a0$2, $3'); const used = new Set(), wrap = (t, side) => { if (!t || used.has(side)) return; const re = new RegExp(`(^|[^\\d,.$])(${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?![\\d%]|,\\d)`); if (re.test(html)) { used.add(side); html = html.replace(re, (m, a, b) => `<span class="nw">${a}<button class="num ${kindOf(x, side)}" data-side="${side}">${b}</button></span>`); } };
+  const { a, b } = x.sides, N = x.numbers; if (N.x_a != null) { wrap(`${num(N.x_a)} of ${num(a.n)}`, 'a'); if (b) wrap(`${num(N.x_b)} of ${num(b.n)}`, 'b'); } else { if (a.n > 1) { wrap(num(a.n), 'a'); if (+x.filled?.n === N.n_pairs) wrap(x.filled.n, 'a'); else if (x.ranking && x.record_type === 'pairs') wrap(x.filled?.n, 'top'); } if (b && b.n > 1) wrap(num(b.n), 'b'); }
   return html;
 }
-const kindOf = (x, side) => !(x.record_type === 'funds' && side === 'a') && x.test !== 'count_ratio' && x.record_type !== 'investors' && x.record_type !== 'pairs' ? 'g' : 'b';
+const kindOf = (x, side) => side === 'top' ? 'b' : !(x.record_type === 'funds' && side === 'a') && x.test !== 'count_ratio' && x.record_type !== 'investors' && x.record_type !== 'pairs' ? 'g' : 'b';
 const GATE = { size: 'Large enough to matter', evidence: 'Enough records', noise: 'Unlikely to be noise', collecting: 'Not made by how it was collected', one_company: 'Not one company', time: 'Both periods counted at the same age', corrections: 'Survives corrections under way' };
 const STATUS = { pass: 'Passed', not_applicable: 'Does not apply', disclosed: 'Limit stated in the sentence', fail: 'Failed' };
 
@@ -45,7 +45,7 @@ function evidence(x) {
 const sideName = (x, k) => { const s = x.sides[k]; return x.record_type === 'investors' ? `${num(s.n)} investor and startup pairings` : x.record_type === 'pairs' ? `${num(s.n)} pair and startup records` : x.test ? `${esc(cap(s.label))}: ${num(s.n)}` : `${num(s.n)} ${esc(s.label)}`; };
 const cap = s => s ? s[0].toUpperCase() + s.slice(1) : '';
 async function openSide(x, k) {
-  const side = x.sides[k], R = await loadRecords(), sort = [...side.rows].sort((a, b) => (b[3] || 0) - (a[3] || 0) || (b[2] || 0) - (a[2] || 0)), flagged = side.rows.some(r => r[3] === 1);
+  const top = k === 'top' && x.ranking[0].investors.join('|'), side = top ? { label: x.ranking[0].names.join(' and '), rows: x.sides.a.rows.filter(r => r[0] === top) } : x.sides[k], R = await loadRecords(), sort = [...side.rows].sort((a, b) => (b[3] || 0) - (a[3] || 0) || (b[2] || 0) - (a[2] || 0)), flagged = side.rows.some(r => r[3] === 1);
   const items = sort.map(r => { const s = R.funds[r[0]] ? null : SKY.byId.get(r[1]) || SKY.byId.get(r[0]), rd = R.rounds[r[0]], fd = R.funds[r[0]], iv = R.investors[r[0]], pr = r[0].includes('|') && r[0].split('|').map(i => R.investors[i] || i).join(' and '), extra = flagged && r[3] !== 1 ? 'counted in the total only' : '';
     if (fd) return { name: fd[0], meta: [fd[1], fd[2], extra].filter(Boolean).join(', '), amount: usd(r[2] ?? fd[3] ?? 0), url: fd[4] };
     if (pr || iv) return { name: pr || iv, href: iv ? `#/investor/${r[0]}` : '', meta: `in ${s?.name || R.companies[r[1]] || r[1]}` };
@@ -61,7 +61,7 @@ function page() {
     const [first, rest] = split(x.finding), len = first.length, cos = x.records.companies.length;
     art.innerHTML = `<p class="dateline">${longDay(SKY.asOf)}</p><div class="say"><h1 class="${len > 230 ? 's4' : len > 170 ? 's3' : len > 120 ? 's2' : 's1'}" tabindex="-1">${live(first, x)}</h1>${rest ? `<p class="rest">${live(rest, x)}</p>` : ''}</div>
       <p class="kind">${x.label ? `<b>${esc(x.label)}</b>, not tested as a comparison` : `<b>Tested comparison</b>, one of ${num(INS.c.comparisons_shipped)} that held out of ${num(INS.c.comparisons_tried)}`}</p>
-      <div class="acts"><a class="btn primary" href="${link(at, !open)}" data-count>${open ? 'Back to the sky' : x.record_type === 'rounds' && x.sides.a.n <= 2 ? 'Measure it' : 'Count them'}</a>${cos > 1 ? `<a class="btn" href="#/explore?finding=${encodeURIComponent(x.id)}">Explore these ${num(cos)} startups</a>` : ''}</div>
+      <div class="acts"><a class="btn primary" href="${link(at, !open)}" data-count>${doit(x)}</a>${cos > 1 ? `<a class="btn" href="#/explore?finding=${encodeURIComponent(x.id)}">Explore these ${num(cos)} startups</a>` : ''}</div>
       ${open ? `<div class="evidence">${evidence(x)}</div>` : ''}`;
   } else {
     const c = INS.c, rest = INS.insights.filter(y => !plates.includes(y));
@@ -70,10 +70,11 @@ function page() {
   }
   const next = plates[at + 1], solo = shown && !choose(INS.insights).some(y => y.id === shown);
   pager.innerHTML = `<a class="turn" href="${link(Math.max(0, at - 1), open && at > 0)}" aria-label="Previous finding" ${at === 0 ? 'aria-disabled="true" tabindex="-1"' : ''}>${arrow(-1)}</a>
-    <ol>${[...plates, null].map((y, i) => `<li><a href="${link(i)}" ${i === at ? 'aria-current="page"' : ''} aria-label="${y ? `Finding ${i + 1}: ${esc(y.question)}` : 'What was tried'}"></a></li>`).join('')}</ol>
+    <ol>${[...plates, null].map((y, i) => `<li><a href="${link(i)}" ${i === at ? 'aria-current="page"' : ''} aria-label="${y ? `Finding ${i + 1}: ${esc(y.question)}` : 'What was tried'}"></a></li>`).join('')}</ol>${x ? `<a class="btn primary pcount" href="${link(at, !open)}">${doit(x)}</a>` : ''}
     <a class="turn" href="${link(at + 1, open && !!next)}" aria-label="Next page" ${at >= n ? 'aria-disabled="true" tabindex="-1"' : ''}>${arrow(1)}</a>
     <p>${x ? `<span>${at + 1} of ${n}</span> ${at < n ? `<a href="${link(at + 1, open && !!next)}">${next ? esc(next.question) : 'What was tried, and what did not hold'}</a>` : ''}` : `<a href="${link(0)}">Back to the first finding</a>`}</p>`;
 }
+const doit = x => open ? 'Back to the sky' : x.record_type === 'rounds' && x.sides.a.n <= 2 ? 'Measure it' : 'Count them';
 const arrow = d => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="${d > 0 ? 'M9 5l7 7-7 7' : 'M15 5l-7 7 7 7'}" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const tipFor = R => s => {
   if (s.kind === 'fund') { const f = R?.funds?.[s.id]; return f ? `<b>${esc(f[0])}</b><span>Fund, ${esc(f[1] || '')}, first filed ${esc(f[2])}</span>` : '<b>A venture fund manager</b>'; }
@@ -82,7 +83,7 @@ const tipFor = R => s => {
 };
 export const starTip = s => `<b>${esc(s.name)}</b><span>${s.eq ? `${usd(s.eq)} equity raised` : s.round ? 'a round on record, equity amount not known' : 'no equity round found'}</span><span>${esc([s.city, SKY.industries[s.inds[0]]?.label].filter(Boolean).join(', '))}${s.gone ? `, ${{ acquired: 'acquired', public: 'went public', shut_down: 'shut down', moved_out: 'HQ left Texas', exited: 'listed as exited' }[s.status]}` : ''}</span>`;
 function rects(W, H) {
-  if (W < 860) return { sky: { l: 14, r: W - 56, t: 30, b: H - 46 }, fig: { l: 20, r: W - 20, t: 8, b: H - 14 } };
+  if (W < 860) return { sky: { l: 14, r: W - 56, t: 30, b: H - (plates[at]?.record_type === 'funds' ? 66 : 46) }, fig: { l: 20, r: W - 20, t: 8, b: H - 14 } };
   return { sky: { l: 40, r: W - 92, t: 44, b: H - 134 }, fig: { l: Math.max(560, W * .47), r: W - 64, t: Math.max(24, H * .05), b: H - 84 } };
 }
 async function scene(ms) {

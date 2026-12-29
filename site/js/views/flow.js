@@ -40,7 +40,7 @@ export function lower48(us) {
 }
 const sv = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p?.append(e); return e; };
 export function drawArcs(f, us, arcs) {
-  const fs = Math.max(11, Math.min(26, 11 * 960 / (f.clientWidth || 960))), s = sv('svg', { viewBox: '8 0 960 604', style: `--fs:${fs}px`, role: 'img', 'aria-label': 'Arcs from investor regions into Texas metros', class: 'arcs' }, f), gp = d3.geoPath(), pr = d3.geoAlbersUsa().scale(1300).translate([487.5, 305]);
+  const fs = Math.max(12, Math.min(28, 12 * 960 / (f.clientWidth || 960))), s = sv('svg', { viewBox: '8 0 960 604', style: `--fs:${fs}px`, role: 'img', 'aria-label': 'Arcs from investor regions into Texas metros', class: 'arcs' }, f), gp = d3.geoPath(), pr = d3.geoAlbersUsa().scale(1300).translate([487.5, 305]);
   sv('path', { d: gp(us.nation), class: 'us' }, s); sv('path', { d: gp(us.tx), class: 'us-tx' }, s); sv('path', { d: gp(us.states), class: 'us-l' }, s);
   const mx = Math.max(...arcs.map(a => a.ls.length)), w = d3.scaleSqrt([0, mx], [.4, 13]), mpos = k => { const m = D.metros.find(x => x.key === k); return m && m.lat ? pr([m.lon, m.lat]) : null; }, g = sv('g', {}, s), tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; f.append(tip);
   const src = new Map();

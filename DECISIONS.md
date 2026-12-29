@@ -115,3 +115,28 @@ Choices made while building, newest last. Each says what was chosen, why, and wh
 90. **A page that refuses our reader is closed, whatever other tool could open it.** 104 rows rested on pages that refuse us, or on a search-result title nobody had read. Each was looked up again: 79 now rest on another page we may read, 15 more also lost a field the new page does not state (mostly a city), and 10 were taken out. Every row, with its old and new source and what changed, is in `ops/research/resource_log.csv`. Three facts turned out wrong or unsupported: ESG Flo says it is based in New York, Breaking gives a Cambridge, Massachusetts address, and Frontier Growth invested in AxisCare in March 2024, not January 2026. UpSmith's investors are left out because the only open page credits their names to a site that refuses us.
 91. **A round whose only page is closed keeps its place in the file and nothing else.** Its position is part of its id, so the row stays as `withdrawn` with the name and the reason, and holds no date, amount, place, investor or link. The validator checks this. Nine rows are like this: six repeated a round already held from another page, and three repeat a Form D that is in the database.
 92. **The investor list says what really happened to each page.** Twelve investors were shown as "read, listed under its program". That is true of one, Halliburton Labs. Texas Medical Center Venture Fund's list is held under its other name. Seven lists were read and left out on purpose, for reasons in the research ledger. Softeq, Hewlett Packard Enterprise and First Bight refused our reader and were then read another way; they now say "site refused us". No row in `data/curated` came from those three pages.
+93. **The front page loads a small file of its own.** `site/data/sky.json` holds what the sky draws for each confirmed startup and nothing else (44 KB gzipped, against 754 KB for `core.json`). `python -m wildcatter sky` builds it from `core.json`, so the two cannot disagree, and `test_sky.py` checks that they do not.
+
+94. **Tonight shows three to five findings, one from each family first.** It takes them in the order of the insights file, fills to three from what is left, and shows fewer when fewer exist. The wording is the file's own, word for word.
+
+95. **Explore totals cover every dated round.** The older pages start in 2015; Explore's default covers all years, so its equity total is larger. The years are written beside the total. Rounds with no date are never added in.
+
+96. **Money of an undisclosed kind stands beside equity, never inside it.** Explore and the dossier give it as its own figure, with its own records.
+
+97. **Lines in the sky mean "these match" and nothing more.** They are drawn only up to 64 stars (40 on a phone). Past that, the page gives the count and says why there is no figure.
+
+98. **No map service is contacted.** Street tiles came from an outside server. Boundaries and roads now come only from Census files served with the site; the browser check fails on any request to another host.
+
+99. **The front of the site is rebuilt on the Almanac design.** Tonight keeps one claim in large type over the sky, with only its subject lit. A star opens beside the claim with its raises climbing a dated line. The page is dark unless the reader chose light on this device; the device's own setting is not followed. Light is warm paper.
+
+100. **Every list has an address, and every list behind "n of m" marks the n.** A list opens under `rec=` in the address, counted rows come first under their own heading, and a list with $0 rows says that $0 means nothing was reported sold on the filing day.
+
+101. **An amount is linked to the source it came from.** When the filing and the news give different sums for one round, the first link is the source of the sum shown and the second link names the other sum. The build writes `site/data/round_sources.json` for this.
+
+102. **A request that cannot be read is declined.** If no condition in a typed request is understood, Explore answers nothing and says which words it could not read. Notes under the sentence are counted inside the sentence's own set, so they cannot disagree with the count above them.
+
+103. **The questions that did not hold are listed.** The build writes `site/data/rejected.json` from `ops/insights/rejected.csv`; an opened finding says how findings are chosen and opens that list, grouped by the test that stopped each.
+
+104. **Coverage, About and the Data destination are removed (owner's instruction).** Old links open Tonight. What "tracked" means is said on the count it belongs to, and nothing from those pages is restated elsewhere. Momentum has no introduction and no "Does it work?" box (owner's instruction).
+
+105. **Investors can be set side by side.** `#/compare/a,b[,c]` gives the same measures for each and the startups they share by name. The lead rate everywhere is "lead in X of the Y rounds that name a lead".

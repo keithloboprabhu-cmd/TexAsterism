@@ -1,7 +1,7 @@
 // Co-investors: who has a sourced link to the same tracked Texas startups as a chosen investor.
 import { D, esc, group, href, invLink, num, pct, sel, typeLabel, uniq } from '../core.js';
 import { bars, dataTable, head, kpis, openLedger, opener, panel } from '../ui.js';
-import { miniSky } from './sky.js';
+import { miniSky } from '../minisky.js';
 const SERIES = ['--bonnet', '--sage', '--violet'];
 
 export function render(main, id) {

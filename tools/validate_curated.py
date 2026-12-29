@@ -23,7 +23,7 @@ ENUMS = {
     ("investors.csv", "type"): {"vc", "cvc", "angel_group", "family_office", "accelerator", "university_fund", "state_fund", "growth_pe", "unknown"},
     ("programs.csv", "type"): {"accelerator", "incubator", "competition", "student_competition", "university_spinout_list", "state_program", "membership"},
     ("portfolio", "status"): {"active", "exited", "unknown", ""},
-    ("rounds", "amount_kind"): {"equity", "debt", "grant", "mixed", "undisclosed"},
+    ("rounds", "amount_kind"): {"equity", "debt", "grant", "contract", "withdrawn", "mixed", "undisclosed"},   # 'contract' (a customer contract reported as funding) and 'withdrawn' (no round behind the row) are never loaded
     ("rounds", "extraction"): {"ai_extracted", "manual"},
     ("exits", "exit_type"): {"acquired", "ipo", "spac", "direct_listing", "shutdown", "moved_out"},
 }
@@ -71,6 +71,9 @@ def check(path: Path, kind: str):
                     errors.append(f"{where}: {col}={row.get(col)!r} not in {sorted(allowed)}")
             if kind == "programs" and (path.stem, row.get("year", "")) in HELD_OUT or HELD_OUT_TEXT.search(" ".join(v or "" for v in row.values())):
                 errors.append(f"{where}: comes from a held-out coverage list")
+            note = row.get("notes") or ""
+            if kind == "rounds" and "secondary_usd" in note and not re.search(r"\bsecondary_usd=(\d+|unknown)\b", note):
+                errors.append(f"{where}: notes should say secondary_usd=<whole dollars> or secondary_usd=unknown")
             st = row.get("hq_state", "")
             if st and not re.match(r"^[A-Z]{2}$", st) and kind != "investors.csv":
                 errors.append(f"{where}: hq_state={st!r} should be a 2-letter code")
@@ -91,6 +94,53 @@ for d, name in (("investors", "investors.csv"), ("program_index", "programs.csv"
 for kind in ("portfolio", "programs", "rounds", "exits", "state"):
     for p in sorted((CUR / kind).glob("*.csv")):
         check(p, kind)
+def check_not_same(path: Path):
+    """company_not_same.csv: two records a rule would join that a person found to be different companies."""
+    if not path.exists():
+        return
+    with path.open(newline="", encoding="utf-8") as fh:
+        rd = csv.DictReader(fh)
+        if rd.fieldnames != ["a", "b", "reason"]:
+            errors.append(f"{path.name}: header should be a,b,reason")
+            return
+        for n, row in enumerate(rd, start=2):
+            if not (row["a"] and row["b"] and row["a"] != row["b"] and len(row["reason"]) >= 20):
+                errors.append(f"{path.name}:{n}: needs two different record ids and a reason")
+
+
+check_not_same(CUR / "company_not_same.csv")
+
+
+def check_decisions(path: Path):
+    """round_decisions.csv: which records are (or are not) the same money, each with a reason a reader can check."""
+    want = "company,a,b,verdict,reason,source_url,decided_on".split(",")
+    if not path.exists():
+        return
+    with path.open(newline="", encoding="utf-8") as fh:
+        rd = csv.DictReader(fh)
+        if rd.fieldnames != want:
+            errors.append(f"{path.relative_to(ROOT)}: header mismatch\n   got  {rd.fieldnames}\n   want {want}")
+            return
+        for i, row in enumerate(rd, start=2):
+            where = f"{path.relative_to(ROOT)}:{i}"
+            if not row["company"].strip():
+                errors.append(f"{where}: empty company")
+            if row["verdict"] not in ("same", "part_of", "different"):
+                errors.append(f"{where}: verdict={row['verdict']!r} not in ['different', 'part_of', 'same']")
+            for col in ("a", "b"):
+                if not re.match(r"^(formd:\d{10}-\d{2}-\d{6}|news:(\d{4}-\d{2}-\d{2}|nd):\d*)$", row[col]):
+                    errors.append(f"{where}: {col}={row[col]!r} is not a Form D accession or news:<date>:<amount>")
+            if row["a"] == row["b"]:
+                errors.append(f"{where}: a and b are the same record")
+            if len(row["reason"]) < 40:
+                errors.append(f"{where}: the reason must say what the source shows")
+            if not row["source_url"].startswith("http") or any(d in row["source_url"] for d in DENY_HOSTS):
+                errors.append(f"{where}: missing or deny-listed source_url")
+            if not DATE.match(row["decided_on"]):
+                errors.append(f"{where}: decided_on must be YYYY-MM-DD")
+
+
+check_decisions(CUR / "round_decisions.csv")
 if errors:
     print("\n".join(errors[:200]))
     print(f"\n{len(errors)} problem(s)")

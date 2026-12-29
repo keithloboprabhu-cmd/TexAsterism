@@ -21,7 +21,7 @@ from . import config, geo
 from .classify import classify
 from .names import normalize_name
 from .resolve import added_sources
-from .rounds import reconcile
+from .rounds import load_decisions, reconcile
 from .startup import IMPLIES_TEXAS, evaluate, program_signal
 
 BASIS_RANK = {"stated_hq": 0, "listing": 1, "award_address": 2, "filing_address": 3}
@@ -165,6 +165,10 @@ def build(con) -> dict:
         for x in (new if len(new) == 1 else (r["a"], r["b"])):
             scores[x] = min(scores[x], r["score"])
 
+    decisions = load_decisions()
+    for n, d in enumerate(x for ds in decisions.values() for x in ds):
+        d["_n"] = n
+    decided, undecided = set(), {}
     companies, conflicts, locations, rounds_out, grants_out, exits_out, memberships = [], [], [], [], [], [], []
     signals_out, evidence_out = [], []
     round_ids_by_event = {}
@@ -268,7 +272,7 @@ def build(con) -> dict:
                 st = program_signal(programs.get(e["detail"].get("program") or "", {}).get("type") or e["subtype"])
                 if st:
                     sig.append((st, e["event_date"], e["source"], e["source_url"]))
-            elif e["type"] == "round":
+            elif e["type"] == "round" and e["amount_kind"] != "contract":      # a customer contract is not a raise
                 sig.append(("announced_round", e["event_date"], e["source"], e["source_url"]))
             elif e["type"] == "formd" and e["amount_kind"] == "equity" and (e["amount"] or 0) >= 250000:
                 sig.append(("formd_equity", e["event_date"], e["source"], e["source_url"]))
@@ -289,12 +293,17 @@ def build(con) -> dict:
         last_dated = min(max(all_dates), date.today()) if all_dates else None
         sig_dates = [s[1] for s in sig if s[1]]
         # ---- money ---------------------------------------------------------------------------------
-        rounds = reconcile(cid, events)
+        mine, missed = decisions.get(normalize_name(ent_name[(kind, cid)]), []), []
+        rounds = reconcile(cid, events, mine, missed)
+        gone = {d["_n"] for d in missed}
+        decided |= {d["_n"] for d in mine} - gone
+        undecided.update({d["_n"]: d for d in missed})
         for r in rounds:
             for eid in r["event_ids"]:
                 round_ids_by_event[eid] = r["round_id"]
         rounds_out.extend(rounds)
         equity_total = sum(r["amount"] or 0 for r in rounds if r["amount_kind"] == "equity")
+        unstated_total = sum(r["amount"] or 0 for r in rounds if r["amount_kind"] == "undisclosed" and r["has_announcement"])   # announced money no source calls equity or debt
         g_events = [e for e in events if e["type"] == "grant"]
         grant_total = sum(e["amount"] or 0 for e in g_events)
         for e in g_events:
@@ -396,7 +405,7 @@ def build(con) -> dict:
             "industries": tags, "industry_why": json.dumps(why), "description": description, "description_source": desc_src,
             "description_family": desc_family, "domain": domain,
             "families": sorted({m["family"] for m in ms}), "tx_families": tx_fams, "n_mentions": len(ms),
-            "signals": sorted({s[0] for s in sig}), "equity_total": equity_total, "grant_total": grant_total,
+            "signals": sorted({s[0] for s in sig}), "equity_total": equity_total, "unstated_total": unstated_total, "grant_total": grant_total,
             "n_rounds": len([r for r in rounds if r["amount_kind"] in ("equity", "undisclosed", "mixed")]), "n_grants": len(g_events),
             "n_sbir": n_sbir, "sources": sorted({m["source"] for m in ms}),
         })
@@ -411,6 +420,10 @@ def build(con) -> dict:
                                  "name_as_seen": m["name"], "city": m["city"], "state": m["state"], "domain": m["domain"],
                                  "source_url": m["source_url"], "retrieved_at": m["retrieved_at"], "match_score": scores[m["mention_id"]]})
 
+    stale = [d for ds in decisions.values() for d in ds if d["_n"] not in decided]
+    if stale:      # a decision that no longer finds its two records would silently stop applying, and the money would count twice again
+        raise ValueError("data/curated/round_decisions.csv names records that are not in the data (was a round's date or amount edited?):\n" + "\n".join(
+            f"  {d['company']}: {d['a']} / {d['b']}" + (f" (missing {undecided[d['_n']]['missing']})" if d["_n"] in undecided else " (no company of that name)") for d in stale))
     comp_by_id = {c["company_id"]: c for c in companies}
     # ---- investors -----------------------------------------------------------------------------------
     investors, participations = [], []

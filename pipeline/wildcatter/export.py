@@ -51,6 +51,9 @@ def stage_bucket(s: str | None) -> str:
     if not s:
         return "unstated"
     t = s.lower().replace("_", "-")
+    named = set(re.findall(r"pre-seed|seed|series[- ][a-k]\b|growth", re.sub(r"pre-series[- ][a-k]", "seed", t)))
+    if len(named) > 1 and re.search(r"\band\b|&|\+|/", t):
+        return "other"            # one figure for two rounds ("pre-seed and seed"): neither stage alone
     if t.startswith(("pre-seed", "angel", "friends")):
         return "pre-seed"
     m = re.search(r"series[- ]([a-k])", t)
@@ -159,7 +162,7 @@ def export(con) -> dict:
     # ---- companies -----------------------------------------------------------------------------------
     c_cols = ["id", "name", "city", "metro", "lat", "lon", "prec", "label", "status", "inds", "founded", "first_seen",
               "last", "equity", "grants", "n_rounds", "n_grants", "signals", "families", "moved_in", "moved_out",
-              "desc", "domain", "investors", "addr", "addr_src", "addr_url", "was"]
+              "desc", "domain", "investors", "addr", "addr_src", "addr_url", "was", "unstated"]
     c_rows = []
     spots, ev_of = Places(), _group(evidence, "company_id")
 
@@ -187,7 +190,7 @@ def export(con) -> dict:
             _int(c["first_seen_year"]), _iso(c["last_activity"]), round(c["equity_total"] or 0), round(c["grant_total"] or 0),
             c["n_rounds"], c["n_grants"], _mask(c["signals"], SIGNALS), _mask(c["families"], FAMILIES),
             int(bool(c["moved_in"])), int(bool(c["moved_out"])), (d[:157] + "…") if len(d) > 160 else d, c["domain"],
-            sorted(inv_of_company[cidx[c["company_id"]]]), *street(at), was,
+            sorted(inv_of_company[cidx[c["company_id"]]]), *street(at), was, round(c["unstated_total"] or 0),
         ])
     # ---- investor rows + detail -----------------------------------------------------------------------
     i_cols = ["id", "name", "type", "city", "state", "country", "region", "tx", "metro", "lat", "lon", "stages",

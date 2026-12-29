@@ -32,12 +32,20 @@ Names are normalized, then only records that share a name, domain, identifier or
 
 ## Money
 
-Equity, debt, grants, fund raises and sale prices are kept apart. "Raised" means equity.
+Equity, debt, grants, contracts, fund raises and sale prices are kept apart. "Raised" means equity.
 
-- A Form D and an announced round describe the same raise when they fall within 120 days and the Form D amount is at most 1.25 times the announced one. Two news reports of one round merge the same way.
-- Amendments update an offering. They do not add a new one.
+- A round is counted as equity only on evidence: a source says equity or venture, a source states a priced stage (seed, Series A and so on), or an equity Form D is matched to it. An announced amount with none of these keeps its amount and is counted apart, as money whose kind is not stated. The kind is never guessed from the size of the amount or the name of an investor.
+- Equity and debt announced as one figure are kept apart from equity. When a Form D in the same round reports equity sold, that total is the round's equity.
+- Money paid to existing holders for their shares (a secondary sale) is not raised by the company. Where the source gives the split, only the primary part is the round. Where it does not, the amount is kept, flagged, and not counted as equity.
+- A Form D offering runs from its first sale to its latest filing. An announcement is the same raise when it falls inside that period or within 45 days either side of it (unless it is for more than 1.25 times what the filing offered), when it is within 120 days and the amounts are within 1.25 times, or when it comes within a year and reports the total the filing said was being offered. News usually reports an early state of an offering that later amendments enlarge, so the amounts need not agree.
+- Two news reports are one round when they are within 45 days and their amounts agree within 10%.
+- The amount shown is the announced one, unless the Form D reports more than 1.25 times that; then it is the Form D total.
+- A Form D that ticks no security type is never counted as equity.
+- Amendments update an offering. They do not add a new one. One notice filed twice counts once.
 - A filing of $100M or more sold in full to one or two buyers is listed but not counted, because it is usually a standby line.
+- Where no rule can decide whether two records are the same money, a person reads the sources and the decision, with its reason, is recorded in `data/curated/round_decisions.csv`.
 - A round's amount is stored once, on the round. It is never split or credited in full to an investor.
+- An announcement with no date is the same round as a dated round of the same company when the amounts agree within 1% and any year it names is within a year of that round.
 - Rounds with no date are listed on profiles and left out of totals.
 
 ## Labels

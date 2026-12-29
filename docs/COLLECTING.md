@@ -58,10 +58,34 @@ Use `student_competition` when entries are student teams, ideas or projects: it 
 
 ### `data/curated/rounds/<batch>.csv` — announced financings (news / press releases)
 `company_name,company_url,hq_city,hq_state,announced_date,amount_usd,amount_kind,stage,investors,lead_investors,source_url,source_name,source_date,retrieved_at,extraction,notes`
-* One row per (round, source). `amount_kind` ∈ `equity | debt | grant | mixed | undisclosed`.
+* One row per (round, source). `amount_kind` ∈ `equity | debt | grant | contract | mixed | undisclosed`.
+* Write `equity` only when the page says equity or venture, or names a priced stage (seed, Series A and so on).
+  A page that only says "raised $30M" is `undisclosed`: the amount is kept and counted apart from equity.
+  Never decide the kind from the size of the amount or from who invested. `mixed` is equity and debt reported
+  as one figure; when the page gives the split, write the equity part as the amount and say so in `notes`.
+  `contract` (a customer contract reported as funding) and `withdrawn` (no round behind the row, for example a
+  total to date) mark rows kept only so the correction is visible; the pipeline never loads them.
+* Read the page before writing a row. A row taken from a search result title or a page address is not supported;
+  if the page cannot be read, record no stage and no kind. Quote the words that give the kind in `notes`.
+* The amount is this round's, never a total to date ("has raised $124 million" since launch is not a round).
+* Money paid to existing holders for their shares is not raised by the company. When the page states the split,
+  `amount_usd` is the primary part and `notes` starts with `secondary_usd=<whole dollars>`. When it says only that
+  the amount includes a secondary part, keep the amount and start `notes` with `secondary_usd=unknown`.
+* `announced_date` is the day the page gives for the round, worked back from the article date when it says
+  "Thursday" or "yesterday"; never the date of a later page that lists it. Month only when the page gives a month.
+* Rows are never deleted or reordered: a row's position is part of its id. Correct a row in place and say in
+  `notes` what it was.
 * `stage` as the source states it (`seed`, `series-a`, …) or empty. Do not infer from size.
 * `investors`, `lead_investors`: `|`-separated names exactly as written by the source.
 * `extraction` ∈ `ai_extracted | manual`. `hq_city/hq_state` only if the source states them.
+
+### `data/curated/round_decisions.csv` — which records are the same money
+`company,a,b,verdict,reason,source_url,decided_on`
+Used only where the matching rules in `pipeline/wildcatter/rounds.py` cannot decide and a person has read the
+sources. `a` and `b` name two records of one company: a Form D as `formd:<accession number>`, an announced round
+as `news:<announced date or nd>:<amount in whole dollars or empty>`. `verdict` ∈ `same` (one round),
+`part_of` (`a` is inside `b`: one round, `a`'s amount ignored), `different` (never joined). `reason` quotes or
+paraphrases the page that settles it. The build stops if a row names a record that is not in the data.
 
 ### `data/curated/exits/<batch>.csv`
 `company_name,company_url,hq_city,hq_state,exit_type,exit_date,acquirer,price_usd,source_url,source_name,retrieved_at,extraction,notes`

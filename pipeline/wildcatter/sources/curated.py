@@ -61,6 +61,11 @@ NOT_INVESTORS = re.compile(r"^(national science foundation|nsf|nasa|national ins
                            r"cancer prevention.*|air force.*|afwerx|spacewerx|army.*|navy.*|undisclosed.*|existing investors?|angel investors?|individual.*|others?|various.*)$", re.I)
 
 
+# Rows of the rounds files that turned out not to be a round at all: a customer contract reported as funding, or a
+# figure that is a total to date. They stay in the file (a row's position is part of its id) and are never loaded.
+NOT_A_ROUND = {"contract", "withdrawn"}
+
+
 def split_names(s: str) -> list[str]:
     return [x.strip() for x in (s or "").split("|") if x.strip()]
 
@@ -151,6 +156,8 @@ def load(con) -> dict:
     for f in sorted((CUR / "rounds").glob("*.csv")):
         src = f"news:{f.stem}"
         for n, r in enumerate(_rows(f)):
+            if r["amount_kind"] in NOT_A_ROUND:       # kept in the file as a visible correction; no record is made of it
+                continue
             cslug = slugify(r["company_name"])
             mid = f"{src}:{cslug}"
             add_m(_mention(mid, src, "news", "company", r["company_name"], website=r["company_url"], city=r["hq_city"],

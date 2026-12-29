@@ -1,0 +1,11 @@
+rank,investor_id,outcome,page,read_on,companies_listed,texas_recorded,place_not_found,notes
+1,y-combinator,read,https://www.ycombinator.com/companies,2026-12-25,115,,,Already read; programs/yc-texas.csv is under 60 days old and was not collected again.
+2,insight-partners,read,https://www.insightpartners.com/portfolio/,2026-12-25,801,,,Already read; portfolio/insight-partners.csv is under 60 days old and was not collected again.
+3,andreessen-horowitz,read,https://a16z.com/portfolio/,2026-12-25,905,,,Already read; portfolio/a16z.csv is under 60 days old and was not collected again.
+4,techstars-venture-capital-fund,list needs a browser we may not use,https://www.techstars.com/portfolio,2026-12-29,30,1,22,Only about 30 featured companies are in the page; the search needs a browser. One of the 30 is Texan.
+5,bessemer-venture-partners,read,https://www.bvp.com/companies,2026-12-25,545,,,Already read; portfolio/bessemer-venture-partners.csv is under 60 days old and was not collected again.
+6,norwest-venture-partners,read,https://www.nvp.com/companies,2026-12-25,494,,,Already read; portfolio/norwest.csv is under 60 days old and was not collected again.
+7,noro-moseley-partners,read,https://www.noromoseley.com/portfolio/,2026-12-25,63,,,Already read; portfolio/noro-moseley-partners.csv is under 60 days old and was not collected again.
+8,alumni-ventures,list needs a browser we may not use,https://www.av.vc/portfolio,2026-12-29,72,1,71,Page 1 of 25 is readable.
+9,draper-associates,read,https://www.draper.vc/portfolio,2026-12-29,390,34,1,"Four pages, each company with its place. Left out: Tesla (Austin; not a startup), Toystack AI (Dallas and Bangalore), Lucky Robots (list says Austin, its own site San Francisco). Potion Labs is linked to another company's site, so no address is recorded for it."
+10,revolution-s-rise-of-the-rest-seed-fund,read,https://revolution.com/portfolio,2026-12-29,249,14,0,"One list for all of Revolution, 42 pages, each company with place and fund. 14 are Rise of the Rest; BigCommerce and SpareFoot are Revolution Growth and went to revolution-growth.csv. Left out: The Continental (a building), Underline (Austin, but region given as Northeast). Slingshot Aerospace is placed in Colorado Springs here."

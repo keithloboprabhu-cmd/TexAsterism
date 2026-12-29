@@ -139,6 +139,7 @@ class Data:
     funds: list
     metro_names: dict = field(default_factory=dict)
     sector_names: dict = field(default_factory=dict)
+    programs: list = field(default_factory=list)      # one row per startup and program with a cohort year: company, program, name, type, year
 
     def __post_init__(self):
         """Mark each startup's first Form D raise and each fund manager's first filing, once, from the real dates.
@@ -173,6 +174,7 @@ class View:
     same_point: bool = True         # count an earlier period only from filings that existed at the same lag
     with_unconfirmed: bool = False  # add startups labelled UNCONFIRMED
     without_shared_filer: bool = False  # drop every fund signed by the largest shared filer (an administrator)
+    blind_sector: bool = False      # sectors as the rules give them without the Form D industry group
 
 
 @dataclass
@@ -239,6 +241,8 @@ def load(con) -> Data:
         comps[c["company_id"]] = {"id": c["company_id"], "name": c["name"], "metro": c["metro"], "sector": (c["industries"] or [None])[0],
                                   "headline": c["label"] != "UNCONFIRMED", "status": c["status"], "equity": c["equity_total"] or 0,
                                   "grants": c["grant_total"] or 0, "moved_out": bool(c["moved_out"]), "on_map": bool(c["on_map"])}
+    for cid, tag in blind_sectors(con, comps).items():
+        comps[cid]["sector_blind"] = tag
     rounds, round_of_event = [], {}
     notes = {e: (_js(d).get("notes") or "") for e, d in con.execute("SELECT event_id, detail FROM clean.event WHERE type = 'round'").fetchall()}
     names = defaultdict(list)
@@ -288,8 +292,62 @@ def load(con) -> Data:
     funds = funds_once(_records(con, "SELECT cik, name, city, metro, date, amount, target, source_url AS url FROM analytics.fund WHERE date IS NOT NULL ORDER BY date, cik"), signers)
     cutoff = con.execute("SELECT max(filing_date) FROM raw.formd").fetchone()[0]
     as_of = con.execute("SELECT max(retrieved_at) FROM clean.mention").fetchone()[0]
-    return Data(as_of=as_of, cutoff=cutoff, companies=comps, offerings=offerings, rounds=rounds, grants=grants, links=links,
+    programs = []
+    if _has(con, "analytics", "program_membership"):
+        programs = [p for p in _records(con, """SELECT m.company_id AS company, m.program, min(CAST(m.year AS INTEGER)) AS year, any_value(p.type) AS type, any_value(p.name) AS name
+                                                FROM analytics.program_membership m LEFT JOIN raw.program_index p ON p.slug = m.program
+                                                WHERE m.year IS NOT NULL GROUP BY m.company_id, m.program ORDER BY m.program, m.company_id""") if p["company"] in comps]
+    return Data(as_of=as_of, cutoff=cutoff, companies=comps, offerings=offerings, rounds=rounds, grants=grants, links=links, programs=programs,
                 investors=investors, funds=funds, metro_names={k: v["name"] for k, v in metros.items()}, sector_names=dict(TAXONOMY))
+
+
+def _has(con, schema: str, table: str, column: str | None = None) -> bool:
+    q = "SELECT count(*) FROM information_schema.columns WHERE table_schema = ? AND table_name = ?" + (" AND column_name = ?" if column else "")
+    return bool(con.execute(q, [schema, table] + ([column] if column else [])).fetchone()[0])
+
+
+def blind_sectors(con, comps: dict) -> dict:
+    """Each tracked startup's main sector as the keyword rules give it without the SEC Form D industry group.
+    The published tag is rebuilt first, from the same stored records and by the same call as the build makes; if that does
+    not reproduce it, the blind tag could not be trusted either, so the run stops."""
+    if not _has(con, "clean", "mention", "sector_hint"):
+        return {}
+    import csv as _csv
+    from .classify import classify
+    from .names import normalize_name
+    path = config.CURATED / "industry_overrides.csv"
+    overrides = {}
+    if path.exists():
+        with path.open(newline="", encoding="utf-8") as fh:
+            overrides = {normalize_name(r["name"]): r["tags"].split("|") for r in _csv.DictReader(fh)}
+    mentions = {m["mention_id"]: m for m in _records(con, "SELECT mention_id, family, description, sector_hint FROM clean.mention")}
+    members, shown = defaultdict(list), {}
+    for mid, cid, name in con.execute("SELECT mention_id, entity_id, display_name FROM analytics.entity_map WHERE kind = 'company'").fetchall():
+        if cid in comps:
+            members[cid].append(mid)
+            shown[cid] = name
+    events = defaultdict(list)
+    for e in _records(con, "SELECT mention_id, type, detail FROM clean.event WHERE type IN ('grant', 'formd')"):
+        events[e["mention_id"]].append((e["type"], _js(e["detail"])))
+    out, wrong = {}, []
+    for cid, mids in members.items():
+        ms = [mentions[i] for i in sorted(mids)]
+        evs = [e for m in ms for e in events[m["mention_id"]]]
+        grants = [d for t, d in evs if t == "grant"]
+        text = " ".join([m["description"] or "" for m in ms]) + " " + " ".join(f"{d.get('title') or ''}. {(d.get('abstract') or '')[:400]}" for d in grants[-6:])
+        hints = [m["sector_hint"] for m in ms if m["sector_hint"] and m["family"] != "federal_awards"]
+        agencies = Counter(d.get("agency") for d in grants if d.get("agency"))
+        groups = sorted({d.get("industry_group") for t, d in evs if t == "formd" and d.get("industry_group")})
+
+        def tag(formd_groups):
+            tags = classify(text, hints, agencies, formd_groups, name=shown[cid])
+            return (overrides.get(normalize_name(shown[cid]), tags) if tags == ["other"] else tags)[0]
+        if tag(groups) != comps[cid]["sector"]:
+            wrong.append(cid)
+        out[cid] = tag([])
+    if wrong:
+        raise ValueError(f"{len(wrong)} published sector tags could not be rebuilt from the stored records, for example {wrong[:3]}")
+    return out
 
 
 def filing_lag(data: Data) -> dict:
@@ -419,7 +477,7 @@ def run_gates(c: Candidate, m: Measure, s: dict) -> dict:
         return g
     # 4 collecting
     if c.native_formd:
-        g["collecting"] = gate(PASS, "Computed on SEC Form D alone, a bulk source collected the same way for every period and place.")
+        g["collecting"] = gate(PASS, c.even_source or "Computed on SEC Form D alone, a bulk source collected the same way for every period and place.")
     elif c.formd_testable:
         m4 = c.measure(View(formd_only=True))
         if m4 is None or min(m4.a.n, m4.b.n) < MIN_N:
@@ -432,6 +490,18 @@ def run_gates(c: Candidate, m: Measure, s: dict) -> dict:
                                    effect=e4, low=s4["low"], high=s4["high"], n_a=s4["n_a"], n_b=s4["n_b"])
     else:
         g["collecting"] = gate(FAIL, "Rests on sources collected unevenly (news, portfolio pages) and cannot be recomputed on Form D or another evenly collected source. A comparison in that position does not ship.")
+    if g["collecting"]["status"] == PASS and c.blind_sector and c.scope["type"] == "sector":
+        # the sector rules read the Form D industry group, so a startup with a Form D is likelier to have a named sector at all
+        mb = c.measure(View(blind_sector=True))
+        if mb is None or min(mb.a.n, mb.b.n) < MIN_N:
+            g["collecting"] = gate(FAIL, g["collecting"]["detail"] + " With sectors worked out without the Form D industry group there are too few records to test it.")
+        else:
+            sb = evaluate(c, mb, 0.95, with_p=False)
+            h, eb = holds(c, mb, want)
+            h = h and st.excludes(sb["low"], sb["high"], sb["null"])
+            g["collecting"] = gate(PASS if h else FAIL, g["collecting"]["detail"] + f" With sectors worked out without the Form D industry group the effect is {eb:.2f} {unit} "
+                                   f"(95% interval {sb['low']:.2f} to {sb['high']:.2f}; {sb['n_a']} and {sb['n_b']} records).",
+                                   **{**g["collecting"].get("numbers", {}), "effect_blind_sector": eb, "low_blind_sector": sb["low"], "high_blind_sector": sb["high"]})
     # 5 one company
     if c.concentration:
         g["one_company"] = gate(SAID, "The finding is about concentration in one record and says so.")
@@ -476,7 +546,9 @@ def scopes(data: Data, headline_only: bool = True) -> list[dict]:
     return out
 
 
-def in_scope(co: dict, scope: dict) -> bool:
+def in_scope(co: dict, scope: dict, view: View | None = None) -> bool:
+    if scope["type"] == "sector" and view is not None and view.blind_sector:
+        return co.get("sector_blind", co["sector"]) == scope["key"]
     return scope["type"] == "texas" or co[scope["type"]] == scope["key"]
 
 
@@ -601,9 +673,9 @@ def awards_family(data: Data) -> list[Candidate]:
         def m(view, sc=sc):
             raised = has_fd if view.formd_only else has_any
             rows = [(c["id"], c["id"], c["grants"], c["id"] not in raised) for c in pool(data, view).values() if c["grants"] >= 1e6]
-            return Measure(Side(sc["name"], [r for r in rows if in_scope(data.companies[r[1]], sc)]),
-                           Side("the rest of Texas", [r for r in rows if not in_scope(data.companies[r[1]], sc)]))
-        out.append(Candidate(id=f"awards.no_equity.{sc['type']}.{sc['key']}", family="awards", audience=["vc"],
+            return Measure(Side(sc["name"], [r for r in rows if in_scope(data.companies[r[1]], sc, view)]),
+                           Side("the rest of Texas", [r for r in rows if not in_scope(data.companies[r[1]], sc, view)]))
+        out.append(Candidate(id=f"awards.no_equity.{sc['type']}.{sc['key']}", family="awards", audience=["vc"], blind_sector=True,
                              question="Which startups have $1M or more in public awards and no tracked equity?", template="awards.no_equity",
                              kind="proportion", scope=sc, window={"through": data.as_of.isoformat()}, measure=m, sources=["awards", "formd", "news"],
                              alternatives=_alts(sc, "untracked_equity", "award_types"), record_type="companies", group=True, formd_testable=True,

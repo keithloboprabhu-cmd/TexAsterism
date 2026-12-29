@@ -785,3 +785,52 @@ def test_rank_puts_comparisons_first_then_named_facts_then_new_families_and_caps
     res = ins.run_engine(stub(companies=comps), [plain, new, *named, cand(rows(80), rows(40))])
     order = [(i["rank"], i["id"]) for i in res["insights"]]
     assert order == [(1, "t.one"), (2, "t.named0"), (3, "t.named1"), (4, "t.new"), (5, "t.plain"), (6, "t.named2"), (7, "t.named3")]
+
+
+# ---- a sector tag may not be made by the thing measured --------------------------------------------------------------
+def test_gate_4_stops_a_sector_difference_that_exists_only_because_form_d_made_the_tag():
+    sector = {"type": "sector", "key": "health-bio", "name": "Health & bio"}
+
+    def measure(view):          # with the published tags the sector differs; with tags made without Form D it does not
+        if view.blind_sector:
+            return Measure(Side("Health & bio", rows(100, flagged=50)), Side("the rest of Texas", rows(100, flagged=50, prefix="e")))
+        return Measure(Side("Health & bio", rows(100, flagged=20)), Side("the rest of Texas", rows(100, flagged=60, prefix="e")))
+    made = cand(None, None, "proportion", cid="t.made", measure=measure, scope=sector, blind_sector=True)
+    shipped, rejected, _ = run_one(made)
+    assert shipped is None and rejected["stopped_by"] == "collecting" and "without the Form D industry group" in rejected["reason"]
+    real = cand(rows(100, flagged=20), rows(100, flagged=60, prefix="e"), "proportion", cid="t.real", scope=sector, blind_sector=True)
+    shipped, _, _ = run_one(real)
+    assert shipped and shipped["tests"]["collecting"]["numbers"]["effect_blind_sector"] == pytest.approx(-40)
+
+
+def test_scope_uses_the_blind_tag_only_when_the_view_asks():
+    co = {"sector": "health-bio", "sector_blind": "other", "metro": "austin"}
+    sector = {"type": "sector", "key": "health-bio"}
+    assert ins.in_scope(co, sector) and ins.in_scope(co, sector, View()) and not ins.in_scope(co, sector, View(blind_sector=True))
+    assert ins.in_scope(co, {"type": "metro", "key": "austin"}, View(blind_sector=True))
+
+
+def blind_database(shown_tag):
+    con = made_up_database()
+    con.execute("DROP TABLE clean.mention")
+    con.execute("DROP TABLE analytics.entity_map")
+    con.execute("""CREATE TABLE clean.mention AS SELECT * FROM (VALUES
+        ('m1', 'news', 'A made-up company.', NULL, DATE '2026-12-28'), ('m2', 'formd', NULL, NULL, DATE '2026-12-28'), ('m3', 'news', 'Another made-up company.', NULL, DATE '2026-12-28'))
+        t(mention_id, family, description, sector_hint, retrieved_at)""")
+    con.execute("""CREATE TABLE analytics.entity_map AS SELECT * FROM (VALUES ('m1', 'mapped', 'company', 'Mapped Made-Up'), ('m2', 'mapped', 'company', 'Mapped Made-Up'),
+        ('m3', 'unmapped', 'company', 'Unmapped Made-Up')) t(mention_id, entity_id, kind, display_name)""")
+    con.execute("""UPDATE clean.event SET detail = '{"filed": "2026-05-20", "history": [["2026-05-20", 775000000]], "industry_group": "Biotechnology"}' WHERE event_id = 'formd:1'""")
+    con.execute(f"UPDATE analytics.company SET industries = ['{shown_tag}'] WHERE company_id = 'mapped'")
+    con.execute("UPDATE analytics.company SET industries = ['other'] WHERE company_id = 'unmapped'")
+    return con
+
+
+def test_the_loader_rebuilds_each_tag_and_gives_the_one_made_without_form_d():
+    data = ins.load(blind_database("health-bio"))            # health-bio only because its Form D says Biotechnology
+    assert data.companies["mapped"]["sector"] == "health-bio" and data.companies["mapped"]["sector_blind"] == "other"
+    assert data.companies["unmapped"]["sector_blind"] == "other"
+
+
+def test_the_loader_stops_when_it_cannot_rebuild_a_published_tag():
+    with pytest.raises(ValueError, match="could not be rebuilt"):
+        ins.load(blind_database("space"))

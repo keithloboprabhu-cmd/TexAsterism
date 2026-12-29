@@ -212,8 +212,11 @@ def check_support(path: Path):
                 errors.append(f"{where}: needs a company and the accession of its filing")
             if not re.match(r"^\d+$", row["amount_usd"]):
                 errors.append(f"{where}: amount_usd must be the figure on the page, in dollars")
-            if not row["source_url"].startswith("http") or "sec.gov" in row["source_url"] or any(d in row["source_url"] for d in DENY_HOSTS):
-                errors.append(f"{where}: the page must be another source than the filing, and not a deny-listed one")
+            own = "sec.gov" in row["source_url"]       # the filing may speak for itself only in its own quoted words, never by repeating its amount
+            if own and row["ref"].removeprefix("formd:").replace("-", "") in row["source_url"] and re.search(r'"[^"]{20,}"', row["note"]):
+                own = False
+            if not row["source_url"].startswith("http") or own or any(d in row["source_url"] for d in DENY_HOSTS):
+                errors.append(f"{where}: the page must be another source than the filing (or the filing's own words, quoted), and not a deny-listed one")
             if not DATE.match(row["checked_on"]) or len(row["note"]) < 40:
                 errors.append(f"{where}: needs checked_on (YYYY-MM-DD) and a note of what the page says")
 

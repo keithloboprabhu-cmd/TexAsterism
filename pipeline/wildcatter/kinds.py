@@ -17,6 +17,13 @@ and sources, is shown on the startup's page under its own label with the reason,
       'undisclosed'    no source shows how much of the amount was equity
       'debt'           the source says it was borrowed
       A label read by a person wins over the listing rule.
+  data/curated/amount_support.csv  pages that confirm a Form D amount which looks like a slip of the pen, see `hold_back`.
+
+`hold_back` is a rule about size. A Form D amount of $30M or more that is at least 15 times the largest of the
+company's other offerings may be a lost decimal point. It counts when something else supports the size: an announcement
+of the round of at least half the amount, another filing of the same offering that already showed at least half of it,
+or a page in amount_support.csv. Otherwise the round is kind 'unconfirmed_amount': shown with its amount, in no total.
+A company with only one offering has nothing to compare with, so the rule leaves it alone.
 """
 from __future__ import annotations
 
@@ -30,6 +37,10 @@ from .names import normalize_name
 LISTINGS = config.CURATED / "listings.csv"
 LABELS_FILE = config.CURATED / "round_labels.csv"
 LABELS = {"no_new_money", "outside_texas", "undisclosed", "debt"}
+SUPPORT = config.CURATED / "amount_support.csv"
+SLIP_MIN_AMOUNT = 30_000_000
+SLIP_RATIO = 15            # times the company's next largest offering
+SUPPORT_SHARE = 0.5        # how much of the amount another source must show
 LISTING_EXITS = {"ipo", "spac", "direct_listing"}
 SALE_KINDS = {"equity", "undisclosed", "mixed"}       # what the listing rule may relabel
 
@@ -99,4 +110,45 @@ def relabel(rounds: list[dict], listing: dict | None = None, labels: list[dict] 
                                 f"{'by' if listing.get('date_basis') == 'listed_by' else 'from'} {listing['listed_on'].isoformat()}")
     if unused is not None:
         unused += [d for ref, d in by_ref.items() if ref not in met]
+    return rounds
+
+
+def load_support(path=None) -> dict[str, dict[str, dict]]:
+    """{normalized company name: {ref: {amount_usd, source_url, ...}}}"""
+    path = path or SUPPORT
+    out = defaultdict(dict)
+    if path.exists():
+        with path.open(newline="", encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                out[normalize_name(r["company"])][r["ref"]] = {**r, "amount_usd": float(r["amount_usd"])}
+    return out
+
+
+def hold_back(rounds: list[dict], events: list[dict], support: dict[str, dict] | None = None, used: set | None = None) -> list[dict]:
+    """Label equity rounds that rest on one Form D amount out of line with every other offering of the company.
+    `support` rows that decided a round are added to `used`, so the build can refuse a stale file."""
+    support = support or {}
+    filed = {e["event_id"]: e for e in events if e["type"] == "formd" and e["amount"]}
+    for r in rounds:
+        mine = [filed[e] for e in r["event_ids"] if e in filed]
+        if r["amount_kind"] != "equity" or not mine:
+            continue
+        top = max(mine, key=lambda e: e["amount"])
+        others = [e["amount"] for k, e in filed.items() if k != top["event_id"]]
+        big = top["amount"]
+        if big < SLIP_MIN_AMOUNT or not others or big < SLIP_RATIO * max(others):
+            continue
+        need = SUPPORT_SHARE * big
+        # the filing that gave the amount says nothing about itself: another one of the same offering has to
+        history = sorted((h for h in (top.get("detail") or {}).get("history") or [] if h[1]), key=lambda h: str(h[0]))
+        if any((s["amount"] or 0) >= need for s in r["sources"] if s["type"] != "formd") or any(h[1] >= need for h in history[:-1]):
+            continue
+        page = support.get(top["event_id"])
+        if page and page["amount_usd"] >= need:
+            if used is not None:
+                used.add(top["event_id"])
+            continue
+        r["amount_kind"], r["kind_url"] = "unconfirmed_amount", None
+        r["kind_reason"] = (f"The filing gives ${big:,.0f}, {big / max(others):.0f} times the company's next largest offering "
+                            f"(${max(others):,.0f}). No other source we hold shows an amount of this size, so it may be a slip in the form")
     return rounds

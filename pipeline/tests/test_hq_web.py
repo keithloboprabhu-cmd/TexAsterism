@@ -309,6 +309,7 @@ def small_db(tmp_path, monkeypatch, rows, extra_locations=()):
     monkeypatch.setattr(build, "load_decisions", dict)          # the real decisions name real companies, which this made-up world does not have
     monkeypatch.setattr(build, "load_listings", dict)          # nor the real listings and labels
     monkeypatch.setattr(build, "load_labels", dict)
+    monkeypatch.setattr(build, "load_support", dict)
     pd.DataFrame([dict(zip(hq_web.COLS, r)) for r in rows], columns=hq_web.COLS).to_parquet(hq_web.OUT)
     hq_web.load(con)
     resolve.run(con, "company")

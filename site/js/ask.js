@@ -507,7 +507,7 @@ export function apply(parsed, D) {
   const attr = c => conf(c) && (!(metros || cities) || !!metros?.has(c.metroKey) || !!cities?.has(c.city)) && (!inds || c.inds.some(i => inds.has(D.industries[i].key)))
     && (!f.status || f.status.some(s => s === 'exit' ? c.statusName !== 'active' : c.statusName === s)) && (!f.movedIn || !!c.moved_in)
     && (!f.founded || (c.founded != null && years(f.founded.from, c.founded) && years(c.founded, f.founded.to)))
-    && (!f.noEquity || !c.rounds.some(r => ['equity', 'mixed', 'listed_sale', 'outside_texas'].includes(r.kind))) && (!f.noAwards || !c.grantRows.length);
+    && (!f.noEquity || !c.rounds.some(r => ['equity', 'mixed', 'listed_sale', 'outside_texas', 'unconfirmed_amount'].includes(r.kind))) && (!f.noAwards || !c.grantRows.length);
   const awards = c => { if (!f.awards) return true; const gs = c.grantRows.filter(g => inWin(g.date)), t = total(gs, g => g.amount); return some(f.awards) ? t > 0 && range(f.awards, t) : gs.length > 0; };
   const roundOk = r => inWin(r.date) && (!stages || stages.has(r.stage)) && (!kinds || kinds.has(r.kind));
   // what its rounds, awards, exits and investors show. The date window binds to whichever of those the request names;

@@ -19,7 +19,7 @@ import pandas as pd
 
 from . import config, geo
 from .classify import classify
-from .kinds import listing_of, load_labels, load_listings, relabel
+from .kinds import hold_back, listing_of, load_labels, load_listings, load_support, relabel
 from .names import normalize_name
 from .resolve import added_sources
 from .rounds import event_ref, load_decisions, reconcile
@@ -170,7 +170,8 @@ def build(con) -> dict:
     for n, d in enumerate(x for ds in decisions.values() for x in ds):
         d["_n"] = n
     decided, undecided = set(), {}
-    listings, round_labels = load_listings(), load_labels()
+    listings, round_labels, support = load_listings(), load_labels(), load_support()
+    supported = set()
     unlisted, unlabelled = set(listings), {(k, d["ref"]): d for k, ds in round_labels.items() for d in ds}
     companies, conflicts, locations, rounds_out, grants_out, exits_out, memberships = [], [], [], [], [], [], []
     signals_out, evidence_out = [], []
@@ -305,6 +306,7 @@ def build(con) -> dict:
         listing = listing_of(listings.get(key), [e for e in events if e["type"] == "exit"])
         not_found = []
         relabel(rounds, listing, round_labels.get(key), {e["event_id"]: event_ref(e) for e in events if e["type"] in ("round", "formd")}, not_found)
+        hold_back(rounds, events, support.get(key), supported)
         unlisted.discard(key)
         lost = {d["ref"] for d in not_found}
         for d in round_labels.get(key, []):
@@ -436,10 +438,11 @@ def build(con) -> dict:
     if stale:      # a decision that no longer finds its two records would silently stop applying, and the money would count twice again
         raise ValueError("data/curated/round_decisions.csv names records that are not in the data (was a round's date or amount edited?):\n" + "\n".join(
             f"  {d['company']}: {d['a']} / {d['b']}" + (f" (missing {undecided[d['_n']]['missing']})" if d["_n"] in undecided else " (no company of that name)") for d in stale))
-    if unlisted or unlabelled:      # the same for a listing or a label: silently not applying it would put the money back in the total
+    unused_support = [f"  amount_support.csv: {d['company']}: {ref}" for ds in support.values() for ref, d in ds.items() if ref not in supported]
+    if unlisted or unlabelled or unused_support:      # the same for a listing or a label: silently not applying it would put the money back in the total
         raise ValueError("records named in data/curated are not in the data:\n" + "\n".join(
             [f"  listings.csv: no company {listings[k]['company']!r}" for k in sorted(unlisted)]
-            + [f"  round_labels.csv: {d['company']}: {d['ref']}" for d in unlabelled.values()]))
+            + [f"  round_labels.csv: {d['company']}: {d['ref']}" for d in unlabelled.values()] + unused_support))
     comp_by_id = {c["company_id"]: c for c in companies}
     # ---- investors -----------------------------------------------------------------------------------
     investors, participations = [], []

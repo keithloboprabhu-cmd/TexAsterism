@@ -591,7 +591,7 @@ def size_family(data: Data) -> list[Candidate]:
 
 def awards_family(data: Data) -> list[Candidate]:
     """Startups with $1M or more in public awards and no tracked equity: where that is more common than elsewhere."""
-    has_any = {r["company"] for r in data.rounds if r["kind"] in ("equity", "undisclosed", "mixed", "listed_sale", "outside_texas")}
+    has_any = {r["company"] for r in data.rounds if r["kind"] in ("equity", "undisclosed", "mixed", "listed_sale", "outside_texas", "unconfirmed_amount")}
     has_fd = {o["company"] for o in data.offerings}
     out = []
     for sc in scopes(data)[1:]:
@@ -787,7 +787,7 @@ def fact_families(data: Data) -> list[Candidate]:
 
     # -- $1M or more in public awards and no tracked equity. A list for investors, so startups a source shows have left,
     #    been sold, gone public or closed are counted apart.
-    has_any = {r["company"] for r in data.rounds if r["kind"] in ("equity", "undisclosed", "mixed", "listed_sale", "outside_texas")}
+    has_any = {r["company"] for r in data.rounds if r["kind"] in ("equity", "undisclosed", "mixed", "listed_sale", "outside_texas", "unconfirmed_amount")}
 
     def m_awards(view):
         hits = [c for c in comps.values() if c["headline"] and c["grants"] >= 1e6 and c["id"] not in has_any]

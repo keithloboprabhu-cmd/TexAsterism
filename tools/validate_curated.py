@@ -198,6 +198,27 @@ def check_labels(path: Path):
                 errors.append(f"{where}: decided_on must be YYYY-MM-DD")
 
 
+def check_support(path: Path):
+    """amount_support.csv: a page that confirms a Form D amount far above the company's other offerings."""
+    want = "company,ref,amount_usd,source_url,checked_on,note".split(",")
+    with path.open(newline="", encoding="utf-8") as fh:
+        rd = csv.DictReader(fh)
+        if rd.fieldnames != want:
+            errors.append(f"{path.relative_to(ROOT)}: header mismatch\n   got  {rd.fieldnames}\n   want {want}")
+            return
+        for i, row in enumerate(rd, start=2):
+            where = f"{path.relative_to(ROOT)}:{i}"
+            if not row["company"].strip() or not re.match(r"^formd:\d{10}-\d{2}-\d{6}$", row["ref"]):
+                errors.append(f"{where}: needs a company and the accession of its filing")
+            if not re.match(r"^\d+$", row["amount_usd"]):
+                errors.append(f"{where}: amount_usd must be the figure on the page, in dollars")
+            if not row["source_url"].startswith("http") or "sec.gov" in row["source_url"] or any(d in row["source_url"] for d in DENY_HOSTS):
+                errors.append(f"{where}: the page must be another source than the filing, and not a deny-listed one")
+            if not DATE.match(row["checked_on"]) or len(row["note"]) < 40:
+                errors.append(f"{where}: needs checked_on (YYYY-MM-DD) and a note of what the page says")
+
+
+check_support(CUR / "amount_support.csv")
 check_listings(CUR / "listings.csv")
 check_labels(CUR / "round_labels.csv")
 if errors:

@@ -5,7 +5,7 @@ from datetime import date
 import pytest
 
 from wildcatter import config
-from wildcatter.kinds import LABELS, listing_of, load_labels, load_listings, relabel
+from wildcatter.kinds import LABELS, hold_back, listing_of, load_labels, load_listings, load_support, relabel
 
 LISTED = {"listed_on": date(2020, 6, 10), "delisted_on": None, "exchange": "Nasdaq", "date_basis": "exact", "source_url": "https://example.org/ipo"}
 
@@ -70,3 +70,39 @@ def test_the_curated_files_load_and_no_label_adds_money():
     assert len(ls) >= 60 and all(x["listed_on"] and x["source_url"].startswith("http") for x in ls.values())
     with (config.CURATED / "listings.csv").open(newline="", encoding="utf-8") as fh:
         assert len(ls) == sum(1 for _ in csv.DictReader(fh))                    # no two rows name one company
+
+
+def filing(eid, amount, *history):
+    return {"event_id": eid, "type": "formd", "amount": amount, "detail": {"history": list(history)}}
+
+
+def held(big, others=(2.4e6, 5e5), history=(), announced=None, support=None, used=None):
+    """The kind of a round that rests on one filing of `big`, next to the company's other filings."""
+    events = [filing("formd:big", big, *history)] + [filing(f"formd:{i}", a) for i, a in enumerate(others)]
+    r = {**rnd(date(2025, 5, 16), amount=big), "event_ids": ["formd:big"], "sources": [{"type": "formd", "date": date(2025, 5, 16), "amount": big}]}
+    if announced:
+        r["sources"].append({"type": "round", "date": date(2025, 5, 16), "amount": announced})
+    hold_back([r], events, support, used)
+    return r["amount_kind"], r.get("kind_reason")
+
+
+def test_a_filing_far_above_all_others_is_held_back_until_something_supports_it():
+    kind, why = held(147017491)
+    assert kind == "unconfirmed_amount" and "$147,017,491" in why and "61 times" in why
+    assert held(147017491, announced=147e6)[0] == "equity"                                           # a page reports the round
+    assert held(147017491, announced=1.47e6)[0] == "unconfirmed_amount"                              # a page reports a far smaller one
+    assert held(62.9e6, (4.1e6,), [("2017-11-21", 35.6e6), ("2021-11-22", 62.9e6)])[0] == "equity"      # an earlier filing had half of it
+    assert held(65e6, history=[("2025-10-17", 25e6), ("2026-01-13", 65e6)])[0] == "unconfirmed_amount"
+    used, page = set(), {"formd:big": {"amount_usd": 65e6}}
+    assert held(65e6, support=page, used=used)[0] == "equity" and used == {"formd:big"}
+    assert held(147e6, support={"formd:big": {"amount_usd": 1e6}})[0] == "unconfirmed_amount"        # the page has to show the size
+
+
+def test_the_rule_needs_a_large_amount_and_something_to_compare_it_with():
+    assert held(29.9e6, (1e6,))[0] == "equity" and held(30e6, (1e6,))[0] == "unconfirmed_amount"
+    assert held(30e6, (2e6,))[0] == "unconfirmed_amount" and held(30e6, (2.1e6,))[0] == "equity"
+    assert held(147e6, ())[0] == "equity"
+
+
+def test_every_page_in_the_support_file_is_for_a_large_amount():
+    assert all(r["amount_usd"] >= 3e7 for rows in load_support().values() for r in rows.values())

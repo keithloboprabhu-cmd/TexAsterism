@@ -754,6 +754,23 @@ def decide(domain: str, names: list[str], pages: list[Page], exited: bool = Fals
 
 # ---- into the database ------------------------------------------------------------------------------------
 SOURCE = "company_site"
+CORRECTIONS = config.DATA / "curated" / "hq_corrections.csv"
+
+
+def corrected(rows: list[dict], fixes: list[dict]) -> list[dict]:
+    """Apply what a checker found wrong, by web address, so that a later crawl cannot bring the error back."""
+    by = {f["domain"]: f for f in fixes}
+    if bad := {f["action"] for f in fixes} - {"replace", "drop"}:
+        raise ValueError(f"hq_corrections.csv: unknown action {sorted(bad)}")
+    out = []
+    for r in rows:
+        f = by.get(r["domain"])
+        if f is None:
+            out.append(r)
+        elif f["action"] == "replace":
+            out.append({**r, "city": f["city"] or None, "state": f["state"] or None, "country": f["country"], "basis": "reviewed",
+                        "quote": f["reason"], "page_url": f["source_url"], "retrieved_at": f["checked_on"]})
+    return out
 
 
 def load(con) -> dict:
@@ -764,7 +781,8 @@ def load(con) -> dict:
     df = pd.read_parquet(OUT)
     df = df.astype(object).where(df.notna(), None)
     ms, ls = [], []
-    for r in df.to_dict("records"):
+    fixes = pd.read_csv(CORRECTIONS, dtype=str, keep_default_na=False).to_dict("records") if CORRECTIONS.exists() else []
+    for r in corrected(df.to_dict("records"), fixes):
         mid, when = f"{SOURCE}:{r['domain']}", pd.Timestamp(r["retrieved_at"]).date()
         ms.append({"mention_id": mid, "source": SOURCE, "family": SOURCE, "kind": "company", "name": r["name"], "name_norm": normalize_name(r["name"]),
                    "website": f"https://{r['domain']}", "domain": r["domain"], "city": r["city"], "state": r["state"], "country": r["country"],

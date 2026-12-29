@@ -330,3 +330,16 @@ def test_a_second_family_makes_verified_and_a_contradiction_is_logged(tmp_path, 
     c, conflicts = small_db(tmp_path, monkeypatch, rows, [("program:p:acmelytics", "Austin", "TX"), ("program:p:bravonix", "Austin", "TX")])
     assert c["acmelytics"]["label"] == "VERIFIED"
     assert [x["entity_id"] for x in conflicts] == ["bravonix"] and "Boston" in conflicts[0]["candidates"] and "Austin" in conflicts[0]["candidates"]
+
+
+def test_a_checked_headquarters_replaces_or_drops_what_the_crawl_said():
+    import pytest
+
+    from wildcatter.hq_web import corrected
+    base = {"city": "Ball Ground", "state": "GA", "country": "US", "basis": "sentence", "quote": "q", "page_url": "u", "retrieved_at": "2026-01-01"}
+    rows = [{"domain": "a.com", **base}, {"domain": "b.com", **base}, {"domain": "c.com", **base}]
+    fix = {"city": "Austin", "state": "TX", "country": "US", "source_url": "v", "reason": "r", "checked_on": "2026-01-02"}
+    out = corrected(rows, [{"domain": "a.com", "action": "replace", **fix}, {"domain": "b.com", "action": "drop", **fix}])
+    assert [(r["domain"], r["city"], r["basis"]) for r in out] == [("a.com", "Austin", "reviewed"), ("c.com", "Ball Ground", "sentence")]
+    with pytest.raises(ValueError):
+        corrected(rows, [{"domain": "a.com", "action": "remove", **fix}])

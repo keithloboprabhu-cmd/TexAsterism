@@ -52,7 +52,10 @@ def check(path: Path, kind: str):
             if not (row.get(name_col) or "").strip():
                 errors.append(f"{where}: empty {name_col}")
             src = row.get("source_url", "")
-            if not src.startswith("http"):
+            closed = kind == "rounds" and row.get("amount_kind") == "withdrawn" and not src   # its only page is closed to our reader: no fact, no link
+            if closed and any(row.get(k) for k in ("announced_date", "amount_usd", "stage", "investors", "lead_investors", "hq_city", "hq_state")):
+                errors.append(f"{where}: a withdrawn row with no source_url may hold no facts")
+            if not closed and not src.startswith("http"):
                 errors.append(f"{where}: missing source_url")
             if any(d in src for d in DENY_HOSTS):
                 errors.append(f"{where}: deny-listed source {src}")

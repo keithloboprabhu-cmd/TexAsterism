@@ -10,7 +10,9 @@ Read this before adding any record. A batch that breaks these rules is rejected.
    pages, company sites, press releases and free news articles.
    **Never** fetch Crunchbase, PitchBook, LinkedIn, Tracxn, CB Insights, Dealroom, ZoomInfo,
    Wellfound/AngelList, bizjournals.com, or anything behind a login, paywall or bot check
-   (Cloudflare challenge, CAPTCHA). If a page blocks you, record it in your report and move on.
+   (Cloudflare challenge, CAPTCHA). If a page blocks you, record it in your report and move on. A page our reader is
+   refused is closed whatever other tool might open it: no other reader, mirror, cache or archive copy. Search results
+   only help you find a page; they are never the source.
 3. **Politeness:** fetch through `tools/fetch_page.py` or `wildcatter.fetch.Fetcher` (deny list,
    robots.txt, ≥2 s per host, cache). Do not hand-roll `requests`/`curl` loops against a site.
    Do not change the User-Agent to get round a block. Do not fetch sec.gov at all (needs a
@@ -74,7 +76,8 @@ Use `student_competition` when entries are student teams, ideas or projects: it 
 * `announced_date` is the day the page gives for the round, worked back from the article date when it says
   "Thursday" or "yesterday"; never the date of a later page that lists it. Month only when the page gives a month.
 * Rows are never deleted or reordered: a row's position is part of its id. Correct a row in place and say in
-  `notes` what it was.
+  `notes` what it was. If a round's only page turns out to be closed to our reader and no other page states it, the row
+  becomes `withdrawn` and holds no date, amount, stage, place, investor or link, only the name and the reason.
 * `stage` as the source states it (`seed`, `series-a`, …) or empty. Do not infer from size.
 * `investors`, `lead_investors`: `|`-separated names exactly as written by the source.
 * `extraction` ∈ `ai_extracted | manual`. `hq_city/hq_state` only if the source states them.

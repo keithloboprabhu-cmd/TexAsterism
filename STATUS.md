@@ -27,7 +27,7 @@ When A finishes: merge `stream/correctness` here, rebuild, publish `CORRECTIONS.
 ## Research, all batches checked
 
 Committed on `claude/caprock` and merged here; results per batch in `ops/research/LEDGER.md`. A trial rebuild gives
-3,114 tracked startups against 2,966 on the site now. **Rebuilt on 29 Dec with every correction: 3,452 tracked, $58.9B equity, $3.1B kind not stated.**
+3,114 tracked startups against 2,966 on the site now. **Rebuilt on 29 Dec with every correction: 3,448 tracked, $58.8B equity, $3.2B kind not stated.**
 
 - Funding news 2025-26 failed its first check (14.5%), was re-read in full, and passed the second at 5.0%.
 - Coverage on four lists we never collect from, before and after the research: MassChallenge Austin 2019 5 to 7 of
@@ -35,7 +35,7 @@ Committed on `claude/caprock` and merged here; results per batch in `ops/researc
   2025 5 of 42, no change. Strong on funded firms, weak on young ones. Stream G is aimed at that gap.
 - Stream H (young startups) is done, checked at 3.1% wrong, merged: 123 more tracked startups.
 - All three critics chose Almanac (48, 49 and 51 of 60). It is being rebuilt as the real site in `/home/user/ast-tonight` (`stream/tonight`, brief I).
-- Running: insight engine second pass (`stream/insights`, brief J), investor names on the 300 largest unnamed rounds (`stream/names`, brief K), rows whose source refuses readers (`stream/resource`, brief L).
+- Running: insight engine second pass (`stream/insights`, brief J), investor names on the 300 largest unnamed rounds (`stream/names`, brief K).
 
 ## Next, in order
 

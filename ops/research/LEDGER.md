@@ -19,3 +19,4 @@
 | Headquarters from company sites | 150 rows, blind, fresh sample | 3 (2.0%) | 3 corrected | Accepted: 1,083 companies placed. Same rate for all three kinds of evidence. |
 | 49 Austin rounds first written from search-result titles | all 47 kept rows | 2 (4.3%) | 2 duplicates withdrawn | Accepted, both fixed: one kind, one investor who was only a founder's former firm. |
 | Young startups (programs, competitions, rounds, 2021 on) | 65 of 220 rows | 2 (3.1%) | 1 flagged | Accepted. Both fixed; every company address in the batch opened, and four that now lead to gambling sites were removed. |
+| 104 rows whose first source refused readers or closed the page | 50 of 94 kept rows | 1 (2.0%) | 10 rows removed | Accepted, fixed: one date came from a second copy of the release. |

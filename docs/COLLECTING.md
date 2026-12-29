@@ -53,7 +53,8 @@ Columns: `company_name,company_url,hq_city,hq_state,status,description,sector,fi
 Columns: `company_name,company_url,hq_city,hq_state,cohort,year,description,sector,source_url,retrieved_at,extraction`
 Same parser mechanism with `KIND = "program"`. Also add the program to `data/curated/program_index/<batch>.csv`:
 `slug,name,type,operator,hq_city,hq_state,website,source_url,retrieved_at,notes` with
-`type` ∈ `accelerator | incubator | competition | university_spinout_list | state_program | membership`.
+`type` ∈ `accelerator | incubator | competition | student_competition | university_spinout_list | state_program | membership`.
+Use `student_competition` when entries are student teams, ideas or projects: it never counts as evidence of a startup.
 
 ### `data/curated/rounds/<batch>.csv` — announced financings (news / press releases)
 `company_name,company_url,hq_city,hq_state,announced_date,amount_usd,amount_kind,stage,investors,lead_investors,source_url,source_name,source_date,retrieved_at,extraction,notes`
@@ -78,3 +79,15 @@ shared code (`fetch.py`, the runner, the validator) — report what you need ins
 End with: files written, row counts, sources that blocked you (URL + reason), anything you were
 unsure about, and 5 rows you would like a verifier to double-check.
 Validate before you finish: `python tools/validate_curated.py` must pass for your files.
+
+## Held-out lists: never collect these
+
+Coverage is tested against outside lists that must never be used for collection, **from any source that reports the
+same cohort or ranking**, not only the URL in `data/labels/heldout_*.csv`:
+
+- MassChallenge Texas, Austin, 2019 cohort (including finalist and winner news)
+- Deloitte Technology Fast 500, any year
+- The Tech Tribune, Best Tech Startups in Houston, any year
+- Opportunity Austin A-LIST Awards, any year
+
+`tools/validate_curated.py` fails if a program file holds a cohort listed in `HELD_OUT`.

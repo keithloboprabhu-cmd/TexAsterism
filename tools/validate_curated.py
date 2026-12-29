@@ -21,7 +21,7 @@ SCHEMAS = {
 }
 ENUMS = {
     ("investors.csv", "type"): {"vc", "cvc", "angel_group", "family_office", "accelerator", "university_fund", "state_fund", "growth_pe", "unknown"},
-    ("programs.csv", "type"): {"accelerator", "incubator", "competition", "university_spinout_list", "state_program", "membership"},
+    ("programs.csv", "type"): {"accelerator", "incubator", "competition", "student_competition", "university_spinout_list", "state_program", "membership"},
     ("portfolio", "status"): {"active", "exited", "unknown", ""},
     ("rounds", "amount_kind"): {"equity", "debt", "grant", "mixed", "undisclosed"},
     ("rounds", "extraction"): {"ai_extracted", "manual"},
@@ -31,6 +31,10 @@ DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
 PHONE = re.compile(r"\(?\b\d{3}\)?[-. ]\d{3}[-. ]\d{4}\b")
 STREET = re.compile(r"\b\d{2,6}\s+\w+(\s\w+)?\s+(st|street|ave|avenue|blvd|boulevard|rd|road|dr|drive|ln|lane|pkwy|hwy|suite|ste)\b\.?", re.I)
+
+# Lists that test coverage. Their members must never be collected, from any source: (program file stem, year) and phrases.
+HELD_OUT = {("masschallenge-texas", "2019")}
+HELD_OUT_TEXT = re.compile(r"technology fast 500|fast500|masschallenge-texas-selects-74|a-list-awards|best-tech-startups-in-houston", re.I)
 
 errors = []
 
@@ -65,6 +69,8 @@ def check(path: Path, kind: str):
             for (k, col), allowed in ENUMS.items():
                 if k == kind and row.get(col, "") not in allowed:
                     errors.append(f"{where}: {col}={row.get(col)!r} not in {sorted(allowed)}")
+            if kind == "programs" and (path.stem, row.get("year", "")) in HELD_OUT or HELD_OUT_TEXT.search(" ".join(v or "" for v in row.values())):
+                errors.append(f"{where}: comes from a held-out coverage list")
             st = row.get("hq_state", "")
             if st and not re.match(r"^[A-Z]{2}$", st) and kind != "investors.csv":
                 errors.append(f"{where}: hq_state={st!r} should be a 2-letter code")

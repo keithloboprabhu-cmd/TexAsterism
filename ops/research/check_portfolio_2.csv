@@ -1,0 +1,66 @@
+file,company_name,verdict,note
+alamo-ventures.csv,Vulcan Elements,ok,"Logo in 'Selected Portfolio' grid linked to vulcanelements.com; no alt text, name inferred from link domain/logo file name but is the real company name. Company site titles itself 'Vulcan Elements'. No exit badge; 'active' is inferred (repo convention), not stated."
+alamo-ventures.csv,SpaceX,ok,"Logo in 'Selected Portfolio' grid linked to spacex.com; no alt text, name inferred from link domain/logo file name but is the real company name. Badge next to logo reads 'IPO'; recorded as exited per repo convention."
+alamo-ventures.csv,Samay Health,ok,"Logo in 'Selected Portfolio' grid linked to samayhealth.com; no alt text, name inferred from link domain/logo file name but is the real company name. Carousel alt text and company site say 'Samay'; 'Samay Health' is a clear variant. 'active' inferred."
+alamo-ventures.csv,Taiv,ok,"Logo in 'Selected Portfolio' grid linked to taiv.tv; no alt text, name inferred from link domain/logo file name but is the real company name. Company site titles itself 'Taiv'. 'active' inferred."
+alamo-ventures.csv,Alt Bionics,ok,"Logo in 'Selected Portfolio' grid linked to altbionics.com; no alt text, name inferred from link domain/logo file name but is the real company name. Logo file 'Alt-Bionics-03...jpg'. Company site not checked (its robots.txt refuses). 'active' inferred."
+alamo-ventures.csv,FloatMe,ok,"Logo in 'Selected Portfolio' grid linked to floatme.com; no alt text, name inferred from link domain/logo file name but is the real company name. Company site titles itself 'FloatMe'. 'active' inferred."
+alamo-ventures.csv,Parlevel Systems,ok,"Logo in 'Selected Portfolio' grid linked to parlevelsystems.com; no alt text, name inferred from link domain/logo file name but is the real company name. Badge 'Acquired by 365 Retail Markets' / 'Exited' beside logo; company site says 'Parlevel Systems'."
+alamo-ventures.csv,Gloset,ok,"Logo in 'Selected Portfolio' grid linked to gloset.mx; no alt text, name inferred from link domain/logo file name but is the real company name. Company site titles itself 'Gloset'. 'active' inferred."
+alamo-ventures.csv,ICON Technology Inc.,ok,"Gallery caption in 'Selected Portfolio' carousel reads 'ICON Technology Inc. Logo'. No link, status unknown: consistent."
+alamo-ventures.csv,Braustin Homes,ok,"Weak evidence: only a logo image in the 'Selected Portfolio' carousel whose file/lightbox title is 'Braustin_Homes_Color_Logo-1'; no caption, alt text or link. Name is a real company name, so passed."
+bp-energy-partners.csv,Cryoport LNG,ok,"Active tab: 'December 2021, Fund II, Active, Cryoport LNG'; links to cryoportlng.com."
+bp-energy-partners.csv,Onboard Dynamics,ok,"Active tab: 'November 2021 / November 2024, Fund II, Active, Onboard Dynamics'; onboarddynamics.com linked."
+bp-energy-partners.csv,Catalyst Power Holdings,ok,"Realized tab: 'June 2020, Fund II, Realized Dec 2026'; links to catalystpower.com."
+bp-energy-partners.csv,Blue Roads Solutions,ok,"Realized tab: 'September 2014, Fund I, Merged Jul 2020 ... with Thigpen Solutions to create Sapphire Gas Solutions'; exited is fair; URL left empty."
+gigafund.csv,Sana Benefits,ok,Named with description under 'PORTFOLIO COMPANIES' on home page.
+gigafund.csv,Neuralink,ok,Named with description under 'PORTFOLIO COMPANIES' on home page.
+gigafund.csv,Emerald Cloud Lab,ok,Named with description under 'PORTFOLIO COMPANIES' on home page.
+gigafund.csv,Love.Life,ok,Named with description under 'PORTFOLIO COMPANIES' on home page.
+ecliptic-capital.csv,Patchr,ok,Rendered page lists Patchr (Legacy Investments); 'VISIT WEBSITE' link patchr.io in matching position.
+ecliptic-capital.csv,SurgePower Materials,ok,Rendered page lists it (Energy Transition); link surgepowermaterials.com.
+ecliptic-capital.csv,Unchained Capital,ok,Rendered page lists it (Legacy Investments); link unchained.com.
+ecliptic-capital.csv,Veloce,ok,Rendered page lists Veloce (Energy Transition); link veloceenergy.com.
+tmc-venture-fund.csv,Babyscripts,ok,"Listed with description; link babyscripts.com. No exit text; 'active' is inferred, not stated."
+tmc-venture-fund.csv,Briteseed,ok,Listed with description; link briteseed.com. 'active' inferred.
+tmc-venture-fund.csv,"Path EX, Inc.",ok,"Listed as 'Path EX, Inc.'; link pathex.co. 'active' inferred."
+tmc-venture-fund.csv,Vivifi Medical,ok,Listed with description; link vivifimedical.com. 'active' inferred.
+ambassadors-impact-network.csv,Masaka Farms,ok,"Detail page: website masakafarms.com, Initial AIN Funding 2025, HQ 'Rwanda' (row leaves HQ empty)."
+ambassadors-impact-network.csv,North Avenue Capital,ok,"Detail page: HQ 'Columbus, OH', northavenue.com, Initial AIN Funding 2019. Page also says it was acquired by Veritex in 2021; row status 'unknown' misses that exit signal but does not contradict it."
+ambassadors-impact-network.csv,SALT Insure,ok,"Detail page: saltinsure.com, Initial AIN Funding 2021, no HQ stated."
+ambassadors-impact-network.csv,Talanton,ok,"Detail page: talantonllc.com, Initial AIN Funding 2019, no HQ stated. It is a fund, not a company."
+international-accelerator.csv,AIgency,ok,Under 'Current Portfolio Companies'.
+international-accelerator.csv,ImagenyX,ok,Under 'Current Portfolio Companies'.
+international-accelerator.csv,enQase,ok,Under 'Current Portfolio Companies'.
+international-accelerator.csv,M Aerospace,ok,Under 'Notable Graduated Portfolio Companies' (page text also misspells it 'M Areospace').
+palm-venture-studios.csv,Camio,ok,Home page 'Success stories from our portfolio': Camio case study.
+palm-venture-studios.csv,Attune,ok,"Home page 'Success stories from our portfolio': testimonial from 'CEO of Attune'. Name only, no other detail."
+palm-venture-studios.csv,Goode Health,ok,Home page 'Success stories from our portfolio': Goode Health testimonial.
+new-climate-ventures.csv,Calyx Global,ok,"Logo under 'Our Portfolio / Our Companies'; image alt text 'Calyx Global.jpeg', linked to calyxglobal.com. No exit marker; 'active' is inferred, not stated."
+new-climate-ventures.csv,Carbicrete,ok,"Logo under 'Our Portfolio / Our Companies'; image alt text 'Carbicrete-Logo.png', linked to carbicrete.com. No exit marker; 'active' is inferred, not stated."
+new-climate-ventures.csv,FAST Metals,ok,"Logo under 'Our Portfolio / Our Companies'; image alt text 'FAST Metals.png', linked to fastmetalsinc.com. No exit marker; 'active' is inferred, not stated."
+new-climate-ventures.csv,Imagindairy,ok,"Logo under 'Our Portfolio / Our Companies'; image alt text 'Imagindairy Logo 2024 from internet_edited_edited.png', linked to imagindairy.com. No exit marker; 'active' is inferred, not stated."
+new-climate-ventures.csv,Mantel Capture,ok,"Logo under 'Our Portfolio / Our Companies'; image alt text 'Mantel Capture.jpeg', linked to mantelcapture.com. No exit marker; 'active' is inferred, not stated."
+new-climate-ventures.csv,Mirico,ok,"Logo under 'Our Portfolio / Our Companies'; image alt text 'MIRICO_TranGasMeas.jpg', linked to mirico.co.uk. No exit marker; 'active' is inferred, not stated."
+new-climate-ventures.csv,Natilus,ok,"Logo under 'Our Portfolio / Our Companies'; image alt text 'Natilus logo.png', linked to natilus.co. No exit marker; 'active' is inferred, not stated."
+new-climate-ventures.csv,Protein Evolution,ok,"Logo under 'Our Portfolio / Our Companies'; image alt text 'Protein Evolution logo 2.jpeg', linked to protein-evolution.com. No exit marker; 'active' is inferred, not stated."
+new-climate-ventures.csv,Tandem PV,ok,"Logo under 'Our Portfolio / Our Companies'; image alt text 'Tandem PV logo_edited.jpg', linked to tandempv.com. No exit marker; 'active' is inferred, not stated."
+new-climate-ventures.csv,Transition Metal Solutions,ok,"Logo under 'Our Portfolio / Our Companies'; image alt text 'Transition Metal Solutions Logo.png', linked to transitionmetal.com. No exit marker; 'active' is inferred, not stated."
+virgo-capital.csv,SurgeONE,ok,Logo in the home page 'Portfolio' strip (no alt text; file 's1-without-tag') linked to surgeone.ai; name also appears in text on the same page: partner bios (board of SurgeONE) and news headline 'SurgeONE.ai'.
+virgo-capital.csv,Zello,ok,Logo in the home page 'Portfolio' strip (no alt text; file 'zello.png') linked to zello.com; name also appears in text on the same page: partner bio (board of Zello) and news headlines.
+virgo-capital.csv,Korbyt,ok,"Logo in the home page 'Portfolio' strip (no alt text; file 'korbyt.png') linked to korbyt.com; name also appears in text on the same page: news 'Virgo Acquires RMG Networks', 'RMG Networks Renames to Korbyt'; bio says successful exit in 2023, so exited is supported."
+virgo-capital.csv,TIBCO,ok,Logo in the home page 'Portfolio' strip (no alt text; file 'tibco.png') linked to tibco.com; name also appears in text on the same page: several TIBCO news headlines. Doubt: page also says a partner formerly worked at TIBCO and nothing in the text says Virgo invested; passed because the logo sits in the portfolio strip.
+virgo-capital.csv,SirsiDynix,ok,"Logo in the home page 'Portfolio' strip (no alt text; file 'sirsidynix.png') linked to sirsidynix.com; name also appears in text on the same page: news 'SirsiDynix acquired by Harris Computing' (Jan 2025), so exited is supported."
+virgo-capital.csv,Bound,ok,Logo in the home page 'Portfolio' strip (no alt text; file 'bound.png') linked to bound360.com; name also appears in text on the same page: news 'Get Smart Content ... Changes Name to Bound'.
+virgo-capital.csv,Accruent,ok,Logo in the home page 'Portfolio' strip (no alt text; file 'accruent.png') linked to accruent.com; name also appears in text on the same page: news headlines; 'TA Associates Announces Majority Investment in Accruent' (2013) is an exit signal the row leaves as unknown.
+virgo-capital.csv,Healthaxis,ok,Logo in the home page 'Portfolio' strip (no alt text; file 'health-axis.png') linked to healthaxis.com; name also appears in text on the same page: news 'Healthaxis Acquired by Virgo Capital' and a Healthaxis testimonial.
+virgo-capital.csv,Accord Human Resources,ok,"Logo in the home page 'Portfolio' strip (no alt text; file 'accord.png') linked to trinet.com (acquirer; row leaves URL empty); name also appears in text on the same page: news 'Virgo Capital Buys Accord HR Firm' and 'TriNet Announces Acquisition of Accord Human Resources', so exited is supported."
+virgo-capital.csv,iProfile,ok,"Logo in the home page 'Portfolio' strip (no alt text; file 'iprofile.png') linked to discoverorg.com (acquirer; row leaves URL empty); name also appears in text on the same page: news 'DiscoverOrg Acquires iProfile', so exited is supported."
+cresta-fund-management.csv,Lapis Energy,ok,Rendered page card 'Lapis Energy'.
+cresta-fund-management.csv,Easton Energy,ok,Rendered page card: 'Easton Energy LLC is a Houston-based midstream company'.
+cresta-fund-management.csv,Ocelot Energy Management,ok,Rendered page card 'Ocelot Energy Management'.
+cresta-fund-management.csv,Ocean Pacific,ok,Rendered page card: 'Based in southern California'; state CA with no city is consistent.
+sammi-fund.csv,"GaitIQ, Inc.",ok,"Third-party BioMedSA page (2021): 'Previous recipients of SAMMI funding include GaitIQ, Inc., Renovo Concepts, Inc., EmergenceMed LLC and Allosense, Inc.' Name matches exactly."
+sammi-fund.csv,"Renovo Concepts, Inc.",ok,"Third-party BioMedSA page (2021): 'Previous recipients of SAMMI funding include GaitIQ, Inc., Renovo Concepts, Inc., EmergenceMed LLC and Allosense, Inc.' Name matches exactly."
+sammi-fund.csv,EmergenceMed LLC,ok,"Third-party BioMedSA page (2021): 'Previous recipients of SAMMI funding include GaitIQ, Inc., Renovo Concepts, Inc., EmergenceMed LLC and Allosense, Inc.' Name matches exactly."
+sammi-fund.csv,"Allosense, Inc.",ok,"Third-party BioMedSA page (2021): 'Previous recipients of SAMMI funding include GaitIQ, Inc., Renovo Concepts, Inc., EmergenceMed LLC and Allosense, Inc.' Name matches exactly."

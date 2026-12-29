@@ -1,0 +1,7 @@
+company_name,company_url,hq_city,hq_state,status,description,sector,first_investment_year,source_url,retrieved_at,extraction
+Voyager,https://voyagertechnologies.com/,,,exited,Defense and space technology company building mission-critical systems and commercial space infrastructure.,,,https://spacefund.com,2026-12-28,ai_extracted
+Made In Space (Redwire),https://redwirespace.com/,,,exited,In-space additive and industrial manufacturing company; page says successfully exited.,,,https://spacefund.com,2026-12-28,ai_extracted
+SpaceX,https://www.spacex.com/,,,exited,"Designs, launches and operates rockets and spacecraft; page labels it ""IPO"".",,,https://spacefund.com,2026-12-28,ai_extracted
+Axiom Space,https://www.axiomspace.com/,,,active,"Building a commercially built, owned and operated space station.",,,https://spacefund.com,2026-12-28,ai_extracted
+Cognitive Space,https://www.cognitivespace.com/,,,active,Automation and AI for spacecraft and orbital machines.,,,https://spacefund.com,2026-12-28,ai_extracted
+Sen,https://sen.com/,,,active,Video streaming company providing 4K livestream from space.,,,https://spacefund.com,2026-12-28,ai_extracted

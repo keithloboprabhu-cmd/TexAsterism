@@ -1,0 +1,71 @@
+file,company_name,verdict,note
+texas-venture-labs,Identify Leadership,ok,"Page has two 'Spring 2025' headings; listed under the second, which sits after Fall 2024 and before Fall 2023, so 2025 fits"
+texas-venture-labs,Austin Habitat for Humanity,ok,"Listed under Spring 2015, but this is a nonprofit housing charity, not a startup"
+texas-venture-labs,TeVido Biodevices,ok,Also listed under Fall 2015
+texas-venture-labs,Gametime Arena,ok,Name and recorded fields match page
+tnvc,Gale,ok,Name and recorded fields match page
+tnvc,HiPR Innovation,ok,Name and recorded fields match page
+tnvc,Koda Health,ok,Name and recorded fields match page
+tnvc,EM Device,ok,Name and recorded fields match page
+masschallenge-texas,Innovein,ok,Name and recorded fields match page
+masschallenge-texas,Phylomics Diagnostics,ok,Name and recorded fields match page
+masschallenge-texas,Bezoar Laboratories,ok,Listed without location or blurb
+masschallenge-texas,ZPEG,ok,Name and recorded fields match page
+tvl-investment-competition,Tape Sports,ok,Named on schedule; UT graduate student team
+tvl-investment-competition,Meridian,ok,Named on schedule; UT graduate student team
+tvl-investment-competition,LarynTex,ok,Named on schedule; UT graduate student team
+tvl-investment-competition,Atlas,ok,Named on schedule; UT graduate student team
+sputnik-atx,Elite Sweets,ok,Name in blurb beside matching linked URL
+sputnik-atx,ZenYala,ok,Name in blurb beside matching linked URL
+sputnik-atx,ContextQA,ok,Name in blurb beside matching linked URL
+sputnik-atx,AsisVisa,ok,Name in blurb beside matching linked URL
+aggie-pitch,Empifany,ok,"Named with matching year, track and placing; student or former-student venture"
+aggie-pitch,Teale,ok,"Named with matching year, track and placing; student or former-student venture"
+aggie-pitch,SpoonTrack,ok,"Named with matching year, track and placing; student or former-student venture"
+aggie-pitch,Flow-Pax,ok,"Named with matching year, track and placing; student or former-student venture"
+acc-bioscience-incubator,NanoMedical Systems,ok,Name and recorded fields match page
+acc-bioscience-incubator,Celling Biosciences,ok,Name and recorded fields match page
+acc-bioscience-incubator,"ClearCam, Inc.",ok,Name and recorded fields match page
+acc-bioscience-incubator,Onexio,ok,Name and recorded fields match page
+trinity-stumberg,The Engineering Clubhouse,ok,Named with matching year; student-led team
+trinity-stumberg,Allergen Life,ok,Named with matching year; student-led team
+trinity-stumberg,Gratzi,ok,Named with matching year; student-led team
+trinity-stumberg,Tasuke Prep,ok,Named with matching year; student-led team
+techstars-austin,Boutiq,ok,"Page gives location beside founder name: Austin, Texas"
+techstars-austin,"BallBox, Inc.",ok,Name and recorded fields match page
+techstars-austin,8base,ok,"Page gives location beside founder name: Coral Gables, Fla."
+techstars-austin,Binaize,ok,Name and recorded fields match page
+tech-fuel-san-antonio,SnackDot,ok,Name and recorded fields match page
+tech-fuel-san-antonio,Rising Barn,ok,Name and recorded fields match page
+tech-fuel-san-antonio,Checkups,ok,Article dated 22 Oct 2019
+tech-fuel-san-antonio,EmGenisys,ok,Name and recorded fields match page
+txst-star-park,Unique Biosciences,ok,Name and recorded fields match page
+txst-star-park,Sempulse,ok,Name and recorded fields match page
+txst-star-park,CleverArium,ok,"URL is what the page links, though it points at an iOS build subpage"
+txst-star-park,Orynth Industries,ok,Name and recorded fields match page
+velocitytx-community-health,Yumlish,ok,"Page states Dallas, Texas; HQ left empty"
+velocitytx-community-health,Viva Benefits,ok,"Page: Viva Equity Fund (dba Viva Benefits), Edinburg TX; HQ left empty"
+velocitytx-community-health,GPx,ok,"Page: General Prognostics (GPx), Boston MA; HQ left empty"
+velocitytx-community-health,DoktorConnect,ok,"Page states El Paso, Texas; HQ left empty"
+sxsw-pitch-texas,Cambria,ok,"Location, category and finalist/alternate status match PDF text"
+sxsw-pitch-texas,Pinpoint Irrigation,ok,"Location, category and finalist/alternate status match PDF text"
+sxsw-pitch-texas,Angel Protection,ok,"Location, category and finalist/alternate status match PDF text"
+sxsw-pitch-texas,FrontRow Notes,ok,"Location, category and finalist/alternate status match PDF text"
+founder-institute-austin,Focal Point,ok,"Page shows 'Austin, US' beside the name; read as FI chapter (others read 'Silicon Valley Hybrid, US')"
+founder-institute-austin,GoalProfit Inc.,ok,"Page shows 'Austin, US' beside the name; read as FI chapter (others read 'Silicon Valley Hybrid, US')"
+masschallenge-texas,Whimmly,ok,Name and recorded fields match page
+masschallenge-texas,Atlas Regeneration Technologies,ok,Name and recorded fields match page
+masschallenge-texas,Catalyst Education,ok,Name and recorded fields match page
+tnvc,"IonTX, Inc",ok,Name and recorded fields match page
+tnvc,Predyct,ok,Name and recorded fields match page
+tnvc,Ember Sleep,ok,Name and recorded fields match page
+tnvc,"CryoDesalination, LLC",ok,Name and recorded fields match page
+masschallenge-texas,AquaSprouts,ok,Name and recorded fields match page
+tnvc,Paradigm Robotics,ok,Name and recorded fields match page
+tnvc,CodeWalker,ok,Name and recorded fields match page
+sputnik-atx,Growify,ok,Name in blurb beside matching linked URL
+sputnik-atx,Shmoody,ok,Name in blurb beside matching linked URL
+sputnik-atx,TeacherTalent,ok,Name in blurb beside matching linked URL
+sputnik-atx,Pei,ok,Name in blurb beside matching linked URL
+sputnik-atx,CribMD,ok,Name in blurb beside matching linked URL
+sputnik-atx,Otso,ok,Name in blurb beside matching linked URL

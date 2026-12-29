@@ -1,0 +1,15 @@
+company_name,company_url,hq_city,hq_state,status,description,sector,first_investment_year,source_url,retrieved_at,extraction
+Tracts,https://www.tracts.co,,,exited,Title management platform that computes ownership of oil and gas rights; page notes it was sold to a private buyer in 2025.,,,https://www.houven.com/companies,2026-12-28,ai_extracted
+NuPhysicia,http://www.nuphysicia.com,,,active,Telemedicine-powered worksite clinics for midsize employers.,,,https://www.houven.com/companies,2026-12-28,ai_extracted
+Zilliant,https://www.zilliant.com,,,exited,AI-based pricing and revenue technology for B2B enterprises; page says acquired by Madison Dearborn in December 2021.,,,https://www.houven.com/companies,2026-12-28,ai_extracted
+Indx Software,,,,exited,Operational intelligence software for refining and petrochemical industries; page says acquired by Siemens.,,,https://www.houven.com/companies,2026-12-28,ai_extracted
+RigNet,https://www.rig.net,,,active,IT networks for drilling rigs and offshore vessels.,,,https://www.houven.com/companies,2026-12-28,ai_extracted
+Syntex Management Systems,,,,exited,Software for managing employee health and safety programs; page says acquired by IHS.,,,https://www.houven.com/companies,2026-12-28,ai_extracted
+Wayport,,,,exited,"Provider of Wi-Fi and wired internet access in hotels, airports and retail spaces; page says acquired by AT&T.",,,https://www.houven.com/companies,2026-12-28,ai_extracted
+Lombardi Software,,,,exited,Business process management software and services; page says acquired by IBM.,,,https://www.houven.com/companies,2026-12-28,ai_extracted
+OspreyData,,,,unknown,AI software to help oil and gas producers maximize uptime of artificial lift assets; Houston Ventures IV company; page says merged with Mesquite Technologies in November 2022.,,2017,https://www.houven.com/companies,2026-12-28,ai_extracted
+Geoforce,https://www.geoforce.com,,,exited,GPS-enabled asset management for the energy industry; Houston Ventures III company; page says sold to LLR Partners in December 2019.,,2012,https://www.houven.com/companies,2026-12-28,ai_extracted
+LiquidFrameworks,https://www.liquidframeworks.com/,,,exited,Field force automation software for the energy industry; Houston Ventures III company; page says acquired by Luminate Capital in 2018.,,2012,https://www.houven.com/companies,2026-12-28,ai_extracted
+Oseberg,https://oseberg.io/,,,active,Continuously updated oil and gas industry data; Houston Ventures III company.,,,https://www.houven.com/companies,2026-12-28,ai_extracted
+Kahuna Workforce Solutions,http://www.kahunaworkforce.com,Houston,TX,active,Software that helps corporations track and manage workforce competencies and proficiencies.,,,https://www.houven.com/companies,2026-12-28,ai_extracted
+SecurityGate,https://www.securitygate.io,,,active,Software for cybersecurity assessments of industrial control systems.,,,https://www.houven.com/companies,2026-12-28,ai_extracted

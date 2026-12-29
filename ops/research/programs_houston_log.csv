@@ -1,0 +1,37 @@
+slug,status,url,rows,notes
+owlspark,ok,https://alliance.rice.edu/owlspark/ventures,112,All 13 classes; descriptions only for 2023-2025
+rice-clean-energy-accelerator,ok,https://alliance.rice.edu/past-accelerators/CEA,68,From 5 news.rice.edu class announcements; Airtable portfolio embed blocked by robots.txt
+rice-lilie-founders,ok,https://entrepreneurship.rice.edu/founders,16,
+rice-summer-venture-studio,ok,https://entrepreneurship.rice.edu/rice-startup-accelerator,9,2026 cohort only
+rice-nrlc,ok,https://entrepreneurship.rice.edu/napier-rice-launch-challenge,11,2026 winners only
+rice-innovation-fellows,no_public_list,https://entrepreneurship.rice.edu/innovation-fellows,0,"Lists people (PhD students and postdocs), not companies"
+activate-houston,ok,https://activate.org/meet-the-cohort2025-activate-houston-fellows,18,Cohorts 2024 and 2025; full fellows directory is JS-built and did not render
+uh-red-labs,ok,https://www.bauer.uh.edu/redlabs/,21,Own page has no company list; classes 12-13 from news
+fannin-innovation-studio,ok,https://www.fannininnovation.com/fannin-pipeline,7,Pipeline page lists 7 named entities
+impact-hub-houston,ok,https://houston.impacthub.net/,12,www.impacthubhouston.com does not resolve; used houston.impacthub.net
+plug-and-play-houston,ok,https://www.plugandplaytechcenter.com/locations,15,Houston pages on plugandplaytechcenter.com 404; batch 1 from InnovationMap
+rice-energy-tech-venture-forum,ok,https://alliance.rice.edu/etvf/ventures,200,"2026 and 2025; 2018-2024 pages exist, not collected"
+rice-energy-venture-day,ok,https://alliance.rice.edu/energyventureday/2026-participating-ventures,58,2026 list; names only
+texas-life-science-forum,ok,https://txlifescienceforum.org/companies,47,2026 list; names only
+tex-e-prize,ok,https://tex-e.org/ceraweek/,6,Only winners are named; no full entrant list
+rice-biotech-launch-pad,ok,https://biotechlaunchpad.rice.edu/launched-companies,2,Names from logo alt text
+jlabs-tmc,blocked,https://jnjinnovation.com/jlabs/locations/jlabs-tmc,0,URL lands on the JLABS San Francisco page; JLABS Navigator directory is JS-built and returned no companies even with --render (3 fetches)
+biowell,no_public_list,https://biowell.org/competition,0,BioInnovate Manufacturing Challenge page has no entrant or cohort list
+houston-methodist-innovation,no_public_list,https://www.houstonmethodist.org/innovation/,0,Center for Innovation page describes internal projects; no startup programme list
+energytech-nexus,no_public_list,https://www.energytechnexus.com/pilotathon,0,Now Energytech Cypher; Pilotathon and home pages name no cohort (only 4 member milestones)
+chevron-ctv-catalyst,blocked,https://www.chevron.com/operations/technology/technology-ventures,0,robots.txt disallows fetch_page; WebFetch returned HTTP 403
+bcm-ventures,blocked,https://www.bcm.edu/about-us/bcm-ventures/portfolio-companies,0,HTTP 403 from fetch_page and from WebFetch
+utmb-startups,no_public_list,https://www.utmb.edu/techtransfer/startups,0,URL now serves the UTMB Innovation portal home page; no startup list in the text
+lamar-cardinal-ideas,no_public_list,https://www.lamar.edu/commercializationcenter/cardinal-ideas-challenge,0,Competition rules only; no teams or winners listed
+uthealth-houston-otm,blocked,https://www.uth.edu/otm/,0,robots.txt disallows fetch_page
+rice-ai-venture-accelerator,site_down,https://nexus.rice.edu/rava,0,HTTP 404; no cohort list found by search
+uh-innov8-hub,ok,https://www.uh.edu/innovation/news/stories/2026/untitled.php,28,4 cohorts from UH news stories; 2023-2024 cohorts not collected
+ion-aerospace-innovation-accelerator,ok,https://houston.innovationmap.com/the-ion-aerospace-innovation-accelerator-minority-business-enterprises-2652651353.html,4,Cohort 1 only
+tmc-act,ok,https://www.tmc.edu/innovation/accelerator-cancer/,46,4 of 5 cohorts; researcher-only entries skipped; 2022 cohort release on businesswire is robots-blocked
+softeq-venture-studio,ok,https://www.softeq.com/venture-studio,55,softeq.com robots-blocked for fetch_page; rows from 4 InnovationMap cohort articles; winter 2022 cohort missing
+energytech-nexus-copilot,ok,https://houston.innovationmap.com/energy-tech-nexus-copilot-cohort-2673907338.html,14,From InnovationMap; operator site has no cohort list
+ion-smart-cities-accelerator,ok,https://houston.innovationmap.com/ion-smart-cities-accelerator-names-cohort-2640067884.html,16,From InnovationMap; iondistrict.com has no cohort or member list
+ion-district-members,no_public_list,https://iondistrict.com/visit/the-district/,0,"District directory lists buildings, restaurants and Greentown only; no startup member list"
+masschallenge-houston,ok,https://masschallenge.org/programs-texas/,151,masschallenge.org HTTP 403; rows from 3 InnovationMap cohort articles
+tamucc-cbbic,no_public_list,https://cbbic.tamucc.edu/client-portal/,0,Coastal Bend Business Innovation Center (Corpus Christi): client portal page shows no client names
+divinc-houston,no_public_list,,0,"Not fetched: Houston cohorts are already inside the existing divinc file (cohort themes), so not redone"

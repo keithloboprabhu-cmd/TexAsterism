@@ -1,0 +1,3 @@
+company_name,company_url,hq_city,hq_state,cohort,year,description,sector,source_url,retrieved_at,extraction
+Avenge Bio,https://avengebio.com,,,Launched companies,,,Biotech,https://biotechlaunchpad.rice.edu/launched-companies,2026-12-28,ai_extracted
+Motif Neurotech,https://motifneuro.tech,,,Launched companies,,,Biotech,https://biotechlaunchpad.rice.edu/launched-companies,2026-12-28,ai_extracted

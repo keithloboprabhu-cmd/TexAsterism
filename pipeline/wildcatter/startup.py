@@ -15,6 +15,17 @@ CONTRACTOR_MIN_SPAN = 10        # ... across at least this many years, with no e
 EQUITY_SIGNALS = {"portfolio", "announced_round", "formd_equity", "program"}
 PRIMARY_SIGNALS = {"sbir", "state_award", "portfolio", "program", "formd_equity", "university_spinout", "announced_round"}
 
+# Program types that place an entry in Texas when nothing else states a location (it stays UNCONFIRMED).
+IMPLIES_TEXAS = {"accelerator", "incubator", "competition", "university_spinout_list", "state_program"}
+
+
+def program_signal(program_type: str | None) -> str | None:
+    """What a program entry says about being a startup. A student contest entry says nothing: most teams never form a company."""
+    if program_type == "student_competition":
+        return None
+    return "university_spinout" if program_type == "university_spinout_list" else "program"
+
+
 # Form D industry groups that are not operating startups (funds, property, drilling programs, lenders)
 FORMD_EXCLUDED_GROUPS = {
     "Pooled Investment Fund", "REITS and Finance", "Commercial", "Residential", "Construction",

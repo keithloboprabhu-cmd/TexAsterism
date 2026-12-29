@@ -22,7 +22,7 @@ from .classify import classify
 from .names import normalize_name
 from .resolve import added_sources
 from .rounds import reconcile
-from .startup import evaluate
+from .startup import IMPLIES_TEXAS, evaluate, program_signal
 
 BASIS_RANK = {"stated_hq": 0, "listing": 1, "award_address": 2, "filing_address": 3}
 FAMILY_DESC_RANK = {"company_site": 0, "investor_page": 1, "program_page": 2, "university": 3, "news": 4,
@@ -250,7 +250,7 @@ def build(con) -> dict:
         # ---- programs / implied Texas presence -----------------------------------------------
         prog_events = [e for e in events if e["type"] == "program"]
         tx_programs = [e for e in prog_events if (programs.get(e["detail"].get("program") or "", {}).get("hq_state") or "").upper() == "TX"
-                       and (programs.get(e["detail"].get("program"), {}).get("type") in ("accelerator", "incubator", "competition", "university_spinout_list", "state_program"))]
+                       and (programs.get(e["detail"].get("program"), {}).get("type") in IMPLIES_TEXAS)]
         implied_place = None
         if not tx_hist and not any(o["state"] for o in obs) and tx_programs:
             p = programs[tx_programs[0]["detail"]["program"]]
@@ -263,8 +263,9 @@ def build(con) -> dict:
             elif e["type"] == "grant" and (e["subtype"] or "").startswith("state:"):
                 sig.append(("state_award", e["event_date"], e["source"], e["source_url"]))
             elif e["type"] == "program":
-                st = "university_spinout" if e["subtype"] == "university_spinout_list" else "program"
-                sig.append((st, e["event_date"], e["source"], e["source_url"]))
+                st = program_signal(programs.get(e["detail"].get("program") or "", {}).get("type") or e["subtype"])
+                if st:
+                    sig.append((st, e["event_date"], e["source"], e["source_url"]))
             elif e["type"] == "round":
                 sig.append(("announced_round", e["event_date"], e["source"], e["source_url"]))
             elif e["type"] == "formd" and e["amount_kind"] == "equity" and (e["amount"] or 0) >= 250000:

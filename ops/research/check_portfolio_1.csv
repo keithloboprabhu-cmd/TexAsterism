@@ -1,0 +1,90 @@
+file,company_name,verdict,note
+capital-factory.csv,Arcatar,ok,"Own profile page confirms name, link, city."
+capital-factory.csv,Neurath,ok,"Own profile page confirms name, link, city."
+capital-factory.csv,Ultraview AI,ok,"Own profile page confirms name, link, city."
+capital-factory.csv,TaxTaker,ok,"Own profile page confirms name, link, city."
+capital-factory.csv,Stablecore,ok,"Own profile page confirms name, link, city."
+capital-factory.csv,Saronic Technologies,ok,"Own profile page confirms name, link, city."
+capital-factory.csv,Convey,ok,"Status ""unknown"" matches the site list data, but page text says project44 bought it (2021); ""exited"" would be better."
+capital-factory.csv,"Alt-Bionics, Inc.",ok,"Own profile page confirms name, link, city."
+capital-factory.csv,"Locoal Charcoal Company, Inc.",ok,"Own profile page confirms name, link, city."
+capital-factory.csv,Sprighub,ok,"Own profile page confirms name, link, city."
+capital-factory.csv,"InspectIR Systems, Inc",ok,"Own profile page confirms name, link, city."
+capital-factory.csv,Konscious Planet,ok,"Own profile page confirms name, link, city."
+capital-factory.csv,Power Central,ok,"Own profile page confirms name, link, city."
+capital-factory.csv,GetChkd Inc.,ok,"Own profile page confirms name, link, city."
+capital-factory.csv,Surf Therapeutics,ok,"Own profile page confirms name, link, city."
+capital-factory.csv,CatchMD,ok,"Own profile page confirms name, link, city."
+capital-factory.csv,Actus Advanced Systems,ok,"Own profile page confirms name, link, city."
+capital-factory.csv,LinedanceAI,ok,"Own profile page confirms name, link, city."
+capital-factory.csv,Elevate Brands,ok,"Status ""unknown"" matches the site list data, but page text says SellerX acquired it in 2023; Berlin and sellerx.com are the acquirer's as shown on the page."
+capital-factory.csv,WatchCharts,ok,"Own profile page confirms name, link, city."
+capital-factory.csv,TS Cyanergy Inc.,ok,"Own profile page confirms name, link, city."
+capital-factory.csv,GraphIQ,ok,"Own profile page confirms name, link, city."
+capital-factory.csv,Ice Giant Cooling,ok,"Own profile page confirms name, link, city."
+capital-factory.csv,Orchestra,ok,"Own profile page confirms name, link, city."
+capital-factory.csv,Spruce,ok,"Own profile page confirms name, link, city."
+capital-factory.csv,Starling Medical,ok,"Own profile page confirms name, link, city."
+capital-factory.csv,alive5,ok,"Own profile page confirms name, link, city."
+capital-factory.csv,Rizse,ok,"Own profile page confirms name, link, city."
+capital-factory.csv,"Information Shield, Inc.",ok,"Own profile page confirms name, link, city."
+peak-6.csv,Webull,ok,Listed on source page; checked fields match.
+peak-6.csv,Ridgeline,ok,Listed on source page; checked fields match.
+peak-6.csv,Supernova,ok,Listed on source page; checked fields match.
+peak-6.csv,Juni,ok,Listed on source page; checked fields match.
+carnrite-ventures.csv,Captain Experiences,ok,"Page title attribute spells it ""Captian Experiences""; link matches."
+carnrite-ventures.csv,Workrise,ok,Listed on source page; checked fields match.
+carnrite-ventures.csv,Heatgen,ok,Listed on source page; checked fields match.
+carnrite-ventures.csv,Atana Elements,ok,Listed on source page; checked fields match.
+peak-rock-capital.csv,Asembia,ok,Listed on source page; checked fields match.
+peak-rock-capital.csv,iSMG,ok,"Credit investment, not an equity holding; page JSON names it ""Cybersecurity Intelligence"" with iSMG in the sector field and ismg.io link."
+peak-rock-capital.csv,Amtech,ok,Listed on source page; checked fields match.
+peak-rock-capital.csv,Action Industries,ok,Listed on source page; checked fields match.
+7bc-venture-capital.csv,DigiShares,ok,Listed on source page; checked fields match.
+7bc-venture-capital.csv,Privus,ok,Listed on source page; checked fields match.
+7bc-venture-capital.csv,Crafty,ok,Listed on source page; checked fields match.
+7bc-venture-capital.csv,Fanvestor,ok,Listed on source page; checked fields match.
+gauge-capital.csv,Wireless Vision,ok,"Page title reads ""Wireless Vision is"" (site typo); Bloomfield Hills MI and Realized confirmed."
+gauge-capital.csv,Affordable American Insurance,ok,Listed on source page; checked fields match.
+gauge-capital.csv,Reliable Medical,ok,Listed on source page; checked fields match.
+gauge-capital.csv,Combs Produce,ok,Listed under Prior Investments; Dallas TX confirmed.
+tech-wildcatters.csv,Proxomo,ok,Listed on source page; checked fields match.
+tech-wildcatters.csv,Image Vision,ok,Listed on source page; checked fields match.
+tech-wildcatters.csv,CancerGene Connect,ok,"Under ""Featured active portfolio"", but its link goes to invitae.com, so active is doubtful."
+tech-wildcatters.csv,GroupRaise,ok,Listed on source page; checked fields match.
+texas-medical-center-venture-fund.csv,Luma Health,ok,Listed on source page; checked fields match.
+texas-medical-center-venture-fund.csv,Vivifi Medical,ok,Listed on source page; checked fields match.
+texas-medical-center-venture-fund.csv,Medical Informatics Corp.,ok,Listed on source page; checked fields match.
+texas-medical-center-venture-fund.csv,Babyscripts,ok,Listed on source page; checked fields match.
+fitz-gate-ventures.csv,Overtime,ok,In portfolio grid.
+fitz-gate-ventures.csv,Uplevel,ok,In portfolio grid.
+fitz-gate-ventures.csv,Wit,ok,In portfolio grid.
+fitz-gate-ventures.csv,Pledge,ok,In portfolio grid.
+tapestry-vc.csv,Sunrise Robotics,ok,Listed on source page; checked fields match.
+tapestry-vc.csv,Fin AI,ok,"Page shows a visible Exit badge and ""Acq. by Salesforce"". The badge is a real status, hidden on other cards."
+tapestry-vc.csv,Tracebit,ok,Listed on source page; checked fields match.
+tapestry-vc.csv,Keycard,ok,Listed on source page; checked fields match.
+houston-ventures.csv,SecurityGate,ok,"Listed; page gives no status, active is inferred from no sale note."
+houston-ventures.csv,RigNet,ok,"Listed; page gives no status, active is inferred from no sale note."
+houston-ventures.csv,NuPhysicia,ok,"Listed; page gives no status, active is inferred from no sale note."
+houston-ventures.csv,Syntex Management Systems,ok,"Page spells it ""Syntex Managment Systems""; ""acquired by IHS"" confirmed."
+viewside-capital-partners.csv,Simple Admit,ok,"Logo alt text, Legacy group."
+viewside-capital-partners.csv,Emerus,ok,"Logo alt text, Legacy group."
+viewside-capital-partners.csv,Strivant Health,ok,"Logo alt text, Legacy group."
+viewside-capital-partners.csv,Flow Therapy,ok,"Logo alt text, Legacy group."
+fannin-partners.csv,Goldenrod Therapeutics,ok,Named in Fannin pipeline (in-house or co-founded entity).
+fannin-partners.csv,Brimstalt Therapeutics,ok,Named in Fannin pipeline (in-house or co-founded entity).
+fannin-partners.csv,"Pulmotect, Inc.",ok,Named in Fannin pipeline (in-house or co-founded entity).
+fannin-partners.csv,BreviTest Technologies,ok,Named in Fannin pipeline (in-house or co-founded entity).
+spacefund.csv,SpaceX,ok,"Page label is ""IPO"", separate from its ""Exited"" label; mapped to exited."
+spacefund.csv,Cognitive Space,ok,Listed on source page; checked fields match.
+spacefund.csv,Axiom Space,ok,Listed on source page; checked fields match.
+spacefund.csv,Sen,ok,Listed on source page; checked fields match.
+nabors-industries.csv,HEPHAE,ok,Listed on source page; checked fields match.
+nabors-industries.csv,Ignis H2 Energy,ok,Listed on source page; checked fields match.
+nabors-industries.csv,Quaise Energy,ok,Listed on source page; checked fields match.
+nabors-industries.csv,GA Drilling,ok,Listed on source page; checked fields match.
+ashford-group-of-companies.csv,INSPIRE,ok,"Operating company, not a startup."
+ashford-group-of-companies.csv,Pure Wellness,ok,"Operating company, not a startup."
+ashford-group-of-companies.csv,RED Hospitality & Leisure,ok,"Operating company, not a startup."
+ashford-group-of-companies.csv,Remington,ok,"Operating company, not a startup."

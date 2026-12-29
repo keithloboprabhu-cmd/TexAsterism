@@ -1,0 +1,35 @@
+slug,status,url,rows,notes
+sputnik-atx,ok,https://www.sputnikatx.com/investments,74,names read from blurbs; sector left empty where page shows an obviously repeated placeholder tag set
+velocitytx-community-health,ok,https://velocitytx.org/startup-programs/support/accelerator/,9,cohort press releases 2024 and 2025; incubator page has no member list
+txst-star-park,ok,https://www.txst.edu/starpark/current-clients.html,10,current clients only
+startup-waco,no_public_list,https://www.startupwaco.com/high-growth,0,supported businesses shown only as unlabelled images; no names in text or alt
+tarmac-tx,site_down,https://www.tarmactx.com/,0,domain now serves an unrelated blog; no program content
+sxsw-pitch-texas,ok,https://sxsw.com/wp-content/uploads/sites/2/2026/08/2026-SXSW-Pitch-Finalists-and-Alternates-2.pdf,6,PDF read via WebFetch download + pdftotext because fetch_page.py cannot decode PDFs; Texas-located entries only; earlier years not linked from the pitch page
+texas-venture-labs,ok,https://blogs.mccombs.utexas.edu/texasventurelabs/?p=99,413,alumni page + 2 cohort posts; duplicated Spring 2025 label resolved from the Spring 2026 post
+masschallenge-texas,ok,https://sciencecenter.org/news/masschallenge-texas-announces-inaugural-class-of-startups,85,2018 cohort only; masschallenge.org 403; bridge.mitre.org robots-blocked for 2019 and 2020 cohorts
+masschallenge-texas,ok,https://www.builtinaustin.com/articles/masschallenge-texas-announces-finalists,14,2019 finalists (14 of 79) from Built In Austin
+masschallenge-texas,ok,https://www.builtinaustin.com/articles/masschallenge-texas-2020-cohort-virtual,17,2020 cohort: only the 17 Austin-based companies Built In lists (of 58)
+techstars-austin,ok,https://www.builtinaustin.com/articles/techstars-austin-2020-accelerator-program,20,2020 + 2021 classes via Built In Austin; techstars.com/newsroom class pages 404; xconomy robots-blocked
+aggie-pitch,ok,https://mcferrin.tamu.edu/program/aggie-pitch/,72,winners and Fall 2025 finalists; founders names not recorded
+aggiex,no_public_list,https://mcferrin.tamu.edu/program/aggiex/,0,2026 inaugural accelerator page names no teams
+aggie-angel-network,no_public_list,https://mcferrin.tamu.edu/program/aggie-angel-network/,0,no portfolio list on page
+good-bull-pitch,no_public_list,https://mcferrin.tamu.edu/program/good-bull-pitch/,0,no winners listed
+tnvc,ok,https://texasnvc.org/past-results/,153,12 results pages + 2026 competitors; statewide competition
+founder-institute-austin,ok,https://fi.co/graduates,2,featured global portfolio only; chapter page has no graduate list
+acc-bioscience-incubator,ok,https://sites.austincc.edu/incubator/edit-news-blog/,37,current + alumni
+temple-health-bioscience-district,no_public_list,https://www.templebioscience.org/,0,site carries board agendas only; no tenant or client list
+texas-life-sciences-collaboration-center,blocked,https://www.texaslifesciences.com/,0,HTTP 403
+tech-fuel-san-antonio,ok,https://sanantonioreport.org/sa-startup-rectify-wins-50k-grand-prize-at-tech-blocs-startup-competition/,15,"2016, 2019, 2021 finalists via San Antonio Report; sanantoniotechday.com 429 x2; axios.com 403"
+trinity-stumberg,ok,https://trinity.edu/news/stumberg-startups-ready-shine-2026,32,five Trinity news pages 2022-2026; 2020 page HTTP 403; new.trinity.edu robots-blocked
+texas-health-catalyst,no_public_list,https://dellmed.utexas.edu/units/office-of-innovation-and-entrepreneurship/texas-health-catalyst/past-awardees,0,"pages list project titles and faculty leads, not companies"
+baylor-bric-lab-to-market,no_public_list,https://bric.research.baylor.edu/,0,no tenant or spinout list in text; Brazos Innovation Partners shows partner logos only
+tvl-investment-competition,ok,https://blogs.mccombs.utexas.edu/texasventurelabs/2026/11/19/tvlic-fall-2026-pitch-schedule-of-events-and-competitors/,84,three schedule posts; names only
+launch-sa,blocked,https://www.launchsa.org/,0,robots.txt disallows; not read by any route
+tamu-innovation-spinouts,blocked,https://innovation.tamu.edu/,0,robots.txt disallows; innovation.tamus.edu new-ventures page has no company list
+utsa-commercialization,site_down,https://research.utsa.edu/commercialization/,0,HTTP 404 on two UTSA commercialization URLs; no spinout list found
+baylor-new-venture-competition,no_public_list,https://sites.baylor.edu/newventurecompetition,0,"not collected: winners are student teams from universities nationwide, page gives university not HQ"
+masschallenge-org,blocked,https://masschallenge.org/,0,HTTP 403 from fetch tool and from one WebFetch try; no rows taken from it
+techstars-newsroom,site_down,https://www.techstars.com/newsroom/techstars-austin-announces-august-2023-class,0,six class announcement URLs return 404
+legacy-xconomy,blocked,https://legacy.xconomy.com/?p=246679,0,robots.txt disallows; early Techstars Austin classes not read
+bridge-mitre,blocked,https://bridge.mitre.org/masschallenge-texas-announces-2019-austin-based-cohort/,0,robots.txt disallows; not read by any route
+tech-fuel-organiser-page,blocked,https://www.sanantoniotechday.com/techfuel,0,HTTP 429 twice

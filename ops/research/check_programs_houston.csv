@@ -1,0 +1,76 @@
+file,company_name,verdict,note
+owlspark,Affekta,ok,"Listed under ""Class 11, Class 2 | May 17 - August 4, 2023"" on Rice Alliance OwlSpark ventures page"
+owlspark,PB & Chicken,ok,"Listed under ""Class 10, Class 1 | May 23 - August 5, 2022"""
+owlspark,JustKindHumility,ok,"Listed under ""Class 13 | May 15 - August 1, 2025"""
+rice-clean-energy-accelerator,Arculus,ok,"Named in ""The Class 5 startups include"" list; article dated May 28 2025"
+rice-clean-energy-accelerator,Nobel,ok,Named in Class 2 list; article dated Aug 4 2022
+rice-clean-energy-accelerator,Eden GeoPower Inc.,ok,Named in Class 2 list; article dated Aug 4 2022
+rice-lilie-founders,Decisio,ok,Listed on the Lilie Founders page with a description
+rice-lilie-founders,Cohesity,ok,Listed on the Lilie Founders page (a large established company; page presents it as a Rice founder story)
+rice-lilie-founders,Dialysafe,ok,Listed on the Lilie Founders page (page text spells it DialySafe)
+rice-summer-venture-studio,Lucero Health,ok,"Under ""Meet the 2026 SVS Cohort""; page links https://www.lucerohealth.org/"
+rice-summer-venture-studio,MedIQ Health,ok,"Under ""Meet the 2026 SVS Cohort""; no link, none recorded"
+rice-summer-venture-studio,Actile Technologies,ok,"Under ""Meet the 2026 SVS Cohort""; page links https://www.actile.tech/"
+rice-nrlc,Multiplay,ok,2026 NRLC Champions list: Frank Liu Jr Prize
+rice-nrlc,Butterfly Books,ok,2026 NRLC Champions list: Social Impact Prize
+rice-nrlc,Kairos,ok,2026 NRLC Champions list: 3rd place and two other awards
+activate-houston,Bairitone Health,ok,"Listed under ""Connect with Cohort 2024"" on Activate Houston page"
+activate-houston,Raven Space Systems,ok,"Listed under ""Connect with Cohort 2024"""
+activate-houston,Lift Biolabs,ok,Listed among Cohort 2025 fellows
+uh-red-labs,P-LEGS,ok,"Named in ""latest RED Labs class"" list, article Jun 12 2025; page does not say ""Class 13"" (number inferred from Class 12 in 2024), not contradicted"
+uh-red-labs,Root Planters,ok,"Under ""University of Houston RED Labs Class 12""; article Apr 23 2024"
+uh-red-labs,Stayzy,ok,"Named in ""latest RED Labs class"" list, article Jun 12 2025; page does not say ""Class 13"" (inferred), not contradicted"
+fannin-innovation-studio,Brevitest Technologies,ok,Listed in Fannin Pipeline as a Fannin-founded entity
+fannin-innovation-studio,Raptamer Discovery Group,ok,Listed in Fannin Pipeline
+fannin-innovation-studio,Allterum,ok,Listed in Fannin Pipeline as a Fannin-founded entity
+impact-hub-houston,Yuyo,ok,Named among inaugural Ideas to Impact graduates; post dated Mar 2026
+impact-hub-houston,The Change Lab,ok,Named among inaugural Ideas to Impact graduates; post dated Mar 2026
+impact-hub-houston,Myoviva Health,ok,Named among inaugural Ideas to Impact graduates; post dated Mar 2026
+plug-and-play-houston,Indegy,ok,"In inaugural Houston Energy and Sustainability cohort, Oct 31 2019; ""Headquarters: New York"". Page says ""inaugural/first cohort"", not ""Batch 1"""
+plug-and-play-houston,Latium Technologies,ok,"In inaugural Houston cohort list, Oct 2019; HQ Edmonton Canada on page, none recorded"
+plug-and-play-houston,Cemvita Factory,ok,"In inaugural Houston cohort list, Oct 2019; ""Headquarters: Houston"""
+rice-energy-tech-venture-forum,Xplorobot,ok,"Listed as Presenting Company on 2025 ETVF companies page; ordinal ""22nd"" is not on the page, year matches"
+rice-energy-tech-venture-forum,Glint Solar,ok,"Listed as Presenting Company on 2025 ETVF companies page; ordinal ""22nd"" is not on the page, year matches"
+rice-energy-tech-venture-forum,Intellicess,ok,"Listed on 2026 ETVF ventures page; ordinal ""23rd"" is not on the page, year matches"
+rice-energy-venture-day,KP Labs,ok,Listed on 2026 Energy Venture Day participating ventures page
+rice-energy-venture-day,Maverick X,ok,Listed on 2026 Energy Venture Day participating ventures page
+rice-energy-venture-day,Ayrton Energy,ok,Listed on 2026 Energy Venture Day participating ventures page
+texas-life-science-forum,CoRegen,ok,"In ""2026 Participating Companies"" on 15th Annual Texas Life Science Forum page"
+texas-life-science-forum,Avesta Bio,ok,"In ""2026 Participating Companies"" on 15th Annual Texas Life Science Forum page"
+texas-life-science-forum,4M Therapeutics,ok,"In ""2026 Participating Companies"" on 15th Annual Texas Life Science Forum page"
+tex-e-prize,Quantum Power Systems,ok,"Under ""TEX-E Winners"" on the 2026 Energy Venture Day page"
+tex-e-prize,Pattern Materials,ok,"Named as a previous TEX-E Prize winner; no year on page, none recorded"
+tex-e-prize,Nanoborne,ok,"Named as a previous TEX-E Prize winner; no year on page, none recorded"
+rice-biotech-launch-pad,Avenge Bio,ok,"Not in visible text; logo alt text ""Avenge Bio.jpg"" links to https://avengebio.com on the launched-companies page"
+rice-biotech-launch-pad,Motif Neurotech,ok,"Not in visible text; logo alt text ""MOTIF NEUROTECH.jpg"" links to https://motifneuro.tech"
+uh-innov8-hub,AngioGel,ok,Fall 2026 Innov8 Hub pitch day (Dec 16) story names AngioGel as a cohort team and award winner
+uh-innov8-hub,Dharti.AI,ok,"Named as a cohort member in UH story dated Jun 2 2025; page says ""latest cohort"", not ""Spring"" (season inferred), not contradicted"
+uh-innov8-hub,Mecha Stress Block,ok,"Named as a cohort member in UH story dated Jun 2 2025; page says ""latest cohort"", not ""Spring"" (season inferred), not contradicted"
+ion-aerospace-innovation-accelerator,Boozed Beverages LLC,ok,One of four companies in the inaugural cohort; article Apr 20 2021
+ion-aerospace-innovation-accelerator,Stratos Perception LLC,ok,One of four companies in the inaugural cohort; article Apr 20 2021
+ion-aerospace-innovation-accelerator,Axialnics Systems Inc.,ok,One of four companies in the inaugural cohort; article Apr 20 2021
+tmc-act,"Mongoose Bio, LLC",ok,Named in 2023 ACT cohort list (TMC post Jan 23 2023)
+tmc-act,"NightStar Biotechnologies, Inc",ok,Named in 2024 ACT cohort list (TMC post Jan 30 2024)
+tmc-act,Elbrus Therapeutics,ok,"Named in ""The 2021 cohort includes"" list (TMC release Jan 26 2021)"
+softeq-venture-studio,IncentiFind,ok,In list of 22 startups in the latest cohort; article Oct 10 2022 (URL slug says fall 2022)
+softeq-venture-studio,ViiT Health,ok,"In the 14-company list; article Jun 8 2022 calls it the ""summer 2022"" and ""Q2 2022"" cohort"
+softeq-venture-studio,MyShoots,ok,In list of 22 startups in the latest cohort; article Oct 10 2022
+energytech-nexus-copilot,EarthEn Energy,ok,"Named in inaugural COPILOT cohort, Aug 22 2025; page says Phoenix-based, no hq recorded"
+energytech-nexus-copilot,Janta Power,ok,"Named in inaugural COPILOT cohort; ""Dallas-based"""
+energytech-nexus-copilot,EnKoat,ok,"Named in inaugural COPILOT cohort; ""Chandler, Arizona-based"""
+ion-smart-cities-accelerator,S2G Energy,ok,"Named in second (cleantech) cohort, Apr 23 2020; Mexico City-based on page, no hq recorded"
+ion-smart-cities-accelerator,Eigen Control,ok,"Named in second (cleantech) cohort, Apr 23 2020; ""Houston-based"""
+ion-smart-cities-accelerator,BlocPower,ok,"Named in inaugural cohort (resilience and mobility), Aug 28 2019; ""Based in New York"""
+masschallenge-houston,Tradeblock,ok,"2020 Houston cohort list: ""Tradeblock (Houston, Texas)"""
+masschallenge-houston,Patturn,ok,In the 69 named startups of the 2021 Houston cohort (article Jun 29 2021)
+masschallenge-houston,Nature Knows,ok,In the 69 named startups of the 2021 Houston cohort (article Jun 29 2021)
+masschallenge-houston,Celise,ok,"Inaugural 2019 Houston cohort: ""Celise (Virginia)"""
+masschallenge-houston,"Scout, Inc",ok,"2020 Houston cohort list: ""Scout, Inc (Virginia)"""
+plug-and-play-houston,Ario Technologies Inc.,ok,"In inaugural Houston cohort list, Oct 2019; ""Headquarters: Norfolk, Virginia"""
+ion-smart-cities-accelerator,Annapurna Solutions,ok,"Named in second (cleantech) cohort, Apr 23 2020; ""Houston-based"""
+masschallenge-houston,Integricote,ok,"2020 Houston cohort list: ""Integricote (Houston, Texas)"""
+masschallenge-houston,Tellinga,ok,"2020 Houston cohort list: ""Tellinga (Houston, Texas)"""
+masschallenge-houston,FieldTrend,ok,"2020 Houston cohort list: ""FieldTrend (California)"""
+masschallenge-houston,ThermoAI,ok,"2020 Houston cohort list: ""ThermoAI (New York)"""
+masschallenge-houston,PolarPanel,ok,"2020 Houston cohort list: ""PolarPanel (Houston, Texas)"""
+masschallenge-houston,Māk Studio,ok,"Inaugural 2019 Houston cohort: ""Mak Studio (Texas)""; city not recorded"

@@ -1,0 +1,11 @@
+company_name,new_date,new_amount,old_file,old_date,old_amount,decision,reason
+Firehawk Aerospace,2025-01-01,60000000,extras.csv,2025-09-25,60000000,same_money,"Old source describes the same oversubscribed $60M Series C led by 1789 Capital, with a later joiner (Presto Tech Horizons). Eight months apart, so the 45-day merge rule will not join them"
+Firehawk Aerospace,2025-01-01,60000000,dfw.csv,2025-09-01,60000000,same_money,"Old newsletter says Presto oversubscribed ""its $60M investment round"", the same Series C"
+Percipio Health,2025-01-01,20000000,extras.csv,2025-01-22,,same_money,"Same Series A close and same four investors. Dallas Innovates says $20M raised to date with this close, so $20M is not the round size; old row leaves the amount empty on purpose"
+VRGL,2024-09-01,,dfw.csv,2025-08-29,,same_money,"Same strategic round, leads and three other investors. The press release link found by search is dated 2024-08-29, so the old row year looks wrong. Old source page refused by robots.txt, compared from the row"
+Conifers.ai,2025-01-29,25000000,dfw.csv,2025-10-01,,different_round,January 2025 launch funding from SYN Ventures and Picus Capital; October 2025 newsletter reports a separate strategic investment from Washington Harbour Partners
+Nada,2024-06-01,,dfw.csv,2025-06-01,9000000,different_round,June 2024 is a seed extension from LiveOak Ventures and 7BC; June 2025 newsletter reports a new $9M venture round a year later
+EnergyX,2023-04-01,50000000,austin.csv,2022-07-25,,different_round,2023 is a $50M round led by GM Ventures; 2022 is a Global Emerging Markets commitment
+Snaps Clothing Co.,2024-03-01,1650000,dfw.csv,2023-07-01,,cannot_tell,"Same investor, Morrison Seger. The 2023 newsletter gives no amount or stage; the 2024 seed it led may include that money"
+Harbor,2023-12-01,,dfw.csv,2024-02-01,3700000,cannot_tell,"December 2023 item names only Carnrite Ventures and no amount; the February 2024 newsletter lists other investors ""and others"". Old finsmes.com source refused by robots.txt"
+Harbor,2023-12-01,,dfw.csv,2024-09-19,7000000,cannot_tell,The $7M seed total includes an initial $3.7M and later money; Carnrite Ventures is not named in it

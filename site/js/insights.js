@@ -65,7 +65,7 @@ export function insights(s) {
 export function companyFacts(c) {
   const f = [], peers = D.companies.filter(x => x.label < 2 && x.equity > 0), below = (set) => set.filter(x => x.equity < c.equity).length / set.length;
   if (c.equity > 0) { const m = peers.filter(x => x.metroKey === c.metroKey), i = peers.filter(x => x.inds[0] === c.inds[0]);
-    if (m.length >= 20 && c.metroKey) f.push(`Has raised more than ${pct(below(m))} of the ${num(m.length)} tracked ${metroName(c.metroKey)} startups with a known amount.`);
+    if (m.length >= 20 && c.metroKey) f.push(m.some(x => x.equity > c.equity) ? `Has raised more than ${Math.floor(100 * below(m))}% of the ${num(m.length)} tracked ${metroName(c.metroKey)} startups with a known amount.` : `Has raised the most of the ${num(m.length)} tracked ${metroName(c.metroKey)} startups with a known amount.`);
     if (i.length >= 20 && c.inds.length) f.push(`Among ${num(i.length)} tracked ${indName(c.inds[0]).toLowerCase()} startups in Texas, it ranks ${num(i.filter(x => x.equity > c.equity).length + 1)} by equity raised.`); }
   const rs = c.rounds.filter(r => r.kind === 'equity' && r.year).sort((a, b) => a.year - b.year); if (rs.length >= 2) f.push(`${num(rs.length)} dated equity rounds from ${rs[0].year} to ${rs.at(-1).year}.`);
   const vs = [...new Set(c.links.map(l => l.inv))].sort((a, b) => b.n_tx - a.n_tx); if (vs.length && vs[0].n_tx >= 5) f.push(`Its most connected investor here is ${vs[0].name}, linked to ${num(vs[0].n_tx)} tracked Texas startups.`);

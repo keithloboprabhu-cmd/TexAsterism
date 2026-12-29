@@ -22,12 +22,14 @@ rank,company,pages_read,result,note
 21,FreshRealm,https://www.foodbusinessnews.net/articles/21806-fresh-meal-maker-raises-200-million,doubt,"Company ""did not identify the investors"" (Food Business News, 2022-07-21). Round is dated 2025 but was raised in July 2022 by a company in Ventura, California."
 22,Base Power,https://www.basepowercompany.com/series-b | https://www.canarymedia.com/articles/batteries/base-power-investment-growth | https://techcrunch.com/2025/04/09/a16z-backs-base-power-in-200m-round-for-home-backup-batteries,named,
 23,Ontic,https://ontic.co/?p=28003 | https://www.citybiz.co/article/734951/ontic-raises-230-million-series-c-led-by-kkr/,named,
+24,Instil Bio,https://medcitynews.com/2021/03/instil-bios-upsized-ipo-raises-320m-for-clinical-tests-of-til-cancer-cell-therapy,not named,Instil Bio: the MedCity News page read names no investors; two searches found only data vendors and filings.
 25,ICON Technology,https://techcrunch.com/2022/02/18/icon-raises-185m-in-tiger-global-led-round-at-a-2b-valuation-to-build-more-homes-with-its-3d-printing-technology,named,Lead only; the page says other participants are not known.
 26,Aeglea Biotherapeutics,https://www.biospace.com/spyre-therapeutics-announces-180-million-private-placement,named,Also a doubt: PIPE by a listed company.
 27,Firefly Aerospace,https://fireflyspace.com/news/firefly-aerospace-closes-third-tranche-of-series-c-round-reaching-approximately-300-million-of-financing-to-date,named,
 28,Firefly Aerospace,https://fireflyspace.com/?p=3304 | https://compositesworld.com/news/firefly-aerospace-closes-oversubscribed-175-million-series-d-raise,named,
 29,Saronic,https://www.therobotreport.com/saronic-raises-175m-series-b-funding-autonomous-surface-vessels/ | https://breakingdefense.com/2024/07/defense-tech-startup-saronic-announces-175m-in-series-b-funding/,named,
 30,Hyla,https://techcrunch.com/2011/12/20/erecyclingcorps-raises-35m-from-kleiner-perkins-to-attack-the-e-waste-problem/ | https://sjfventures.com/?p=1904,doubt,Same day as the $35M round (rank 199); press of December 2011 reports only $35M raised. Looks like the share exchange that formed the parent company.
+31,Instil Bio,https://medcitynews.com/2021/03/instil-bios-upsized-ipo-raises-320m-for-clinical-tests-of-til-cancer-cell-therapy,not named,Instil Bio: the MedCity News page read names no investors; two searches found only data vendors and filings.
 32,Applied Blockchain,https://www.sdxcentral.com/press-releases/applied-digital-announces-160-million-strategic-financing-fueling-transformative-accelerated-compute-and-ai-infrastructure/ | https://siliconangle.com/2024/09/05/nvidia-joins-160m-investment-data-center-builder-applied-digital/,named,Also a doubt: PIPE by a listed company.
 33,Ollin Biosciences,https://www.goodwinlaw.com/en/news-and-events/news/2026/06/announcements-lifesciences-goodwin-advises-ollin-biosciences-oversubscribed-series-b-financing | https://www.thepharmaletter.com/biotech-news/ollin-bio-lands-330-million-series-b-to-fund-late-stage-retinal-disease-studies,named,
 34,The Zebra,https://techcrunch.com/2021/04/12/austins-newest-unicorn-insurtech-the-zebra-raises-150m-after-doubling-revenue-in-2020 | https://www.thezebra.com/about/press-center/the-zebra-raises-150m-series-d-at-1b-valuation/,named,Lead not disclosed by the company.
@@ -63,6 +65,7 @@ rank,company,pages_read,result,note
 64,Apna Time,https://techcrunch.com/2021/09/15/tiger-global-led-100m-investment-makes-apna-indias-fastest-unicorn,named,Series C; Indian company.
 65,Taysha Gene Therapies,https://dallasinnovates.com/?p=163185,named,Series B.
 66,CoRegen,,not named,The existing row already says the release does not disclose investors; no other page found.
+67,ZeroStack,,doubt,"Formerly Flora Growth, a listed company. Not searched for investors."
 68,Alleviant Medical,https://www.biospace.com/press-releases/alleviant-medical-secures-90-million-financing-to-expand-interventional-heart-failure-pivotal-trial-program,named,Page does not say equity.
 69,Vapor IO,https://www.fierce-network.com/wireless/crown-castle-backed-vapor-io-raises-90m-for-nationwide-edge-rollout (refused) | https://globalventuring.com/blog/2020/01/23/vapor-io-90m-series-c-close,named,Crown Castle and Berkshire named for the round over both closes.
 70,Rarefied Atmosphere,https://www.citybiz.co/article/195908/atmosphere-raises-100m-in-series-c-funding/,named,$80M equity part of a $100M package.
@@ -183,4 +186,116 @@ rank,company,pages_read,result,note
 185,Sporos Bioventures,https://houston.innovationmap.com/sporos-bioventures-peter-feinberg-series-a-2652965188.html | https://www.biospace.com/sporos-launches-with-38-1-million-series-a-financing,not named,The release and InnovationMap give the round and no investors.
 186,Alkami Technology,,not named,Pages repeat the filing; investors named elsewhere belong to the 2018 and 2019 rounds.
 187,SigmaSense,https://www.eenewseurope.com/en/nxp-backs-sigmasense-with-35m-licensing-deal,not named,eeNews Europe lists the company's backers and a later $35M NXP investment; nothing says who was in the February 2023 filing (21 holders).
+188,Beneficient,https://www.crowdfundinsider.com/?p=187491 (refused),doubt,Beneficient is a listed company. Not searched for investors.
+189,Infinity Stones,https://blockworks.co/news/blockchain-infrastructure-provider-infstones-closes-33m-series-b (refused) | https://www.gunder.com/en/news-insights/client-news/sig-invests-in-33m-series-b-financing-of-infstones | https://siliconangle.com/2022/06/01/blockchain-infrastructure-provider-infstones-raises-66m-funding-round/ | https://fortune.com/2022/06/01/web3-inftstones-softbank-ggv-66-million-funding/ | https://techcrunch.com/2022/06/01/softbank-co-led-66-million-round-for-blockchain-focused-infstones,named,
+190,Forward Lending,,not named,One search; only another company with a similar name came up.
+191,WellAware,https://prnewswire.com/news-releases/wellaware-secures-37-million-in-additional-funding-by-high-profile-investors-264566511.html,named,
+192,Fetch Package,https://www.vcaonline.com/news/2021072109/fetch-package-raises-60-million-to-accelerate-growth/ (refused) | https://www.freightwaves.com/news/fetch-package-gets-60m-to-expand-deliveries-to-multifamily-housing,doubt,"Looks like the same round as rank 104, where the investors are recorded."
+193,D6,https://www.recyclingtoday.com/news/d6-acquires-illinois-extrusion-facility-from-good-natured-products,not named,One search. Only data vendors name a backer; the trade press page read was empty.
+194,SafeRide,https://www.vcaonline.com/news/2023100511/saferide-health-continues-growth-in-improving-access-to-life-sustaining-care-with-series-c-funding (refused) | https://www.healthcareittoday.com/2023/11/27/semcap-health-continues-strategic-investment-in-saferide-health-and-secures-memorial-hermann-health-system-co-investment/ | https://www.saferidehealth.com/post/series-c-funding,named,
+195,Source Donor,,not named,Search found only copies of the filing.
+196,M-Files,https://partechpartners.com/news/partech-leads-the-36m-series-b-round-for-m-files,named,
+197,Orchard,https://techcrunch.com/2020/01/07/perch-now-called-orchard-raises-36m-to-simplify-home-buying-and-selling,named,
+198,Stryve Foods,,doubt,Stryve was a listed company. Not searched for investors.
 199,Hyla,https://techcrunch.com/2011/12/20/erecyclingcorps-raises-35m-from-kleiner-perkins-to-attack-the-e-waste-problem/ | https://sjfventures.com/?p=1904,named,
+200,Shipwell,https://prnewswire.com/news-releases/shipwell-raises-35m-series-b-to-put-supply-chains-in-a-single-pane-of-glass-300945068.html,named,
+201,Solutions by Text,https://finovate.com/solutions-by-text-secures-35-million-in-growth-financing/ | https://www.privateequitywire.co.uk/solutions-text-secures-usd35m-investment-round-led-edison-partners/,named,
+202,Renibus Therapeutics,https://longevity.technology/news/renibus-lands-47m-to-advance-lead-program-into-phase-3/ (refused),not named,Search found the round but no page we may read names the investors.
+203,Medix Infusion,https://dallasinnovates.com/addisons-medix-infusion-nets-35m-series-b-funding-for-growth-acquisitions/,named,
+204,SpyCloud,https://prnewswire.com/news-releases/after-tripling-revenue-spycloud-raises-30-million-series-c-round-to-protect-the-internet-from-fraud-301113554.html | https://www.helpnetsecurity.com/2023/08/23/spycloud-110-million-funding/ | https://spycloud.com/newsroom/spycloud-raises-110-million-growth-round-led-by-riverwood-capital,named,
+205,Solidion Technology,,doubt,Solidion is a listed company. Not searched for investors.
+206,Olea Networks,https://www.insightpartners.com/ideas/olea-edge-analytics-closes-35m-series-c-round-to-empower-cities-with-artificial-intelligence-to-recover-lost-water-revenue/,named,
+207,InforMed Data Systems,https://globalventuring.com/one-drop-reaches-series-c-round,named,
+208,PureNodal,,not named,Search found nothing about the raise.
+209,Outdoor Voices,https://austin.culturemap.com/news/fashion/03-13-18-austin-own-outdoor-voices-34-million-series-c-funding | https://globalventuring.com/outdoor-voices-calls-gv-for-34m-round,named,
+210,Ambiq Micro,,not named,Global Venturing reports the round as backed by unnamed investors.
+211,Lumos Pharma,https://globalventuring.com/blog/2016/04/08/lumos-pharma-pulls-in-34m/,named,
+212,Quotapath,https://www.insightpartners.com/ideas/salestech-startup-quotapath-secures-41m-to-fix-broken-sales-compensation-strategies/,named,
+213,Slingshot Aerospace,https://techcrunch.com/2022/12/07/slingshot-aerospace-closes-series-a-2-to-grow-space-situational-awareness-platform/ | https://spacenews.com/?p=140410,named,
+214,Indapta Therapeutics,https://medcitynews.com/2022/02/cancer-biotech-indapta-nabs-50m-for-new-approach-to-natural-killer-cell-therapy/,named,
+215,Jask Labs,https://darkreading.com/cybersecurity-analytics/jask-announces-25m-series-b-financing-led-by-kleiner-perkins,named,
+216,True Medicine,https://www.citybiz.co/article/787396/truemed-closes-34-million-series-a/,named,
+217,Applied Blockchain,,doubt,Applied Blockchain was a listed company. Not searched for investors.
+218,Doodles Super Holdco,https://www.citybiz.co/article/319849/doodles-raises-54-million-in-first-funding-round/,named,
+219,MicroTransponder,https://www.citybiz.co/article/671408/microtransponder-secures-65-million-series-f-financing/,named,
+220,Horse Facts,https://techcrunch.com/2023/08/31/televet-veterinary-software-otto/,named,
+221,Infinity Stones,https://www.gunder.com/en/news-insights/client-news/sig-invests-in-33m-series-b-financing-of-infstones,named,
+222,Setpoint Technologies,https://therealdeal.com/texas/2022/12/07/proptech-startup-raises-43m-led-by-andreessen-horowitz (refused) | https://techcrunch.com/2022/12/07/andreessen-horowitz-leads-43m-series-a-for-setpoint-which-aims-to-be-the-stripe-for-credit,named,
+223,Carbon Removal Co.,https://prnewswire.com/news-releases/marking-first-full-year-of-operations-vaulted-deep-secures-32-3-million-series-a-funding-led-by-prelude-ventures-302305070.html,named,
+224,Pivot3,https://securitytoday.com/articles/2015/02/24/pivot3-announces-45-million-in-financing.aspx | https://globalventuring.com/pivot3-builds-infrastructure-for-45m-round,named,
+225,AST & Science,,doubt,"Not searched. Probably the first part of the $110M Series B announced in March 2020, already recorded with its investors."
+226,EndoQuest Robotics,https://natlawreview.com/press-releases/endoquest-robotics-secures-series-d-2-funding-round-co-led-crescent,named,
+227,One Model,https://www.onemodel.co/news/riverwood-capital-growth-investment,named,
+228,Niural,https://www.citybiz.co/article/711825/niural-raises-31m-series-a/,named,
+229,Shape Memory Medical,https://evtoday.com/news/shape-memory-medical-secures-financing-to-advance-aortic-clinical-programs (refused) | https://www.mpo-mag.com/?p=91618,not named,One page refused us and the wire copy did not answer.
+230,Prometheus Hyperscale,,not named,Search found no page naming investors in this raise.
+231,Osteal Therapeutics,https://www.biospace.com/osteal-therapeutics-closes-an-oversubscribed-30-million-series-b-financing-to-advance-platform-therapy-for-treatment-of-musculoskeletal-infection,named,
+232,Pallidus,,not named,Only data vendors list investors.
+233,Xeris Pharmaceuticals,https://globalventuring.com/blog/2018/03/13/xeris-expands-series-c-round-to-85m/ | https://www.biospace.com/texas-xeris-pharma-banks-30-million-from-old-and-new-investors,named,
+234,AirStrip Technologies,https://www.prnewswire.com/news-releases/airstrip-technologies-receives-investment-from-sequoia-capital-100430189.html,named,
+235,iSIGHT Security,https://www.securityweek.com/isight-partners-raises-30-million-expand-threat-intelligence-business,named,
+236,AlloVir,,not named,The page found speaks of an unnamed investor.
+237,Eyevance Pharmaceuticals,,not named,Search found no page naming investors in this raise.
+238,Solugen,https://techcrunch.com/?p=2096359 | https://globaluniversityventuring.com/solugen-soldiers-on-to-win-30-2m (refused),not named,TechCrunch (January 2021) calls it an internal round of roughly $30M from existing investors and does not name them.
+239,Coder,https://prnewswire.com/news-releases/coder-raises-30-million-to-move-software-development-to-the-cloud-301040966.html,named,
+240,Form Bio,https://dallasinnovates.com/with-30m-in-funding-form-bio-spins-out-of-colossal-bioscience-to-revolutionize-the-life-science-space/,named,
+241,Taysha Gene Therapies,https://www.biopharmadive.com/news/astellas-taysha-invest-stake-gene-therapy/634808/ (refused) | https://dallasnews.com/business/health-care/2022/10/25/taysha-gene-therapies-hauls-in-a-50-million-lifeline-for-its-gene-therapy-treatments,named,
+242,Siepe,https://prnewswire.com/news-releases/siepe-raises-30-million-to-transform-data-management-in-private-credit-and-clo-markets-302228040.html,named,
+243,Circuit,https://www.citybiz.co/article/808066/austin-ai-startup-circuit-raises-30m/,named,
+244,Astromech,https://www.accessnewswire.com/newsroom/en/biotechnology/ben-lamms-astromech-secures-30-million-to-advance-ai-biotechnology-innovation-1077241 | https://dallasinnovates.com/astromech-raises-20m-for-next-phase-of-bringing-ai-to-evolutionary-biology/,not named,The release names no investors; the names found belong to the August 2026 round.
+245,VeraDermics,,doubt,Listed-company sale to two buyers. Not searched for investors.
+246,CesiumAstro,https://microwavejournal.com/articles/42242-cesiumastro-secures-65m-in-oversubscribed-funding-round,doubt,"Investors of a $65M Series B+ announced in June 2024 are known, but that may be a different closing. Names are in the doubts file."
+247,Higher Ed International,,not named,Search found nothing about investors.
+248,Popspots,https://techcrunch.com/2022/04/29/clerk-series-b-in-store-grocery-shopping/ | https://prnewswire.com/news-releases/clerk-raises-30-million-series-b-to-accelerate-platform-growth-and-disrupt-the-brick-and-mortar-grocery-experience-301536406.html,named,
+249,OncoResponse,https://globalventuring.com/blog/2017/03/13/oncoresponse-calls-final-close-on-series-a/,named,
+250,Albedo,https://spacenews.com/?p=230164 | https://techcrunch.com/2024/01/23/albedo-closes-35m-at-boosted-valuation-to-build-satellites-that-orbit-very-very-close-to-earth,named,
+251,ECPH,,doubt,"A private-equity roll-up of eye clinics, not a startup round."
+252,ScaleFactor,https://globalventuring.com/blog/2019/01/21/scalefactor-to-grow-with-30m-series-b,named,
+253,Ambiq Micro,https://globalventuring.com/blog/2018/11/07/ambiq-micro-ambles-to-29m/,named,
+254,Fetch,,not named,The February 2022 announcement was found without investor names. Same round as rank 282.
+255,Vividly,https://www.govividly.com/blog/vividly-funding-30m-series-b | https://www.prnewswire.com/news-releases/vividly-closes-30m-series-b-302350000.html (refused) | https://simplify.jobs/c/Vividly | https://centanagrowth.com/news,named,
+256,Securonix,https://www.securonix.com/press_release/securonix-raises-29m-to-expand-leadership-in-next-gen-security-analytics-market/,named,
+257,Texas Stock Exchange,https://www.texastribune.org/2024/06/05/texas-stock-exchange/ | https://www.insurancejournal.com/news/southcentral/2025/02/03/810517.htm,doubt,Looks like part of the round at rank 44.
+258,Workrise,,not named,Search found no page naming investors in the March 2020 raise.
+259,CollabIP,,not named,Search found nothing about investors.
+260,Tiff's Treats,https://prnewswire.com/news-releases/tiffs-treats-closes-on-more-than-30-million-in-latest-capital-raise-with-new-investment-to-support-continued-national-expansion-301424815.html,not named,The release says new and returning individuals and firms took part; the names it gives are earlier investors.
+261,Topgolf,,not named,The company's press site refused us; no other page ties investors to this raise.
+262,Metatheory,https://tubefilter.com/2022/05/16/andreessen-horowitz-funding-kevin-lin-twitch-metatheory-web3-metaverse/ | https://cointelegraph.com/news/twitch-co-founder-raises-24m-for-web3-gaming-firm-metatheory,named,
+263,Paradromics,https://www.prnewswire.com/news-releases/paradromics-raises-20mm-in-seed-funding-led-by-prime-movers-lab-to-advance-brain-computer-interfaces-301338989.html,named,
+264,CrowdStreet,https://prnewswire.com/news-releases/financial-titans-invest-43-million-in-crowdstreet-to-fund-growth-and-accelerate-demand-for-online-real-estate-investing-301644160.html,named,
+265,Expressable,https://www.vcaonline.com/news/2024052102/expressable-raises-26m-series-b-to-expand-access-to-its-technology-enabled-speech-therapy-solution/,named,
+266,MetOx International,https://www.privateequitywire.co.uk/safar-leads-metox-usd23m-series-round/,named,
+267,CoRegen,https://www.biospace.com/press-releases/coregen-inc-closes-more-than-93-million-financing,not named,BioSpace mentions the $28M raise without investors.
+268,Tvardi Therapeutics,,doubt,Convertible notes sold with the merger into the listed company Cara. No page read names the buyers.
+269,Silvercar,https://prnewswire.com/news-releases/silvercar-closes-largest-funding-to-date-with-28-million-series-c-led-by-audi-300198265.html,named,
+270,Equal Platform Solutions,https://amp.insurancejournal.com/news/southcentral/2026/02/11/857764.htm,named,
+271,Infrastructure Networks,https://inetlte.com/news/news-release-funds-managed-by-affiliates-of-apollo-global-management-invest-in-infrastructure-networks/,named,
+272,ZS Pharma,https://www.fiercebiotech.com/biotech/zs-pharma-raises-46-million-series-c-financing (refused) | https://www.biospace.com/b-zs-pharma-b-lands-46-million-for-kidney-and-liver-drug-development,named,
+273,Yalochat,https://www.citybiz.co/article/70750/yalo-closes-50-million-series-c/ | https://techcrunch.com/2021/05/26/yalo-raises-50m-to-build-c-commerce-services-for-chat-apps-like-whatsapp,named,
+274,Atana Elements,https://natlawreview.com/press-releases/atana-elements-secures-275-million-seed-round-discover-critical-mineral | https://www.orrick.com/en/News/2026/06/Atana-Elements-Secures-27-5-Million-Seed-Round-to-Discover-Critical-Mineral-Resources,named,
+275,Recuro Health,https://dallasinnovates.com/recuro-health-secures-47m-in-series-b-funding-for-its-digital-medical-home/,doubt,Looks like the first part of the $47M Series B announced in April 2023. Names are in the doubts file.
+276,Life by Spot,https://insurancenewsnet.com/oarticle/spot-announces-33-million-in-funding-to-ramp-up-partnerships-and-offer-affordable-coverage-for-tens-of-millions-of-customers (refused) | https://www.businessinsurance.com/spot-announces-33-million-in-funding (refused) | https://builtin.com/articles/spot-raises-33m-on-demand-health-insurance | https://www.snowindustrynews.com/articles/spot-announces-33-million-in-funding-to-ramp-up-partnerships-and-offer-affordable-coverage-for-tens-of-millions-of-customers,named,
+277,Opcity,https://www.builtinaustin.com/articles/opcity-raises-27m-series,named,
+278,Interstate Equipment Co,,doubt,One buyer took the whole $27M; looks like the purchase of a business. One search found nothing.
+279,Verifiable,https://prnewswire.com/news-releases/verifiable-lands-27m-series-b-from-craft-ventures-to-automate-healthcare-provider-credentialing-301873076.html,named,
+280,Gameto,https://femtechinsider.com/gameto-series-a | https://www.biospace.com/gameto-raises-23m-to-redefine-reproductive-longevity-with-reprogrammed-ovarian-cells,named,
+281,Vaxxinity,https://www.biospace.com/covaxx-and-united-neuroscience-are-now-vaxxinity,not named,Two searches and the April 2021 release: no page we may read names investors in this raise.
+282,Fetch Package,,doubt,"Same round as rank 254, recorded under two company entries."
+283,Phunware,https://www.ciscoinvestments.com/phunware-raises-30m (refused) | https://www.datacenterknowledge.com/data-center-software/phunware-raises-30-million-to-grow-software-of-things- | https://www.siliconhillsnews.com/?p=10699,named,
+284,Coya Therapeutics,,doubt,Coya is a listed company. Not searched for investors.
+285,Topgolf,,not named,One search. No page ties investors to the 2013 raise; the press site refused us.
+286,Fervo Energy,https://cleantechnica.com/2021/05/03/geothermal-tech-company-fervo-energy-raises-28-million-to-scale-up-operations | https://globalventuring.com/university/fervo-energy-digs-into-series-b,named,
+287,RepeatMD,https://www.citybiz.co/article/492995/repeatmd-raises-50-million-in-series-a/,doubt,"Seems to be the first part of the $50M Series A of November 2023, already recorded with its investors."
+288,Kony,https://www.builtinaustin.com/articles/austin-tech-roundup-072618,not named,Built In Austin reports 14 undisclosed investors.
+289,ClearDATA,https://www.cleardata.com/news/cleardata-funding-modernize-healthcare/ | https://www.builtinaustin.com/articles/cleardata-raises-26M,named,
+290,Cysiv,https://dallasinnovates.com/trend-micro-spin-out-cysiv-gets-26m-to-scale-its-cloud-based-cybersecurity-platform/ | https://forgepointcap.com/cysiv-top-soc-as-a-service-provider-raises-26-million-from-forgepoint-capital,named,
+291,iBio,,doubt,iBio is a listed company. Not searched for investors.
+292,TFF Pharmaceuticals,,doubt,TFF was a listed company. Not searched for investors.
+293,Shattuck Labs,https://www.biospace.com/shattuck-labs-announces-closing-of-118-million-series-b-financing,doubt,"Seems to be the first part of the $118M Series B of June 2020, already recorded with its lead."
+294,Contractual Holdco Management,,not named,One search; nothing found about the company.
+295,Quantum Loophole,https://datacenterdynamics.com/en/news/quantum-loophole-buys-2100-acre-property-in-frederick-county-maryland-for-gigawatt-data-center-campus,doubt,The June 2021 page names one backer without tying it to this filing. See the doubts file.
+296,ZeroStack,,doubt,"Formerly Flora Growth, a listed company. Not searched for investors."
+297,ZS Pharma,https://www.biospace.com/texas-biotech-zs-pharma-secures-55-million-to-develop-kidney-drug | https://globalventuring.com/novo-leads-zspharma-to-better-health,named,
+298,Armor Defense,https://www.securityweek.com/firehost-raises-25-million-fuel-growth-secure-hosting-business/,named,
+299,ClearDATA,https://www.cleardata.com/news/cleardata-raises-25-million-series-c/ | https://globalventuring.com/blog/2015/05/29/cleardata-secures-25m-in-merck-backed-round/,named,
+300,Noveon Magnetics,https://prnewswire.com/news-releases/urban-mining-company-secures-25m-in-series-a-funding-for-recycled-rare-earth-magnet-manufacturing-facility-300284463.html | https://resource-recycling.com/e-scrap/2016/06/23/texas-firm-focused-on-rare-earth-recovery-secures-funding,not named,The release and one trade page name no investors.

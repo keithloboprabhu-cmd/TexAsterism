@@ -38,7 +38,8 @@ Rules
      same round reports equity sold, that total is the round's equity amount.
   5. Decisions a rule cannot make are read from data/curated/round_decisions.csv (see `load_decisions`):
      'same' joins two records, 'part_of' joins them and ignores the first one's amount (it is inside the
-     second's), 'different' keeps them apart.
+     second's), 'different' keeps them apart. A filing that ticks no security type can be joined this way too:
+     it becomes a source of the round and its amount is not used.
   6. A round is equity only on evidence: a source that says equity or venture (the curated row's
      amount_kind is 'equity'), a stated priced stage (pre-seed, seed, Series A and so on), or an equity
      Form D matched to it. Otherwise it is 'undisclosed': it keeps its amount and is counted apart from
@@ -168,7 +169,9 @@ def reconcile(company_id: str, events: list[dict], decisions: list[dict] | None 
 
     # ---- curated decisions: resolve each reference to this company's records -------------------------
     by_ref = defaultdict(list)
-    for e in ann + fd:
+    loose = [e for e in other if e["type"] == "formd" and e["amount_kind"] == "undisclosed"]      # filings that tick no security type
+    loose_ids, attach = {e["event_id"] for e in loose}, {}
+    for e in ann + fd + loose:
         by_ref[event_ref(e)].append(e["event_id"])
     apart, forced, included = set(), [], set()
     for d in decisions or []:
@@ -181,6 +184,8 @@ def reconcile(company_id: str, events: list[dict], decisions: list[dict] | None 
             for y in eb:
                 if d["verdict"] == "different":
                     apart.add(frozenset((x, y)))
+                elif x in loose_ids or y in loose_ids:
+                    attach.update({x: y} if x in loose_ids else {y: x})      # a source of the other's round; its amount is never added
                 else:
                     forced.append((x, y))
         if d["verdict"] == "part_of":
@@ -355,7 +360,14 @@ def reconcile(company_id: str, events: list[dict], decisions: list[dict] | None 
             best[1]["date"] = when         # the dated round keeps its date
 
     # ---- filings that tick no security type (rule 3, last paragraph) -----------------------------------
-    for f in sorted([e for e in other if e["type"] == "formd" and e["amount_kind"] == "undisclosed" and e["amount"] and e["event_date"]], key=key):
+    for f in sorted(loose, key=key):
+        home = group_of(attach[f["event_id"]]) if f["event_id"] in attach else None
+        if home is not None:                   # a person found it to be this raise (rule 5)
+            home.setdefault("also", []).append(f)
+            other = [e for e in other if e is not f]
+            continue
+        if not (f["amount"] and f["event_date"]):
+            continue
         first, last = _span(f)
         best = None
         for g in groups:

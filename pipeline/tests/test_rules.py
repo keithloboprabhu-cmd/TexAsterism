@@ -181,6 +181,11 @@ def test_curated_decisions_join_and_separate_rounds():
     # two filings of one offering count once
     f1, f2 = offering(date(2026, 7, 14), 27.9e6, n=1), offering(date(2026, 7, 16), 27.9e6, n=2)
     assert len(reconcile("x", [f1, f2])) == 2 and amounts(reconcile("x", [f1, f2], [decide(event_ref(f1), event_ref(f2), "same")])) == [27.9e6]
+    # a filing that ticks no security type, matched by hand: a source of the round, and its amount is not used
+    loose, news = {**offering(date(2022, 7, 29), 33.7e6), "amount_kind": "undisclosed"}, money("round", date(2022, 12, 7), 40.85e6, stage="series-a-2")
+    assert amounts(reconcile("x", [loose, news])) == [33.7e6, 40.85e6]
+    r = reconcile("x", [loose, news], [decide(event_ref(loose), event_ref(news), "same")])
+    assert amounts(r) == [40.85e6] and r[0]["amount_kind"] == "equity" and r[0]["n_sources"] == 2
 
 
 def test_a_filing_with_no_security_type_joins_the_news_of_the_same_raise():

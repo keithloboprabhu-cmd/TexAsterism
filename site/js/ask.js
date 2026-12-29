@@ -567,5 +567,6 @@ export function fromParams(params) {
     else if (k === 'limit') { if (/^\d{1,4}$/.test(s) && +s > 0) f.limit = +s; }
     else if (k === 'order' ? ['largest', 'recent'].includes(s) : ['verified', 'all', 'unconfirmed'].includes(s)) f[k] = s;
   }
+  if (f.limit && !f.order) delete f.limit;          // a cut with no order is not something a request can say
   return f;
 }

@@ -1,0 +1,4 @@
+domain,action,city,state,country,source_url,reason,checked_on
+earthlylabs.com,replace,Austin,TX,US,https://earthlylabs.com/Locations,"The page gives the headquarters of its owner, Chart Industries, and lists Earthly Labs itself in Austin",2026-12-29
+lena.io,replace,Austin,TX,US,https://lena.io/privacy,"The footer and the October 2026 privacy policy say Austin; only old hidden markup says Houston",2026-12-29
+metabiota.com,drop,,,,https://metabiota.com/,"The web address now belongs to an unrelated site",2026-12-29

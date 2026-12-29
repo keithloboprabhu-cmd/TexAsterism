@@ -19,6 +19,7 @@ An **investor** is a venture firm, corporate venture arm, angel group, active fa
 | Investors' own portfolio pages (47 parsers with programs) | investor links | robots.txt obeyed, one request at a time |
 | Accelerator, incubator and spinout lists | program links | same |
 | News and press releases | announced rounds, investors, exits | facts and links only, read by an AI and marked `ai_extracted` |
+| Companies' own websites | headquarters, for companies no other source places | home, contact, about and imprint pages; robots.txt obeyed, at most four pages a site, two seconds apart |
 | Census | places, metros, population | Gazetteer, July 2023 metro definitions, Vintage 2024 estimates |
 
 Crunchbase, PitchBook, LinkedIn and similar sites are on a deny list in code. Nothing behind a login, paywall or bot check is read.
@@ -46,6 +47,12 @@ Equity, debt, grants, fund raises and sale prices are kept apart. "Raised" means
 - **Unconfirmed:** something is inferred or weak. Kept out of headline numbers.
 
 Where sources disagree, every value is kept in `analytics.conflict` with the rule that chose the one shown.
+
+### Headquarters from a company's own website
+
+Read only for companies that no other source places. In order of strength: a sentence or label that says so ("headquartered in", "based in", "Headquarters:"), the organisation's own schema.org address, or the only city and state in its contact page and footer. The extract `data/extracts/hq_web.parquet` keeps which one it was, the words, the page and the date.
+
+Nothing is recorded when the pages point to more than one place without naming the headquarters, call the place an office or a US headquarters, say the company is remote or belongs to another, or show a different company's name. P.O. boxes, mail services, registered-agent addresses and any Delaware or Wyoming address do not count. A sentence may give only a state ("based in Texas"); the city then stays unknown. This evidence is not a venture signal, and alone it makes a company Likely at most.
 
 ## Industries
 

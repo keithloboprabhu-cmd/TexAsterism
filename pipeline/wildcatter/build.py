@@ -208,6 +208,8 @@ def build(con) -> dict:
                 st = (o["state"] or "").strip().upper() or None
                 if st and len(st) != 2:
                     st = {"TEXAS": "TX"}.get(st, st)
+                if not st and o["country"] and o["country"] != "US":
+                    st = o["country"]        # abroad: the country stands where the state would, so it counts as a place outside Texas
                 eff = o["obs_date"] or (o["retrieved_at"] if o["basis"] in ("listing", "stated_hq") else None)
                 obs.append({**o, "state": st, "family": m["family"], "eff": eff, "dated": o["obs_date"] is not None})
         tx_fams = sorted({o["family"] for o in obs if o["state"] == "TX" and o["eff"] and o["eff"].year >= 2015})

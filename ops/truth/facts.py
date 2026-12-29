@@ -54,6 +54,15 @@ FACTS = [
     ("total tracked equity, every dated round",
      "sum(r['amount'] for r in HR if r['kind'] == 'equity' and r['amount'] and dated(r))",
      lambda: sum(r["amount"] for r in HR if r["kind"] == "equity" and r["amount"] and dated(r))),
+    (f"announced money whose kind no source states, dated {Y0} or later (kept apart from equity)",
+     "sum(r['amount'] for r in HR if r['kind'] == 'undisclosed' and r['announced'] and r['amount'] and dated(r) and int(r['date'][:4]) >= Y0)",
+     lambda: sum(r["amount"] for r in HR if r["kind"] == "undisclosed" and r["announced"] and r["amount"] and dated(r) and int(r["date"][:4]) >= Y0)),
+    ("  rounds in that figure",
+     "sum(1 for r in HR if r['kind'] == 'undisclosed' and r['announced'] and r['amount'] and dated(r) and int(r['date'][:4]) >= Y0)",
+     lambda: sum(1 for r in HR if r["kind"] == "undisclosed" and r["announced"] and r["amount"] and dated(r) and int(r["date"][:4]) >= Y0)),
+    (f"announced as equity and debt together with no split, dated {Y0} or later (kept apart from equity)",
+     "sum(r['amount'] for r in HR if r['kind'] == 'mixed' and r['amount'] and dated(r) and int(r['date'][:4]) >= Y0)",
+     lambda: sum(r["amount"] for r in HR if r["kind"] == "mixed" and r["amount"] and dated(r) and int(r["date"][:4]) >= Y0)),
     ("total tracked equity in the database, dated or not",
      "SELECT sum(r.amount) FROM analytics.round r JOIN analytics.company c USING (company_id) WHERE c.tracked AND c.lat IS NOT NULL AND c.label <> 'UNCONFIRMED' AND r.amount_kind = 'equity'",
      lambda: con.execute("SELECT sum(r.amount) FROM analytics.round r JOIN analytics.company c USING (company_id) WHERE c.tracked AND c.lat IS NOT NULL AND c.label <> 'UNCONFIRMED' AND r.amount_kind = 'equity'").fetchone()[0]),
@@ -72,5 +81,5 @@ if __name__ == "__main__":
         print("| Fact | Value | How it was measured |\n|---|---|---|")
         for name, code, _ in FACTS:
             v = vals[name.strip()]
-            shown = f"${v:,.0f}" if name.startswith("total tracked equity") else (f"{v:,}" if isinstance(v, int) else v)
+            shown = f"${v:,.0f}" if name.startswith(("total tracked equity", "announced ")) else (f"{v:,}" if isinstance(v, int) else v)
             print(f"| {name.strip()} | {shown} | `{code}` |")

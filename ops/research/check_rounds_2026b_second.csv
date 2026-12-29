@@ -1,0 +1,61 @@
+company_name,announced_date,verdict,note
+Allen Control Systems,2025-03-27,ok,
+CesiumAstro,2026-02-02,ok,"equity portion only, matches page"
+Function Health,2025-11-20,ok,
+Gameto,2025-08-13,ok,
+Insight Health,2026-04-07,ok,
+Luxury Presence,2026-01-14,ok,"debt portion only, matches page"
+Overhaul,2025-08-21,ok,
+SEON,2025-09-17,ok,
+Striveworks,2026-03-24,ok,
+Critical Materials Group,2026-09-02,ok,
+NextWork,2026-03-04,ok,
+Esper,2026-03-10,ok,
+Tesoro XP,2026-01-06,ok,
+Traysar,2026-06-16,ok,release text dated June 16; wire stamp June 17 00:33 ET
+Recess,2025-03-19,ok,
+DryRun Security,2025-01-22,ok,
+Equipt,2025-03-18,ok,
+Smack Technologies,2026-08-18,ok,
+RiskScout,2026-09-28,ok,
+BILT,2021-07-29,wrong_field,"amount_kind: row 'equity', page says only a '$9 million dollar investment' / 'Raises $9M in Funding' from Silverton Partners; equity not stated (should be undisclosed). All other fields match"
+Conifers.ai,2025-01-29,ok,page lists Dallas and Tel Aviv
+Outpave,2024-05-13,ok,page says announced 'last week'; article date used and noted
+Island,2023-10-23,ok,
+Your Logistics,2026-12-03,ok,
+Thrive Therapies,2026-10-22,ok,
+Artis,2026-06-11,ok,
+Mallory,2026-04-09,ok,
+Medscout,2026-02-24,ok,
+Meitner Energy,2026-11-01,ok,
+Rakiya Systems,2026-11-01,ok,"round amount is the new $625K, not the $2.65M total"
+Standel Auto Holdings,2026-11-01,ok,
+T5 Smackover Production,2026-11-01,ok,
+BILT,2024-12-01,ok,month-only source
+Shush Inc.,2024-12-01,ok,
+Access Healthcare,2025-01-01,ok,
+StayNow,2024-10-01,ok,
+AirSight,2024-09-03,ok,day given on page and recorded
+Corn,2024-08-01,ok,
+byteXL,2024-07-01,ok,page lists Lewisville and Hyderabad
+Car Capital,2024-07-01,ok,
+LateralCare,2024-07-01,ok,
+Nexus Cognitive,2024-06-01,ok,
+Arhasi,2024-05-01,ok,
+Blockmetrix,2024-03-01,ok,page says 'venture funding'; read as equity
+Deep Cognition,2024-03-01,ok,
+Formula Wellness,2024-03-01,ok,
+Divcon,2024-02-01,ok,
+Legalyze.ai,2024-02-01,ok,
+Optym,2024-01-01,ok,
+Articulate Labs,2023-11-01,ok,page says 'was awarded'; read as grant
+Auction.io,2023-10-01,ok,
+Five Liters,2023-10-01,ok,
+OfficeRnD,2023-10-01,ok,
+Prolucent,2023-10-01,ok,
+Quin,2023-09-01,wrong_field,"amount_kind: row 'equity', page says only 'received $7.3M investment from MIPS'; equity not stated (should be undisclosed). All other fields match"
+ThriveCart,2023-01-18,ok,page method note: only venture capital and equity raises
+Ranch Rider Spirits,2023-01-11,ok,
+Mythic,2023-03-09,ok,page method note: only venture capital and equity raises
+Coherent Logix,2023-03-07,ok,page method note: only venture capital and equity raises
+EnergyX,2023-04-17,wrong_field,"amount_kind: row 'equity', page says only that GM Ventures would lead a '$50 million funding round'; equity not stated (should be undisclosed). All other fields match"

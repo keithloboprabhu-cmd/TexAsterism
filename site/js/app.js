@@ -111,8 +111,8 @@ function search() {
   const t = q.value.trim().toLowerCase(); if (t.length < 2) { list.hidden = true; q.setAttribute('aria-expanded', 'false'); return; }
   const rank = n => { n = n.toLowerCase(); return n === t ? 0 : n.startsWith(t) ? 1 : n.includes(' ' + t) ? 2 : n.includes(t) ? 3 : 9; };
   hits = [...D.companies.map(c => ({ r: rank(c.name), w: -(c.equity + c.grants), n: c.name, k: `${c.city || 'Texas'} · ${indName(c.inds[0])}`, h: 'startup/' + c.id })),
-    ...D.investors.map(v => ({ r: rank(v.name) - .1, w: -v.n_tx * 1e8, n: v.name, k: `Investor · ${v.city || 'HQ not known'}`, h: 'investor/' + v.id }))]
-    .filter(x => x.r < 9).sort((a, b) => a.r - b.r || a.w - b.w).slice(0, 10);
+    ...D.investors.map(v => ({ r: rank(v.name), w: -v.n_tx * 1e8, n: v.name, k: `Investor · ${v.city || 'HQ not known'}`, h: 'investor/' + v.id }))]
+    .filter(x => x.r < 9).sort((a, b) => a.r - b.r || b.k.startsWith('Investor') - a.k.startsWith('Investor') || a.w - b.w).slice(0, 10);
   at = hits.length ? 0 : -1; list.hidden = false; q.setAttribute('aria-expanded', 'true'); drawHits();
 }
 const drawHits = () => { list.innerHTML = hits.map((h, i) => `<li role="option" id="qr${i}" aria-selected="${i === at}" data-i="${i}"><span>${esc(h.n)}</span><span class="k">${esc(h.k)}</span></li>`).join('') || '<li class="k">No tracked startup or investor by that name</li>'; q.setAttribute('aria-activedescendant', at >= 0 ? 'qr' + at : ''); };

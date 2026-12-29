@@ -164,7 +164,7 @@ def test_quiet_money_leaves_out_announced_startups_and_those_that_left_and_needs
     assert [r[1] for r in m.a.rows] == ["co0", "co1", "co1"] and m.extra["total"] == 750e6
     assert i["finding"].startswith("2 tracked Texas startups reported 3 equity raises on SEC Form D in the 24 months to September 30, 2026")
     assert "the largest is Made-Up 0's $500M, and without it the total is $250M" in i["finding"] and "Left out: 1 more unannounced raises" in i["finding"] and "and 1 by startups a source shows" in i["finding"]
-    assert i["headline"] == "2 Texas startups raised $750M on Form D with no announcement in any source read."
+    assert i["headline"] == "2 Texas startups reported $750M sold on Form D, with no announcement in any source read."
     small, _ = one(stub(companies=comps, rounds=rs[1:]), q.quietmoney_family, "quietmoney.texas")
     assert small["stopped_by"] == "corrections"                              # $250M is under 1.5 times the $400M budget
 
@@ -245,3 +245,14 @@ def test_the_new_families_ship_nothing_that_a_count_check_would_refuse():
     data = stub(companies=made_up_startups(3))
     res = ins.run_engine(data, q.families(data))
     assert not res["insights"] and all(r["stopped_by"] == "nothing_to_report" for r in res["rejected"])
+
+
+def test_every_headline_has_a_form_that_fits_the_longest_names_and_largest_numbers():
+    from wildcatter import geo
+    from wildcatter.classify import TAXONOMY
+    metros = [v["name"] for v in geo.metros().values()]
+    worst = dict(scope=max(metros + [n for _, n in TAXONOMY], key=len), a="1,234", b="1,234", dir="down", va="$999.9M", vb="$999.9M", pa="100%", pb="100%", stage="Series A",
+                 n="1,234", year=2026, who="A Very Long Made-Up Name " * 8, each="123", t="12", company="A Very Long Made-Up Name " * 8, amount="$999.9M",
+                 where=f"in the {max(metros, key=len)} area", x="1,234", med=14, p90=34, total="$999.9M", r="1,234", months=24)
+    for tpl in ins.HEADLINES:
+        assert len(ins.headline_for(tpl, worst)) <= 90, tpl

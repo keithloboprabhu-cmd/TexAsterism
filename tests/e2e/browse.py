@@ -634,7 +634,7 @@ with sync_playwright() as p:
     page.wait_for_selector(".watch .mlist li")
     check(page.inner_text(".watch .dbody") == was_t, "a reload on the same data loses what is new")
     page.goto(BASE + "#/tonight")
-    page.wait_for_selector(".more .seelist")
+    page.wait_for_selector(".dateline .seelist")
     page.goto(BASE + "#/watch")
     page.click(".watch [data-link]")
     page.wait_for_selector(".cited textarea")

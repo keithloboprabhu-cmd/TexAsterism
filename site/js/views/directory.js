@@ -25,7 +25,7 @@ export function render(main) {
     const n = new Map(), rd = new Map(), tot = new Map(), lastY = new Map();
     const seenR = new Set(); s.links.forEach(l => { if (!n.has(l.inv)) n.set(l.inv, new Set()); n.get(l.inv).add(l.co); if (l.roundRow) { const k = l.i + '|' + l.round; const kk = l.inv.id + l.round; if (!seenR.has(kk)) { seenR.add(kk); rd.set(l.inv, (rd.get(l.inv) || 0) + 1); tot.set(l.inv, (tot.get(l.inv) || 0) + (l.roundRow.amount || 0)); } } if (l.year && l.year <= D.maxYear) lastY.set(l.inv, Math.max(lastY.get(l.inv) || 0, l.year)); });
     page.innerHTML = head('Investors', '', '<input id="find" type="search" class="find" placeholder="Filter this list" aria-label="Filter this list">')
-      + '<nav class="ways" aria-label="More about investors"><a href="#/match">Match a raise</a><a href="#/path">Path between two</a><a href="#/funds">New funds</a><a href="#/programs">Program outcomes</a><a href="#/watch">Watchlist</a></nav>' + '<div data-t></div>';
+      + '<nav class="ways" aria-label="More about investors"><a href="#/path">Path between two</a><a href="#/funds">New funds</a><a href="#/explore?a.raised=gt1000000&a.founded=2023..&a.inv=none&lens=table">Young, raised, no investor found</a><a href="#/programs">Program outcomes</a><a href="#/watch">Watchlist</a></nav>' + '<div data-t></div>';
     const cols = [
       { label: 'Investor', val: v => v.name, html: v => `${invLink(v)}<div class="d meta">${esc([typeLabel[v.typeName], v.city].filter(Boolean).join(' · '))}</div>`, nw: true },
       { label: 'Type', val: v => typeLabel[v.typeName], hide: true },

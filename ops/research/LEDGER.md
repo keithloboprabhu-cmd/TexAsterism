@@ -37,3 +37,8 @@
 | Companies held twice | 50 of 88 joins, blind | 0 | 110 | Accepted, with a second list of 22. |
 | Portfolio records without a place | 65 of 166, blind | 0 contradicted; 9 the second reader could not settle | 86 joined, 80 not | Accepted. |
 | Listed companies, what became of them | 34 of 47 rows, every hard one | 1 (2.9%) | 47, corrected | Accepted. The error was a headquarters that had moved to Pittsburgh. |
+| Descriptions, batches 2 to 4 | 60 of 333, blind | 1 (1.7%) description, 1 industry | 331, corrected | Accepted. Two were left out because nothing tied the page to the company. |
+| Descriptions, batch 1 | 50 of 118, blind | 0 | 118 | Accepted. |
+| Industries read from the text on file | 120 of 2,418, second reader | 5 (4.2%) differ on the main industry; in 3 of them both readers chose the other's as a second | 2,418 | Accepted. The share is disagreement, so the error is at most that. 69 had too little text and were not tagged. |
+| Investor headquarters, 120 without one | 50 of 73, blind | 0; 1 the second reader could not settle, left out | 71 | Accepted. 47 had no page that says. |
+| Outcomes and new names of 81 startups | 50 of 50 usable rows, blind | 1 (2.0%): a trade name taken for a new name | 37 outcomes, 10 names | Accepted; the wrong row was not used. 7 had no outcome a page could show, 15 were unsure and left out, 7 sold only assets. |

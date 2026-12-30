@@ -99,6 +99,8 @@ export function usd(n) {
 export const pct = x => `${(100 * x).toFixed(x < .1 && x > 0 ? 1 : 0)}%`;
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const day = s => s ? `${MON[+s.slice(5, 7) - 1]} ${+s.slice(8, 10)}, ${s.slice(0, 4)}` : 'no date';
+// A round, award or exit's date, no more exact than its source: a day, a month or a year.
+export const dateText = x => !x.date || !x.exact ? day(x.date) : x.exact > 1 ? x.date.slice(0, 4) : `${MON[+x.date.slice(5, 7) - 1]} ${x.date.slice(0, 4)}`;
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 export const safeUrl = u => /^https?:\/\//i.test(u || '') ? esc(u) : '#';
 export const metroName = k => D.metros.find(m => m.key === k)?.name || 'Unplaced';

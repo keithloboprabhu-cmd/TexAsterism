@@ -325,7 +325,7 @@ def newcomers(f):
     named_share(f, r"F:only (\d+)%")
     key = lambda x: set(zip(x.investor_id, x.company_id))
     f.records("pairings", key(p), "a", (0, 1))
-    f.records("no known headquarters", key(u), "first_time_investors_with_no_known_headquarters", (0, 1))
+    f.records("no known headquarters", key(u), "pairings_with_a_first_time_investor_of_no_known_headquarters", (0, 1))
     by_year = EQUITY.assign(y=EQUITY.date.dt.year, named=EQUITY.round_id.isin(NAMED_IN)).groupby("y").named.mean()
     f.fact(f"{pct(by_year[YEAR] * 100, 100)}% of {YEAR} equity rounds name an investor against {pct(by_year[YEAR - 1] * 100, 100)}% in {YEAR - 1}")
 

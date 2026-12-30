@@ -107,10 +107,11 @@ AGENCY_HINT = {  # federal funder -> (tag, weight per award, cap)
     "Department of Transportation": ("mobility", 1.5, 3.0),
     "Department of Education": ("edtech", 2.5, 3.0),
 }
+# "Other Technology" is left out: it is the box a chip maker, a battery maker and an app all tick, and says nothing of which.
 FORMD_HINT = {  # SEC Form D "industry group" -> tag weight
     "Biotechnology": ("health-bio", 3), "Pharmaceuticals": ("health-bio", 3), "Health Insurance": ("health-bio", 2),
     "Hospitals and Physicians": ("health-bio", 2), "Other Health Care": ("health-bio", 2.5),
-    "Computers": ("ai-software", 2), "Other Technology": ("ai-software", 2), "Telecommunications": ("ai-software", 1.5),
+    "Computers": ("ai-software", 2), "Telecommunications": ("ai-software", 1.5),
     "Coal Mining": ("energy-climate", 2), "Electric Utilities": ("energy-climate", 2.5), "Energy Conservation": ("energy-climate", 3),
     "Environmental Services": ("energy-climate", 2), "Oil and Gas": ("energy-climate", 2.5), "Other Energy": ("energy-climate", 2.5),
     "Commercial Banking": ("fintech", 1.5), "Insurance": ("fintech", 1.5), "Investing": ("fintech", 1), "Other Banking and Financial Services": ("fintech", 2),
@@ -169,3 +170,20 @@ def classify(text: str = "", sector_hints: list[str] | None = None, agencies: Co
     if explain:
         return tags, {tag: {"score": round(scores[tag], 2), "matched": list(dict.fromkeys(why[tag]))[:6]} for tag in tags if tag != "other"}
     return tags
+
+
+def load_read(path=None) -> dict[str, list[str]]:
+    """{company id, and normalized name when one company has it: tags} of industries_read.csv: what a reader chose from the text on file.
+    These stand in place of what the keywords give."""
+    import csv
+
+    from . import config
+    from .names import normalize_name
+    path = path or config.CURATED / "industries_read.csv"
+    if not path.exists():
+        return {}
+    with path.open(newline="", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    names = [normalize_name(r["name"]) for r in rows]
+    out = {n: r["tags"].split("|") for n, r in zip(names, rows) if names.count(n) == 1}
+    return out | {r["company_id"]: r["tags"].split("|") for r in rows}

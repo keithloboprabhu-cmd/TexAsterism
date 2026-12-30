@@ -298,7 +298,7 @@ svg text.lbl { fill: var(--ink); font-size: 12px; font-weight: 500; paint-order:
 .bars .bar.b { background: var(--bonnet); } .bars .bar.g { background: var(--sage); }
 .bars .bar:hover { opacity: .75; } .bars .bar:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .bars .bar.still { cursor: default; }
-.bars .lab { color: var(--ink-2); white-space: nowrap; max-width: 200px; overflow: hidden; text-overflow: ellipsis; } .bars .val { text-align: right; }
+.bars .lab { color: var(--ink-2); max-width: 200px; line-height: 1.25; overflow-wrap: anywhere; } .bars .val { text-align: right; }
 .bars .lab a.name { color: var(--ink); }
 
 /* capital flow */
@@ -339,7 +339,7 @@ svg text.lbl { fill: var(--ink); font-size: 12px; font-weight: 500; paint-order:
 .face h3 { font-size: 13px; font-weight: 500; color: var(--ink-2); margin-bottom: 10px; letter-spacing: 0; }
 .fr { display: grid; grid-template-columns: 130px minmax(0, 1fr) 66px; gap: 12px; align-items: center; padding: 4px 0; }
 .fr .bar { all: unset; cursor: pointer; height: 8px; border-radius: 999px; } .fr .bar:hover { opacity: .75; } .fr .bar:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
-.fr .lab { color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .fr .val { text-align: right; }
+.fr .lab { color: var(--ink-2); line-height: 1.25; } .fr .val { text-align: right; }
 
 /* pulse */
 .feed { list-style: none; margin: 0; padding: 0; }

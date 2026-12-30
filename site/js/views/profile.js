@@ -2,7 +2,7 @@
 import { miniSky } from '../minisky.js';
 import { companyFacts } from '../insights.js';
 const context = fs => fs.length ? `<section class="context"><h2>In context</h2><ul>${fs.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>` : '';
-import { D, HASH, REPO, badge, coLink, day, detail, esc, group, href, indName, invLink, metroName, notVenture, num, safeUrl, signalLabel, stageName, statusLabel, sum, typeLabel, usd } from '../core.js';
+import { D, HASH, REPO, badge, coLink, dateText, day, detail, esc, group, href, indName, invLink, metroName, notVenture, num, safeUrl, signalLabel, stageName, statusLabel, sum, typeLabel, usd } from '../core.js';
 import { bare, openRec, recKey, records, report, shut } from '../records.js';
 import { starBtn } from '../star.js';
 import { usable } from '../path.js';
@@ -14,17 +14,19 @@ let was = '', here = null;
 const src = (u, t = 'source') => u ? `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : '';
 const REL = { portfolio: 'Portfolio page', cohort: 'Program', round_participant: 'Joined a round', round_lead: 'Led a round' };
 const BASIS = { stated_hq: 'stated headquarters', listing: 'listed on a page', award_address: 'award address', filing_address: 'SEC filing address' };
+// "series-b extension" is written "Series B extension"; "seed" is written "Seed round"
+const stageText = k => { const t = k.replace(/\b(pre-)?series-([a-z])(?![a-z])-?/g, (m, p, x) => `${p || ''}series ${x.toUpperCase()}`).replace(/([A-Z])plus/, '$1+').replace('series-', 'series ').replace(/^\w/, m => m.toUpperCase()); return /extension|close|facility|loan|debt|placement|investment|phase|crowdfunding|follow|pipe|track/i.test(t) ? t : t + ' round'; };
 export async function render(main, id) {
   const page = document.createElement('div'); page.className = 'page'; main.append(page);
   const c = D.byId.get(id); if (!c) { page.innerHTML = '<div class="empty">That company is not in this build. It may have been merged with another record or no longer meets the definition.</div>'; return; }
   document.title = `${c.name} · Asterism`; const d = await detail('company', id), open = opener(page);
   const raw = u => u && !/^https?:/.test(u) ? 'https://' + u : u;
   const ev = [
-    ...d.rounds.map(r => ({ date: r.date, k: 'equity', t: r.kind === 'equity' || r.kind === 'undisclosed' ? (r.stage ? r.stage.replace(/-/g, ' ').replace(/^\w/, m => m.toUpperCase()) + ' round' : r.basis === 'form_d_total_sold' ? 'Raise reported on Form D' : 'Announced round') : notVenture[r.kind] || r.kind[0].toUpperCase() + r.kind.slice(1) + ' financing', amt: usd(r.amount),
+    ...d.rounds.map(r => ({ date: r.date, exact: r.exact, k: 'equity', t: r.kind === 'equity' || r.kind === 'undisclosed' ? (r.stage ? stageText(r.stage) : r.basis === 'form_d_total_sold' ? 'Raise reported on Form D' : 'Announced round') : notVenture[r.kind] || r.kind[0].toUpperCase() + r.kind.slice(1) + ' financing', amt: usd(r.amount),
       s: [r.investors.length ? r.investors.map(([i, n, rel]) => D.invById.has(i) ? `<a href="${href('investor/' + i)}">${esc(n)}</a>${rel === 'round_lead' ? ' (lead)' : ''}` : esc(n)).join(', ') : 'Investors not named', r.sources.map(x => `${src(x.url || x.source_url, x.type === 'formd' ? 'Form D' : 'announcement')}${r.sources.length > 1 && x.amount ? ` ${usd(x.amount)}` : ''}`).join(', ') + (r.sources.length > 1 ? '. Same money, counted once' : ''), r.why ? `Not counted as equity raised. ${esc(r.why)} (${src(r.why_url, 'why')})` : ''] })),
-    ...d.grants.map(g => ({ date: g.date, k: 'grant', t: g.label, amt: usd(g.amount), s: [esc(g.title || ''), src(g.url)] })),
-    ...d.programs.map(p => ({ date: p.year ? p.year + '-01-01' : null, yearOnly: true, k: 'program', t: p.label, s: [src(p.url)] })),
-    ...d.exits.map(x => ({ date: x.date, k: 'exit', t: x.label, amt: x.amount ? usd(x.amount) : '', s: [src(x.url)] })),
+    ...d.grants.map(g => ({ date: g.date, exact: g.exact, k: 'grant', t: g.label, amt: usd(g.amount), s: [esc(g.title || ''), src(g.url)] })),
+    ...d.programs.map(p => ({ date: p.year ? p.year + '-01-01' : null, exact: 2, k: 'program', t: p.label, s: [src(p.url)] })),
+    ...d.exits.map(x => ({ date: x.date, exact: x.exact, k: 'exit', t: x.label, amt: x.amount ? usd(x.amount) : '', s: [src(x.url)] })),
   ].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   const moved = d.locations.filter((l, i, a) => l.dated && (!i || a[i - 1].state !== l.state));
   const now = d.current && d.current.state && d.current.state !== 'TX' ? [d.current.city, d.current.state.length === 2 && !/^(LV|FI|GB|UK|CH|SE|DK|FR|NL|IE|SG|JP|KR|AU)$/.test(d.current.state) ? d.current.state : new Intl.DisplayNames('en', { type: 'region' }).of(d.current.state)].filter(Boolean).join(', ') : '';
@@ -39,7 +41,7 @@ export async function render(main, id) {
     ${climb(c, innerWidth < 700 ? {} : { w: 640, h: 190 })}
     ${benchHtml(c, (k, t) => `<button class="num" data-rec="bench.${k}">${t}</button>`, innerWidth < 700 ? innerWidth - 32 : 800)}
     <figure class="minisky" hidden><div data-sky></div></figure>
-    <section><h2>Timeline <span class="c">${ev.length} dated facts</span></h2><ol class="tl">${ev.map(e => `<li><span class="when">${e.yearOnly && e.date ? e.date.slice(0, 4) : day(e.date)}</span><span class="mk ${e.k}"></span><span class="what"><b>${esc(e.t)}</b><span class="sub"> ${e.s.filter(Boolean).join(' · ')}</span></span><span class="amt">${esc(e.amt || '')}</span></li>`).join('') || '<li><span></span><span></span><span class="what">No dated events in the sources read so far.</span></li>'}</ol></section>
+    <section><h2>Timeline <span class="c">${ev.length} dated fact${ev.length === 1 ? '' : 's'}</span></h2><ol class="tl">${ev.map(e => `<li><span class="when">${dateText(e)}</span><span class="mk ${e.k}"></span><span class="what"><b>${esc(e.t)}</b><span class="sub"> ${e.s.filter(Boolean).join(' · ')}</span></span><span class="amt">${esc(e.amt || '')}</span></li>`).join('') || '<li><span></span><span></span><span class="what">No dated events in the sources read so far.</span></li>'}</ol></section>
     ${d.investors.length ? `<section><h2>Investors and programs <span class="c">${kind.size}</span></h2><div class="kv-list">${[...kind].map(([i, xs]) => `<a href="${href('investor/' + i)}"><b>${esc(xs[0].name)}</b><span>${[...new Set(xs.map(x => REL[x.relation]))].join(', ')}</span></a>`).join('')}</div>${c.rounds.some(usable) ? `<p class="more"><a href="#/path/startup:${encodeURIComponent(c.id)}">Trace a path from here to an investor or another startup</a></p>` : ''}</section>` : ''}
     <section><h2>Where it has been <span class="c">as stated in filings, awards and listings</span></h2><ol class="tl">${d.locations.slice(-8).reverse().map(l => `<li><span class="when">${l.dated ? day(l.date) : 'undated'}</span><span class="mk loc"></span><span class="what">${esc([l.city, l.state].filter(Boolean).join(', '))}<span class="sub"> ${BASIS[l.basis] || ''} · ${src(l.url, l.source)}</span></span></li>`).join('')}</ol></section>
   </div><aside>

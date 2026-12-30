@@ -156,7 +156,7 @@ function axis(a) {
     g.strokeStyle = C(k === 1 ? '--ink-3' : '--line'); g.beginPath(); g.moveTo(X, y); g.lineTo(X + dir * (k === 1 ? 7 : k === 5 ? 5 : 3), y); g.stroke();
   }
   if (S.axisTitle !== false) text('Equity raised', side === 'right' ? Math.min(T.W - 12, r.r + 82) : 12, r.t - 16, { align: side === 'right' ? 'right' : 'left' });
-  if (hor <= T.H && foot >= r.t) { g.strokeStyle = C('--ink-3'); g.globalAlpha = a * .55; g.beginPath(); g.moveTo(0, Math.round(hor) + .5); g.lineTo(T.W, Math.round(hor) + .5); g.stroke(); g.globalAlpha = a; text(T.W < 700 ? 'none' : 'none known', X + dir * 12, foot + BAND() / 2 + 1, { align: side === 'right' ? 'left' : 'right' }); }
+  if (hor <= T.H && foot >= r.t) { g.strokeStyle = C('--ink-3'); g.globalAlpha = a * .55; g.beginPath(); g.moveTo(0, Math.round(hor) + .5); g.lineTo(T.W, Math.round(hor) + .5); g.stroke(); g.globalAlpha = a; text(T.W < 700 ? 'unknown' : 'none known', T.W < 700 && dir > 0 ? T.W - 3 : X + dir * 12, foot + BAND() / 2 + 1, { align: T.W < 700 || side !== 'right' ? 'right' : 'left' }); }
   g.strokeStyle = C('--ink-3'); for (const c of L().cols) { const x = px(c.x); if (x < r.l || x > r.r) continue; g.beginPath(); g.moveTo(x, r.b); g.lineTo(x, r.b + (c.n > 100 ? 7 : 4)); g.stroke(); }
   g.globalAlpha = 1;
 }
@@ -201,7 +201,7 @@ function reticle() {
 }
 // ---- the names under the horizon and the tip: real elements, so they can be tapped and read out --------------------
 function labels() {
-  const S = T.scene; if (S.mode !== 'sky' || S.frame === false) { layer.replaceChildren(); return; } const r = box(), placed = [], out = []; g.font = `500 13px ${FONT}`; const y = py(LO) + BAND() + (S.drop || 0); if (py(LO) + BAND() > T.H - 20) { layer.replaceChildren(); return; }
+  const S = T.scene; if (S.mode !== 'sky' || S.frame === false) { layer.replaceChildren(); return; } const r = box(), placed = [], out = []; g.font = `500 13px ${FONT}`; const y = Math.min(py(LO) + BAND(), S.interactive ? T.H - 50 : Infinity) + (S.drop || 0); if (y > T.H - 20) { layer.replaceChildren(); return; }      // close up, the names stay at the foot of the sky
   const cols = [...L().cols].sort((a, b) => b.n - a.n), side = (nm, x) => { const w = g.measureText(nm).width + 16; return [x - w / 2, x + w / 2]; }, big = cols.filter(c => c.n >= 60 && px(c.x) >= r.l && px(c.x) <= r.r + 1).map(c => [c, side(c.m.short, px(c.x))]);   // a large metro always keeps room for its short name
   for (const c of cols) { const x = px(c.x); if (x < r.l || x > r.r + 1) continue; for (const nm of [c.m.name, c.m.short]) { const b = side(nm, x); if (b[0] < 0 || b[1] > T.W || nm !== c.m.short && big.some(([o, q]) => o !== c && b[0] < q[1] && b[1] > q[0]) || placed.some(p => b[0] < p[1] && b[1] > p[0])) continue; if (nm === c.m.short && c.n < 60) break; placed.push(b); out.push([c, nm, x]); break; } }
   if (!out.length) { const mid = (T.cam.u0 + T.cam.u1) / 2, c = [...L().cols].sort((a, b) => Math.abs(a.x - mid) / a.hw - Math.abs(b.x - mid) / b.hw)[0]; if (c) out.push([c, c.m.name, (r.l + r.r) / 2]); }          // between two names, the nearest metro still says where this is
@@ -218,10 +218,10 @@ const reach = s => s.a > (T.scene.lit ? .2 : .03);
 function near(e) { const b = canvas.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; let best = null, d = (e.pointerType === 'touch' ? 24 : 13) ** 2; for (const s of SKY.stars) { if (!reach(s)) continue; const q = (s.x - x) ** 2 + (s.y - y) ** 2 - (s.on && T.scene.lit ? 40 : 0); if (q < d) { d = q; best = s; } } for (const s of T.extras) { if (s.dying) continue; const q = (s.xx - x) ** 2 + (s.yy - y) ** 2; if (q < d) { d = q; best = s; } } return best; }
 const touches = new Map(); let drag = null, settle = 0;
 function live0() { tip(null); targets(); for (const s of SKY.stars) { s.x0 = s.x1; s.y0 = s.y1; s.a0 = s.a1; s.r0 = s.r1; } if (typeof T.scene.extras === 'function') T.extras = T.scene.extras().map(e => ({ ...e, x1: e.x, y1: e.y, a1: e.a ?? 1, r1: e.r ?? 3, h: 0 })); figs(); T.dur = 0; cancelAnimationFrame(T.raf); labels(); paint(1); clearTimeout(settle); settle = setTimeout(() => { if (!T.scene) return; if (T.scene.haze !== false) T.haze = haze(); T.scene.oncam?.(T.scene.mode === 'map' ? T.map : T.cam); paint(1); }, 140); }
-// Zooming in stops where fewer than eight stars would be left to look at.
-const enough = (x, y, k) => { const r = box(), x0 = x - (x - r.l) / k, x1 = x + (r.r - x) / k, y0 = y - (y - r.t) / k, y1 = y + (r.b - y) / k; let n = 0; for (const s of SKY.stars) if (reach(s) && s.x1 > x0 && s.x1 < x1 && s.y1 > y0 && s.y1 < y1 && ++n > 7) return true; return false; };
+// Zooming in stops where fewer than eight stars would be left to look at; on the map, where none would.
+const enough = (x, y, k, min = 8) => { const r = box(), x0 = x - (x - r.l) / k, x1 = x + (r.r - x) / k, y0 = y - (y - r.t) / k, y1 = y + (r.b - y) / k; let n = 0; for (const s of SKY.stars) if (reach(s) && s.x1 > x0 && s.x1 < x1 && s.y1 > y0 && s.y1 < y1 && ++n >= min) return true; return false; };
 function zoomAt(x, y, k) {
-  if (k > 1 && T.scene.mode === 'sky' && !enough(x, y, k)) return;
+  if (k > 1 && !enough(x, y, k, T.scene.mode === 'map' ? 1 : 8)) return;
   const r = box(); if (T.scene.mode === 'map') { const m = T.map, h = mapHome(), n = clamp(m.k * k, h.k * .8, h.k * 900), lon = m.x + (x - (r.l + r.r) / 2) / .857 / m.k, lat = m.y - (y - (r.t + r.b) / 2) / m.k; T.map = { k: n, x: lon - (x - (r.l + r.r) / 2) / .857 / n, y: lat + (y - (r.t + r.b) / 2) / n }; return live0(); }
   const c = T.cam, f = fullCam(), a = (x - r.l) / (r.r - r.l), b = 1 - (y - r.t) / (r.b - BAND() - r.t), du = clamp((c.u1 - c.u0) / k, .004, 1), dv = clamp((c.v1 - c.v0) / k, .12, f.v1 - f.v0), u = c.u0 + a * (c.u1 - c.u0), v = c.v0 + b * (c.v1 - c.v0); T.cam = keep({ u0: u - a * du, u1: u - a * du + du, v0: v - b * dv, v1: v - b * dv + dv }); live0();
 }

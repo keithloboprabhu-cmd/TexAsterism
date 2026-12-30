@@ -9,7 +9,7 @@ A public, free, static web dashboard of the Texas startup economy, built only fr
 startups, investors and the money between them from 2015 to now. Every number opens the records and source
 links behind it. It says "tracked", never "all".
 
-## Where it stands (28 Dec 2026)
+## Where it stood (28 Dec 2026; the figures of today are in the README)
 
 - **Data:** 2,966 tracked startups (740 verified by two independent kinds of source), 2,666 more held back as
   unconfirmed, 1,870 investors (175 based in Texas), $62.1B equity across 7,571 rounds, 3,146 federal and

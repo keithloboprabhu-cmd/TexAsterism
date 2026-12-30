@@ -8,7 +8,7 @@ A dashboard of the Texas startup ecosystem, built only from public sources: who 
 
 Asterism (formerly Caprock and Wildcatter; the repository and Python package keep the old name). The front page is a night sky: every tracked startup is a star above the Texas horizon, placed west to east by metro and raised by the equity it has taken in, with filters for metro, industry, equity raised, date and investor above it. The same results show as a map, a table or round sizes. Tested findings sit under Issues, each with its counts, doubts and records. A command bar opens on Ctrl or Cmd K. The interface follows [DESIGN.md](DESIGN.md).
 
-As of December 30, 2026 it tracks **3,454 startups**, **2,400 investors** (250 based in Texas) and **$53.4B** in equity raised since 2015. Another $3.3B was announced without any source saying it was equity, so it is counted apart. [CORRECTIONS.md](CORRECTIONS.md) says what was wrong before. "Tracked" means found in public sources. It misses a lot, and the [Coverage page](COVERAGE.md) says how much.
+As of December 30, 2026 it tracks **3,446 startups**, **2,498 investors** (261 based in Texas) and **$55.7B** in equity raised since 2015. Another $4.3B was announced without any source saying it was equity, so it is counted apart. [CORRECTIONS.md](CORRECTIONS.md) says what was wrong before. "Tracked" means found in public sources. It misses a lot, and the [Coverage page](COVERAGE.md) says how much.
 
 ## See it run
 
@@ -21,12 +21,12 @@ Open http://localhost:8000. Nothing needs installing, because the built data is 
 
 **A three-minute demo**
 
-1. On the map, press **Play** and watch the state fill in from 2015.
-2. Click the number of startups in the headline. The records behind it open on the right, each with its sources.
-3. Set **Metro** to Houston and **Industry** to Energy & climate, then copy the address. The link holds the filters.
-4. Open **Capital flow**, then any arc, to see the investor and startup pairs in it.
-5. Open **Metro face-off** and switch to per 100,000 people.
-6. Open **Investors**, then **For your raise**, and type what you are raising.
+1. On the sky, press **Years** and watch the state fill in from 2015. Click any star.
+2. Set **Metro** to Houston and **Industry** to Energy & climate, then copy the address. The link holds the filters. Click any number to open its records.
+3. Press `/` and ask in plain words: "austin startups founded since 2024 with no investor".
+4. Search for an investor, then **Co-investors** and **Path to…**.
+5. Open **Investors**, then **For your raise**, and type what you are raising.
+6. Open **Issues** for the week, and **Findings** for what held up when tested.
 
 | Capital flow | Metro face-off |
 |---|---|
@@ -38,10 +38,10 @@ Open http://localhost:8000. Nothing needs installing, because the built data is 
 
 These describe the tracked records. They are not causes, and they are not advice.
 
-- **Most of the money has no named investor.** Rounds worth 59% of tracked equity name nobody, mostly because Form D does not ask.
-- **Bigger rounds bring outside money.** Among rounds with an investor we can place, 61% of those under $5M had someone from outside Texas, against 95% of those of $50M or more.
-- **Austin leads per person by a wide margin:** 45 tracked startups per 100,000 people, against 11 in Dallas–Fort Worth and 8 in Houston. College Station is second at 12.
-- **Money has come back since 2024.** Tracked equity peaked at $11.0B in 2021, fell to $4.7B in 2024, and reached $10.1B so far in 2026, much of it in a few very large rounds.
+- **Most of the money names an investor, most of the rounds do not.** Rounds worth 23% of tracked equity name nobody, but three in four rounds do not, mostly because Form D does not ask.
+- **Bigger rounds bring outside money.** Among rounds with an investor we can place, 67% of those under $5M had someone from outside Texas, against 98% of those of $50M or more.
+- **Austin leads per person by a wide margin:** 53 tracked startups per 100,000 people, against 12 in Dallas–Fort Worth and 10 in Houston. College Station is second at 13.
+- **Money has come back since 2024.** Tracked equity was $7.9B in 2021, fell to $4.2B in 2024, and reached $11.3B so far in 2026, much of it in a few very large rounds.
 - **Nine in ten tracked startups are in three metros.** Outside them, research awards are often the only public record.
 
 ## How it works
@@ -64,7 +64,7 @@ flowchart LR
 | `site` | the whole website |
 | `pipeline/tests`, `tests/e2e` | rule tests, data checks, browser test |
 
-Rebuild everything offline in about 40 seconds:
+Rebuild everything offline in about 80 seconds:
 
 ```bash
 pip install -r requirements.txt
@@ -78,10 +78,10 @@ To refresh the sources, put a command such as `fetch formd` in `ops/request.txt`
 ## Limits
 
 - An AI read the news, labelled the test pairs and checked the samples. No person has reviewed them. Every fact links to its source.
-- On two published lists it never collects from, it had 5 of 49 and 17 of 38 names.
+- On four published lists it never collects from, it had 7 of 49, 17 of 38, 24 of 29 and 8 of 42 names. Young companies are the weak spot.
 - Out-of-state investors are undercounted, because Texas portfolio pages are the ones read in full.
 - News rounds do not refresh by themselves. Federal filings and portfolio pages do.
-- Industry tags come from keyword rules and are approximate.
+- Industries were read from text for seven startups in ten; a second reader agreed on 115 of 120. The rest come from the box a filing ticks, or are not classified.
 
 Read more: [METHODOLOGY](METHODOLOGY.md), [DECISIONS](DECISIONS.md), [WALKTHROUGH](WALKTHROUGH.md), [SPEC](SPEC.md), [STATUS](STATUS.md), [BACKLOG](BACKLOG.md).
 

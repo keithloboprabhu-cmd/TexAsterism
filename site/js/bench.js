@@ -1,7 +1,7 @@
 // Round benchmarks: where a round sits among tracked rounds of the same stated stage, industry and period.
 // One rule for who is compared, used by the startup page, by Explore and by the tests. Equity only: debt, grants and
 // money whose kind no source states never enter, and a round whose source states no stage cannot be compared.
-import { D, day, esc, indName, num, stageName, usd } from './core.js';
+import { D, dateText, day, esc, indName, num, stageName, usd } from './core.js';
 // the store these rounds are counted from: today's, or the record at a moment (then.js)
 let B = D;
 export const countFrom = store => { B = store; };
@@ -38,7 +38,7 @@ export const sizesHref = (g, at) => `#/explore?a.subject=rounds&a.stage=${g.stag
 
 // ---- records -----------------------------------------------------------------------------------------
 const place = (s, r) => r.amount < s.q1 ? 'Below the middle half' : r.amount > s.q3 ? 'Above the middle half' : 'In the middle half';
-export const benchItem = (r, group) => ({ name: r.co.name, href: `#/startup/${r.co.id}`, meta: [day(r.date), stageName(r.stage), indName(r.co.inds[0])].join(', '), amount: usd(r.amount), n: r.amount, url: r.url, rk: `${r.co.id}|${r.date}`, group });
+export const benchItem = (r, group) => ({ name: r.co.name, href: `#/startup/${r.co.id}`, meta: [dateText(r), stageName(r.stage), indName(r.co.inds[0])].join(', '), amount: usd(r.amount), n: r.amount, url: r.url, rk: `${r.co.id}|${r.date}`, group });
 // what each number opens: [title, items, note, groups]
 export function benchRecords(which, g, s, r) {
   const down = [...s.rows].reverse(), name = groupName(g);
@@ -53,7 +53,7 @@ export function strip(s, { w = 640, lit = () => false, self = null, pick = false
   const L = 8, R = 8, v = s.rows.map(r => r.amount).concat(self ? [self.amount] : []), a = Math.log10(Math.min(...v)), b = Math.log10(Math.max(...v)), pad = Math.max(.06, (b - a) * .03), lo = a - pad, hi = b + pad, X = n => L + (Math.log10(n) - lo) / (hi - lo) * (w - L - R);
   let p = Math.min(11, w / 40), col; for (; p > 3; p -= .5) { col = new Map(); for (const r of s.rows) { const c = Math.floor(X(r.amount) / p); (col.get(c) || col.set(c, []).get(c)).push(r); } if (Math.max(...[...col.values()].map(c => c.length)) * p <= 110) break; }
   const tall = Math.max(...[...col.values()].map(c => c.length)) * p, top = 24, base = top + Math.max(tall, 26) + 6, h = base + 26, rad = p * .36, x1 = X(s.q1), x2 = X(s.q3), xm = X(s.median), f = n => n.toFixed(1);
-  const dots = [...col].flatMap(([c, rs]) => [...rs].sort((m, n) => lit(n) - lit(m)).map((r, i) => `<circle class="${lit(r) ? 'on' : ''}" ${pick ? `data-at="${esc(r.co.id)}"` : ''} cx="${f((c + .5) * p)}" cy="${f(base - 4 - (i + .5) * p)}" r="${f(rad)}"><title>${esc(`${r.co.name}, ${usd(r.amount)}, ${day(r.date)}`)}</title></circle>`)).join('');
+  const dots = [...col].flatMap(([c, rs]) => [...rs].sort((m, n) => lit(n) - lit(m)).map((r, i) => `<circle class="${lit(r) ? 'on' : ''}" ${pick ? `data-at="${esc(r.co.id)}"` : ''} cx="${f((c + .5) * p)}" cy="${f(base - 4 - (i + .5) * p)}" r="${f(rad)}"><title>${esc(`${r.co.name}, ${usd(r.amount)}, ${dateText(r)}`)}</title></circle>`)).join('');
   const ticks = []; for (let d = 3; d <= 11; d++) for (const m of [1, 2, 5]) { const n = m * 10 ** d; if (Math.log10(n) >= lo && Math.log10(n) <= hi) ticks.push(n); } const shown = []; for (const t of ticks.filter(t => /^1/.test(String(t))).concat(ticks.filter(t => !/^1/.test(String(t))))) if (X(t) > 14 && X(t) < w - 14 && shown.every(o => Math.abs(X(o) - X(t)) > 46)) shown.push(t);
   const right = xm > w * .7, mine = self ? X(self.amount) : 0;
   return `<svg class="strip" viewBox="0 0 ${w} ${f(h)}" role="img" aria-label="${esc(`${num(s.n)} rounds by size. Median ${usd(s.median)}, middle half ${usd(s.q1)} to ${usd(s.q3)}${self ? `, this round ${usd(self.amount)}` : ''}.`)}"><rect class="half" x="${f(x1)}" y="${top - 4}" width="${f(Math.max(1, x2 - x1))}" height="${f(base - top + 4)}"/><line class="base" x1="0" x2="${w}" y1="${f(base)}" y2="${f(base)}"/>${dots}<line class="mid" x1="${f(xm)}" x2="${f(xm)}" y1="${top - 4}" y2="${f(base)}"/><text class="ml" x="${f(xm + (right ? -6 : 6))}" y="12" ${right ? 'text-anchor="end"' : ''}>median ${usd(s.median)}</text>${self ? `<path class="me" d="M${f(mine)} ${f(base + 1)}l5 8h-10z"><title>${esc(`${self.co.name}, ${usd(self.amount)}`)}</title></path>` : ''}${shown.map(t => `<text x="${f(X(t))}" y="${f(base + 20)}" text-anchor="middle">${usd(t)}</text>`).join('')}</svg>`;
@@ -67,9 +67,9 @@ export function benches(c) {
 export function benchHtml(c, btn, w) {
   const bs = benches(c); if (!bs.length) return '';
   return `<section class="benches"><h2>How its rounds compare</h2>${bs.map(({ r, g, s }, i) => {
-    const head = `<h3>${esc(stageName(r.stage))}, ${usd(r.amount)} <span>${day(r.date)}</span></h3>`, who = `<a href="#/match?stage=${g.stage}${g.ind === 'any' ? '' : `&industry=${g.ind}`}&size=${Math.round(r.amount)}">Investors in rounds like it</a>`, among = `other ${esc(stageName(g.stage))} ${s.n === 1 ? 'round' : 'rounds'} in ${esc(industry(g))} ${esc(period(g))}`;
+    const head = `<h3>${esc(stageName(r.stage))}, ${usd(r.amount)} <span>${dateText(r)}</span></h3>`, who = `<a href="#/match?stage=${g.stage}${g.ind === 'any' ? '' : `&industry=${g.ind}`}&size=${Math.round(r.amount)}">Investors in rounds like it</a>`, among = `other ${esc(stageName(g.stage))} ${s.n === 1 ? 'round' : 'rounds'} in ${esc(industry(g))} ${esc(period(g))}`;
     if (s.n >= MIN) { const under = s.rows.filter(x => x.amount < r.amount).length; return `<div class="bench">${head}<p>Larger than ${under ? btn(`${i}.under`, num(under)) : 'none'} of the ${btn(`${i}.all`, num(s.n))} ${among}. Median ${btn(`${i}.median`, usd(s.median))}, middle half ${btn(`${i}.half`, `${usd(s.q1)} to ${usd(s.q3)}`)}. ${who}</p>${strip(s, { w, self: r })}</div>`; }
-    return `<div class="bench few">${head}<p>${s.n ? `${btn(`${i}.all`, num(s.n))} ${among}: too few to compare.` : `No ${among}.`}${g.ind === 'any' ? '' : ` <a href="${sizesHref({ ...g, ind: 'any' }, c.id)}">Compare across industries</a>.`} ${who}</p></div>`; }).join('')}</section>`;
+    return `<div class="bench few">${head}<p>${s.n ? `${btn(`${i}.all`, num(s.n))} ${among}: too few to compare.` : `No ${among}.`}${g.ind === 'any' ? '' : ` <a href="${sizesHref({ ...g, ind: 'any' }, c.id)}">Compare across industries</a>`}</p></div>`; }).join('')}</section>`;
 }
 // a record list opened from that section: key is "<round>.<which>"
 export function benchOpen(c, key) { const [i, which] = key.split('.'), b = benches(c)[+i]; return b && b.s.n ? benchRecords(which, b.g, b.s, b.r) : null; }
@@ -77,11 +77,12 @@ export function benchOpen(c, key) { const [i, which] = key.split('.'), b = bench
 // ---- the group an Explore answer is set among -------------------------------------------------------------
 const commonest = xs => { const m = new Map(); for (const x of xs) m.set(x, (m.get(x) || 0) + 1); return [...m].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])))[0]?.[0]; };
 // f: the filters of the request; rounds: the equity rounds of its answer. What the request names is kept; what it
-// leaves open is taken from the answer: its latest stage-stated year, then its commonest stage, then industry.
+// leaves open is taken from the answer: its latest stage-stated year, then its commonest stage. No industry is
+// assumed: rounds in any industry are compared until the request names one.
 export function groupFor(f, rounds) {
   let rs = rounds.filter(fits); if (!rs.length) return null; const as = B.meta.as_of, one = (l, ok = () => true) => l?.length === 1 && ok(l[0]) ? l[0] : null;
   const last = Math.max(...rs.map(r => r.year)), span = f.date ? { from: f.date.from || rs.map(r => r.date).sort()[0].slice(0, 4) + '-01-01', to: f.date.to || `${as.slice(0, 4)}-12-31` } : { from: `${last - 2}-01-01`, to: `${last}-12-31` };
   const near = rs.filter(r => r.date >= span.from && r.date <= span.to); if (near.length) rs = near;
-  const stage = one(f.stages, s => !VAGUE.has(s)) || commonest(rs.map(r => r.stage)), at = rs.filter(r => r.stage === stage), ind = one(f.inds, known) || commonest(at.map(r => main(r.co)).filter(known)) || 'any', g = { stage, ind, ...span };
-  return !one(f.inds, known) && ind !== 'any' && pool(g).length < MIN ? { ...g, ind: 'any' } : g;
+  const stage = one(f.stages, s => !VAGUE.has(s)) || commonest(rs.map(r => r.stage)), ind = one(f.inds, known) || 'any';
+  return { stage, ind, ...span };
 }

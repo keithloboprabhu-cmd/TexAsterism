@@ -11,6 +11,7 @@ import pytest
 from wildcatter import config
 from wildcatter import insight_stats as st
 from wildcatter import insights as ins
+from wildcatter import rounds
 from wildcatter.insights import Candidate, Data, Measure, Side, View
 
 CUTOFF = date(2026, 9, 30)
@@ -314,8 +315,8 @@ def test_no_finding_claims_a_first_round_of_some_size():
 
 
 def test_a_month_only_date_cannot_decide_an_order():
-    assert ins.date_precision("month only. 775M primary plus 225M secondary purchase") == "month" and ins.date_precision("restated; 2021 (year only)") == "year"
-    assert ins.date_precision("June 2015 (month precision)") == "month" and ins.date_precision("") == "day"
+    assert rounds.date_precision("month only. 775M primary plus 225M secondary purchase") == "month" and rounds.date_precision("restated; 2021 (year only)") == "year"
+    assert rounds.date_precision("June 2015 (month precision)") == "month" and rounds.date_precision("") == "day"
     may = {"date": date(2026, 5, 1), "precision": "month"}
     assert ins.latest_possible(may) == date(2026, 5, 31)
     assert ins.placed(may, date(2026, 5, 15)) is None                 # some day in May: before or after the 15th cannot be said

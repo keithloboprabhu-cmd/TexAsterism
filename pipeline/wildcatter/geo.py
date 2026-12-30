@@ -63,7 +63,7 @@ METRO_FILE = config.EXTRACTS / "geo_metros.json"
 US_PLACE_FILE = config.EXTRACTS / "geo_place_us.parquet"
 
 # Investor regions used by Capital Flow. Texas investors are split by metro instead.
-BAY_AREA = {"san francisco", "palo alto", "menlo park", "mountain view", "san mateo", "redwood city", "oakland",
+BAY_AREA = {"san francisco", "san francisco bay area", "palo alto", "menlo park", "mountain view", "san mateo", "redwood city", "oakland",
             "san jose", "sunnyvale", "berkeley", "burlingame", "los altos", "woodside", "santa clara", "cupertino",
             "emeryville", "south san francisco", "sausalito", "mill valley", "san carlos", "atherton", "portola valley",
             "los gatos", "foster city", "san rafael", "walnut creek", "larkspur", "tiburon", "campbell", "milpitas",

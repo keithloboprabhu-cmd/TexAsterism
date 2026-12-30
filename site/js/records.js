@@ -28,7 +28,7 @@ export function sourced(S, rk, amount, url) {
   const e = S?.[rk]; if (!e) return url ? [{ url, label: /sec\.gov/.test(url) ? 'Form D' : 'source' }] : [];
   const list = e[2].map(([k, u, a]) => ({ url: u, label: KIND[k] || 'source', a })), near = (a, b) => a != null && b != null && Math.abs(a - b) <= Math.max(1, Math.abs(b) * .005);
   const i = amount != null ? list.findIndex(x => near(x.a, amount)) : -1, first = i >= 0 ? list[i] : null, rest = list.filter(x => x !== first);
-  return [...(first ? [{ ...first, a: null }] : []), ...rest.map(x => ({ ...x, other: !!first || amount != null }))];
+  return [...(first ? [{ ...first, a: null }] : []), ...rest.map(x => ({ ...x, a: near(x.a, amount) ? null : x.a, other: !!first || amount != null }))];
 }
 const links = ls => ls.map(l => safe(l.url) ? `<a href="${safe(l.url)}" target="_blank" rel="noopener"${l.other ? ' class="also"' : ''}>${esc(l.label)}${l.other && l.a != null ? `, which says ${usd(l.a)}` : ''}</a>` : '').join('');
 

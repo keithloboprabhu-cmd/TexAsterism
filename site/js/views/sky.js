@@ -5,7 +5,7 @@
 //   ring        acquired, public, closed or moved away
 // An investor's tracked portfolio draws as a constellation. So does what the filters leave, when there are few enough
 // stars to read: a figure for each industry or metro picked. The year control replays the sky filling in.
-import { D, F, HASH, badge, css, day, esc, group, href, indName, metroName, num, sel, still, sum, typeLabel, uniq, usd } from '../core.js';
+import { D, F, HASH, badge, css, dateText, esc, group, href, indName, metroName, num, sel, still, sum, typeLabel, uniq, usd } from '../core.js';
 import { openLedger } from '../ui.js';
 
 const PROFILE = [[0, 30], [.2, 30], [.215, 20], [.27, 20], [.285, 11], [.5, 11], [.512, 6], [.74, 6], [.752, 2], [1, 2]];   // the caprock, stepping down to the coast
@@ -109,7 +109,7 @@ function draw() {
   // altitude lines
   g.font = `12px ${sans}`; g.textBaseline = 'middle'; g.lineWidth = 1;
   for (const a of [1e5, 1e6, 1e7, 1e8, 1e9, 1e10]) { const y = Math.round(geo.y(a)) + .5; if (y < geo.top - 2) break; g.strokeStyle = line; g.beginPath(); g.moveTo(geo.l, y); g.lineTo(W - geo.r, y); g.stroke(); g.fillStyle = ink3; g.textAlign = 'right'; g.fillText(usd(a), geo.l - 10, y); }
-  g.textAlign = 'right'; g.fillStyle = ink3; g.fillText('none', geo.l - 10, geo.floor + 16); g.textAlign = 'left'; g.fillText('Equity raised', geo.l, geo.top - 14);
+  g.textAlign = 'right'; g.fillStyle = ink3; g.fillText('none known', geo.l - 10, geo.floor + 16); g.textAlign = 'left'; g.fillText('Equity raised', geo.l, geo.top - 14);
   // constellations
   const shown = [...pins, ...(peek != null && !pins.includes(peek) ? [peek] : [])], member = new Set();
   shown.forEach(i => {
@@ -186,7 +186,7 @@ function dock() {
     list.innerHTML = rows.map(({ v, n }) => { const k = pins.indexOf(v.i); return `<li><button class="row" data-v="${v.i}" aria-pressed="${k >= 0}">${k >= 0 ? `<i style="background:var(${SERIES[k % 3]})"></i>` : ''}<span><b>${esc(v.name)}</b><small>${esc([typeLabel[v.typeName], v.tx ? v.city || 'Texas' : v.region !== 'Unknown' ? v.region : ''].filter(Boolean).join(', '))}</small></span><em>${num(n)}</em></button></li>`; }).join('') || '<li class="muted none">No investor by that name has a link in these filters.</li>';
   } else {
     const rs = S.equity.filter(r => r.date && r.date <= D.meta.as_of && r.year <= year && byI.has(r.co.i)).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 40);
-    list.innerHTML = rs.map(r => `<li><button class="row" data-c="${r.co.i}"><span><b>${esc(r.co.name)}</b><small>${day(r.date)}</small></span><em>${usd(r.amount)}</em></button></li>`).join('') || '<li class="muted none">No dated raises in these filters.</li>';
+    list.innerHTML = rs.map(r => `<li><button class="row" data-c="${r.co.i}"><span><b>${esc(r.co.name)}</b><small>${dateText(r)}</small></span><em>${usd(r.amount)}</em></button></li>`).join('') || '<li class="muted none">No dated raises in these filters.</li>';
   }
 }
 function card() {

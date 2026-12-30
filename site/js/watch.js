@@ -11,12 +11,12 @@ export const find = (k, id) => (k === 'startup' ? D.byId : D.invById).get(id) ||
 export function facts(k, id) {
   const x = find(k, id), out = []; if (!x) return out;
   if (k === 'startup') {
-    for (const r of x.rounds.filter(inTime)) out.push({ key: `r${r.date}|${r.amount}|${r.kind}`, date: r.date, text: `${up(round(r))}, ${sum(r)}`, url: r.url, inv: r.investors.map(i => D.investors[i].id) });
-    for (const g of x.grantRows.filter(inTime)) out.push({ key: `g${g.date}|${g.amount}|${g.agency}`, date: g.date, text: `Public award, ${g.amount ? usd(g.amount) : 'amount not stated'}${g.agencyName ? `, ${g.agencyName}` : ''}` });
-    for (const e of x.exits.filter(inTime)) out.push({ key: `x${e.type}|${e.date}`, date: e.date, text: e.label || up(String(e.type).replace(/_/g, ' ')), url: e.url });
+    for (const r of x.rounds.filter(inTime)) out.push({ key: `r${r.date}|${r.amount}|${r.kind}`, date: r.date, exact: r.exact, text: `${up(round(r))}, ${sum(r)}`, url: r.url, inv: r.investors.map(i => D.investors[i].id) });
+    for (const g of x.grantRows.filter(inTime)) out.push({ key: `g${g.date}|${g.amount}|${g.agency}`, date: g.date, exact: g.exact, text: `Public award, ${g.amount ? usd(g.amount) : 'amount not stated'}${g.agencyName ? `, ${g.agencyName}` : ''}` });
+    for (const e of x.exits.filter(inTime)) out.push({ key: `x${e.type}|${e.date}`, date: e.date, exact: e.exact, text: e.label || up(String(e.type).replace(/_/g, ' ')), url: e.url });
     for (const v of new Set(x.links.map(l => l.inv))) out.push({ key: `l${v.id}`, date: null, text: `${v.name} is on its record`, go: `#/investor/${v.id}`, link: v.id });
   } else {
-    for (const r of D.rounds.filter(r => r.investors.includes(x.i) && r.co.label < 2 && inTime(r))) out.push({ key: `r${r.co.id}|${r.date}|${r.amount}`, date: r.date, text: `${r.co.name}, ${round(r)}, ${sum(r)}${r.leads.includes(x.i) ? ', led' : ''}`, go: `#/startup/${r.co.id}`, url: r.url, inv: [r.co.id] });
+    for (const r of D.rounds.filter(r => r.investors.includes(x.i) && r.co.label < 2 && inTime(r))) out.push({ key: `r${r.co.id}|${r.date}|${r.amount}`, date: r.date, exact: r.exact, text: `${r.co.name}, ${round(r)}, ${sum(r)}${r.leads.includes(x.i) ? ', led' : ''}`, go: `#/startup/${r.co.id}`, url: r.url, inv: [r.co.id] });
     for (const c of new Set(x.links.map(l => l.co))) if (c.label < 2) out.push({ key: `l${c.id}`, date: null, text: `${c.name} is on its record`, go: `#/startup/${c.id}`, link: c.id });
   }
   return out.sort((a, b) => (b.date || '').localeCompare(a.date || '')).map(f => ({ ...f, key: mark(f.key) }));

@@ -20,7 +20,7 @@ Asterism is a night sky of the Texas startup economy: every star is a company we
 
 > Subject: a map of Texas startups you can check
 >
-> I built a free site that tracks 3,469 Texas startups and 2,499 investors from public records only: SEC filings, federal awards, investors' own pages and the press.
+> I built a free site that tracks 3,446 Texas startups and 2,498 investors from public records only: SEC filings, federal awards, investors' own pages and the press.
 >
 > Type your firm's name. You get your portfolio as a constellation, who you invest beside most, and which of your companies raised lately. Every number opens its records.
 >
@@ -28,9 +28,9 @@ Asterism is a night sky of the Texas startup economy: every star is a company we
 
 ## To a reporter
 
-> Subject: 235 Texas startups raised money nobody announced
+> Subject: 231 Texas startups raised money nobody announced
 >
-> In the two years to September 30, 235 Texas startups told the SEC about 293 share sales for which we found no funding announcement in any source we read. The list is open, with a link to each filing.
+> In the two years to September 30, 231 Texas startups told the SEC about 288 share sales for which we found no funding announcement in any source we read. The list is open, with a link to each filing.
 >
 > It comes from Asterism, a free site that tracks the Texas startup economy from public records. The method, the limits and a public list of what we got wrong are on the site and in the repository.
 >
@@ -44,7 +44,7 @@ Asterism is a night sky of the Texas startup economy: every star is a company we
 >
 > Filter to your industry and the stars draw themselves into a shape. Click one and see who backed it, when, and the record that says so.
 >
-> 3,469 startups, 2,499 investors, public sources only. Free, no login.
+> 3,446 startups, 2,498 investors, public sources only. Free, no login.
 
 ## Questions you will get
 

@@ -5,7 +5,7 @@ const $ = s => document.querySelector(s);
 const DEST = [['explore', 'Explore'], ['investors', 'Investors'], ['issues', 'Issues']];
 // Where every older page lives now. Each keeps its own address.
 export const SUB = {
-  explore: [['explore', 'Sky'], ['industries', 'Industries'], ['metros', 'Metros'], ['map', 'Street addresses']],
+  explore: [['explore', 'Sky'], ['industries', 'Industries'], ['metros', 'Metros'], ['map', 'Addresses']],
   investors: [['investors', 'Directory'], ['match', 'For your raise'], ['network', 'Co-investors'], ['flow', 'Capital flow']],
   issues: [['issues', 'By week'], ['pulse', 'Latest rounds'], ['insights', 'Findings'], ['stories', 'Stories']],
 };

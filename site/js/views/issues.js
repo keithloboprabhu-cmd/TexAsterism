@@ -2,7 +2,7 @@
 import { SKY, loadSky } from '../sky.js';
 import { fullCam, stage, starTip } from '../stage.js';
 import { bare, openRec, recKey, records, shut } from '../records.js';
-import { KIND, change, host, issueOf, loadChanges, loadIndex, loadIssue, long, num, plural, short, sold, sought, source, shift, span, stage as stageName, text, usd, what, who } from '../issue.js';
+import { KIND, change, host, issueOf, loadChanges, loadIndex, loadIssue, long, monthOf, num, plural, short, sold, sought, source, shift, span, stage as stageName, text, usd, what, who } from '../issue.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])), cap = s => s ? s[0].toUpperCase() + s.slice(1) : '';
 let root, P, IX, was = '';
@@ -19,9 +19,10 @@ const part = (t, html) => html ? `<section><h2>${t}</h2>${html}</section>` : '';
 const startup = r => `${co(r)}<span>${place(r)}</span>`;
 
 // ---- the weeks, one bar each -----------------------------------------------------------------------------------
+const late = r => !!P?.formd_through && r.issue && shift(r.issue, -1) > P.formd_through;       // a week the SEC filings read so far do not reach
 function strip() {
   const max = Math.max(1, ...IX.rows.map(r => r.rounds));
-  return `<nav class="weeks" aria-label="Issues by week">${IX.rows.map((r, i) => `<a href="#/issues/${r.issue}" tabindex="-1" ${r.issue === P?.issue ? 'aria-current="page"' : ''} title="${span(shift(r.issue, -7), shift(r.issue, -1))}: ${plural(r.rounds, 'round')}" ${!i || r.issue.slice(0, 4) !== IX.rows[i - 1].issue.slice(0, 4) ? `data-y="${r.issue.slice(0, 4)}"` : ''}><i style="height:${Math.max(4, 100 * r.rounds / max).toFixed(0)}%"></i></a>`).join('')}</nav>`;
+  return `<nav class="weeks" aria-label="Issues by week">${IX.rows.map((r, i) => `<a href="#/issues/${r.issue}" tabindex="-1" ${r.issue === P?.issue ? 'aria-current="page"' : ''} ${late(r) ? `class="late"${late(IX.rows[i - 1] || {}) ? '' : ' data-f="News only"'}` : ''} title="${span(shift(r.issue, -7), shift(r.issue, -1))}: ${plural(r.rounds, 'round')}${late(r) ? ', from news alone' : ''}" ${!i || r.issue.slice(0, 4) !== IX.rows[i - 1].issue.slice(0, 4) ? `data-y="${r.issue.slice(0, 4)}"` : ''}><i style="height:${Math.max(4, 100 * r.rounds / max).toFixed(0)}%"></i></a>`).join('')}</nav>`;
 }
 const arrow = d => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="${d > 0 ? 'M9 5l7 7-7 7' : 'M15 5l-7 7 7 7'}" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const beside = d => { const i = IX.rows.findIndex(r => r.issue === P?.issue) + d; return IX.rows[i]?.issue; };
@@ -40,13 +41,14 @@ const fix = x => x[2] === 'added' ? `added, ${side(x[7], x[8])}` : ['gone', 'joi
 function page() {
   const p = P, n = p.raised.length;
   root.innerHTML = `<header class="ihead"><div class="sheet"></div><div class="who"><p class="dateline">${turn(-1, 'Week before')}${turn(1, 'Week after')}</p><h1 tabindex="-1">${span(p.from, p.to)}</h1>
-      <p class="figs"><span>${n ? btn('rounds', plural(n, 'round')) : 'No rounds'}</span>${p.equity ? `<span>${btn('eq', usd(p.equity))} equity</span>` : ''}${p.unstated ? `<span>${btn('un', usd(p.unstated))} mixed or not stated</span>` : ''}${p.exits.length ? `<span>${btn('exits', plural(p.exits.length, 'exit'))}</span>` : ''}${p.whole.length ? `<span>${btn('funds', plural(p.whole.length, 'fund'), 1)}</span>` : ''}${p.first.length ? `<span>${btn('first', plural(p.first.length, 'new startup'))}</span>` : ''}</p>
+      <p class="figs"><span>${n ? btn('rounds', plural(n, 'round')) : 'No rounds'}</span>${p.equity ? `<span>${btn('eq', usd(p.equity))} equity</span>` : ''}${p.unstated ? `<span>${btn('un', usd(p.unstated))} mixed or not stated</span>` : ''}${p.exits.length ? `<span>${btn('exits', plural(p.exits.length, 'exit'))}</span>` : ''}${p.month.length ? `<span>${btn('month', plural(p.month.length, 'round'))} dated only ${esc(monthOf(p))}</span>` : ''}${p.whole.length ? `<span>${btn('funds', plural(p.whole.length, 'fund'), 1)}</span>` : ''}${p.first.length ? `<span>${btn('first', plural(p.first.length, 'new startup'))}</span>` : ''}</p>
       ${p.late ? `<p class="soft">SEC filings read through ${long(p.formd_through)}</p>` : ''}
       <div class="acts"><button class="btn" data-copy aria-expanded="false">Copy as text</button><button class="btn" data-print>Print</button></div></div></header>${strip()}
     <div class="ibody">
       ${part('Rounds', list('rounds', p.raised, r => row('rounds', r, startup(r), [esc(cap(what(r))), cap(who(r, esc, inv))].filter(Boolean).join('<br>') || '<span class="un">investors not named</span>', money(r))))}
+      ${p.month.length ? part(`${monthOf(p)}, day not given`, list('month', p.month, r => row('rounds', r, startup(r), [esc(cap(what(r))), cap(who(r, esc, inv))].filter(Boolean).join('<br>') || '<span class="un">investors not named</span>', money(r)).replace(/<time .*?<\/time>/, '<time></time>'))) : ''}
       ${part('Exits', list('exits', p.exits, r => row('exits', r, startup(r), esc(r.label), r.amount ? usd(r.amount) : '')))}
-      ${part('New startups', list('first', p.first, r => row('first', r, startup(r), r.via === 'award' ? esc(r.agency) : r.kind === 'equity' ? 'First round' : `First round, ${KIND[r.kind]}`, money(r))))}
+      ${part('New startups', list('first', p.first, r => row('first', r, startup(r), r.via === 'award' ? esc(r.agency) : r.kind === 'equity' ? 'First round on record' : `First round on record, ${KIND[r.kind]}`, money(r))))}
       ${part('Funds', list('funds', p.whole, f => row('funds', f, `<span class="name">${esc(f.name)}</span><span>${esc(f.city)}</span>`, sought(f), sold(f))) + (p.deals.length ? `<p>${btn('deals', plural(p.deals.length, 'deal vehicle'), 1)}</p>` : ''))}
       ${part('Loans and other filings', list('other', p.other, r => row('rounds', r, startup(r), esc(cap(KIND[r.kind])), money(r))))}
       ${part('Awards', list('awards', p.awards, r => row('awards', r, startup(r), esc(r.agency), money(r)), 8))}
@@ -58,15 +60,15 @@ function page() {
   document.title = `${span(p.from, p.to)} · Asterism`; sky(); root.querySelector('.weeks [aria-current]')?.scrollIntoView?.({ block: 'nearest', inline: 'center' });
 }
 function sky() {
-  const ids = [...new Set([...P.raised, ...P.exits, ...P.first].map(r => r.co))], lit = new Set(ids.map(i => SKY.byId.get(i)?.n).filter(n => n != null)), host = root.querySelector('.sheet'); stage.mount(host, 'The sky with this week’s startups lit. The same names are listed below.');
+  const ids = [...new Set([...P.raised, ...P.month, ...P.exits, ...P.first].map(r => r.co))], lit = new Set(ids.map(i => SKY.byId.get(i)?.n).filter(n => n != null)), host = root.querySelector('.sheet'); stage.mount(host, 'The sky with this week’s startups lit. The same names are listed below.');
   const s = host.getBoundingClientRect(), w = root.querySelector('.who').getBoundingClientRect(), wide = innerWidth >= 860;
   stage.show({ mode: 'sky', full: wide ? .7 : .92, rect: (W, H) => W < 860 ? { l: 14, r: W - 56, t: 26, b: H - 40 } : { l: 40, r: W - 92, t: 40, b: H - 46 }, cam: fullCam(), lit, faint: .2, boost: 2, litFloor: .85, names: wide ? 10 : 4, quiet: wide ? [w.left - s.left - 24, w.top - s.top - 20, w.width + 40, w.height + 44] : null, tip: starTip, onsize: () => {}, onpick: x => { if (x) location.hash = `#/startup/${x.id}`; } }, 0);
 }
 
 // ---- the lists behind the numbers ---------------------------------------------------------------------------------
-const item = r => ({ name: r.name, href: r.co ? `#/startup/${r.co}` : '', meta: [short(r.date), r.city, r.label || r.agency || (r.kind && r.lead ? [what(r), who(r, P.name)].filter(Boolean).join(', ') : ''), r.target ? sought(r) : ''].filter(Boolean).join(', '), amount: r.amount == null ? 'not stated' : usd(r.amount), n: r.amount, url: r.src[0]?.[1] });
+const item = r => ({ name: r.name, href: r.co ? `#/startup/${r.co}` : '', meta: [P?.month.includes(r) ? monthOf(P) : short(r.date), r.city, r.label || r.agency || (r.kind && r.lead ? [what(r), who(r, P.name)].filter(Boolean).join(', ') : ''), r.target ? sought(r) : ''].filter(Boolean).join(', '), amount: r.amount == null ? 'not stated' : usd(r.amount), n: r.amount, url: r.src[0]?.[1] });
 async function showRec() {
-  const k = recKey(); if (!k || !P) return shut(); const own = { rounds: ['Rounds', P.raised], eq: ['Equity rounds', P.raised.filter(r => r.kind === 'equity')], un: ['Rounds, kind mixed or not stated', P.raised.filter(r => r.kind !== 'equity')], exits: ['Exits', P.exits], funds: ['Funds', P.whole], deals: ['Deal vehicles', P.deals], first: ['New startups', P.first], other: ['Loans and other filings', P.other], awards: ['Awards', P.awards] }[k], when = span(P.from, P.to);
+  const k = recKey(); if (!k || !P) return shut(); const own = { rounds: ['Rounds', P.raised], eq: ['Equity rounds', P.raised.filter(r => r.kind === 'equity')], un: ['Rounds, kind mixed or not stated', P.raised.filter(r => r.kind !== 'equity')], month: [P.month.length ? `${monthOf(P)}, day not given` : '', P.month], exits: ['Exits', P.exits], funds: ['Funds', P.whole], deals: ['Deal vehicles', P.deals], first: ['New startups', P.first], other: ['Loans and other filings', P.other], awards: ['Awards', P.awards] }[k], when = span(P.from, P.to);
   if (own?.[1].length) return records(own[0], when, own[1].map(item), { key: k });
   if (k === 'find' && P.finding) { const rows = P.finding.rows, flag = rows.some(r => r[5] === 1); return records(P.finding.headline, P.finding.finding, rows.map(r => ({ name: r[0], href: r[1] ? `#/startup/${r[1]}` : '', meta: [r[2], r[4]].filter(Boolean).join(', '), amount: r[3] ? usd(r[3]) : '', n: r[3], group: flag ? r[5] === 1 ? 'In the count' : 'In the total only' : undefined })), { key: k, groups: flag ? [['In the count', ''], ['In the total only', '']] : null }); }
   const [t, how] = [k[0], k.slice(2)]; if (!P.record || !/^[sc]-/.test(k)) return shut(); const id = P.issue, ch = await loadChanges(id); if (!root || P?.issue !== id || recKey() !== k) return; const title = { added: 'Added', gone: 'Removed', joined: 'Counted twice, joined', renamed: 'Renamed or joined', amount: 'Amounts corrected', kind: 'Kinds corrected', date: 'Dates corrected' }[how], sub = `${long(ch.from)} to ${long(ch.to)}`;
@@ -94,7 +96,7 @@ export async function render(main, id) {
   const me = ++seq; [IX] = await Promise.all([loadIndex(), loadSky(), css()]); if (me !== seq) return; was = bare(); main.innerHTML = '<article class="issue"></article>'; root = main.firstElementChild;
   root.onclick = e => { const t = e.target.closest('button'); if (!t) return; if (t.dataset.r) openRec(t.dataset.r); else if ('copy' in t.dataset) copy(t); else if ('print' in t.dataset) print(); };
   document.removeEventListener('keydown', keys); document.addEventListener('keydown', keys);
-  if (id === 'all') return all(); let want = id || IX.rows.at(-1)?.issue; if (!IX.rows.some(r => r.issue === want)) { const c = /^\d{4}-\d\d-\d\d$/.test(want) && !Number.isNaN(Date.parse(want)) && issueOf(want); if (!c || !IX.rows.some(r => r.issue === c)) return none(want); want = c; }
+  if (id === 'all') return all(); let want = id || (IX.rows.findLast(r => r.rounds) || IX.rows.at(-1))?.issue; if (!IX.rows.some(r => r.issue === want)) { const c = /^\d{4}-\d\d-\d\d$/.test(want) && !Number.isNaN(Date.parse(want)) && issueOf(want); if (!c || !IX.rows.some(r => r.issue === c)) return none(want); want = c; }
   const p = await loadIssue(want); if (me !== seq || !root) return; P = p; page(); showRec();
 }
 export function update(main, id) { return root && bare() === was ? showRec() : render(main, id); }

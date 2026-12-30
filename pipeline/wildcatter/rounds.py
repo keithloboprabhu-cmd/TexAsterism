@@ -120,9 +120,15 @@ def secondary_of(e) -> int | str | None:
 def date_precision(note: str) -> str:
     """How exact a collected round's date is, from the collector's note. The loader stores every date as a full day."""
     t = (note or "").lower()
-    if "year only" in t or "year approximate" in t:
+    if re.search(r"year only|year approximate|month (?:and year )?not stated|day and month not stated", t):
         return "year"
-    return "month" if "month only" in t or "month precision" in t else "day"
+    return "month" if re.search(r"month only|month precision|day not (?:stated|given|on the page)", t) else "day"
+
+
+def round_precision(when, said: list) -> str:
+    """How exact a round's date is: as exact as the most exact source that carries that date. A note on a source with no
+    date, or with another date, says nothing about this one (DECISIONS.md 144)."""
+    return min((date_precision(n) for d, n in said if d == when), key=["day", "month", "year"].index, default="day")
 
 
 def _notes(e: dict) -> str:

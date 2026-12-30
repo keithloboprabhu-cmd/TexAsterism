@@ -18,7 +18,7 @@ from datetime import date
 import pandas as pd
 
 from . import config, geo
-from .classify import classify
+from .classify import classify, load_read
 from .kinds import hold_back, listing_of, load_labels, load_listings, load_support, raised_elsewhere, relabel
 from .names import normalize_name
 from .resolve import added_sources, late_sources
@@ -198,6 +198,7 @@ def build(con) -> dict:
         rows = list(csv.DictReader(fh))
         tag_overrides = {normalize_name(r["name"]): r["tags"].split("|") for r in rows}
         tags_read = {normalize_name(r["name"]) for r in rows if r["basis"].startswith("Read on ")}      # these win over the keywords too
+    industries_read = load_read()                        # and so does what a reader chose for one record
     sisters = _sisters(con)
     filed_from = defaultdict(list)                       # where each offering was filed from, in every version of its Form D
     for first, city, state in con.execute("""SELECT f.accession, g.city, g.state FROM raw.formd f JOIN raw.formd g ON g.cik = f.cik AND (g.accession = f.accession OR g.file_num = f.file_num)
@@ -370,6 +371,10 @@ def build(con) -> dict:
         # A 2027 accelerator batch announced in 2026 was seen in 2026.
         first_seen = min(min(all_dates).year, date.today().year) if all_dates else None
         last_dated = min(max(all_dates), date.today()) if all_dates else None
+        if founded and first_seen and founded > first_seen:      # a later filing gives the year a parent or a successor was formed
+            conflicts.append({"entity_id": cid, "attribute": "founded_year", "shown": "", "rule": "left blank: later than the company's own first dated record",
+                              "candidates": json.dumps([{"value": m["founded_year"], "source": m["source"], "source_url": m["source_url"]} for m in ms if m["founded_year"]])})
+            founded = min((y for y in fy if y <= first_seen), default=None)
         sig_dates = [s[1] for s in sig if s[1]]
         # ---- money ---------------------------------------------------------------------------------
         mine, missed = decisions.get(normalize_name(ent_name[(kind, cid)]), []), []
@@ -425,7 +430,7 @@ def build(con) -> dict:
             if read["description"]:
                 description, desc_src, desc_family = read["description"], read["desc_url"], "read"
         sbir_text = " ".join(f"{e['detail'].get('title') or ''}. {(e['detail'].get('abstract') or '')[:400]}" for e in g_events[-6:])
-        text = " ".join([m["description"] or "" for m in ms] + [read["description"] if read else ""]) + " " + sbir_text
+        text = " ".join([m["description"] or "" for m in ms]) + " " + sbir_text
         hints = [m["sector_hint"] for m in ms if m["sector_hint"] and m["family"] != "federal_awards"]
         agencies = Counter(e["detail"].get("agency") for e in g_events if e["detail"].get("agency"))
         formd_groups = sorted({e["detail"].get("industry_group") for e in events if e["type"] == "formd" and e["detail"].get("industry_group")})
@@ -434,6 +439,9 @@ def build(con) -> dict:
         if named in tag_overrides and (tags == ["other"] or named in tags_read):
             tags = tag_overrides[named]
             why = {t: ["tagged by hand from a page" if named in tags_read else "tagged by hand, no source text"] for t in tags}
+        if cid in industries_read or named in industries_read:
+            tags = industries_read.get(cid) or industries_read[named]
+            why = {t: ["read from the text on file"] for t in tags}
         # ---- the definition ----------------------------------------------------------------------------
         n_sbir = sum(1 for e in g_events if (e["subtype"] or "").startswith(("sbir", "sttr")))
         sbir_years = sorted({_year(e["event_date"]) for e in g_events if e["event_date"]})

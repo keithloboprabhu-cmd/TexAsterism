@@ -169,7 +169,7 @@ def blocks(recs: list[dict]) -> dict[str, list[int]]:
         if len(r["sqcore"]) >= 8:
             keys.add("f:" + r["sqcore"][:6] + ":" + (r["state"] or "?"))
         for k in keys:
-            if len(k) > 4:
+            if len(k) > 4 or r.get("alias") and k == "n:" + r["sq"]:
                 b[k].append(i)
     return b
 
@@ -303,6 +303,8 @@ def score_investor_pair(a: dict, b: dict) -> tuple[float, str, dict]:
     """Investor names form a small, mostly unique universe, so an identical house name is enough;
     names that share only a first word ('Highland Capital Partners' / 'Highland Capital Management') are not."""
     s, rule, ev = score_pair(a, b)
+    if a["norm"] == b["norm"] and (a.get("alias") or b.get("alias")):          # a curated alias says so, however short the name
+        return 0.95, "investor_alias", ev
     if s >= ACCEPT and not rule.startswith("core_name"):
         return s, rule, ev
     s = min(s, 0.75)
@@ -395,9 +397,11 @@ def run(con, kind: str = "company") -> dict:
             r["dist"] = _distinctive(r["core"])
     if kind == "investor":
         al = load_investor_aliases()
+        known = set(al.values())
         for r in recs:
+            r["alias"] = r["norm"] in known
             if r["norm"] in al:
-                r["norm"] = al[r["norm"]]
+                r["norm"], r["alias"] = al[r["norm"]], True
                 r["sq"] = squash(r["norm"])
     same = load_same() if kind == "company" else {}
     named = {x: r["name"] for r in same.values() if r.get("name") for x in (r["a"], r["b"])}

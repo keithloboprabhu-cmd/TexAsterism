@@ -277,3 +277,27 @@ Choices made while building, newest last. Each says what was chosen, why, and wh
 188. **An outcome with no place can join two companies.** A sale recorded as "Arcos" tied a Houston device maker to a legal software company of the same name; "Forte" did the same. Both were split, and new outcomes are now read against `tools/joins.py` before each commit.
 
 189. **The filing decides where money was raised.** When every version of a Form D gives an address outside Texas, and no record puts the company in Texas until more than 90 days later, the round is labelled "raised outside Texas" and leaves the totals. This took $1.05B out of tracked equity: $43M for Vermillion in Fremont, $46M for the company that became Forte Biosciences in San Diego, $101M for Topgolf in Wood Dale, Illinois. Rounds of companies already on record in Texas keep counting, because lawyers and new executives often file from their own offices.
+
+190. **A date is printed only as exactly as its source gives it.** A round a newsletter files under "October 2026" reads "Oct 2026", never "Oct 1, 2026". The build marks each round day, month or year (`round_precision` in `rounds.py`).
+
+191. **A round known only to the month belongs to no week.** The issue that closes a month lists that month's rounds with no day under their own heading, so the weekly issues and Explore count the same rounds.
+
+192. **The end of the SEC data is said where it matters.** Bars after the last filing read (September 30, 2026) are drawn hollow and labelled "News only", so a gap in the data does not read as a fall in funding.
+
+193. **Tax equity is not a raise.** It stays on the company's page and leaves "Latest raises".
+
+194. **A founding year later than the company's first dated record is not shown.** An earlier year on file is used when there is one; otherwise it is blank. 58 of 1,590 were wrong this way.
+
+195. **Industries are read, not guessed, for seven startups in ten.** Readers chose the tags of 2,418 startups from the text on file, or from award titles where there was no other text (`data/curated/industries_read.csv`). A second reader, who saw none of the first answers, chose the same main industry for 115 of 120. The keywords had put a sugar-chemicals maker first in Defense.
+
+196. **"Other Technology" on a Form D says nothing about the industry.** A chip maker and an app both tick that box. It used to mean AI & software; now a startup with nothing else on file is "Other or not classified", which holds 638 startups instead of 413.
+
+197. **Descriptions are written in our own words from a page a reader opened** (`data/curated/descriptions.csv`: one sentence under 160 characters, no praise, with the page and its words). 451 were added. Two samples, 110 rows, found one wrong.
+
+198. **Round sizes never assume an industry.** The page opens on every industry unless one is chosen, and choosing a metro no longer resets the stage.
+
+199. **One website, one company.** Records that share a website are compared by hand. 11 of 13 groups were one company under two or three names (Datical is Liquibase, KERV was there three times). Two were left apart: sister firms with separate awards, and a web address that belongs to neither.
+
+200. **A total of two filings is not a third raise.** An article said Alto raised "$13 million from two rounds"; the two filings add to $12.97M. The article is kept as their sum.
+
+201. **Hand-read files follow a merge.** They name a startup by its id, and a merge can change it. `tools/follow_ids.py` moves the rows; run it after `tools/old_links.py`.

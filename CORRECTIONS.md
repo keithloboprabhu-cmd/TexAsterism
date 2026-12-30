@@ -2,6 +2,19 @@
 
 What was wrong in the money data, what was changed, and what each change did to the totals. Written by the data-correctness stream on 2026-12-29. Every figure here can be re-measured with `PYTHONPATH=pipeline python3 ops/truth/facts.py --compare` after a build; the full table is in `ops/truth/facts.md`.
 
+## December 30, 2026: what four critics and a second reading found
+
+- **Held twice.** 12 startups stood under two or three names: Liquibase (Datical), KERV.ai, GoCo, KLOwen Orthodontics, Max.Live, Rosy Wellness, Nexus.gg (Chrono), Alto, Spot, Codenotary (vChain), Rheom Materials (Bucha Bio) and EnergyX. Money counted twice between them, such as KLOwen's $25.5M and Alto's $13M, is counted once.
+- **Not in Texas.** EnergyX gives San Juan, Puerto Rico as its headquarters, Hypori gives Reston, Virginia, and Yalo is based in San Francisco. All three left the totals.
+- **Not equity.** Caris's $150M of 2018 was senior secured debt and convertible notes.
+- **Not a startup.** Standel Auto Holdings runs repair shops.
+- **One round, not two.** Pattern Bioscience's news of February 2020 and its filing of June 2020. Scoot's $8.4M of December 2022 and the $12M Series A it announced in February 2023.
+- **Incomplete.** Bedrock Energy's $12M Series A was missing and its $24M had the day of a roundup. Rakiya's seed is $2.65M, not $625K.
+- **Outcomes.** 37 startups shown as active had been sold, listed or closed.
+- **Dates, founding years and industries** were wrong in ways that touched many pages; see decisions 190 to 197.
+
+Tracked startups went from 3,469 to 3,446 and equity since 2015 from $55.8B to $55.7B.
+
 ## December 30, 2026: money raised before a company came to Texas
 
 353 rounds of tracked startups were raised while the company was based elsewhere. Most rest on the address in the company's own Form D, with no record of it in Texas until later. They keep their place on the company's page and carry the label "raised outside Texas". Tracked equity since 2015 went from $56.4B to $55.8B. A raise filed from a lawyer's office by a company already on record in Texas still counts.

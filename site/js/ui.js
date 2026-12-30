@@ -1,5 +1,5 @@
 // Records drawer, table and chart-panel components shared by every view.
-import { D, F, badge, coLink, day, download, esc, href, invLink, metroName, num, safeUrl, kindLabel, stageName, usd, indName, typeLabel } from './core.js';
+import { D, F, badge, coLink, dateText, day, download, esc, href, invLink, metroName, num, safeUrl, kindLabel, stageName, usd, indName, typeLabel } from './core.js';
 
 const $ = s => document.querySelector(s);
 let lastFocus = null;
@@ -16,7 +16,7 @@ const KINDS = {
   rounds: {
     sort: (a, b) => (b.date || '').localeCompare(a.date || ''),
     row: r => `<div class="rec"><div class="t"><b>${coLink(r.co)}</b><span class="amt">${usd(r.amount)}</span></div>
-      <div class="m">${day(r.date)} · ${r.stage === 'unstated' ? (r.formd && !r.announced ? 'Form D filing' : 'stage not stated') : esc(stageName(r.stage))}${r.kind !== 'equity' ? ' · ' + esc(kindLabel[r.kind] || r.kind) : ''}
+      <div class="m">${dateText(r)} · ${r.stage === 'unstated' ? (r.formd && !r.announced ? 'Form D filing' : 'stage not stated') : esc(stageName(r.stage))}${r.kind !== 'equity' ? ' · ' + esc(kindLabel[r.kind] || r.kind) : ''}
       ${r.investors.length ? ' · ' + r.investors.slice(0, 4).map(i => esc(D.investors[i].name)).join(', ') + (r.investors.length > 4 ? ` and ${r.investors.length - 4} more` : '') : ' · investors not named'}
       ${r.url ? ` · <a href="${safeUrl(r.url)}" target="_blank" rel="noopener">source</a>` : ''}</div></div>`,
     cols: ['company', 'date', 'amount_usd', 'kind', 'stage', 'investors', 'in_form_d', 'announced', 'source_url'],
@@ -24,7 +24,7 @@ const KINDS = {
   },
   grants: {
     sort: (a, b) => (b.date || '').localeCompare(a.date || ''),
-    row: g => `<div class="rec"><div class="t"><b>${coLink(g.co)}</b><span class="amt">${usd(g.amount)}</span></div><div class="m">${day(g.date)} · ${esc(g.agencyName)} · ${esc(g.sub.replace('state:', '').replace(/-/g, ' '))}</div></div>`,
+    row: g => `<div class="rec"><div class="t"><b>${coLink(g.co)}</b><span class="amt">${usd(g.amount)}</span></div><div class="m">${dateText(g)} · ${esc(g.agencyName)} · ${esc(g.sub.replace('state:', '').replace(/-/g, ' '))}</div></div>`,
     cols: ['company', 'date', 'amount_usd', 'agency', 'type'], csv: g => [g.co.name, g.date, g.amount, g.agencyName, g.sub],
   },
   links: {
@@ -39,7 +39,7 @@ const KINDS = {
   },
   exits: {
     sort: (a, b) => (b.date || '').localeCompare(a.date || ''),
-    row: x => `<div class="rec"><div class="t"><b>${coLink(x.co)}</b><span class="amt">${x.amount ? usd(x.amount) : ''}</span></div><div class="m">${day(x.date)} · ${esc(x.label)}${x.url ? ` · <a href="${safeUrl(x.url)}" target="_blank" rel="noopener">source</a>` : ''}</div></div>`,
+    row: x => `<div class="rec"><div class="t"><b>${coLink(x.co)}</b><span class="amt">${x.amount ? usd(x.amount) : ''}</span></div><div class="m">${dateText(x)} · ${esc(x.label)}${x.url ? ` · <a href="${safeUrl(x.url)}" target="_blank" rel="noopener">source</a>` : ''}</div></div>`,
     cols: ['company', 'type', 'date', 'price_usd', 'detail', 'source_url'], csv: x => [x.co.name, x.type, x.date, x.amount, x.label, x.url],
   },
   funds: {

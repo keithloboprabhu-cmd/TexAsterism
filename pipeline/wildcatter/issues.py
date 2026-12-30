@@ -28,8 +28,7 @@ from pathlib import Path
 
 from . import config
 from .build import _records
-from .insights import round_precision
-from .rounds import date_precision
+from .rounds import date_precision, round_precision
 
 STORE = config.DATA / "issues"
 RAISE = ("equity", "undisclosed", "mixed")          # money raised; loans, listed sales and the rest are listed apart
@@ -130,6 +129,18 @@ def week(F: dict, issue: date) -> dict:
                       key=lambda r: (-(r.get("amount") or 0), r["date"], r["name"])) for k in KINDS}
 
 
+def month_only(F: dict, issue: date) -> list[dict]:
+    """The raises whose source gives a month and no day. They stand in the issue of the week in which that month ended,
+    apart from the week's own figures, so that no round is left out in silence."""
+    lo, hi = covers(issue)
+    ends = [d for d in (lo + timedelta(days=n) for n in range(7)) if (d + timedelta(days=1)).day == 1]
+    if not ends:
+        return []
+    m = ends[0].isoformat()[:7]
+    return sorted((r for r in F["rounds"] if r["date"] and r["date"][:7] == m and r["exact"] == "month" and r["kind"] in RAISE),
+                  key=lambda r: (-(r["amount"] or 0), r["name"]))
+
+
 def quiet(F: dict, issue: date) -> bool:
     """A quiet week holds fewer raises than three in four of the 52 weeks before it."""
     a, _ = covers(issue)
@@ -183,7 +194,7 @@ def since(issue: dict, F: dict) -> list[dict]:
     bare = lambda r: {k: v for k, v in r.items() if k != "exact"}  # noqa: E731
     for r in F["rounds"]:
         by[r["co"]].append(r)
-    for r in issue["rounds"]:
+    for r in issue["rounds"] + issue.get("month", []):
         kept[r["co"]].append(r)
     for co, rows in kept.items():
         pairs, gone, _ = pair(rows, by.get(co, []))
@@ -193,7 +204,7 @@ def since(issue: dict, F: dict) -> list[dict]:
             if m:
                 out.append({"what": "rounds", "how": m, "old": x, "new": bare(y)})
         out += [{"what": "rounds", "how": ["gone"], "old": x, "new": None} for x in gone]
-    out += [{"what": "rounds", "how": ["added"], "old": None, "new": r} for r in now["rounds"] if (r["co"], r["date"], r["amount"], r["kind"]) not in used]
+    out += [{"what": "rounds", "how": ["added"], "old": None, "new": r} for r in now["rounds"] + [bare(r) for r in month_only(F, date.fromisoformat(issue["issue"]))] if (r["co"], r["date"], r["amount"], r["kind"]) not in used]
     keys = {"funds": lambda r: (r["name"], r["src"][0][1]), "exits": lambda r: (r["co"], r["date"], r["type"]), "first": lambda r: r["co"],
             "awards": lambda r: (r["co"], r["date"], r["amount"])}
     for k, key in keys.items():
@@ -332,7 +343,7 @@ def _finding_rows(x: dict, R: dict) -> list[list]:
 def compose(F: dict, issue: date, back: bool, issues: dict, insights: dict | None = None, record: dict | None = None, names: dict | None = None) -> dict:
     a, b = covers(issue)
     out = {"issue": issue.isoformat(), "from": a.isoformat(), "to": b.isoformat(), "set": F["as_of"], "back": back, "formd_through": F["formd_through"],
-           "quiet": quiet(F, issue), **week(F, issue)}
+           "quiet": quiet(F, issue), **week(F, issue), "month": [{k: v for k, v in r.items() if k != "exact"} for r in month_only(F, issue)]}
     return out if back else {**out, "finding": finding(insights, issues, names), "record": record}
 
 
@@ -396,7 +407,7 @@ def publish(F: dict, issues: dict, out: Path | None = None, store: Path = STORE)
         raised = [r for r in i["rounds"] if r["kind"] in RAISE]
         index.append([k, i["back"], len(raised), round(sum(r["amount"] or 0 for r in raised if r["kind"] == "equity")), len(i["exits"]), len(i["funds"]), len(diff)])
     for y, rows in by.items():
-        rs = [r for i in rows for r in i["rounds"] + [x[s] for x in i["since"] if x["what"] == "rounds" for s in ("old", "new") if x[s]]]
+        rs = [r for i in rows for r in i["rounds"] + i.get("month", []) + [x[s] for x in i["since"] if x["what"] == "rounds" for s in ("old", "new") if x[s]]]
         used = sorted({v for r in rs for v in r["inv"] + r["lead"]})
         (out / f"{y}.json").write_text(json.dumps({"as_of": F["as_of"], "investors": {v: F["investors"].get(v) or v.replace("-", " ").title() for v in used},
                                                    "issues": rows}, separators=(",", ":"), ensure_ascii=False))

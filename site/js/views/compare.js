@@ -1,6 +1,6 @@
 // Two or three investors side by side: the same measures in the same order, and the startups they share, by name.
 // Each investor keeps one colour in the sky, in the table and in the list; a shared startup is white.
-import { D, day, esc, indName, metroName, num, stageName, usd } from '../core.js';
+import { D, dateText, esc, indName, metroName, num, stageName, usd } from '../core.js';
 import { SKY, loadSky } from '../sky.js';
 import { fullCam, stage, starTip } from '../stage.js';
 import { bare, openRec, recKey, records, shut } from '../records.js';
@@ -9,7 +9,7 @@ const INK = ['--brand', '--sage', '--violet'];
 let root, vs = [], P = [], open = {}, was = '';
 const plural = (n, w) => `${num(n)} ${n === 1 ? w : w + 's'}`, pct = (a, b) => b ? `${Math.round(100 * a / b)}%` : '';
 const coItem = c => ({ name: c.name, href: `#/startup/${c.id}`, meta: [c.city, indName(c.inds[0])].filter(Boolean).join(', '), amount: c.equity ? usd(c.equity) : 'no equity round found', n: c.equity || 0 });
-const rItem = v => r => ({ name: r.co.name, href: `#/startup/${r.co.id}`, meta: [day(r.date), r.stage === 'unstated' ? '' : stageName(r.stage), r.leads.includes(v.i) ? 'led' : r.leads.length ? 'joined' : 'no lead named'].filter(Boolean).join(', '), amount: r.amount ? usd(r.amount) : 'not stated', n: r.amount ?? null, url: r.url, rk: r.date ? `${r.co.id}|${r.date}` : null });
+const rItem = v => r => ({ name: r.co.name, href: `#/startup/${r.co.id}`, meta: [dateText(r), r.stage === 'unstated' ? '' : stageName(r.stage), r.leads.includes(v.i) ? 'led' : r.leads.length ? 'joined' : 'no lead named'].filter(Boolean).join(', '), amount: r.amount ? usd(r.amount) : 'not stated', n: r.amount ?? null, url: r.url, rk: r.date ? `${r.co.id}|${r.date}` : null });
 // everything the page says about one investor, counted once
 function profile(v) {
   const today = D.meta.as_of, cos = [...new Set(v.links.map(l => l.co))].filter(c => c.label < 2), rs = D.rounds.filter(r => r.investors.includes(v.i) && r.co.label < 2 && (!r.date || r.date <= today)).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
@@ -31,7 +31,7 @@ function page() {
     ['Largest metro', p => p.metro ? `${esc(metroName(p.metro[0]))} <small>${num(p.metro[1].length)} of ${num(p.cos.length)}</small>` : '<span class="un">none</span>'],
     ['Acquired or public', (p, i) => cell(`ex${i}`, num(p.exits.length), `${p.v.name}: acquired or public`, p.v.name, p.exits.map(coItem), '')],
     ['First tracked deal', p => p.first ? `${p.first.date.slice(0, 4)} <small>${esc(p.first.co.name)}</small>` : '<span class="un">no dated round</span>'],
-    ['Latest tracked deal', p => p.last ? `${day(p.last.date)} <small>${esc(p.last.co.name)}</small>` : '<span class="un">no dated round</span>'],
+    ['Latest tracked deal', p => p.last ? `${dateText(p.last)} <small>${esc(p.last.co.name)}</small>` : '<span class="un">no dated round</span>'],
     ['Median startup has raised', p => p.median ? `${usd(p.median.equity)} <small>whole-company total</small>` : '<span class="un">not known</span>'],
   ];
   if (shared.length) open.shared = [`Startups ${names.join(' and ')} share`, names.join(', '), shared.map(c => ({ ...coItem(c), meta: both(c).map(p => p.v.name).join(' and ') })), 'A startup is shared when two of them are on its record. It does not mean they invested in the same round.'];

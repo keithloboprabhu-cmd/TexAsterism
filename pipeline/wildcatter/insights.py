@@ -36,7 +36,7 @@ from . import insight_stats as st
 from .build import _js, _records
 from .classify import TAXONOMY
 from .export import stage_bucket
-from .rounds import date_precision
+from .rounds import round_precision
 
 METHOD_VERSION = "2.1"
 SECOND_SET = "2.0"                # the method version that added the second set of questions; its families rank as new
@@ -60,7 +60,7 @@ ALTERNATIVES = {
     "national": "Nothing here compares Texas with other states, so the same thing may be true everywhere.",
     "mix": "The kinds of startups raising may differ between the two sides (age, sector, size), rather than like-for-like startups behaving differently.",
     "address": "A filing address can be a lawyer's or agent's office, so a few startups sit in the wrong metro.",
-    "classification": "Sectors come from keyword rules; the main tag was reasonable for 84 of 100 checked, so some startups sit in the wrong sector.",
+    "classification": "Sectors were read from what sources say each startup does, or from the box its filing ticks when there is no text. A second reader chose the same main sector for 115 of 120. Startups with neither are not classified.",
     "few_large": "Dollar totals move with a handful of very large rounds; counts and medians are steadier.",
     "tracked_only": "Only startups that meet the tracked definition are counted, and the list is known to be incomplete.",
     "untracked_equity": "No tracked equity means none in Form D or in the news we collected. Some of these startups have raised money that no public source here shows.",
@@ -325,7 +325,7 @@ def blind_sectors(con, comps: dict) -> dict:
     if not _has(con, "clean", "mention", "sector_hint"):
         return {}
     import csv as _csv
-    from .classify import classify
+    from .classify import classify, load_read
     from .names import normalize_name
     path = config.CURATED / "industry_overrides.csv"
     overrides, read = {}, set()
@@ -343,6 +343,7 @@ def blind_sectors(con, comps: dict) -> dict:
     events = defaultdict(list)
     for e in _records(con, "SELECT mention_id, type, detail FROM clean.event WHERE type IN ('grant', 'formd')"):
         events[e["mention_id"]].append((e["type"], _js(e["detail"])))
+    chosen = load_read()
     out, wrong = {}, []
     for cid, mids in members.items():
         ms = [mentions[i] for i in sorted(mids)]
@@ -356,6 +357,8 @@ def blind_sectors(con, comps: dict) -> dict:
         def tag(formd_groups):
             tags = classify(text, hints, agencies, formd_groups, name=shown[cid])
             named = normalize_name(shown[cid])
+            if cid in chosen or named in chosen:
+                return (chosen.get(cid) or chosen[named])[0]
             return (overrides.get(named, tags) if tags == ["other"] or named in read else tags)[0]
         if tag(groups) != comps[cid]["sector"]:
             wrong.append(cid)
@@ -708,12 +711,6 @@ def awards_family(data: Data) -> list[Candidate]:
     return out
 
 
-def round_precision(when, said: list) -> str:
-    """How exact a round's date is: as exact as the most exact source that carries that date. A note on a source with no
-    date, or with another date, says nothing about this one (DECISIONS.md 144)."""
-    return min((date_precision(n) for d, n in said if d == when), key=["day", "month", "year"].index, default="day")
-
-
 def equity_seen(data: Data) -> tuple[set, set]:
     """Startups with a tracked equity round, and startups whose only tracked rounds are of mixed or unstated kind: for those
     it is not known whether equity was sold."""
@@ -992,7 +989,7 @@ def fact_families(data: Data) -> list[Candidate]:
         return Measure(Side("investor and startup pairings", sorted((i, c, None, None) for i, c in known)),
                        extra={"year": year, "top_sectors": top,
                               "lists": {**lists, "pairings_with_no_named_sector": sorted((i, c, None, None) for i, c in known if comps[c]["sector"] in SKIP_SCOPES),
-                                        "first_time_investors_with_no_known_headquarters": sorted((i, c, None, None) for i, c in unknown)}})
+                                        "pairings_with_a_first_time_investor_of_no_known_headquarters": sorted((i, c, None, None) for i, c in unknown)}})
     out.append(_fact(data, id=f"newcomers.{year}.texas", family="newcomers", audience=["vc", "founder"],
                      question="Which out-of-state firms made their first tracked Texas deal this year, and in what?", template="newcomers.list",
                      window={"year": year, "through": data.as_of.isoformat()}, measure=m_first, sources=["news", "portfolio", "adv"],
@@ -1235,7 +1232,7 @@ TERMS = {
     "cohort year": (r"cohort year", "The year a program's own list gives for a startup's class."),
     "equity": (r"\bequity\b", "A sale of shares in the company, as opposed to debt, grants or contracts."),
     "fund manager": (r"fund manager", "The firm behind one or more funds, told apart here by shared officers and directors."),
-    "out-of-state": (r"out-of-state|outside Texas|based elsewhere", "With a headquarters, as its own site or SEC registration states it, outside Texas."),
+    "out-of-state": (r"out-of-state|outside Texas|based elsewhere", "With a headquarters outside Texas, on a page we can link to."),
 }
 
 
@@ -1319,7 +1316,7 @@ def values(c: Candidate, m: Measure, s: dict | None, data: Data) -> tuple[str, d
         top = x["top_sectors"]
         v.update(n=num(len({r[0] for r in rows})), k=num(len(rows)), s=num(len({r[1] for r in rows})), year=x["year"],
                  ks=num(len(lists[f"pairings_in_sector:{top[0]}"])) if top else None,
-                 ko=num(len(lists["pairings_with_no_named_sector"])), u=num(len({r[0] for r in lists["first_time_investors_with_no_known_headquarters"]})),
+                 ko=num(len(lists["pairings_with_no_named_sector"])), u=num(len({r[0] for r in lists["pairings_with_a_first_time_investor_of_no_known_headquarters"]})),
                  sector=" and ".join(sorted(data.sector_names.get(k, k) for k in top)) or None)
         tpl = c.template + (".no_sector" if not top else "" if len(top) == 1 else ".tie")
     elif c.template == "syndicates.pairs":

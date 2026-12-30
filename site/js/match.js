@@ -8,7 +8,7 @@ const VAGUE = new Set(['unstated', 'other']), list = v => String(v || '').split(
 export const band = n => ({ min: n / 2, max: n * 2, ask: n });
 const skip = /^(around|about|roughly|approximately|invests?|investors?|who|backs?|funds?|like|we|need|looking|fits?)$/i;
 export function readWant(text, V) {
-  const p = withWords(parse(text.replace(/\b(needs?|looking for|leads?|who can)\b/gi, ' '), V), D), f = p.filters, w = {}, said = [], m = f.round || f.raised;
+  const p = withWords(parse(text.replace(/\b(needs?|looking for|leads?|who|can|backs?|backing|funds?|funding|finances?|invests?|investing|money|raising|raise)\b/gi, ' '), V), D), f = p.filters, w = {}, said = [], m = f.round || f.raised;
   if (f.metros) w.metros = f.metros; if (f.inds) w.inds = f.inds; if (f.words) w.words = f.words; const st = (f.stages || []).filter(s => !VAGUE.has(s)); if (st.length) w.stages = st; if (f.date) w.date = f.date;
   if (f.cities) { const ms = [...new Set(f.cities.map(n => { const m = new Map(); for (const c of D.companies) if (c.city === n && c.metroKey) m.set(c.metroKey, (m.get(c.metroKey) || 0) + 1); return [...m].sort((a, b) => b[1] - a[1])[0]?.[0]; }).filter(Boolean))]; if (ms.length && !w.metros) { w.metros = ms; said.push(`${f.cities.join(' and ')} was read as its whole metro area.`); } }
   if (m) { const lo = m.min ?? m.over, hi = m.max ?? m.under; if (lo != null && lo === hi) w.size = band(lo); else if (lo != null || hi != null) w.size = { min: lo ?? 0, max: hi ?? Infinity }; }

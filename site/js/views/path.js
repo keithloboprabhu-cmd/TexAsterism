@@ -1,6 +1,6 @@
 // From one investor or startup to another through shared rounds: the shortest chain, drawn on the sky and read off
 // step by step, each step naming its round and the source of it.
-import { D, day, esc, num, stageName, usd } from '../core.js';
+import { D, dateText, esc, num, stageName, usd } from '../core.js';
 import { SKY, loadSky } from '../sky.js';
 import { fullCam, stage, starTip } from '../stage.js';
 import { bare, openRec, recKey, records, shut } from '../records.js';
@@ -9,10 +9,10 @@ import { findName, named, pathHref, readEnd, shortest } from '../path.js';
 let root, a, b, P = null, was = '', open = {};
 const plural = (n, w) => `${num(n)} ${n === 1 ? w : w + 's'}`, page = e => `#/${e.kind}/${esc(e.x.id)}`, link = e => `<a href="${page(e)}">${esc(e.x.name)}</a>`;
 const kind = r => r.kind === 'debt' ? 'debt round' : r.kind === 'mixed' ? 'round of equity and debt' : 'round', what = r => ['unstated', 'other', null, undefined].includes(r.stage) ? kind(r) : `${stageName(r.stage)}${r.kind === 'debt' ? ' debt' : ''} round`;
-const item = r => ({ name: r.co.name, href: `#/startup/${r.co.id}`, meta: [r.date ? day(r.date) : 'undated', what(r), r.investors.map(i => D.investors[i].name).join(', ')].join(', '), amount: r.amount ? usd(r.amount) : 'not stated', n: r.amount ?? null, url: r.url, rk: r.date ? `${r.co.id}|${r.date}` : null });
+const item = r => ({ name: r.co.name, href: `#/startup/${r.co.id}`, meta: [r.date ? dateText(r) : 'undated', what(r), r.investors.map(i => D.investors[i].name).join(', ')].join(', '), amount: r.amount ? usd(r.amount) : 'not stated', n: r.amount ?? null, url: r.url, rk: r.date ? `${r.co.id}|${r.date}` : null });
 const label = e => { const clash = e.kind === 'startup' ? D.investors.some(v => v.name === e.x.name) : D.companies.some(c => c.label < 2 && c.name === e.x.name); return clash ? `${e.x.name} (${e.kind})` : e.x.name; };
 const source = r => /^https?:/.test(r.url || '') ? ` <a class="src" href="${esc(r.url)}" target="_blank" rel="noopener">source</a>` : ' No source link.';
-const said = r => [r.amount ? usd(r.amount) : 'amount not stated', r.date ? day(r.date) : 'undated'].join(', ');
+const said = r => [r.amount ? usd(r.amount) : 'amount not stated', r.date ? dateText(r) : 'undated'].join(', ');
 
 function step({ from, to, r }) {
   const end = [from, to].find(e => e.kind === 'startup'); return end ? `The ${esc(what(r))} of ${link(end)} names ${link(end === from ? to : from)}: ${said(r)}.${source(r)}` : `Both are named in the ${esc(what(r))} of <a href="#/startup/${esc(r.co.id)}">${esc(r.co.name)}</a>: ${said(r)}.${source(r)}`;

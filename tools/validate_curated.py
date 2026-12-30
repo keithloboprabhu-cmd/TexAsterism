@@ -51,6 +51,17 @@ if (CUR / "descriptions.csv").exists():
             if EMAIL.search(d) or PHONE.search(d) or "/" in r["website"]:
                 errors.append(f"descriptions.csv:{n}: {r['company_id']}: contact details, or a website that is not a bare domain")
 
+# Industries chosen by a reader from the text on file.
+TAGS = set("ai-software semiconductors defense space energy-climate health-bio fintech edtech robotics-manufacturing mobility consumer-cpg proptech agtech cybersecurity other".split())
+if (CUR / "industries_read.csv").exists():
+    with (CUR / "industries_read.csv").open(newline="", encoding="utf-8") as fh:
+        seen = set()
+        for n, r in enumerate(csv.DictReader(fh), 2):
+            t = r["tags"].split("|")
+            if r["company_id"] in seen or not set(t) <= TAGS or len(t) > 3 or len(set(t)) != len(t) or "other" in t and len(t) > 1 or not r["basis"]:
+                errors.append(f"industries_read.csv:{n}: {r['company_id']}: twice, or a tag that is not on the list: {r['tags']}")
+            seen.add(r["company_id"])
+
 
 def check(path: Path, kind: str):
     want = SCHEMAS[kind].split(",")
@@ -153,10 +164,10 @@ def check_investor_hq(path: Path):
                 errors.append(f"{where}: needs a country and a city or state; leave an unplaced investor out")
             if (co == "US") != bool(re.match(r"^[A-Z]{2}$", st)):
                 errors.append(f"{where}: a U.S. place needs its two-letter state, and only a U.S. place has one")
-            how = re.match(r"^(own site|Form ADV|Form D): .{15,}", row["notes"])
+            how = re.match(r"^(own site|parent|press|Form ADV|Form D): .{15,}", row["notes"])
             if not how:
-                errors.append(f"{where}: notes must start 'own site: ', 'Form ADV: ' or 'Form D: ' and say what the source shows")
-            elif (how.group(1) == "own site") == ("sec.gov" in row["source_url"]):
+                errors.append(f"{where}: notes must start 'own site: ', 'parent: ', 'press: ', 'Form ADV: ' or 'Form D: ' and say what the source shows")
+            elif (not how.group(1).startswith("Form")) == ("sec.gov" in row["source_url"]):
                 errors.append(f"{where}: notes name another kind of source than source_url")
 
 

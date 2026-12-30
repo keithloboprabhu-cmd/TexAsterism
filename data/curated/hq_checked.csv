@@ -1,8 +1,12 @@
 company_id,city,state,country,family,source_url,quote,checked_on
+aerones,Riga,,LV,news,https://www.eu-startups.com/2023/01/riga-based-aerones-secures-e27-7-million-to-propel-forward-efficiency-in-the-wind-turbine-maintenance-market,The Riga-based team is now ready to drive forward its expansion strategy,2026-12-30
 albedo,Broomfield,CO,US,news,https://en.wikipedia.org/wiki/Albedo_Space,"Albedo's headquarters are located in Broomfield, Colorado",2026-12-30
 alpha-cognition,Grapevine,TX,US,news,https://stockanalysis.com/stocks/acog/company/,"Alpha Cognition Inc. was founded in 2000 and is headquartered in Grapevine, Texas.",2026-12-30
 alpine-iq,Broomfield,CO,US,news,https://builtin.com/company/alpine-iq,"HQ Broomfield, Colorado, USA",2026-12-30
+amprion,San Diego,CA,US,news,https://ampriondx.com/,"10355 Science Center Drive, Suite 240 San Diego, CA 92121",2026-12-30
+avathon,Pleasanton,CA,US,news,https://avathon.com/press-release/avathon-launches-the-first-system-level-industrial-ai-platform/,"Avathon, formerly SparkCognition, relocates headquarters to San Francisco Bay area",2026-12-30
 beehex,Columbus,OH,US,company_site,https://www.beehex.com/contact,"1130 Gahanna Pkwy, Columbus, OH 43230",2026-12-30
+bio-path-holdings,Pittsburgh,PA,US,news,https://www.stocktitan.net/sec-filings/BPTH/1-sa-bio-path-holdings-inc-sec-filing-d373df3b6326.html,"625 Stanwix St. #2407, Pittsburgh, PA | On February 19, 2025, trading of our common stock was suspended on The Nasdaq Capital Market",2026-12-30
 boomcloud-360,Encinitas,CA,US,news,https://builtin.com/company/boomcloud-360,"HQ Encinitas, California, USA",2026-12-30
 c-crete-technologies,San Leandro,CA,US,company_site,https://ccretetech.com,"14421 Catalina St, San Leandro, CA 94577",2026-12-30
 certa-dose,Denver,CO,US,company_site,https://certadose.com,"2590 Welton Street Suite 200 Denver, Colorado 80205",2026-12-30
@@ -10,53 +14,52 @@ circ-biosciences,Chicago,IL,US,company_site,https://circbiosciences.com,"CiRC Bi
 circinus-medical-technology,Concord,MA,US,company_site,https://www.boltnav.com/contact,"Address 100-7 Domino Dr. Concord, MA 01742",2026-12-30
 cognita-labs,Santa Ana,CA,US,company_site,https://cognitalabs.com,700 N Main St. Ste C1 Santa Ana CA 92701,2026-12-30
 crowdstreet,New York,NY,US,news,https://www.crowdfundinsider.com/2025/03/237813-crowdstreet-moves-hq-from-texas-to-nyc/,moving its headquarters from Austin Texas to New York City,2026-12-30
+cylinder-health,Chicago,IL,US,news,https://hitconsultant.net/2023/09/20/vivante-health-digital-digestive-health-platform-funding,", a Chicago-based provider of digital digestive health raises $31M in Series B funding",2026-12-30
 deep-space-industries,San Jose,CA,US,news,https://spacenews.com/deep-space-industries-acquired-by-bradford-space/,"it has acquired San Jose, California-based DSI",2026-12-30
+energyx,San Juan,PR,US,news,https://energyx.com/about/,"is headquartered in San Juan, Puerto Rico, with its science headquarters in Austin",2026-12-30
 enpower,Indianapolis,IN,US,company_site,https://enpowerinc.com,"based in indianapolis, indiana",2026-12-30
+fabric-ai,New York,NY,US,news,https://stockanalysis.com/stocks/ayro/company/,"NASDAQ: FABC · Real-Time Price · USD / Dec 29, 2026, 4:00 PM EST / New York, New York 10036",2026-12-30
+fluxworks,Conroe,TX,US,company_site,https://fluxworks.co,"We are a small team in Conroe, Texas",2026-12-30
+gameto,Austin,TX,US,news,https://www.builtinaustin.com/articles/gameto-raises-44m-series-c-20250813,an Austin-based biotech company focused on women’s health,2026-12-30
+gauntlet-networks,New York,NY,US,news,https://gauntlet.xyz/resources/gauntlet-closes-125-million-series-c,"NEW YORK, NEW YORK",2026-12-30
+glydr,Plano,TX,US,company_site,https://glydr.gg/policies/terms-of-service,"Plano, TX 75093",2026-12-30
+h-quest-vanguard,Pittsburgh,PA,US,company_site,https://h-quest.com/contact,"Pittsburgh, PA,15238",2026-12-30
 hydra-host,Miami,FL,US,company_site,https://hydrahost.com/about/,350 S Miami Ave Ste-A. Miami FL 33130,2026-12-30
+hypori,Reston,VA,US,news,https://builtinaustin.com/articles/united-states-army-approves-hypori-halo,"Headquartered in Reston, Virginia with a tech hub here in Austin, Hypori aims to enable secure access to data",2026-12-30
 ibio,San Diego,CA,US,company_site,https://ir.ibioinc.com/,"Headquarters iBio Inc. 11750 Sorrento Valley Road Suite 200 San Diego, CA 92121",2026-12-30
 informed-data-systems,New York,NY,US,news,https://coverager.com/company/one-drop/,"Headquarters New York, New York, United States",2026-12-30
 iotamotion,St. Paul,MN,US,company_site,https://iotamotion.com/terms/,"its headquarters are located at: iotaMotion, Inc 4205 White Bear Parkway, Suite 600 St Paul, MN 55110",2026-12-30
 k-sciences-gp,Huntsville,AL,US,company_site,https://k-sciences.com,"We are located at: 4440 Evangel Circle NW Huntsville, AL 35816",2026-12-30
 lazarus-3d,Philomath,OR,US,news,https://mtec-sc.org/life_sciences/lazarus-3d,"Lazarus 3D Philomath, Oregon, United States",2026-12-30
+loop-health,Missouri City,TX,US,company_site,https://loophealth.io/terms-of-use/,"Missouri City, TX 77459",2026-12-30
+m-files,Tampere,,FI,news,https://www.m-files.com/about/,"Address (HQ): Peltokatu 34 C, 33100 Tampere, Finland",2026-12-30
 mp-cloud-technologies,Spartanburg,SC,US,news,https://www.ems1.com/ems-products/software/billing-software/mp-cloud-technologies-announces-advanceclaim-iq-the-ems-industrys-first-patented-fully-agentic-ai-revenue-cycle-management-platform,"Headquartered in Spartanburg, South Carolina, the company supports hundreds of EMS agencies",2026-12-30
 mythic,Austin,TX,US,news,https://global.honda/en/topics/2026/c_2026-02-04eng.html,"Head office location: Austin, Texas, U.S.A.",2026-12-30
 neo-sensory,Palo Alto,CA,US,news,https://en.wikipedia.org/wiki/David_Eagleman,"After a decade, Neosensory sold its technology to a larger company and ceased operations",2026-12-30
+nominal,,,US,news,https://nominal.io/about,"We have offices in Los Angeles, New York, Austin, Seattle, Washington, D.C. and London.",2026-12-30
 ocudyne,Brooklyn Park,MN,US,company_site,https://ocudyne.com/about/in-the-news/,"announced successful completion of its Argentina study. Brooklyn Park, MN, September 9, 2024.",2026-12-30
+onebrief,Honolulu,HI,US,news,https://builtin.com/articles/onebrief-raises-200m-series-d-2b-valuation-20260113,Honolulu-based defense technology company,2026-12-30
 openbench,San Francisco,CA,US,company_site,https://openbench.com,"535 Mission Street Floor 14 San Francisco, CA 94105",2026-12-30
 originclear,Clearwater,FL,US,company_site,https://www.originclear.com,"600 Cleveland Street Suite 307 Clearwater, FL 33755",2026-12-30
 pallidus,Albany,NY,US,news,https://www.wfae.org/business/2023-02-07/semiconductor-maker-relocating-moving-headquarters-manufacturing-to-york-county,"The company, currently based in Albany, New York, will invest $443 million",2026-12-30
+parking-pin,Cary,NC,US,company_site,https://parkingpin.io/press,"CEO of Parking Pin based in Cary, NC",2026-12-30
 physician-360,Atlanta,GA,US,news,https://www.hypepotamus.com/physician-360/,The Atlanta-based company operates mainly on a B2B2C revenue model,2026-12-30
+plasmatech-biopharmaceuticals,Cleveland,OH,US,news,https://stockanalysis.com/stocks/abeo/company/,"NASDAQ: ABEO · Real-Time Price · USD / Dec 29, 2026, 4:00 PM EST / Cleveland, Ohio 44103",2026-12-30
 plx-pharma,Sparta,NJ,US,news,https://www.biospace.com/plx-pharma-inc-enters-into-a-stalking-horse-asset-purchase-agreement-to-sell-vazalore-and-substantially-all-of-its-assets,The Company intends to file voluntary petitions for relief under Chapter 11 of Title 11 of the U.S. Code,2026-12-30
+recode-therapeutics,Mountain View,CA,US,news,https://www.recodetx.com/,"319 N. Bernardo Ave. Mountain View, CA 94043",2026-12-30
+red-cell-partners,McLean,VA,US,news,https://www.deep-tech-week.com/organizations/red-cell-partners,"founded in 2020 by Grant Verstandig in McLean, Virginia",2026-12-30
+rumbleon,Chandler,AZ,US,news,https://stockanalysis.com/stocks/rdnw/company/,"NASDAQ: RDNW · Real-Time Price · USD / Dec 29, 2026, 4:00 PM EST / Chandler, Arizona 85286",2026-12-30
 rx-bandz,Locust Valley,NY,US,company_site,https://rxbandz.com,"HQ 100 Feeks Lane Ste C1 Locust Valley, NY 11560",2026-12-30
 shape-memory-medical,San Jose,CA,US,company_site,https://www.shapemem.com/company/,"San Jose, CA 95131",2026-12-30
 sidechannel,Worcester,MA,US,company_site,https://sidechannel.com/press-release/sidechannel-opens-company-headquarters-in-downtown-worcester-massachusetts/,"SideChannel Opens Company Headquarters in Downtown Worcester, Massachusetts",2026-12-30
 slingshot-aerospace,Windsor,CO,US,company_site,https://www.slingshotaerospace.com/contact,"7292 Greenridge Rd, Suite 108, Windsor, CO 80550",2026-12-30
 smartkarrot,Dallas,TX,US,company_site,https://www.smartkarrot.com/contact-us,Dallas HEADQUARTERS,2026-12-30
+sonim-technologies,San Diego,CA,US,news,https://stockanalysis.com/stocks/sonm/company/,"NASDAQ: SONM · Real-Time Price · USD / Dec 29, 2026, 4:00 PM EST / San Diego, California 92121",2026-12-30
+spyre-therapeutics,Waltham,MA,US,news,https://spyre.com/contact/,"Waltham, MA 02453",2026-12-30
 takachar,Boston,MA,US,news,https://en.wikipedia.org/wiki/Takachar,is a limited company based in Boston as a spin-off from the Massachusetts Institute of Technology,2026-12-30
 vascudyne,Stillwater,MN,US,news,https://www.medicaldesignandoutsourcing.com/startup-commercializes-engineered-tissue-to-transform-medical-device-tech/,"Vascudyne Inc., a startup company based in Stillwater, Minn.",2026-12-30
 veradermics,New Haven,CT,US,company_site,https://veradermics.com,"New Haven, CT 06513",2026-12-30
-zephyr-ai,McLean,VA,US,news,https://virginiabusiness.com/mclean-ai-health-care-startup-raises-111-million/,the McLean-based company announced it had raised $111 million in a Series A funding round,2026-12-30
-fluxworks,Conroe,TX,US,company_site,https://fluxworks.co,"We are a small team in Conroe, Texas",2026-12-30
-glydr,Plano,TX,US,company_site,https://glydr.gg/policies/terms-of-service,"Plano, TX 75093",2026-12-30
-h-quest-vanguard,Pittsburgh,PA,US,company_site,https://h-quest.com/contact,"Pittsburgh, PA,15238",2026-12-30
-loop-health,Missouri City,TX,US,company_site,https://loophealth.io/terms-of-use/,"Missouri City, TX 77459",2026-12-30
-parking-pin,Cary,NC,US,company_site,https://parkingpin.io/press,"CEO of Parking Pin based in Cary, NC",2026-12-30
 waltech-international,Kiel,WI,US,company_site,https://shop.waltechrv.com/policies/terms-of-service,"Kiel, WI 53042",2026-12-30
-nominal,,,US,news,https://nominal.io/about,"We have offices in Los Angeles, New York, Austin, Seattle, Washington, D.C. and London.",2026-12-30
-cylinder-health,Chicago,IL,US,news,https://hitconsultant.net/2023/09/20/vivante-health-digital-digestive-health-platform-funding,", a Chicago-based provider of digital digestive health raises $31M in Series B funding",2026-12-30
-aerones,Riga,,LV,news,https://www.eu-startups.com/2023/01/riga-based-aerones-secures-e27-7-million-to-propel-forward-efficiency-in-the-wind-turbine-maintenance-market,The Riga-based team is now ready to drive forward its expansion strategy,2026-12-30
 xeris-pharmaceuticals,Chicago,IL,US,news,https://diabetes.org/newsroom/press-releases/american-diabetes-association-and-xeris-pharmaceuticals-announce-national,"Xeris Biopharma Holdings is headquartered in Chicago, IL.",2026-12-30
-m-files,Tampere,,FI,news,https://www.m-files.com/about/,"Address (HQ): Peltokatu 34 C, 33100 Tampere, Finland",2026-12-30
-recode-therapeutics,Mountain View,CA,US,news,https://www.recodetx.com/,"319 N. Bernardo Ave. Mountain View, CA 94043",2026-12-30
-spyre-therapeutics,Waltham,MA,US,news,https://spyre.com/contact/,"Waltham, MA 02453",2026-12-30
-gameto,Austin,TX,US,news,https://www.builtinaustin.com/articles/gameto-raises-44m-series-c-20250813,"an Austin-based biotech company focused on women’s health",2026-12-30
-fabric-ai,New York,NY,US,news,https://stockanalysis.com/stocks/ayro/company/,"NASDAQ: FABC · Real-Time Price · USD / Dec 29, 2026, 4:00 PM EST / New York, New York 10036",2026-12-30
-plasmatech-biopharmaceuticals,Cleveland,OH,US,news,https://stockanalysis.com/stocks/abeo/company/,"NASDAQ: ABEO · Real-Time Price · USD / Dec 29, 2026, 4:00 PM EST / Cleveland, Ohio 44103",2026-12-30
-rumbleon,Chandler,AZ,US,news,https://stockanalysis.com/stocks/rdnw/company/,"NASDAQ: RDNW · Real-Time Price · USD / Dec 29, 2026, 4:00 PM EST / Chandler, Arizona 85286",2026-12-30
-sonim-technologies,San Diego,CA,US,news,https://stockanalysis.com/stocks/sonm/company/,"NASDAQ: SONM · Real-Time Price · USD / Dec 29, 2026, 4:00 PM EST / San Diego, California 92121",2026-12-30
-bio-path-holdings,Pittsburgh,PA,US,news,https://www.stocktitan.net/sec-filings/BPTH/1-sa-bio-path-holdings-inc-sec-filing-d373df3b6326.html,"625 Stanwix St. #2407, Pittsburgh, PA | On February 19, 2025, trading of our common stock was suspended on The Nasdaq Capital Market",2026-12-30
-avathon,Pleasanton,CA,US,news,https://avathon.com/press-release/avathon-launches-the-first-system-level-industrial-ai-platform/,"Avathon, formerly SparkCognition, relocates headquarters to San Francisco Bay area",2026-12-30
-gauntlet-networks,New York,NY,US,news,https://gauntlet.xyz/resources/gauntlet-closes-125-million-series-c,"NEW YORK, NEW YORK",2026-12-30
-amprion,San Diego,CA,US,news,https://ampriondx.com/,"10355 Science Center Drive, Suite 240 San Diego, CA 92121",2026-12-30
-onebrief,Honolulu,HI,US,news,https://builtin.com/articles/onebrief-raises-200m-series-d-2b-valuation-20260113,Honolulu-based defense technology company,2026-12-30
-red-cell-partners,McLean,VA,US,news,https://www.deep-tech-week.com/organizations/red-cell-partners,"founded in 2020 by Grant Verstandig in McLean, Virginia",2026-12-30
+zephyr-ai,McLean,VA,US,news,https://virginiabusiness.com/mclean-ai-health-care-startup-raises-111-million/,the McLean-based company announced it had raised $111 million in a Series A funding round,2026-12-30
+yalochat,San Francisco,CA,US,news,https://techcrunch.com/2021/05/26/yalo-raises-50m-to-build-c-commerce-services-for-chat-apps-like-whatsapp,"Founded in Mexico, now based in San Francisco",2026-12-30

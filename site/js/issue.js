@@ -29,8 +29,10 @@ export const loadChanges = id => lists.get(id) || lists.set(id, get(`data/issues
 
 export function parts(i, f) {
   const name = v => f.investors[v] || v, raised = i.rounds.filter(r => RAISE.has(r.kind)), sum = k => raised.filter(r => r.kind === k).reduce((t, r) => t + (r.amount || 0), 0);
-  return { ...i, now: f.as_of, name, raised, other: i.rounds.filter(r => !RAISE.has(r.kind)), equity: sum('equity'), unstated: sum('undisclosed') + sum('mixed'), late: i.to > (i.formd_through || ''), whole: i.funds.filter(x => !single(x.name)), deals: i.funds.filter(x => single(x.name)) };
+  return { month: [], ...i, now: f.as_of, name, raised, other: i.rounds.filter(r => !RAISE.has(r.kind)), equity: sum('equity'), unstated: sum('undisclosed') + sum('mixed'), late: i.to > (i.formd_through || ''), whole: i.funds.filter(x => !single(x.name)), deals: i.funds.filter(x => single(x.name)) };
 }
+// "October 2026", for the raises whose source gives no day
+export const monthOf = p => fmt(p.month[0].date, { month: 'long', year: 'numeric' });
 export const who = (r, name, link = name) => [r.lead.length ? `led by ${r.lead.map(link).join(', ')}` : '', r.inv.length ? `${r.lead.length ? 'with ' : ''}${r.inv.map(link).join(', ')}` : ''].filter(Boolean).join(', ');
 export const what = r => [stage(r.stage), r.kind === 'equity' ? '' : KIND[r.kind] || r.kind].filter(Boolean).join(', ');
 export const sold = f => f.amount ? `${usd(f.amount)} sold` : '$0 sold', sought = f => f.target ? `${usd(f.target)} sought` : '';
@@ -48,7 +50,7 @@ export function text(p, link) {
   const out = [`Texas startups, ${span(p.from, p.to)}`, ''], line = (...x) => x.filter(Boolean).join(', '), src = r => r.src.map(s => s[1]).join(' ');
   out.push([plural(p.raised.length, 'round'), p.equity ? `${usd(p.equity)} equity` : '', p.unstated ? `${usd(p.unstated)} mixed or not stated` : '', plural(p.exits.length, 'exit'), plural(p.whole.length, 'fund'), plural(p.first.length, 'new startup')].filter(Boolean).join(', ') + '.'); if (p.late) out.push(`SEC filings read through ${long(p.formd_through)}.`);
   const part = (t, rows, f) => rows.length && out.push('', t.toUpperCase(), ...rows.map(r => `- ${f(r)}\n  ${src(r)}`)), money = r => r.amount == null ? 'amount not stated' : usd(r.amount);
-  part('Rounds', p.raised, r => line(`${r.name} (${r.city || 'Texas'})`, money(r), what(r), who(r, p.name), short(r.date))); part('Exits', p.exits, r => line(`${r.name} (${r.city || 'Texas'})`, r.label, r.amount ? usd(r.amount) : '', short(r.date)));
+  part('Rounds', p.raised, r => line(`${r.name} (${r.city || 'Texas'})`, money(r), what(r), who(r, p.name), short(r.date))); if (p.month.length) part(`${monthOf(p)}, day not given`, p.month, r => line(`${r.name} (${r.city || 'Texas'})`, money(r), what(r), who(r, p.name))); part('Exits', p.exits, r => line(`${r.name} (${r.city || 'Texas'})`, r.label, r.amount ? usd(r.amount) : '', short(r.date)));
   part('New startups', p.first, r => line(`${r.name} (${r.city || 'Texas'})`, r.via === 'award' ? `${money(r)} award` : money(r), short(r.date))); part('Funds', p.whole, f => line(`${f.name}${f.city ? ` (${f.city})` : ''}`, sold(f), sought(f), short(f.date)));
   part('Other filings', p.other, r => line(`${r.name} (${r.city || 'Texas'})`, money(r), KIND[r.kind], short(r.date))); part('Awards', p.awards, r => line(`${r.name} (${r.city || 'Texas'})`, money(r), r.agency, short(r.date)));
   if (p.finding) out.push('', 'FINDING', `- ${p.finding.headline}`);

@@ -21,6 +21,7 @@ from .resolve import pretty_name
 from .places import Places, address_line
 from . import config, geo
 from .build import _records
+from .rounds import date_precision, round_precision
 from .classify import TAXONOMY
 
 def moved_ids(here: dict[str, set[str]], path=None) -> dict[str, dict[str, str]]:
@@ -171,6 +172,20 @@ def export(con) -> dict:
     investors = [i for i in investors if i["profiled"] or any(c in cidx for c in inv_companies[i["investor_id"]])]
     iidx = {i["investor_id"]: n for n, i in enumerate(investors)}
 
+    # ---- how exact each date is: 0 a day, 1 a month, 2 a year -------------------------------------
+    said, exit_how = {}, {}
+    for e, t, d, x, u in con.execute("SELECT event_id, type, event_date, detail, source_url FROM clean.event WHERE type IN ('round', 'formd', 'exit')").fetchall():
+        note = ((json.loads(x) if isinstance(x, str) else x) or {}).get("notes") or ""
+        if t == "exit":
+            exit_how[(d, u)] = date_precision(note)
+        else:
+            said[e] = (d, note if t == "round" else "")
+    vague = set(con.execute("""SELECT m.entity_id, e.event_date FROM clean.event e JOIN analytics.entity_map m ON m.mention_id = e.mention_id
+                               WHERE e.type = 'grant' AND e.date_precision = 'year'""").fetchall())
+    exact = ("day", "month", "year").index
+    round_how = lambda r: exact(round_precision(r["date"], [said[e] for e in json.loads(r["event_ids"]) if e in said]))      # noqa: E731
+    exit_exact = lambda x: exact(exit_how.get((x["date"], x["source_url"]), "day"))                                       # noqa: E731
+    grant_how = lambda g: 2 if (g["company_id"], g["date"]) in vague else 0                                               # noqa: E731
     # ---- rounds ----------------------------------------------------------------------------------
     r_rows, ridx = [], {}
     part_by_round = defaultdict(list)
@@ -186,12 +201,12 @@ def export(con) -> dict:
         leads = sorted({iidx[p["investor_id"]] for p in part_by_round[r["round_id"]] if p["relation"] == "round_lead" and p["investor_id"] in iidx})
         r_rows.append([cidx[r["company_id"]], _iso(r["date"]), r["amount"], r["amount_kind"], stage_bucket(r["stage"]), r["amount_basis"],
                        invs, leads, int(bool(r["has_formd"])), int(bool(r["has_announcement"])),
-                       _shows(srcs, r["amount"])])
+                       _shows(srcs, r["amount"]), round_how(r)])
     # ---- grants ------------------------------------------------------------------------------------
     agencies = sorted({g["agency"] or "State of Texas" for g in grants})
     subtypes = sorted({g["subtype"] or "" for g in grants})
     g_rows = [[cidx[g["company_id"]], _iso(g["date"]), g["amount"], subtypes.index(g["subtype"] or ""),
-               agencies.index(g["agency"] or "State of Texas")] for g in grants if g["company_id"] in cidx]
+               agencies.index(g["agency"] or "State of Texas"), grant_how(g)] for g in grants if g["company_id"] in cidx]
     # ---- links (investor <-> tracked company) ------------------------------------------------------
     l_rows, seen = [], set()
     for p in parts:
@@ -288,14 +303,14 @@ def export(con) -> dict:
             **({"undated": {"equity": c["undated_equity"], "unstated": c["undated_unstated"]}} if c["undated_equity"] or c["undated_unstated"] else {}),
             "locations": [{"city": l["city"], "state": l["state"], "zip": l["zip"], "date": _iso(l["date"]), "dated": bool(l["dated"]),
                            "basis": l["basis"], "source": _src_name(l["source"]), "url": l["source_url"]} for l in _dedupe_locs(loc_by[cid])],
-            "rounds": [{"date": _iso(r["date"]), "amount": r["amount"], "kind": r["amount_kind"], "stage": r["stage"],
+            "rounds": [{"date": _iso(r["date"]), "exact": round_how(r), "amount": r["amount"], "kind": r["amount_kind"], "stage": r["stage"],
                         "basis": r["amount_basis"], **({"why": r["kind_reason"], "why_url": r["kind_url"]} if r["kind_reason"] else {}), "sources": [{**s, "name": _src_name(s["source"])} for s in json.loads(r["sources"])],
                         "investors": sorted({(p["investor_id"], inv_name.get(p["investor_id"], p["investor_id"]), p["relation"]) for p in part_by_round[r["round_id"]]})}
                        for r in r_by[cid]],
-            "grants": [{"date": _iso(g["date"]), "amount": g["amount"], "label": g["label"], "title": g["title"],
+            "grants": [{"date": _iso(g["date"]), "exact": grant_how(g), "amount": g["amount"], "label": g["label"], "title": g["title"],
                         "source": _src_name(g["source"]), "url": g["source_url"]} for g in g_by[cid]],
             "programs": [{"label": m["label"], "program": m["program"], "year": m["year"], "url": m["source_url"]} for m in m_by[cid]],
-            "exits": [{"type": x["exit_type"], "date": _iso(x["date"]), "label": x["label"], "amount": x["amount"], "url": x["source_url"]} for x in x_by[cid]],
+            "exits": [{"type": x["exit_type"], "date": _iso(x["date"]), "exact": exit_exact(x), "label": x["label"], "amount": x["amount"], "url": x["source_url"]} for x in x_by[cid]],
             "investors": [{"id": p["investor_id"] if p["investor_id"] in iidx else None, "name": inv_name.get(p["investor_id"], p["investor_id"]),
                            "relation": p["relation"], "status": p["status"], "url": p["source_url"], "retrieved_at": _iso(p["retrieved_at"])}
                           for p in sorted(p_by[cid], key=lambda p: (p["investor_id"], p["relation"]))],
@@ -312,7 +327,7 @@ def export(con) -> dict:
     as_of = max((s["retrieved_at"] for s in src_rows if s["retrieved_at"]), default=None)
     headline = [c for c in comps if c["label"] in ("VERIFIED", "LIKELY")]
     meta = {
-        "name": "Asterism", "as_of": _iso(as_of), "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
+        "name": "Asterism", "as_of": _iso(as_of), "formd_through": _iso(con.execute("SELECT max(filing_date) FROM raw.formd").fetchone()[0]), "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
         "start_year": config.START_YEAR,
         "counts": {"companies_tracked": len(headline), "companies_unconfirmed": sum(c["label"] == "UNCONFIRMED" for c in comps), "companies_left": sum(c["label"] == "LEFT_TEXAS" for c in comps),
                    "investors": len(investors), "investors_tx": sum(1 for i in investors if i["tx_based"]),
@@ -339,15 +354,15 @@ def export(con) -> dict:
         "programs": [{"key": k, "name": v["name"], "type": v["type"], "city": v["hq_city"], "state": v["hq_state"], "url": v["website"]} for k, v in sorted(programs.items())],
         "companies": {"cols": c_cols, "rows": c_rows},
         "investors": {"cols": i_cols, "rows": i_rows},
-        "rounds": {"cols": ["c", "date", "amount", "kind", "stage", "basis", "investors", "leads", "formd", "announced", "url"], "rows": r_rows},
-        "grants": {"cols": ["c", "date", "amount", "subtype", "agency"], "rows": g_rows},
+        "rounds": {"cols": ["c", "date", "amount", "kind", "stage", "basis", "investors", "leads", "formd", "announced", "url", "exact"], "rows": r_rows},
+        "grants": {"cols": ["c", "date", "amount", "subtype", "agency", "exact"], "rows": g_rows},
         "links": {"cols": ["i", "c", "rel", "round", "year"], "rows": l_rows},
         "funds": {"cols": ["name", "city", "metro", "date", "amount", "target", "url"],
                   "rows": [[f["name"], f["city"], metro_keys.index(f["metro"]) if f["metro"] in metro_keys else -1, _iso(f["date"]), f["amount"], f["target"], f["source_url"]]
                            for f in _records(con, "SELECT * FROM analytics.fund ORDER BY date")]},
         "memberships": {"cols": ["c", "program", "year"], "rows": [[cidx[m["company_id"]], m["program"], m["year"]] for m in members if m["company_id"] in cidx]},
-        "exits": {"cols": ["c", "type", "date", "amount", "label", "url"],
-                  "rows": [[cidx[x["company_id"]], x["exit_type"], _iso(x["date"]), x["amount"], x["label"], x["source_url"]] for x in exits if x["company_id"] in cidx]},
+        "exits": {"cols": ["c", "type", "date", "amount", "label", "url", "exact"],
+                  "rows": [[cidx[x["company_id"]], x["exit_type"], _iso(x["date"]), x["amount"], x["label"], x["source_url"], exit_exact(x)] for x in exits if x["company_id"] in cidx]},
     }
     (out / "core.json").write_text(json.dumps(core, separators=(",", ":"), default=str))
     (out / "moved.json").write_text(json.dumps(moved_ids({"startup": {r[0] for r in c_rows}, "investor": {r[0] for r in i_rows}}), separators=(",", ":"), sort_keys=True))

@@ -206,7 +206,7 @@ with sync_playwright() as p:
         check(all(plain(ins["alternatives"][k]) in t for k in x["alternatives"]), f"{x['id']}: a doubt is missing from its evidence")
         about = {r[1] for k in ("a", "b") for r in ((x["sides"].get(k) or {}).get("rows") or [])} & set(x["records"]["companies"])
         check(len(about) < 2 or page.locator(f'[data-id="{x["id"]}"] a[href*="finding="]').count() == 1, f"{x['id']}: no way to its startups in the sky")
-    check(f"{c['tried']:,} patterns tested, {c['shipped']:,} held up" in plain(page.inner_text(".findings header")), "the findings do not say how many were tried")
+    check(f"{c['comparisons_tried']:,} comparisons tested, {c['comparisons_shipped']:,} held up. {c['single_facts_shipped']:,} single facts" in plain(page.inner_text(".findings header")), "the findings do not say how many were tried")
     page.click('.findings header [data-side="rej"]')
     page.wait_for_selector(".records[open] li")
     check(f"{c['rejected']:,}" in page.get_attribute(".records input", "placeholder") and "rec=rej" in page.url and page.locator(".records .rgroup").count() >= 2, "the stopped questions are not listed by the test that stopped them")
@@ -477,7 +477,7 @@ with sync_playwright() as p:
     check("a.stage=seed" in page.url and "lens=sizes" in page.url, "the search box does not open round sizes")
     # ---- investors in rounds like yours ----------------------------------------------------------------
     page.goto(BASE + "#/investors")
-    page.click(".ways a >> text=Match a raise")
+    page.click("#subnav a >> text=For your raise")
     page.wait_for_selector(".match .ask-line input")
     page.fill(".match .ask-line input", "We are a Houston energy startup raising a $5M seed round")
     page.keyboard.press("Enter")
@@ -490,7 +490,7 @@ with sync_playwright() as p:
             names.setdefault(core["investors"]["rows"][i][1], set()).add(CR[r[0]][1])
     check(num(page.inner_text(".match .dbody h2").split(" investor")[0]) == len(names), f"the match names a different number of investors from the data ({len(names)})")
     for li in page.locator(".mlist li").all()[:12]:
-        who, cs = li.locator(".mwho a").inner_text(), set(li.locator(".mcos a:not(.src)").all_inner_texts())
+        who, cs = li.locator(".mwho > a").inner_text(), set(li.locator(".mcos a:not(.src)").all_inner_texts())
         check(names.get(who) == cs, f"the startups beside {who} are not the ones that put it there")
     t = page.inner_text(".match")
     check(page.locator(".sorts button").count() == 2 and ("no investor" in t or "not state" in t), "the match cannot be reordered, or does not speak of rounds it could not check")
@@ -570,7 +570,7 @@ with sync_playwright() as p:
     mine_n = {big[1]: len([r for r in since if CR[r[0]][0] == big[0]]) + sum(1 for k in ("grants", "exits") for r in core[k]["rows"] if CR[r[0]][0] == big[0] and (r[core[k]["cols"].index("date")] or "") > f"{YEAR}-01-01"),
               cap[1]: len([r for r in since if ix[cap[0]] in r[RC["investors"]] and CR[r[0]][cols.index("label")] < 2])}
     for li in page.locator(".watch .mlist li").all():
-        who = li.locator(".mwho a").inner_text()
+        who = li.locator(".mwho > a").inner_text()
         got_n = num(li.locator(".mcos .num").inner_text()) if li.locator(".mcos .num").count() else li.locator(".mcos > span:not(.soft)").count()
         check(got_n == mine_n[who], f"the watchlist shows {got_n} new facts for {who}, the data holds {mine_n[who]}")
     was_t = page.inner_text(".watch .dbody")

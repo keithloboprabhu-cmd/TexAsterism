@@ -16,10 +16,24 @@ import time
 from functools import partial
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error, Page, sync_playwright
 
 import issue_checks
 import moment_checks
+
+
+def _goto(page, url, _open=Page.goto, **kw):
+    """Open an address. The site tidies its address while it loads; on a slow machine Playwright calls that an interruption.
+    Being on the way to the very address that was asked for is no fault; anywhere else still is."""
+    try:
+        return _open(page, url, **kw)
+    except Error as e:
+        if f'"{url}" is interrupted by another navigation to "{url}"' not in str(e):
+            raise
+        page.wait_for_load_state("load")
+
+
+Page.goto = _goto
 
 SITE = Path(__file__).resolve().parents[2] / "site"
 ap = argparse.ArgumentParser()

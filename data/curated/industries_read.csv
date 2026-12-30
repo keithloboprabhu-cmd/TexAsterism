@@ -6,6 +6,7 @@ company_id,name,tags,basis
 406-energy,406 Energy,energy-climate,Read on 2026-12-30 from the text on file
 4e-therapeutics,4e Therapeutics,health-bio,Read on 2026-12-30 from the award titles on file
 4minds,4Minds,ai-software,Read on https://4minds.ai/
+4mindsai,4MINDSAI,ai-software,Read on https://dallasinnovates.com/dallas-ai-startup-4minds-raises-15m-series-a-at-500m-valuation/
 5-d-systems,5-D Systems,defense,Read on 2026-12-30 from the award titles on file
 5miles,5miles,consumer-cpg,Read on https://www.prnewswire.com/news-releases/mobile-marketplace-5miles-closes-30-million-round-of-funding-300209461.html
 5vs,5VS,health-bio|defense,Read on 2026-12-30 from the award titles on file
@@ -15,7 +16,7 @@ company_id,name,tags,basis
 a-cloud-guru,A Cloud Guru,edtech|ai-software,Read on https://builtinaustin.com/2019/05/01/austin-tech-funding-april-2019
 a2-therapeutics,A2 Therapeutics,health-bio,Read on 2026-12-30 from the award titles on file
 aakha-biologics,Aakha Biologics,health-bio,Read on 2026-12-30 from the text on file
-aalo-atomics,Aalo Atomics,energy-climate,Read on 2026-12-30 from the text on file
+aalo-atomics,Aalo Atomics,energy-climate,Read on https://aalo.com/
 aatonomy,Aatonomy,mobility,Read on 2026-12-30 from the text on file
 able-lending,Able Lending,fintech,Read on 2026-12-30 from the text on file
 absolute-recomp,Absolute Recomp,consumer-cpg|health-bio,Read on https://dallasventuredeals.beehiiv.com/p/dallas-venture-deals-may-2026
@@ -25,14 +26,14 @@ accacia-international,Accacia International,health-bio,Read on 2026-12-30 from t
 accel-diagnostics,Accel Diagnostics,health-bio,Read on 2026-12-30 from the award titles on file
 access-healthcare,Access Healthcare,health-bio,Read on 2026-12-30 from the text on file
 ace-green-recycling,Ace Green Recycling,energy-climate,Read on https://www.acegreenrecycling.com/
-aceable,Aceable,edtech,Read on 2026-12-30 from the text on file
+aceable,Aceable,edtech,Read on https://aceable.com/
 acelerox,Acelerox,health-bio,Read on 2026-12-30 from the award titles on file
 acessa-health,Acessa Health,health-bio,Read on 2026-12-30 from the text on file
 act-ion-battery-technologies,ACT-ion Battery Technologies,energy-climate|robotics-manufacturing,Read on https://dallasventuredeals.beehiiv.com/p/dallas-venture-deals-february-2025
 activtrak,ActivTrak,ai-software,Read on 2026-12-30 from the text on file
 actuate-therapeutics,Actuate Therapeutics,health-bio,Read on https://actuatetherapeutics.com
 ad-astra-rocket-co,Ad Astra Rocket Co,space,Read on 2026-12-30 from the award titles on file
-adapt-com,Adapt.com,ai-software,Read on 2026-12-30 from the text on file
+adapt-com,Adapt.com,ai-software,Read on https://adapt.com/about
 adaptagym,Adaptagym,health-bio|consumer-cpg,Read on 2026-12-30 from the text on file
 adaptive-3d,Adaptive 3D,robotics-manufacturing,Read on 2026-12-30 from the award titles on file
 adastral,Adastral,defense,Read on 2026-12-30 from the award titles on file
@@ -43,7 +44,6 @@ admit-academy,Admit Academy,edtech,Read on 2026-12-30 from the award titles on f
 admittance-technologies,Admittance Technologies,health-bio,Read on 2026-12-30 from the text on file
 advanced-carpet-recycling,Advanced Carpet Recycling,robotics-manufacturing|energy-climate,Read on 2026-12-30 from the award titles on file
 advanced-geophysical-technology,Advanced Geophysical Technology,energy-climate|ai-software,Read on 2026-12-30 from the award titles on file
-advanced-scanners,Advanced Scanners,health-bio,Read on 2026-12-30 from the text on file
 advanced-telesensors,Advanced TeleSensors,health-bio,Read on 2026-12-30 from the text on file
 advice-local,Advice Local,ai-software,Read on 2026-12-30 from the text on file
 adyton,Adyton,defense|ai-software,Read on https://natlawreview.com/press-releases/adyton-announces-11m-funding-round-venrock-khosla-and-new-deployment-us-navy
@@ -55,11 +55,14 @@ aethertouch,Aethertouch,defense,Read on 2026-12-30 from the award titles on file
 affekta,Affekta,edtech|ai-software,Read on 2026-12-30 from the text on file
 affirmed-pharma,Affirmed Pharma,health-bio,Read on 2026-12-30 from the award titles on file
 afrohealth,AfroHealth,health-bio|ai-software,Read on 2026-12-30 from the text on file
+agencykpi,AgencyKPI,ai-software|fintech,Read on https://www.siliconhillsnews.com/2019/08/16/agencykpi-launches-with-3-million-in-funding-to-mine-insurance-industry-data/
 agencymvp,AgencyMVP,fintech|ai-software,Read on 2026-12-30 from the text on file
 agent-iq,Agent IQ,fintech|ai-software,Read on 2026-12-30 from the text on file
 agile-data-decisions,Agile Data Decisions,ai-software,Read on 2026-12-30 from the text on file
-agvend,AgVend,agtech|ai-software,Read on 2026-12-30 from the text on file
+agilecraft,AgileCraft,ai-software,Read on https://www.techtarget.com/it-infrastructure/news/252460007/Atlassian-AgileCraft-join-to-scale-Agile-development
+agvend,AgVend,agtech|ai-software,Read on https://agvend.com/
 agypharma,Agypharma,health-bio,Read on 2026-12-30 from the award titles on file
+ai-clearing,AI Clearing,ai-software,Read on https://www.builtinaustin.com/company/ai-clearing
 ai-driller,Ai Driller,energy-climate|ai-software,Read on 2026-12-30 from the text on file
 ai-hospitality-group,AI Hospitality Group,consumer-cpg|ai-software,Read on https://aihg.com
 ai-pow,AI Pow,ai-software,Read on 2026-12-30 from the text on file
@@ -77,6 +80,7 @@ al-ventures,AL Ventures,other,Read on 2026-12-30 from the award titles on file
 alafair-biosciences,Alafair Biosciences,health-bio,Read on 2026-12-30 from the text on file
 albanese-defense-and-energy-development-company,Albanese Defense and Energy Development Company,semiconductors|defense,Read on 2026-12-30 from the award titles on file
 albers-group-llc-the,"Albers Group, LLC, The",robotics-manufacturing,Read on 2026-12-30 from the award titles on file
+alegion,Alegion,ai-software,Read on https://www.builtinaustin.com/articles/austin-top-fundings-august-2019
 alert-logic,Alert Logic,cybersecurity,Read on 2026-12-30 from the text on file
 alert-media,Alert Media,ai-software,Read on 2026-12-30 from the text on file
 algopear,AlgoPear,fintech|edtech,Read on 2026-12-30 from the text on file
@@ -90,7 +94,7 @@ alleviant-medical,Alleviant Medical,health-bio,Read on 2026-12-30 from the text 
 allganize,Allganize,ai-software,Read on https://allganize.ai
 allhers,AllHers,consumer-cpg,Read on 2026-12-30 from the text on file
 allosense,Allosense,robotics-manufacturing|mobility,Read on 2026-12-30 from the text on file
-allotrope-medical,Allotrope Medical,health-bio,Read on 2026-12-30 from the text on file
+allotrope-medical,Allotrope Medical,health-bio,Read on https://houston.innovationmap.com/allotrope-medical-albert-huang-tmc-innovation-exit-2659915628.html
 allovir,AlloVir,health-bio,Read on 2026-12-30 from the text on file
 alloy-grapevine,AllOY,mobility|consumer-cpg,Read on 2026-12-30 from the text on file
 allterum,Allterum,health-bio,Read on 2026-12-30 from the text on file
@@ -105,16 +109,16 @@ altitude-grid,Altitude Grid,energy-climate|ai-software,Read on 2026-12-30 from t
 alto,Alto Experience,mobility,Read on https://ridealto.com
 altr,ALTR,cybersecurity|ai-software,Read on https://www.builtinaustin.com/articles/austin-tech-funding-june-2018
 altrazeal-life-sciences,Altrazeal Life Sciences,health-bio,Read on https://altrazeal.com/about
-alzeca,Alzeca,health-bio,Read on 2026-12-30 from the text on file
+alzeca,Alzeca,health-bio,Read on https://www.biospace.com/alzeca-biosciences-closes-11-million-series-a-financing
 am-biotechnologies,Am Biotechnologies,health-bio,Read on 2026-12-30 from the award titles on file
 ambient-books,Ambient Books,consumer-cpg|ai-software,Read on 2026-12-30 from the text on file
-ambiq-micro,Ambiq Micro,semiconductors,Read on 2026-12-30 from the text on file
+ambiq-micro,Ambiq Micro,semiconductors,Read on https://ambiq.com/
 ambrosia-space,Ambrosia Space,space|health-bio,Read on 2026-12-30 from the text on file
-ambyint,Ambyint,energy-climate|ai-software,Read on 2026-12-30 from the text on file
+ambyint,Ambyint,energy-climate|ai-software,Read on https://ambyint.com/
 amenities-health,Amenities Health,health-bio|ai-software,Read on https://amenitieshealth.com
 ampeers,AMPeers,energy-climate|robotics-manufacturing,Read on 2026-12-30 from the text on file
-amperon-holdings,Amperon Holdings,energy-climate|ai-software,Read on 2026-12-30 from the text on file
-amplifai,AmplifAI,ai-software,Read on 2026-12-30 from the text on file
+amperon-holdings,Amperon Holdings,energy-climate|ai-software,Read on https://amperon.co/
+amplifai,AmplifAI,ai-software,Read on https://amplifai.com/
 amygo-solutions,AmyGo Solutions,health-bio,Read on 2026-12-30 from the award titles on file
 anaconda,Anaconda,ai-software,Read on 2026-12-30 from the text on file
 anakin,Anakin,ai-software,Read on 2026-12-30 from the text on file
@@ -128,6 +132,7 @@ ankr-health,Ankr Health,health-bio|ai-software,Read on 2026-12-30 from the text 
 annapurna-solutions,Annapurna Solutions,energy-climate|ai-software,Read on 2026-12-30 from the text on file
 ansr,ANSR,ai-software,Read on https://ansr.com/
 answerbite,AnswerBite,ai-software,Read on 2026-12-30 from the text on file
+anthemiq,AnthemIQ,proptech,Read on https://www.siliconhillsnews.com/2021/05/10/anthemiq-raises-10-million-to-expand-its-real-estate-platform/
 apogee-semiconductor,Apogee Semiconductor,semiconductors|space,Read on https://apogeesemi.com/
 apollo-endosurgery,Apollo Endosurgery,health-bio,Read on 2026-12-30 from the text on file
 appbrilliance,AppBrilliance,fintech,Read on https://www.crowdfundinsider.com/2020/03/158795-texas-based-fintech-appbrilliance-introduces-payments-and-money-movement-software-for-ios-and-android/
@@ -139,14 +144,14 @@ applied-nanofluorescence,Applied Nanofluorescence,robotics-manufacturing,Read on
 applied-novel-devices,Applied Novel Devices,semiconductors,Read on 2026-12-30 from the award titles on file
 applix,Applix,robotics-manufacturing|ai-software,Read on 2026-12-30 from the text on file
 appterra,Appterra,mobility|ai-software,Read on 2026-12-30 from the text on file
-apptronik,Apptronik,robotics-manufacturing,Read on 2026-12-30 from the text on file
+apptronik,Apptronik,robotics-manufacturing,Read on https://apptronik.com/
 apricity-health,Apricity Health,health-bio,Read on 2026-12-30 from the award titles on file
 aprihealth,Aprihealth,health-bio|ai-software,Read on 2026-12-30 from the award titles on file
 aptamir-therapeutics,AptamiR Therapeutics,health-bio,Read on 2026-12-30 from the text on file
 apty,Apty,ai-software,Read on https://dallasinnovates.com/frisco-based-apty-raises-7-5m-in-series-a-funding-to-grow-its-digital-adoption-platform-software/
 aquanrg,AquaNRG,energy-climate|ai-software,Read on 2026-12-30 from the text on file
 aquanta-vision,Aquanta Vision,energy-climate,Read on https://aquantavision.com
-aquifer-motion,Aquifer Motion,consumer-cpg|ai-software,Read on 2026-12-30 from the text on file
+aquifer-motion,Aquifer Motion,ai-software,Read on https://www.builtinaustin.com/articles/austin-future-5-company-aquifer-q1-2023
 aragorn-ai,Aragorn AI,ai-software,Read on 2026-12-30 from the text on file
 aravive,Aravive,health-bio,Read on 2026-12-30 from the text on file
 arcade,Arcade,ai-software|edtech,Read on 2026-12-30 from the text on file
@@ -217,7 +222,7 @@ authentica-solutions,Authentica Solutions,edtech,Read on https://cioinfluence.co
 autix,Autix,consumer-cpg|mobility,Read on 2026-12-30 from the text on file
 autoimmunity-biologic-solutions,Autoimmunity Biologic Solutions,health-bio,Read on 2026-12-30 from the text on file
 autolane,Autolane,mobility|ai-software,Read on 2026-12-30 from the text on file
-autonomize,Autonomize,health-bio|ai-software,Read on 2026-12-30 from the text on file
+autonomize,Autonomize,health-bio|ai-software,Read on https://www.citybiz.co/article/411286/autonomize-ai-secures-4m-seed-round/
 autonymy,Autonymy,ai-software,Read on 2026-12-30 from the text on file
 autoscheduler,Autoscheduler,mobility|ai-software,Read on 2026-12-30 from the text on file
 avathon-government,Avathon Government,ai-software,Read on 2026-12-30 from the award titles on file
@@ -227,7 +232,7 @@ aviara-pharmaceuticals,Aviara Pharmaceuticals,health-bio,Read on 2026-12-30 from
 avsana-labs,Avsana Labs,health-bio,Read on 2026-12-30 from the text on file
 avtal,Avtal,fintech|ai-software,Read on 2026-12-30 from the text on file
 avx-aircraft-co,AVX Aircraft Co,mobility,Read on 2026-12-30 from the award titles on file
-axial-shift,Axial Shift,ai-software,Read on 2026-12-30 from the text on file
+axial-shift,Axial Shift,ai-software,Read on https://axialshift.com/
 axiom,Axiom,fintech,Read on 2026-12-30 from the text on file
 axiom-space,Axiom Space,space,Read on 2026-12-30 from the text on file
 axis-sky-renewables,Axis Sky Renewables,energy-climate,Read on 2026-12-30 from the text on file
@@ -237,23 +242,26 @@ ayuvis-research,AyuVis Research,health-bio,Read on 2026-12-30 from the text on f
 azyp,AZYP,health-bio,Read on 2026-12-30 from the award titles on file
 b-weaver-apiaries,B Weaver Apiaries,agtech,Read on 2026-12-30 from the award titles on file
 backbox,BackBox,ai-software|cybersecurity,Read on 2026-12-30 from the text on file
-backflip,Backflip,proptech|fintech,Read on 2026-12-30 from the text on file
+backflip,Backflip,proptech|fintech,Read on https://www.backflip.com/
 backstop-neural,Backstop Neural,health-bio,Read on 2026-12-30 from the text on file
 baicells-technologies,Baicells Technologies,robotics-manufacturing,Read on https://dallasinnovates.com/plano-based-5g-solutions-company-nets-85m-in-series-c-funding/
 bairitone-health,Bairitone Health,health-bio|ai-software,Read on 2026-12-30 from the text on file
+balkanid,BalkanID,cybersecurity,Read on https://www.securityweek.com/balkanid-raises-6m-intelligent-iga-technology/
 baonano,BaoNano,robotics-manufacturing|energy-climate,Read on 2026-12-30 from the award titles on file
 barricade-therapeutics,Barricade Therapeutics,health-bio,Read on 2026-12-30 from the text on file
 base,Base,energy-climate,Read on 2026-12-30 from the text on file
 base-pair-biotechnologies,Base Pair Biotechnologies,health-bio,Read on 2026-12-30 from the award titles on file
 base-power,Base Power,energy-climate,Read on 2026-12-30 from the text on file
+base-xperiential,Base Holograms,consumer-cpg,Read on https://blooloop.com/directory/base-xperiential/
 batbox,Batbox,consumer-cpg,Read on https://www.prnewswire.com/news-releases/batbox-announces-series-a-funding--us-expansion-plans-302209256.html
 baxter-planning-systems,Baxter Planning Systems,ai-software,Read on https://www.builtinaustin.com/articles/austin-funding-roundup-october-2017
 bayou-surgical,Bayou Surgical,health-bio,Read on https://www.bayousurgical.com/
 be-chipper,Be Chipper,fintech,Read on 2026-12-30 from the text on file
 beatbox-beverages,BeatBox Beverages,consumer-cpg,Read on 2026-12-30 from the text on file
 beatstars,BeatStars,ai-software,Read on https://en.wikipedia.org/wiki/BeatStars
-bectas-therapeutics,Bectas Therapeutics,health-bio,Read on 2026-12-30 from the text on file
+bectas-therapeutics,Bectas Therapeutics,health-bio,Read on https://bectastx.com/
 bedrock-energy,Bedrock Energy,energy-climate,Read on https://www.siliconhillsnews.com/2026/11/20/silicon-hills-news-daily-roundup-thursday-nov-19-2026/
+bee-cave-games,Bee Cave Games,ai-software,Read on https://gamesbeat.com/ex-zynga-developers-raise-1-4m-to-fund-new-studio-and-casino-games/
 beereaders,Beereaders,edtech,Read on 2026-12-30 from the text on file
 benchmarq,Benchmarq,semiconductors,Read on 2026-12-30 from the text on file
 beone-sports,BeONE Sports,consumer-cpg,Read on 2026-12-30 from the text on file
@@ -285,7 +293,7 @@ bioveritas,BioVeritas,energy-climate,Read on 2026-12-30 from the text on file
 birkeland-current,Birkeland Current,health-bio,Read on 2026-12-30 from the award titles on file
 biscotti,Biscotti,consumer-cpg,Read on 2026-12-30 from the text on file
 bitfusion-io,Bitfusion.io,ai-software,Read on https://www.siliconhillsnews.com/2017/05/02/bitfusion-lands-5-million-in-vc-funding/
-bivacor,Bivacor,health-bio,Read on 2026-12-30 from the text on file
+bivacor,Bivacor,health-bio,Read on https://bivacor.com/
 black-girl-magic-museum,Black Girl Magic Museum,consumer-cpg,Read on 2026-12-30 from the text on file
 black-locus,Black Locus,consumer-cpg|ai-software,Read on 2026-12-30 from the text on file
 blackbeard-operating,Blackbeard Operating,energy-climate,Read on 2026-12-30 from the text on file
@@ -322,7 +330,7 @@ brainspace,Brainspace,ai-software,Read on 2026-12-30 from the text on file
 braket-technologies,Braket Technologies,robotics-manufacturing,Read on 2026-12-30 from the award titles on file
 branch-energy,Branch Energy,energy-climate,Read on https://energycapitalhtx.com/branch-energy-series-a-prelude-ventures
 branch-therapeutics,Branch Therapeutics,health-bio,Read on 2026-12-30 from the text on file
-brassica-technologies,Brassica Technologies,fintech|ai-software,Read on 2026-12-30 from the text on file
+brassica-technologies,Brassica Technologies,fintech|ai-software,Read on https://houston.innovationmap.com/brassica-youngro-lee-mercury-seed-2659834511.html
 brave-virtual-worlds,Brave Virtual Worlds,health-bio|ai-software,Read on 2026-12-30 from the award titles on file
 bravo-ordnance,Bravo Ordnance,defense,Read on 2026-12-30 from the text on file
 brazen,Brazen,health-bio,Read on 2026-12-30 from the text on file
@@ -354,6 +362,7 @@ caban,Caban,energy-climate,Read on https://cabanenergy.com/
 cacti-therapeutics,Cacti Therapeutics,health-bio,Read on 2026-12-30 from the text on file
 cad-cam-services,Cad / Cam Services,robotics-manufacturing|defense,Read on 2026-12-30 from the award titles on file
 caizio,Caizio,health-bio,Read on 2026-12-30 from the award titles on file
+callbox-storage,CallBox Storage,proptech|consumer-cpg,Read on https://dallasinnovates.com/startup-funding-who-got-the-money-in-2019/
 callentis-consulting-group,Callentis Consulting Group,robotics-manufacturing|health-bio,Read on 2026-12-30 from the award titles on file
 callinize,Callinize,ai-software,Read on https://www.pr.com/press-release/706198
 calvis,Calvis,other,Read on 2026-12-30 from the text on file
@@ -361,6 +370,7 @@ calyan-wax-co,Calyan Wax Co,consumer-cpg,Read on 2026-12-30 from the text on fil
 cambria,Cambria,agtech,Read on 2026-12-30 from the text on file
 cambrya,Cambrya,ai-software,Read on 2026-12-30 from the award titles on file
 camelai,camelAI,ai-software,Read on 2026-12-30 from the text on file
+canworks,Canworks,robotics-manufacturing,Read on https://www.austinchronicle.com/food/inside-the-warehouse-at-austin-printing-company-canworks-13284276/
 caprock-creative,Caprock Creative,edtech|consumer-cpg,Read on 2026-12-30 from the award titles on file
 capsenta,Capsenta,ai-software,Read on 2026-12-30 from the text on file
 captain-experiences,Captain Experiences,consumer-cpg,Read on 2026-12-30 from the text on file
@@ -369,12 +379,13 @@ capwell-services,Capwell Services,energy-climate,Read on 2026-12-30 from the tex
 car-capital-technologies,Car Capital Technologies,fintech,Read on https://dallasinnovates.com/local-auto-fintech-car-capital-launches-operations-with-8-8m-series-a/
 carbon-carbon-advanced-technologies,Carbon Carbon Advanced Technologies,robotics-manufacturing|defense,Read on 2026-12-30 from the award titles on file
 cardiatex,CardiaTex,health-bio,Read on 2026-12-30 from the text on file
+cardioone,CardioOne,health-bio,Read on https://houston.innovationmap.com/cardioone-seed-funding-new-partners-2665640511.html
 cardiovate,Cardiovate,health-bio,Read on 2026-12-30 from the text on file
 cardlab,CardLab,fintech,Read on 2026-12-30 from the text on file
 caremessage,CareMessage,health-bio|ai-software,Read on 2026-12-30 from the text on file
 carestarter,Carestarter,health-bio|ai-software,Read on 2026-12-30 from the text on file
 caridaco,Caridaco,ai-software,Read on 2026-12-30 from the award titles on file
-cariloop,Cariloop,health-bio,Read on 2026-12-30 from the text on file
+cariloop,Cariloop,health-bio,Read on https://cariloop.com/
 caringo,Caringo,ai-software,Read on https://www.siliconhillsnews.com/2016/09/29/caringo-receives-8-8-million-in-funding/
 caris-life-sciences,Caris Life Sciences,health-bio,Read on https://www.silverlake.com/caris-life-sciences-raises-830-million-in-growth-equity-capital-to-continue-to-expand-its-precision-medicine-platform/
 cart-com,Cart.com,mobility|ai-software,Read on 2026-12-30 from the text on file
@@ -427,20 +438,21 @@ circular-energy,Circular Energy,energy-climate,Read on 2026-12-30 from the text 
 cirrus360,CIRRUS360,semiconductors|ai-software,Read on 2026-12-30 from the award titles on file
 citroniq-chemicals,Citroniq Chemicals,energy-climate,Read on https://chemengonline.com/citroniq-selects-nebraska-for-construction-of-bio-based-polypropylene-mega-plant
 civitas-learning,Civitas Learning,edtech|ai-software,Read on 2026-12-30 from the text on file
-civitech,Civitech,ai-software,Read on 2026-12-30 from the text on file
+civitech,Civitech,ai-software,Read on https://civitech.io/
 clairvoyant-networks,Clairvoyant Networks,health-bio,Read on 2026-12-30 from the award titles on file
 claraprice,Claraprice,health-bio|ai-software,Read on 2026-12-30 from the text on file
 clarasim-systems,ClaraSim Systems,health-bio|ai-software,Read on 2026-12-30 from the text on file
 claritycastle,ClarityCastle,proptech,Read on 2026-12-30 from the text on file
 clavius-health,Clavius Health,health-bio|ai-software,Read on 2026-12-30 from the text on file
-clearblade,ClearBlade,ai-software,Read on 2026-12-30 from the text on file
+clearblade,ClearBlade,ai-software,Read on https://clearblade.com/
 clearcam,ClearCam,health-bio,Read on 2026-12-30 from the text on file
-cleardata,ClearDATA,health-bio|cybersecurity,Read on 2026-12-30 from the text on file
+cleardata,ClearDATA,health-bio|cybersecurity,Read on https://www.cleardata.com/news/cleardata-funding-modernize-healthcare/
 clearjet,Clearjet,mobility,Read on 2026-12-30 from the text on file
 clearnano,Clearnano,health-bio,Read on 2026-12-30 from the text on file
 clearsight-therapeutics,ClearSight Therapeutics,health-bio,Read on 2026-12-30 from the text on file
 climatehound,ClimateHound,energy-climate,Read on 2026-12-30 from the text on file
 climatewells,ClimateWells,energy-climate,Read on 2026-12-30 from the text on file
+climb-group,Climb Group,ai-software,Read on https://dallasventuredeals.beehiiv.com/p/dallas-venture-deals-july-2026
 clocr,Clocr,other,Read on 2026-12-30 from the text on file
 closedloop-ai,ClosedLoop AI,health-bio|ai-software,Read on 2026-12-30 from the text on file
 closinglock,Closinglock,proptech|fintech,Read on 2026-12-30 from the text on file
@@ -460,8 +472,8 @@ coala-biosciences,Coala Biosciences,health-bio,Read on 2026-12-30 from the award
 cobalt-solutions,Cobalt Solutions,defense,Read on 2026-12-30 from the award titles on file
 coda-global,Coda Global,ai-software,Read on 2026-12-30 from the text on file
 codenotary,Codenotary,cybersecurity,Read on https://codenotary.com/
-coder,Coder,ai-software,Read on 2026-12-30 from the text on file
-coderrect,Coderrect,ai-software,Read on 2026-12-30 from the award titles on file
+coder,Coder,ai-software,Read on https://coder.com/
+coderrect,Coderrect,cybersecurity,Read on https://www.newswire.com/news/soteria-project-received-a-grant-from-solana-foundation-21570223
 coderslink,CodersLink,ai-software,Read on 2026-12-30 from the text on file
 cofi-ai,Cofi.ai,fintech|ai-software,Read on 2026-12-30 from the text on file
 cognitive-space,Cognitive Space,space|ai-software,Read on 2026-12-30 from the text on file
@@ -472,11 +484,11 @@ coldcalr,ColdCalr,ai-software,Read on 2026-12-30 from the text on file
 collabip,CollabIP,ai-software,Read on https://collabip.com/
 collateraledge,CollateralEdge,fintech,Read on 2026-12-30 from the text on file
 collbox,CollBox,fintech,Read on 2026-12-30 from the text on file
-collide,Collide,energy-climate|ai-software,Read on 2026-12-30 from the text on file
+collide,Collide,energy-climate|ai-software,Read on https://collide.io/
 collier-ventures,Collier Ventures,semiconductors,Read on 2026-12-30 from the award titles on file
 colliga-apps,Colliga Apps,health-bio|ai-software,Read on 2026-12-30 from the award titles on file
 colorcast,Colorcast,ai-software,Read on https://www.builtinaustin.com/articles/colorcast-raises-1m-sports-audio-streaming-austin
-colossal-biosciences,Colossal Biosciences,health-bio,Read on 2026-12-30 from the text on file
+colossal-biosciences,Colossal Biosciences,health-bio,Read on https://techcrunch.com/2025/01/15/colossal-biosciences-raises-200m-at-10-2b-valuation-to-bring-back-woolly-mammoths/
 combocurve,ComboCurve,energy-climate|ai-software,Read on https://combocurve.com/
 command-zero,Command Zero,cybersecurity,Read on https://commandzero.ai/
 commerce-com,Commerce.com,consumer-cpg|ai-software,Read on 2026-12-30 from the text on file
@@ -491,11 +503,11 @@ connected-athletics,Connected Athletics,consumer-cpg,Read on 2026-12-30 from the
 conox,Conox,robotics-manufacturing|energy-climate,Read on 2026-12-30 from the award titles on file
 consensys,Consensys,fintech,Read on 2026-12-30 from the text on file
 constantiam-biosciences,Constantiam Biosciences,health-bio,Read on 2026-12-30 from the award titles on file
-contoro,Contoro,robotics-manufacturing,Read on 2026-12-30 from the text on file
+contoro,Contoro,robotics-manufacturing,Read on https://www.therobotreport.com/contoro-picks-up-12m-scale-container-unloading-robots/
 contraforce,Contraforce,cybersecurity,Read on 2026-12-30 from the text on file
 controlrooms,Controlrooms,robotics-manufacturing|ai-software,Read on 2026-12-30 from the text on file
 controltheory,ControlTheory,ai-software,Read on 2026-12-30 from the text on file
-conversenow,ConverseNow,consumer-cpg|ai-software,Read on 2026-12-30 from the text on file
+conversenow,ConverseNow,consumer-cpg|ai-software,Read on https://www.builtinaustin.com/articles/austin-top-funding-rounds-july-2021
 convey,Convey,mobility|ai-software,Read on 2026-12-30 from the text on file
 cooklist,Cooklist,consumer-cpg|ai-software,Read on 2026-12-30 from the text on file
 coop,Coop,agtech,Read on 2026-12-30 from the text on file
@@ -508,7 +520,7 @@ corn,Corn,fintech,Read on https://dallasventuredeals.beehiiv.com/p/dallas-ventur
 cornami,Cornami,cybersecurity|semiconductors,Read on https://www.securityweek.com/cornami-raises-68-million-quantum-secure-computing-encrypted-data/
 corrolytics,Corrolytics,robotics-manufacturing|energy-climate,Read on 2026-12-30 from the text on file
 corusen,Corusen,defense|robotics-manufacturing,Read on 2026-12-30 from the award titles on file
-corvion,Corvion,health-bio,Read on 2026-12-30 from the text on file
+corvion,Corvion,health-bio,Read on https://corvion.com/
 cosential,Cosential,ai-software,Read on https://www.builtinaustin.com/2018/08/02/austin-funding-roundup-july-2018
 counterfind,CounterFind,ai-software|consumer-cpg,Read on 2026-12-30 from the text on file
 countertopsmart,CountertopSmart,proptech,Read on 2026-12-30 from the text on file
@@ -531,6 +543,7 @@ crowdhealth,Crowdhealth,fintech|health-bio,Read on 2026-12-30 from the text on f
 crown-oil-partners-vii,Crown Oil Partners VII,energy-climate,Read on 2026-12-30 from the text on file
 cryodesalination,CryoDesalination,energy-climate,Read on 2026-12-30 from the text on file
 cryoport-lng,Cryoport LNG,energy-climate,Read on 2026-12-30 from the text on file
+csc-generation,CSC Generation,consumer-cpg,Read on https://jobs.lever.co/cscgeneration-2/54f59548-5bb2-413d-acef-c029f71ed1eb
 csidentity,CSIDentity,cybersecurity,Read on 2026-12-30 from the text on file
 css-worldwide,CSS Worldwide,ai-software,Read on 2026-12-30 from the text on file
 culturelancer,CultureLancer,edtech,Read on 2026-12-30 from the text on file
@@ -559,7 +572,7 @@ data-security-technologies,Data Security Technologies,cybersecurity,Read on 2026
 data-world,data.world,ai-software,Read on 2026-12-30 from the text on file
 databahn,DataBahn,ai-software,Read on 2026-12-30 from the text on file
 datagration-solutions,Datagration Solutions,ai-software,Read on https://houston.innovationmap.com/datagration-solutions-closes-round-led-by-quantum-energy-partners-2648098631.html
-datajoint,DataJoint,health-bio|ai-software,Read on 2026-12-30 from the text on file
+datajoint,DataJoint,health-bio|ai-software,Read on https://www.prnewswire.com/news-releases/datajoint-closes-4-9m-seed-funding-to-revolutionize-data-management-and-ai-in-academic-and-life-sciences-pharma-302568681.html
 datascope,DataScope,ai-software,Read on 2026-12-30 from the text on file
 datashare,DataShare,ai-software,Read on 2026-12-30 from the text on file
 datatruck,Datatruck,mobility,Read on https://datatruck.io/
@@ -567,6 +580,7 @@ datavedik,Datavedik,energy-climate|ai-software,Read on 2026-12-30 from the text 
 datum,Datum,ai-software,Read on 2026-12-30 from the text on file
 dayi-therapeutics,Dayi Therapeutics,health-bio,Read on 2026-12-30 from the award titles on file
 daylyte,Daylyte,energy-climate,Read on 2026-12-30 from the award titles on file
+decent,Decent,fintech|health-bio,Read on https://decent.com/
 decisio-health,Decisio Health,health-bio|ai-software,Read on 2026-12-30 from the text on file
 decision-systems,Decision Systems,defense,Read on 2026-12-30 from the award titles on file
 decisiv-interventions,Decisiv Interventions,health-bio,Read on 2026-12-30 from the award titles on file
@@ -587,7 +601,7 @@ denim-group,Denim Group,cybersecurity,Read on 2026-12-30 from the award titles o
 deployable-energy,Deployable Energy,energy-climate,Read on 2026-12-30 from the text on file
 deposits,Deposits,fintech|ai-software,Read on 2026-12-30 from the text on file
 detectachem,Detectachem,other,Read on 2026-12-30 from the award titles on file
-dexmat,DexMat,robotics-manufacturing,Read on 2026-12-30 from the text on file
+dexmat,DexMat,robotics-manufacturing,Read on https://dexmat.com/
 diakonos-oncology,Diakonos Oncology,health-bio,Read on 2026-12-30 from the text on file
 dialectic-therapeutics,Dialectic Therapeutics,health-bio,Read on 2026-12-30 from the text on file
 dialexa,Dialexa,ai-software,Read on 2026-12-30 from the text on file
@@ -603,14 +617,16 @@ diligent-robotics,Diligent Robotics,robotics-manufacturing|health-bio,Read on 20
 dimax,Dimax,robotics-manufacturing|ai-software,Read on 2026-12-30 from the text on file
 direct-kinetic-solutions-dks,Direct Kinetic Solutions (DKS),energy-climate|defense,Read on 2026-12-30 from the text on file
 disclo,Disclo,health-bio|ai-software,Read on 2026-12-30 from the text on file
-disco,DISCO,ai-software,Read on 2026-12-30 from the text on file
+disco,DISCO,ai-software,Read on https://www.siliconhillsnews.com/2018/08/31/disco-moves-its-headquarters-to-austin-and-plans-to-hire-150-employees/
 divi,Divi,consumer-cpg,Read on 2026-12-30 from the text on file
 dms-south-bailey-tool,DMS-South/Bailey Tool,robotics-manufacturing,Read on 2026-12-30 from the award titles on file
 dnatrix,DNAtrix,health-bio,Read on 2026-12-30 from the text on file
 docjuris,DocJuris,ai-software,Read on 2026-12-30 from the text on file
+doctorlogic,DoctorLogic,ai-software|health-bio,Read on https://dallasinnovates.com/?p=168153
 donatestock,DonateStock,fintech,Read on 2026-12-30 from the text on file
 door,Door,proptech,Read on https://www.dmagazine.com/business-economy/2017/03/dallas-real-estate-startup-door-raises-2-3m/
 doppler,Doppler,cybersecurity|ai-software,Read on 2026-12-30 from the text on file
+dose-therapeutics,DOSE Therapeutics,health-bio,Read on https://builtin.com/dallas-fort-worth/dfw-top-funding-rounds-may-2022
 dosh-holdings,Dosh Holdings,consumer-cpg|fintech,Read on 2026-12-30 from the text on file
 dotells,DoTells,consumer-cpg,Read on 2026-12-30 from the text on file
 dotted,Dotted,health-bio,Read on 2026-12-30 from the text on file
@@ -638,8 +654,10 @@ dx3tech,dx3Tech,cybersecurity,Read on 2026-12-30 from the award titles on file
 dynamic-entropy-technology,Dynamic Entropy Technology,health-bio,Read on 2026-12-30 from the award titles on file
 dynamic-fiber-systems,Dynamic Fiber Systems,agtech,Read on 2026-12-30 from the award titles on file
 dynamic-light,Dynamic Light,health-bio,Read on 2026-12-30 from the text on file
+e-legal,E-Legal,ai-software,Read on https://www.newswire.com/news/e-legal-inc-d-b-a-easy-expunctions-announces-7-million-series-a-21547238
 e-rootree,E-Rootree,agtech,Read on 2026-12-30 from the award titles on file
 e-spectrum-technologies,E-Spectrum Technologies,energy-climate,Read on 2026-12-30 from the award titles on file
+e2log,e2log,mobility|ai-software,Read on https://www.freightwaves.com/news/startups-technology-over-sized-cargo-marketplace-e2log-raises-seed-round-8vc
 eagle-eye-networks,Eagle Eye Networks,ai-software,Read on 2026-12-30 from the text on file
 earbuds,Earbuds,consumer-cpg,Read on 2026-12-30 from the text on file
 earthview,Earthview,energy-climate,Read on 2026-12-30 from the text on file
@@ -664,7 +682,7 @@ element-resources,Element Resources,energy-climate,Read on 2026-12-30 from the t
 element3,Element3,energy-climate,Read on 2026-12-30 from the text on file
 elemental-coatings,Elemental Coatings,robotics-manufacturing|mobility,Read on 2026-12-30 from the text on file
 elevan,Elevan,robotics-manufacturing|defense,Read on 2026-12-30 from the award titles on file
-elevate-brands,Elevate Brands,consumer-cpg,Read on 2026-12-30 from the text on file
+elevate-brands,Elevate Brands,consumer-cpg,Read on https://builtinaustin.com/articles/elevate-brands-raises-55m-series-b-amazon-aggregator-austin-office
 elk-range-royalties,Elk Range Royalties,energy-climate,Read on 2026-12-30 from the text on file
 elligo-health-research,Elligo Health Research,health-bio,Read on 2026-12-30 from the text on file
 ellium,Ellium,energy-climate|ai-software,Read on 2026-12-30 from the text on file
@@ -686,11 +704,11 @@ emtora-biosciences,Emtora Biosciences,health-bio,Read on 2026-12-30 from the tex
 en-solucion,En Solución,agtech,Read on 2026-12-30 from the text on file
 enable-dental,Enable Dental,health-bio,Read on 2026-12-30 from the text on file
 enantiosense,Enantiosense,health-bio,Read on 2026-12-30 from the text on file
-enboarder,Enboarder,ai-software,Read on 2026-12-30 from the text on file
-encore-vision,Encore Vision,health-bio,Read on 2026-12-30 from the text on file
+enboarder,Enboarder,ai-software,Read on https://enboarder.com/
+encore-vision,Encore Vision,health-bio,Read on https://dallasnews.com/business/health-care/2016/12/20/alcons-parent-buys-fort-worth-startup-eye-disorder-treatment
 encryptor,Encryptor,semiconductors,Read on 2026-12-30 from the award titles on file
 ender,Ender,proptech|ai-software,Read on 2026-12-30 from the text on file
-endless-health,Endless Health,health-bio,Read on 2026-12-30 from the text on file
+endless-health,Endless Health,health-bio,Read on https://besthearttest.com/
 endoquest-robotics,EndoQuest Robotics,robotics-manufacturing|health-bio,Read on https://endoquestrobotics.com/
 endostim,Endostim,health-bio,Read on https://www.implantable-device.com/?p=2791
 endurance-lift-solutions,Endurance lift solutions,energy-climate,Read on 2026-12-30 from the text on file
@@ -724,14 +742,14 @@ eso-solutions,ESO Solutions,health-bio|ai-software,Read on 2026-12-30 from the t
 esper,Esper,ai-software,Read on 2026-12-30 from the text on file
 essentium,Essentium,robotics-manufacturing|defense|space,Read on https://www.digitalengineering247.com/article/nexa3d-acquires-essentium/Additive-Manufacturing
 eterneva,Eterneva,consumer-cpg,Read on 2026-12-30 from the text on file
-etirarx,EtiraRx,health-bio,Read on 2026-12-30 from the award titles on file
+etirarx,EtiraRx,health-bio,Read on https://dallasventuredeals.beehiiv.com/p/dallas-venture-deals-may-2026
 euphree,Euphree,mobility|consumer-cpg,Read on 2026-12-30 from the text on file
 ev-innovations,EV Innovations,energy-climate|mobility,Read on 2026-12-30 from the text on file
 eve-vehicles,eve Vehicles,mobility|robotics-manufacturing,Read on 2026-12-30 from the text on file
 eventus-systems,Eventus Systems,fintech|ai-software,Read on 2026-12-30 from the text on file
 everfest,Everfest,ai-software,Read on https://en.wikipedia.org/wiki/Everfest
 everglades-biopharma,Everglades Biopharma,health-bio,Read on 2026-12-30 from the award titles on file
-everly-health,Everly Health,health-bio,Read on 2026-12-30 from the text on file
+everly-health,Everly Health,health-bio,Read on https://everlywell.com/
 every-shelter,Every Shelter,other,Read on 2026-12-30 from the text on file
 everyware,Everyware,fintech,Read on 2026-12-30 from the text on file
 evestra,Evestra,health-bio,Read on https://evestra.com
@@ -742,7 +760,7 @@ evry-health,Evry Health,fintech|health-bio,Read on 2026-12-30 from the text on f
 excipio-energy,Excipio Energy,energy-climate,Read on 2026-12-30 from the text on file
 exigent-solutions,Exigent Solutions,semiconductors|ai-software,Read on 2026-12-30 from the award titles on file
 exodus-intelligence,Exodus Intelligence,cybersecurity,Read on 2026-12-30 from the award titles on file
-exos-aerospace-systems-technologies,Exos Aerospace Systems & Technologies,space|defense,Read on 2026-12-30 from the award titles on file
+exos-aerospace-systems-technologies,Exos Aerospace Systems & Technologies,space|defense,Read on https://exosaero.com/
 exotect,Exotect,health-bio,Read on 2026-12-30 from the award titles on file
 experiment-engine,Experiment Engine,ai-software,Read on 2026-12-30 from the text on file
 expressable,Expressable,health-bio,Read on https://expressable.com
@@ -765,24 +783,24 @@ fathomd,Fathomd,edtech,Read on 2026-12-30 from the award titles on file
 favor,Favor,consumer-cpg|mobility,Read on 2026-12-30 from the text on file
 fe3-medical,Fe3 Medical,health-bio,Read on 2026-12-30 from the text on file
 femtomag,FemtoMag,health-bio,Read on 2026-12-30 from the award titles on file
-fervo-energy,Fervo Energy,energy-climate,Read on 2026-12-30 from the text on file
+fervo-energy,Fervo Energy,energy-climate,Read on https://houston.innovationmap.com/fervo-energy-series-c-geothermal-2657930895.html
 fetch,Fetch,mobility|proptech,Read on 2026-12-30 from the text on file
 fetefully,Fêtefully,consumer-cpg,Read on 2026-12-30 from the text on file
 fetii,Fetii,mobility,Read on 2026-12-30 from the text on file
 fgh-biotech,FGH Biotech,health-bio,Read on 2026-12-30 from the award titles on file
 fhnc-ltd-co,Fhnc LTD. Co,energy-climate,Read on 2026-12-30 from the award titles on file
-fiberio,Fiberio,robotics-manufacturing,Read on 2026-12-30 from the text on file
+fiberio,Fiberio,robotics-manufacturing,Read on https://www.areadevelopment.com/newsitems/6-30-2011/fiberio-nanotechnology-mcallen-texas-manufacturing-52562937.shtml
 fideliumtech,FideliumTech,edtech,Read on 2026-12-30 from the award titles on file
 fieldpulse,FieldPulse,ai-software,Read on https://fieldpulse.com/
 filestack,Filestack,ai-software,Read on 2026-12-30 from the text on file
 filmore,Filmore,ai-software|proptech,Read on 2026-12-30 from the text on file
 filthy-rich-nutrients,Filthy Rich Nutrients,agtech|consumer-cpg,Read on 2026-12-30 from the text on file
 financial-aid-frenzy,Financial Aid Frenzy,edtech|fintech,Read on 2026-12-30 from the text on file
-findhelp,Findhelp,health-bio,Read on 2026-12-30 from the text on file
-firefly-aerospace,Firefly Aerospace,space,Read on 2026-12-30 from the text on file
-firehawk-aerospace,Firehawk Aerospace,defense|space,Read on 2026-12-30 from the text on file
+findhelp,Findhelp,health-bio,Read on https://www.builtinaustin.com/articles/austin-startups-raised-over-100m-june
+firefly-aerospace,Firefly Aerospace,space,Read on https://fireflyspace.com/
+firehawk-defense,Firehawk Aerospace,defense|space,Read on https://dallasinnovates.com/against-all-odds-13-months-of-standout-funding-deals-in-north-texas/
 first-dollar,First Dollar,fintech|health-bio,Read on 2026-12-30 from the text on file
-firstclose,FirstClose,fintech|proptech,Read on 2026-12-30 from the text on file
+firstclose,FirstClose,fintech|proptech,Read on https://firstclose.com/
 firstthen,FirstThen,health-bio,Read on 2026-12-30 from the text on file
 fitjoy,FitJoy,consumer-cpg,Read on 2026-12-30 from the text on file
 flash,Flash,mobility|ai-software,Read on https://www.builtinaustin.com/articles/austin-top-funding-rounds-march-2022
@@ -791,7 +809,7 @@ flashscan3d,Flashscan3d,cybersecurity,Read on 2026-12-30 from the award titles o
 fleetzero,Fleetzero,mobility|robotics-manufacturing,Read on 2026-12-30 from the text on file
 flexodes,Flexodes,energy-climate,Read on 2026-12-30 from the award titles on file
 flight-transformation-technologies,Flight Transformation Technologies,mobility,Read on 2026-12-30 from the award titles on file
-flo,Flo,ai-software,Read on 2026-12-30 from the text on file
+flo,Flo,ai-software,Read on https://joinflo.com/
 floafers,Floafers,consumer-cpg,Read on 2026-12-30 from the text on file
 floatme,FloatMe,fintech,Read on 2026-12-30 from the text on file
 floorfound,FloorFound,ai-software|consumer-cpg,Read on 2026-12-30 from the text on file
@@ -799,40 +817,46 @@ flosports,FloSports,ai-software,Read on https://www.siliconhillsnews.com/2019/06
 flourish,Flourish,health-bio,Read on 2026-12-30 from the text on file
 flowbelow-aero,FlowBelow Aero,mobility,Read on 2026-12-30 from the text on file
 flowcellutions,FlowCellutions,energy-climate|ai-software,Read on 2026-12-30 from the text on file
-flueid,flueid,proptech|fintech,Read on 2026-12-30 from the text on file
+flueid,flueid,proptech|fintech,Read on https://flueid.com/
 fluxco,FluxCo,energy-climate,Read on 2026-12-30 from the text on file
 fluxworks,Fluxworks,robotics-manufacturing,Read on 2026-12-30 from the text on file
 flying-squirrel-coffee-company,Flying Squirrel Coffee Company,consumer-cpg,Read on 2026-12-30 from the text on file
 focis-ai,Focis AI,robotics-manufacturing|ai-software,Read on 2026-12-30 from the text on file
 food-and-ag-lab,Food and Ag Lab,agtech,Read on 2026-12-30 from the text on file
-form-bio,Form Bio,health-bio|ai-software,Read on 2026-12-30 from the text on file
+form-bio,Form Bio,health-bio|ai-software,Read on https://builtinaustin.com/articles/austin-top-funding-rounds-september-2022
 forward-edge-ai,Forward Edge AI,cybersecurity|defense,Read on 2026-12-30 from the text on file
 foundry-brands,Foundry Brands,consumer-cpg,Read on https://www.builtinaustin.com/articles/austin-top-funding-rounds-july-2021
 fovi-3d,FoVI 3D,semiconductors|defense,Read on 2026-12-30 from the award titles on file
 fox-robotics,Fox Robotics,robotics-manufacturing,Read on https://foxrobotics.com/
 fprt-bio,Fprt Bio,health-bio,Read on 2026-12-30 from the award titles on file
+fractal-ems,Fractal EMS,energy-climate,Read on https://www.fractalems.com/
 frakblock,FrakBlock,fintech,Read on 2026-12-30 from the text on file
 frakktal,frakktal,robotics-manufacturing|energy-climate,Read on 2026-12-30 from the text on file
 framergy,Framergy,robotics-manufacturing|energy-climate,Read on 2026-12-30 from the award titles on file
 freebie-tv,Freebie TV,consumer-cpg,Read on 2026-12-30 from the text on file
+freed-foods,Freed Foods,consumer-cpg,Read on https://communityimpact.com/lake-travis-westlake/business/dripping-springs-biz-offers-tummy-friendly-foods-children/
 freezenit,FreezeNit,health-bio,Read on 2026-12-30 from the text on file
 freshrealm,FreshRealm,consumer-cpg,Read on https://dallasventuredeals.beehiiv.com/p/dallas-venture-deals-march-2025
 friedman-research,Friedman Research,mobility,Read on 2026-12-30 from the award titles on file
 frisco-square,Frisco Square,proptech,Read on 2026-12-30 from the text on file
 from-the-future,From The Future,health-bio,Read on 2026-12-30 from the award titles on file
 frontier-nanosystems,Frontier NanoSystems,semiconductors,Read on 2026-12-30 from the award titles on file
+frontlands,Frontlands,fintech,Read on https://frontlands.com/
 frontrow-notes,FrontRow Notes,edtech,Read on 2026-12-30 from the text on file
+frozen-one,Frozen One,consumer-cpg,Read on https://www.dairyprocessing.com/articles/4060-protein-ice-cream-maker-scaling-with-2m-in-seed-funding
 fuelgems,FuelGems,energy-climate|mobility,Read on 2026-12-30 from the text on file
 full-charge-solar,Full Charge Solar,energy-climate,Read on 2026-12-30 from the text on file
 function-health,Function Health,health-bio,Read on https://medcitynews.com/2024/06/healthcare-diagnostic-consumer/
+funga,Funga,energy-climate,Read on https://www.funga.earth/
 funnelai,FunnelAI,ai-software,Read on 2026-12-30 from the text on file
 funxion-wear,Funxion Wear,robotics-manufacturing|consumer-cpg,Read on 2026-12-30 from the award titles on file
 fusion-constructive,Fusion Constructive,defense|ai-software,Read on 2026-12-30 from the award titles on file
+g-con-manufacturing,G-Con Manufacturing,robotics-manufacturing|health-bio,Read on https://www.gconbio.com/
 gaitiq,GaitIQ,health-bio,Read on 2026-12-30 from the text on file
 galaxy-unmanned-systems,Galaxy Unmanned Systems,mobility,Read on 2026-12-30 from the award titles on file
 gale-payments,Gale Payments,fintech|health-bio,Read on 2026-12-30 from the text on file
 gale-project,GALE Project,mobility|robotics-manufacturing,Read on 2026-12-30 from the text on file
-galen-data,Galen Data,health-bio|ai-software,Read on 2026-12-30 from the text on file
+galen-data,Galen Data,health-bio|ai-software,Read on https://galendata.com/
 gamesalad,GameSalad,edtech,Read on 2026-12-30 from the text on file
 gameto,Gameto,health-bio,Read on https://www.gametogen.com/science/
 gazelle-ecosystems,Gazelle Ecosystems,energy-climate,Read on 2026-12-30 from the text on file
@@ -843,7 +867,7 @@ genetivision,Genetivision,health-bio,Read on 2026-12-30 from the award titles on
 genomedesigns-laboratory,GenomeDesigns Laboratory,health-bio,Read on 2026-12-30 from the award titles on file
 genomics,Genomics,health-bio,Read on 2026-12-30 from the award titles on file
 genprex,Genprex,health-bio,Read on 2026-12-30 from the text on file
-genrab,GenrAb,health-bio,Read on 2026-12-30 from the text on file
+genrab,GenrAb,health-bio,Read on https://genrab.com/
 gentle-health,Gentle Health,health-bio,Read on 2026-12-30 from the text on file
 genxcomm,GenXComm,ai-software,Read on https://www.rcrwireless.com/20241108/private-5g/private-5g-gxc-motive
 geoforce,Geoforce,ai-software|energy-climate,Read on 2026-12-30 from the text on file
@@ -860,7 +884,7 @@ gigaerospace,Gigaerospace,space|defense,Read on 2026-12-30 from the award titles
 glass-media,Glass-Media,ai-software|consumer-cpg,Read on 2026-12-30 from the text on file
 glid,Glīd,mobility|robotics-manufacturing,Read on 2026-12-30 from the text on file
 global-technology-enterprises,Global Technology Enterprises,robotics-manufacturing|semiconductors,Read on 2026-12-30 from the award titles on file
-glycosbio,GlycosBio,health-bio,Read on 2026-12-30 from the text on file
+glycosbio,GlycosBio,health-bio,Read on https://glycosbio.com/
 glydr,Glydr,consumer-cpg,Read on 2026-12-30 from the text on file
 goco,GOCO,ai-software,Read on 2026-12-30 from the text on file
 goexpedi,GoExpedi,ai-software|energy-climate,Read on https://houston.innovationmap.com/goexpedi-closes-25m-round-with-funds-from-blue-bear-capital-csl-ventures-2641448811.html
@@ -880,7 +904,7 @@ gradalis,Gradalis,health-bio,Read on 2026-12-30 from the text on file
 grainchain,GrainChain,agtech|fintech,Read on https://www.ledgerinsights.com/blockchain-agtech-grainchain-raises-29m/
 gramercy-extremity-orthopedics,Gramercy Extremity Orthopedics,health-bio,Read on https://www.gramercyortho.com/
 graphenetx,GrapheneTX,robotics-manufacturing,Read on 2026-12-30 from the text on file
-grata,Grata,ai-software,Read on 2026-12-30 from the text on file
+grata,Grata,ai-software,Read on https://dallasinnovates.com/against-all-odds-13-months-of-standout-funding-deals-in-north-texas/
 gravitant,Gravitant,ai-software,Read on 2026-12-30 from the text on file
 graylog,Graylog,ai-software|cybersecurity,Read on 2026-12-30 from the text on file
 grazzy,Grazzy,fintech,Read on 2026-12-30 from the text on file
@@ -888,7 +912,7 @@ green-energy-exchange,Green Energy Exchange,energy-climate,Read on 2026-12-30 fr
 green-revolution-cooling,Green Revolution Cooling,energy-climate,Read on 2026-12-30 from the award titles on file
 greenlake-energy,Greenlake Energy,energy-climate,Read on 2026-12-30 from the text on file
 greenwich-lifesciences,Greenwich LifeSciences,health-bio,Read on 2026-12-30 from the award titles on file
-gregor-diagnostics,Gregor Diagnostics,health-bio,Read on 2026-12-30 from the text on file
+gregor-diagnostics,Gregor Diagnostics,health-bio,Read on https://www.warf.org/news/gregor-joins-texas-accelerator-to-advance-prostate-cancer-test/
 grocery-tv,Grocery TV,ai-software|consumer-cpg,Read on 2026-12-30 from the text on file
 group1,Group1,energy-climate,Read on 2026-12-30 from the text on file
 groupraise,GroupRaise,consumer-cpg,Read on 2026-12-30 from the text on file
@@ -905,12 +929,13 @@ gym-rat,Gym Rat,consumer-cpg,Read on 2026-12-30 from the text on file
 haast-autonomous,HAAST Autonomous,mobility|health-bio,Read on 2026-12-30 from the text on file
 hacknotice,HackNotice,cybersecurity,Read on 2026-12-30 from the text on file
 hacware,HacWare,cybersecurity|edtech,Read on 2026-12-30 from the text on file
+hail-merry,Hail Merry,consumer-cpg,Read on https://dallasnews.com/business/2015/07/17/start-up-investment-drops-in-dallas-and-texas
 halcyon-biomedical,Halcyon Biomedical,health-bio,Read on 2026-12-30 from the award titles on file
 halcyon-tech,Halcyon Tech,cybersecurity,Read on https://www.halcyon.ai/
 halos,HALO Body Cameras,ai-software,Read on https://www.builtinaustin.com/articles/halo-raises-20m-20240227
 hamilton-health-box,Hamilton Health Box,health-bio,Read on 2026-12-30 from the text on file
 handoff,Handoff,proptech|ai-software,Read on 2026-12-30 from the text on file
-handraise,Handraise,ai-software,Read on 2026-12-30 from the text on file
+handraise,Handraise,ai-software,Read on https://handraise.com/
 handsome,HANDSOME,consumer-cpg|edtech,Read on 2026-12-30 from the text on file
 hangar-technology,Hangar Technology,ai-software,Read on https://www.freightwaves.com/news/drone-intelligence-platform-airmap-acquires-hangar-technology
 hanson-robokind-intelligent-bots,Hanson Robokind & Intelligent Bots,robotics-manufacturing,Read on 2026-12-30 from the award titles on file
@@ -933,7 +958,7 @@ heatgenie,HeatGenie,consumer-cpg,Read on 2026-12-30 from the text on file
 helical-solar,Helical Solar,energy-climate|agtech,Read on 2026-12-30 from the text on file
 heliowave-technologies,HelioWave Technologies,health-bio,Read on 2026-12-30 from the text on file
 helix-defense,Helix Defense,defense,Read on 2026-12-30 from the text on file
-helix-earth,Helix Earth,energy-climate,Read on 2026-12-30 from the text on file
+helix-earth,Helix Earth,energy-climate,Read on https://energycapitalhtx.com/houston-energy-startups-q1-q2-2026-funding
 hello-alice,Hello Alice,fintech,Read on https://houston.innovationmap.com/hello-alice-mastercard-guy-fieri-golden-seeds-2667695157.html
 hello-patient,Hello Patient,health-bio|ai-software,Read on 2026-12-30 from the text on file
 hemepro-therapeutics,HemePro Therapeutics,health-bio,Read on 2026-12-30 from the text on file
@@ -941,10 +966,13 @@ hemotek,Hemotek,health-bio,Read on 2026-12-30 from the award titles on file
 hephae-energy-technology,Hephae Energy Technology,energy-climate|semiconductors,Read on 2026-12-30 from the text on file
 hera-biotech,Hera Biotech,health-bio,Read on https://www.herabiotech.com/
 hera-health-solutions,Hera Health Solutions,health-bio,Read on 2026-12-30 from the award titles on file
+herdx,HerdX,agtech,Read on https://herdx.com/
 hermtac,Hermtac,other,Read on 2026-12-30 from the text on file
 heroica-technologies,Heroica Technologies,semiconductors,Read on 2026-12-30 from the text on file
 hertha-metals,Hertha Metals,robotics-manufacturing|energy-climate,Read on 2026-12-30 from the text on file
 hexaspec,HEXAspec,semiconductors,Read on 2026-12-30 from the text on file
+hexium,Hexium,energy-climate,Read on https://www.hexium.com/
+hfr-networks,HFR Networks,ai-software,Read on https://www.hfrnetworks.com/
 hibernia-resources,Hibernia Resources,energy-climate,Read on 2026-12-30 from the text on file
 hiddenlayer,HiddenLayer,cybersecurity|ai-software,Read on 2026-12-30 from the text on file
 high-tech-ranch-solutions,High Tech Ranch Solutions,agtech|ai-software,Read on 2026-12-30 from the text on file
@@ -966,7 +994,7 @@ hoss,Hoss,ai-software,Read on 2026-12-30 from the text on file
 houston-mechatronics,Houston Mechatronics,robotics-manufacturing,Read on https://www.roboticstomorrow.com/news/2018/05/01/houston-mechatronics-raises-20-million-series-b-from-energy-firms/11881/
 houston-pharmecutical,Houston Pharmecutical,health-bio,Read on 2026-12-30 from the award titles on file
 hover-city,Hover City,proptech,Read on 2026-12-30 from the text on file
-howdy-com,Howdy.com,ai-software,Read on 2026-12-30 from the text on file
+howdy-com,Howdy.com,ai-software,Read on https://www.builtinaustin.com/articles/howdy-raises-18m-series-a
 hptechai,HPTechAi,mobility|ai-software,Read on 2026-12-30 from the text on file
 htx-labs,HTX Labs,edtech|defense,Read on 2026-12-30 from the text on file
 huvrdata,HUVRData,energy-climate|ai-software,Read on 2026-12-30 from the text on file
@@ -981,10 +1009,11 @@ hypnos,Hypnos,health-bio|consumer-cpg,Read on 2026-12-30 from the text on file
 hypori,Hypori,cybersecurity|defense,Read on https://builtinaustin.com/articles/united-states-army-approves-hypori-halo
 hyq-research-solutions,Hyq Research Solutions,health-bio,Read on 2026-12-30 from the award titles on file
 i2k-connect,i2k Connect,ai-software,Read on 2026-12-30 from the award titles on file
+ibble,Ibble,ai-software,Read on https://builtin.com/company/ibble
 ice-wind,Ice Wind,energy-climate,Read on 2026-12-30 from the award titles on file
 icellkealex-therapeutics,IcellKealex Therapeutics,health-bio,Read on 2026-12-30 from the award titles on file
 icom-ai,Icom.ai,mobility|ai-software,Read on 2026-12-30 from the text on file
-icon-technology,ICON Technology,proptech|robotics-manufacturing,Read on 2026-12-30 from the text on file
+icon-technology,ICON Technology,proptech|robotics-manufacturing,Read on https://techcrunch.com/2025/02/14/icon-a-pioneer-in-3d-home-printing-raises-56m-led-by-norwest-tiger-global
 iconixx-software,Iconixx Software,ai-software,Read on https://www.iconixx.com/
 icounter,iCounter,cybersecurity,Read on https://icounter.com/
 ictero-medical,Ictero Medical,health-bio,Read on 2026-12-30 from the text on file
@@ -1005,7 +1034,7 @@ immatics,Immatics,health-bio,Read on 2026-12-30 from the text on file
 immerss,Immerss,consumer-cpg|ai-software,Read on 2026-12-30 from the text on file
 immudx,ImmuDX,health-bio,Read on 2026-12-30 from the award titles on file
 immunesensor-therapeutics,ImmuneSensor Therapeutics,health-bio,Read on 2026-12-30 from the text on file
-immunogenesis,ImmunoGenesis,health-bio,Read on 2026-12-30 from the text on file
+immunogenesis,ImmunoGenesis,health-bio,Read on https://immunogenesis.com/
 immunomet-therapeutics,ImmunoMet Therapeutics,health-bio,Read on https://immunomet.com/
 immunoq-therapeutics,ImmunoQ Therapeutics,health-bio,Read on 2026-12-30 from the award titles on file
 imperium-technologies,Imperium Technologies,energy-climate|robotics-manufacturing,Read on 2026-12-30 from the text on file
@@ -1015,19 +1044,20 @@ incendium-technologies,Incendium Technologies,energy-climate,Read on 2026-12-30 
 incentifind,IncentiFind,proptech|energy-climate,Read on 2026-12-30 from the text on file
 incontext-reporting,InContext Reporting,health-bio|ai-software,Read on 2026-12-30 from the award titles on file
 incuentro,Incuentro,edtech,Read on 2026-12-30 from the award titles on file
-indapta-therapeutics,Indapta Therapeutics,health-bio,Read on 2026-12-30 from the text on file
+indapta-therapeutics,Indapta Therapeutics,health-bio,Read on https://indapta.com/
 industrial-analytics-modeling,Industrial Analytics & Modeling,ai-software,Read on 2026-12-30 from the award titles on file
 infinite-elements,Infinite Elements,energy-climate|robotics-manufacturing,Read on 2026-12-30 from the award titles on file
 infinite-io,Infinite io,ai-software,Read on https://www.siliconhillsnews.com/2015/09/26/infinite-io-nets-3-4-million-in-funding/
-infinitum,Infinitum,robotics-manufacturing|energy-climate,Read on 2026-12-30 from the text on file
+infinitum,Infinitum,robotics-manufacturing|energy-climate,Read on https://esgnews.com/infinitum-electric-raises-80m-in-series-d-funding-led-by-riverstone-holdings-to-scale-production-of-sustainable-motors/
 infinity-stones,Infinity Stones,ai-software,Read on https://infstones.com/
 inflowlogistics,Inflowlogistics,defense|ai-software,Read on 2026-12-30 from the award titles on file
 infochimps,Infochimps,ai-software,Read on 2026-12-30 from the text on file
 infocyte,Infocyte,cybersecurity,Read on 2026-12-30 from the text on file
 informai,InformAI,health-bio|ai-software,Read on 2026-12-30 from the text on file
 information-shield,Information Shield,cybersecurity,Read on 2026-12-30 from the text on file
-infrastructure-networks,Infrastructure Networks,energy-climate|ai-software,Read on 2026-12-30 from the text on file
+infrastructure-networks,Infrastructure Networks,energy-climate|ai-software,Read on https://inetlte.com/
 ingeneron,InGeneron,health-bio,Read on 2026-12-30 from the text on file
+inkind-cards,Inkind Cards,fintech|consumer-cpg,Read on https://www.builtinaustin.com/company/inkind
 innovapptive,Innovapptive,ai-software,Read on https://www.prnewswire.com/news-releases/innovapptive-raises-16-3-million-in-series-a-funding-led-by-tiger-global-management-300833271.html
 innovative-biochips,Innovative BioChips,health-bio,Read on 2026-12-30 from the award titles on file
 innovative-multimedia-group,Innovative Multimedia Group,edtech|mobility,Read on 2026-12-30 from the award titles on file
@@ -1050,7 +1080,7 @@ integrated-applied-science,Integrated Applied Science,energy-climate|defense,Rea
 integrated-defense-applications,Integrated Defense Applications,space,Read on 2026-12-30 from the award titles on file
 integrated-viral-protection-solutions,Integrated Viral Protection Solutions,health-bio|defense,Read on 2026-12-30 from the award titles on file
 integricote,Integricote,proptech|robotics-manufacturing,Read on 2026-12-30 from the text on file
-intellectible,Intellectible,ai-software,Read on 2026-12-30 from the text on file
+intellectible,Intellectible,ai-software,Read on https://intellectible.com/
 intelligent-implants,Intelligent Implants,health-bio,Read on 2026-12-30 from the text on file
 intelligent-proteins,Intelligent Proteins,health-bio|ai-software,Read on 2026-12-30 from the text on file
 intelliquest,Intelliquest,ai-software,Read on 2026-12-30 from the text on file
@@ -1062,9 +1092,10 @@ intrigue,Intrigue,cybersecurity,Read on 2026-12-30 from the text on file
 intuitive-machines,Intuitive Machines,space,Read on 2026-12-30 from the text on file
 invectys,Invectys,health-bio,Read on 2026-12-30 from the text on file
 invicti-security,Invicti Security,cybersecurity,Read on https://www.builtinaustin.com/company/invicti-security
-invictus-medical,Invictus Medical,health-bio,Read on 2026-12-30 from the award titles on file
+invictus-medical,Invictus Medical,health-bio,Read on https://www.siliconhillsnews.com/category/san-antonio-technology/page/15/
 inview-technology,InView Technology,semiconductors,Read on 2026-12-30 from the text on file
 iontx,IonTX,health-bio,Read on 2026-12-30 from the text on file
+ipwe,IPWE,ai-software,Read on https://www.ibm.com/case-studies/ipwe
 iris-plans,Iris Plans,health-bio|ai-software,Read on 2026-12-30 from the text on file
 iron-oak-energy-solutions,Iron Oak Energy Solutions,energy-climate,Read on 2026-12-30 from the text on file
 ironlattice,IronLattice,semiconductors,Read on 2026-12-30 from the text on file
@@ -1074,7 +1105,9 @@ isight-security,iSIGHT Security,cybersecurity,Read on https://www.securityweek.c
 island,Island,cybersecurity|ai-software,Read on https://builtin.com/articles/dallas-top-funding-rounds-february-2022
 isoformix,Isoformix,health-bio,Read on 2026-12-30 from the award titles on file
 isostem,IsoStem,health-bio,Read on 2026-12-30 from the text on file
-iterion-therapeutics,Iterion Therapeutics,health-bio,Read on 2026-12-30 from the text on file
+it-s-skinny,It's Skinny,consumer-cpg,Read on https://www.foodbusinessnews.net/articles/22434-vegetable-pasta-maker-its-skinny-lands-private-investment
+iterion-therapeutics,Iterion Therapeutics,health-bio,Read on https://iteriontherapeutics.com/
+itinvolve,ITInvolve,ai-software,Read on https://www.itinvolve.com/
 itomography,iTomography,energy-climate,Read on 2026-12-30 from the award titles on file
 j-o-a-n-atelier,J.O.A.N. Atelier,consumer-cpg,Read on 2026-12-30 from the text on file
 j3-initiatives,J3 Initiatives,defense,Read on 2026-12-30 from the award titles on file
@@ -1098,6 +1131,7 @@ kahuna-workforce-solutions,Kahuna Workforce Solutions,ai-software,Read on 2026-1
 kaizen-clean-energy,Kaizen Clean Energy,energy-climate|mobility,Read on 2026-12-30 from the text on file
 kanarys,Kanarys,ai-software,Read on https://dallasinnovates.com/?p=168153
 kanin-energy,Kanin Energy,energy-climate,Read on 2026-12-30 from the text on file
+kare-technologies,KARE Technologies,health-bio|ai-software,Read on https://houston.innovationmap.com/kare-technologies-golden-section-ventures-series-a-2654761836.html
 kargoplex,Kargoplex,mobility|ai-software,Read on 2026-12-30 from the text on file
 kash-in,Kash-In,edtech,Read on 2026-12-30 from the text on file
 katz-water-technologies,Katz Water Technologies,energy-climate,Read on 2026-12-30 from the text on file
@@ -1139,6 +1173,7 @@ krista-software,Krista Software,ai-software,Read on https://builtin.com/articles
 kronologic,Kronologic,ai-software,Read on 2026-12-30 from the text on file
 kubos,Kubos,ai-software|defense,Read on 2026-12-30 from the award titles on file
 kuma-signals,Kuma Signals,semiconductors,Read on 2026-12-30 from the award titles on file
+kwil,Kwil,ai-software,Read on https://builtin.com/company/kwil
 la-la-land-kind-cafe,La La Land Kind Cafe,consumer-cpg,Read on https://dallasinnovates.com/millennial-entrepreneur-raises-20m-to-expand-the-business-of-kindness-at-la-la-land-kind-cafe/
 la-luce-cristallina,La Luce Cristallina,semiconductors,Read on 2026-12-30 from the award titles on file
 lactalogics,Lactalogics,health-bio|consumer-cpg,Read on 2026-12-30 from the text on file
@@ -1149,23 +1184,26 @@ lamplight-logistics,Lamplight Logistics,robotics-manufacturing|ai-software,Read 
 lancium-technologies,Lancium Technologies,energy-climate,Read on https://datacenterknowledge.com/investing/blackstone-invests-500-million-in-lancium-ai-buildout
 language-learning-market,Language Learning Market,edtech,Read on 2026-12-30 from the text on file
 lantern,Lantern,health-bio,Read on https://medcitynews.com/2026/03/lantern-employers-health-plans-funding/
-lantern-pharma,Lantern Pharma,health-bio|ai-software,Read on 2026-12-30 from the text on file
+lantern-pharma,Lantern Pharma,health-bio|ai-software,Read on https://lanternpharma.com/
 lantern-uas,Lantern UAS,defense|ai-software,Read on 2026-12-30 from the award titles on file
 laser-tissue-welding,Laser Tissue Welding,health-bio,Read on 2026-12-30 from the text on file
 lash-soul,Lash & Soul,consumer-cpg,Read on 2026-12-30 from the text on file
+laso-health,LASO Health,health-bio,Read on https://communityimpact.com/san-antonio/healthcare/san-antonio-health-care-app-announced/
 latakoo,Latakoo,ai-software|defense,Read on 2026-12-30 from the award titles on file
 lateralcare,LateralCare,ai-software,Read on https://dallasventuredeals.beehiiv.com/p/dallas-venture-deals-july-2024
 launcher-labs,Launcher Labs,fintech|consumer-cpg,Read on 2026-12-30 from the text on file
 laundris,Laundris,proptech|ai-software,Read on 2026-12-30 from the text on file
 lawnstarter,Lawnstarter,ai-software,Read on https://www.edisonpartners.com/portfolio/lawnstarter
 lc-acquisition,LC Acquisition,health-bio,Read on 2026-12-30 from the award titles on file
+ldr-holding,LDR Holding,health-bio,Read on https://www.renaissancecapital.com/IPO-Center/News/15685/spine-surgery-devices-company-ldr-holding-files-for-a-69-million-ipo
 lds-technology-consultants,LDS Technology Consultants,energy-climate|robotics-manufacturing,Read on 2026-12-30 from the award titles on file
 leadr,Leadr,ai-software,Read on https://leadr.com/
 leandna,LeanDNA,robotics-manufacturing|ai-software,Read on 2026-12-30 from the text on file
 leaptran,Leaptran,energy-climate|ai-software,Read on 2026-12-30 from the award titles on file
 learning-network-llc-the,"Learning Network, LLC, The",edtech,Read on 2026-12-30 from the award titles on file
+leftlane-software,LeftLane Software,ai-software,Read on https://www.leftlanesoftware.com/
 legalmente-ai,LegalMente AI,ai-software,Read on 2026-12-30 from the text on file
-legion-health,Legion Health,health-bio,Read on 2026-12-30 from the text on file
+legion-health,Legion Health,health-bio,Read on https://legion.health/
 lena-health,Lena Health,health-bio|ai-software,Read on 2026-12-30 from the text on file
 lendflow,Lendflow,fintech,Read on 2026-12-30 from the text on file
 lestran,Lestran,mobility|defense,Read on 2026-12-30 from the award titles on file
@@ -1183,6 +1221,8 @@ lilia-ai,Lilia AI,health-bio|ai-software,Read on 2026-12-30 from the text on fil
 lillianah-technologies,Lillianah Technologies,energy-climate,Read on 2026-12-30 from the text on file
 linear-labs,Linear Labs,robotics-manufacturing|mobility,Read on 2026-12-30 from the text on file
 linedanceai,LinedanceAI,health-bio|ai-software,Read on 2026-12-30 from the text on file
+linux-academy,Linux Academy,edtech,Read on https://dallasinnovates.com/fueling-disruption-local-startups-got-funding-2017/
+lion-street,Lion Street,fintech,Read on https://prnewswire.com/news-releases/lion-street-joins-integrity-to-expand-mission-to-help-protect-life-health-and-wealth-needs-of-americans-301467488.html
 liongard,Liongard,ai-software,Read on 2026-12-30 from the text on file
 lipomedics,Lipomedics,health-bio,Read on 2026-12-30 from the award titles on file
 liquibase,Liquibase,ai-software,Read on 2026-12-30 from the text on file
@@ -1190,19 +1230,20 @@ liquidframeworks,LiquidFrameworks,energy-climate|ai-software,Read on 2026-12-30 
 liquidstack,LiquidStack,ai-software|energy-climate,Read on https://dallasinnovates.com/north-texas-liquidstack-to-be-acquired-by-ireland-based-trane-technologies/
 listingspark,ListingSpark,proptech|ai-software,Read on 2026-12-30 from the text on file
 literati,Literati,consumer-cpg,Read on 2026-12-30 from the text on file
-litlingo,LitLingo,ai-software,Read on 2026-12-30 from the text on file
+litlingo,LitLingo,ai-software,Read on https://litlingo.com/
 litmus-health,Litmus Health,health-bio|ai-software,Read on 2026-12-30 from the text on file
 little-place-labs,Little Place Labs,space|ai-software,Read on 2026-12-30 from the text on file
 liveoak-technologies,Liveoak Technologies,fintech|ai-software,Read on 2026-12-30 from the text on file
-living-security,Living Security,cybersecurity|edtech,Read on 2026-12-30 from the text on file
+living-security,Living Security,cybersecurity|edtech,Read on https://livingsecurity.com/
 locale-hospitality,Locale Hospitality,proptech,Read on https://www.siliconhillsnews.com/2020/01/25/austin-based-locale-lands-11-million-in-funding/
-localeur,Localeur,consumer-cpg,Read on 2026-12-30 from the text on file
+localeur,Localeur,consumer-cpg,Read on https://www.builtinaustin.com/company/localeur
 locateai,Locateai,proptech|ai-software,Read on 2026-12-30 from the text on file
 locoal-charcoal-company,Locoal Charcoal Company,energy-climate,Read on 2026-12-30 from the text on file
 logzilla,Logzilla,ai-software|cybersecurity,Read on 2026-12-30 from the text on file
 lokum,Lokum,health-bio|ai-software,Read on 2026-12-30 from the text on file
-loman-ai,Loman AI,consumer-cpg|ai-software,Read on 2026-12-30 from the text on file
+loman-ai,Loman AI,consumer-cpg|ai-software,Read on https://loman.ai/
 long-angle,Long Angle,fintech,Read on https://dallasventuredeals.beehiiv.com/p/dallas-venture-deals-july-2026
+longevity-medical-institute,Longevity Medical Institute,health-bio,Read on https://longevity-institute.com/
 longfi-solutions,LongFi Solutions,other,Read on 2026-12-30 from the text on file
 loombotic,Loombotic,robotics-manufacturing,Read on 2026-12-30 from the text on file
 loop-austin,LOOP,fintech,Read on https://ridewithloop.com/
@@ -1211,9 +1252,10 @@ loop-tie,Loop & Tie,consumer-cpg|ai-software,Read on 2026-12-30 from the text on
 lorand-technologies,Lorand Technologies,semiconductors|space,Read on 2026-12-30 from the award titles on file
 lorykeet,Lorykeet,ai-software,Read on 2026-12-30 from the award titles on file
 loudcrowd,LoudCrowd,consumer-cpg|ai-software,Read on 2026-12-30 from the text on file
+loveseat,Loveseat,consumer-cpg,Read on https://yespress.io/loveseat
 low-thermal-electronics,Low Thermal Electronics,semiconductors,Read on 2026-12-30 from the award titles on file
 lpm-lab,LPM Lab,health-bio|defense,Read on 2026-12-30 from the text on file
-ltk,LTK,consumer-cpg|ai-software,Read on 2026-12-30 from the text on file
+ltk,LTK,consumer-cpg|ai-software,Read on https://shopltk.com/
 lucelo-technologies,Lucelo Technologies,energy-climate,Read on 2026-12-30 from the award titles on file
 lucero-health,Lucero Health,health-bio,Read on 2026-12-30 from the text on file
 luci,Luci,fintech|consumer-cpg,Read on 2026-12-30 from the text on file
@@ -1224,8 +1266,10 @@ luminostics,Luminostics,health-bio,Read on 2026-12-30 from the award titles on f
 lumistrain,LumiStrain,robotics-manufacturing,Read on 2026-12-30 from the text on file
 lumoniq,Lumoniq,semiconductors,Read on 2026-12-30 from the award titles on file
 lumos-pharma,Lumos Pharma,health-bio,Read on https://lumos-pharma.com/
+luna-genetics,Luna Genetics,health-bio,Read on https://www.lunagenetics.com/
 lunar-resources,Lunar Resources,space,Read on 2026-12-30 from the award titles on file
 lung-therapeutics,Lung Therapeutics,health-bio,Read on 2026-12-30 from the text on file
+lvl-technologies,LVL Technologies,health-bio|consumer-cpg,Read on https://builtinaustin.com/2017/09/01/august-funding-roundup
 lynx-laboratories,Lynx Laboratories,semiconductors,Read on 2026-12-30 from the award titles on file
 lyra,Lyra,fintech,Read on 2026-12-30 from the text on file
 lyx,LYX,consumer-cpg,Read on 2026-12-30 from the text on file
@@ -1233,13 +1277,15 @@ m-aerospace-rtc,M Aerospace RTC,robotics-manufacturing,Read on 2026-12-30 from t
 m-s-biotics,M&S Biotics,health-bio,Read on 2026-12-30 from the text on file
 m1neral,M1neral,energy-climate|ai-software,Read on 2026-12-30 from the text on file
 maclean-engineering-applied-technologies,Maclean Engineering & Applied Technologies,space|ai-software,Read on 2026-12-30 from the award titles on file
-macrofab,Macrofab,robotics-manufacturing|semiconductors,Read on 2026-12-30 from the text on file
+macrofab,Macrofab,robotics-manufacturing|semiconductors,Read on https://houston.innovationmap.com/macrofab-misha-govshteyn-edison-partners-2653094616.html
 macromoltek,Macromoltek,health-bio|ai-software,Read on 2026-12-30 from the text on file
 macula-vision-systems,Macula Vision Systems,health-bio,Read on 2026-12-30 from the award titles on file
 maestro-austin,Maestro,fintech,Read on 2026-12-30 from the text on file
 mailgun,Mailgun,ai-software,Read on https://mailgun.com
 main-street-hub,Main Street Hub,ai-software,Read on https://www.siliconhillsnews.com/2015/07/19/main-street-hub-lands-25-million-in-financing-plans-to-hire-300/
+mainline,Mainline,ai-software,Read on https://houston.innovationmap.com/mainline-closes-series-a-with-work-america-capital-funding-2641178473.html
 makershub,MakersHub,fintech,Read on https://www.siliconhillsnews.com/2024/12/07/makershub-secures-7-million-in-seed-funding-to-expand-accounts-payable-platform/
+malauzai-software,Malauzai Software,ai-software,Read on https://www.finastra.com/press-media/finastra-acquires-malauzai
 mallard-bay,Mallard Bay,consumer-cpg,Read on 2026-12-30 from the text on file
 mallory,Mallory,cybersecurity,Read on 2026-12-30 from the text on file
 managed-health-connections,Managed Health Connections,health-bio,Read on 2026-12-30 from the award titles on file
@@ -1248,6 +1294,7 @@ map,MAP,health-bio,Read on https://builtinaustin.com/2019/04/01/austin-tech-fund
 march-biosciences,March Biosciences,health-bio,Read on 2026-12-30 from the text on file
 mark-cuban-cost-plus-drug-company,Mark Cuban Cost Plus Drug Company,health-bio,Read on 2026-12-30 from the text on file
 mark-o-neill,Mark O'neill,space|energy-climate,Read on 2026-12-30 from the award titles on file
+markaaz,Markaaz,ai-software|fintech,Read on https://www.markaaz.com/
 marker-therapeutics,Marker Therapeutics,health-bio,Read on 2026-12-30 from the text on file
 marqii,Marqii,consumer-cpg|ai-software,Read on 2026-12-30 from the text on file
 mars-materials,Mars Materials,energy-climate|robotics-manufacturing,Read on 2026-12-30 from the text on file
@@ -1262,14 +1309,14 @@ mavria,Mavria,ai-software|robotics-manufacturing,Read on https://houston.innovat
 mavvrik,Mavvrik,ai-software,Read on 2026-12-30 from the text on file
 max-ir-labs,Max-Ir Labs,semiconductors|energy-climate,Read on 2026-12-30 from the text on file
 max-live,Max.Live,consumer-cpg|ai-software,Read on 2026-12-30 from the text on file
-maxwell-biosciences,Maxwell Biosciences,health-bio,Read on 2026-12-30 from the text on file
+maxwell-biosciences,Maxwell Biosciences,health-bio,Read on https://maxwellbiosciences.com/
 mayawell,Mayawell,consumer-cpg,Read on 2026-12-30 from the text on file
 mazama-energy,Mazama Energy,energy-climate,Read on 2026-12-30 from the text on file
 mazzy-health,Mazzy Health,health-bio,Read on 2026-12-30 from the text on file
 mcatalysis,MCatalysis,energy-climate,Read on 2026-12-30 from the text on file
 mcconnell-jones-lanier-murphy,McConnell Jones Lanier & Murphy,mobility,Read on 2026-12-30 from the award titles on file
 mecha-health,Mecha Health,health-bio|ai-software,Read on 2026-12-30 from the text on file
-mechademy,Mechademy,robotics-manufacturing|ai-software,Read on 2026-12-30 from the text on file
+mechademy,Mechademy,robotics-manufacturing|ai-software,Read on https://www.mechademy.com/resources/mechademy-raises-9-5-million-series-a
 mechasense,MechaSense,health-bio,Read on 2026-12-30 from the text on file
 medcognition,MedCognition,health-bio|edtech,Read on 2026-12-30 from the text on file
 medfinders,Medfinders,health-bio,Read on 2026-12-30 from the text on file
@@ -1298,16 +1345,19 @@ merivis,Merivis,edtech,Read on 2026-12-30 from the text on file
 mesa,Mesa,fintech,Read on https://techcrunch.com/2025/12/14/mesa-shuts-down-credit-card-that-rewarded-cardholders-for-paying-their-mortgages/
 mesa-minerals-partners,Mesa Minerals Partners,energy-climate,Read on 2026-12-30 from the text on file
 meshify,Meshify,ai-software,Read on 2026-12-30 from the text on file
+message-io,Message.io,ai-software,Read on https://siliconangle.com/2016/11/02/message-io-wants-to-be-a-universal-translator-for-chatbots/
 meta-saas,Meta SaaS,ai-software,Read on 2026-12-30 from the text on file
 metatheory,Metatheory,consumer-cpg,Read on 2026-12-30 from the text on file
 method-financial,Method Financial,fintech,Read on 2026-12-30 from the text on file
 metox-international,MetOx International,energy-climate|robotics-manufacturing,Read on 2026-12-30 from the text on file
+metric-medical-devices,Metric Medical Devices,health-bio,Read on https://www.metricmd.com/about-metric/
 metro-aerospace,Metro Aerospace,mobility|defense,Read on 2026-12-30 from the award titles on file
 mia,Mia,mobility|ai-software,Read on 2026-12-30 from the text on file
 microbiochip-diagnostics,Microbiochip Diagnostics,health-bio,Read on 2026-12-30 from the award titles on file
 microseismic,MicroSeismic,energy-climate,Read on https://www.microseismic.com/news-events/press-releases/ta-associates-and-madrone-capital-partners-complete-majority-recapitalization-of-microseismic-inc/
 microsilicon,Microsilicon,energy-climate,Read on 2026-12-30 from the award titles on file
 microsol-technologies,Microsol Technologies,semiconductors|energy-climate,Read on 2026-12-30 from the text on file
+milestones-labs,Milestones Labs,proptech,Read on https://coverager.com/real-estate-startup-milestones-raises-10-3-million/
 mili,Mili,fintech|ai-software,Read on 2026-12-30 from the text on file
 military-crashpad,Military Crashpad,proptech,Read on 2026-12-30 from the award titles on file
 milkify,Milkify,consumer-cpg|health-bio,Read on 2026-12-30 from the text on file
@@ -1319,15 +1369,15 @@ mirna-therapeutics,Mirna Therapeutics,health-bio,Read on 2026-12-30 from the tex
 mirofend,Mirofend,health-bio,Read on 2026-12-30 from the award titles on file
 mithril-minerals,Mithril Minerals,robotics-manufacturing,Read on 2026-12-30 from the text on file
 mkf-interests,MKF Interests,space,Read on 2026-12-30 from the award titles on file
-mobia-medical,Mobia Medical,health-bio,Read on 2026-12-30 from the text on file
+mobia-medical,Mobia Medical,health-bio,Read on https://microtransponder.com/
 mobile-tech-rx,Mobile Tech RX,mobility|ai-software,Read on 2026-12-30 from the text on file
 mod-tech-labs,Mod Tech Labs,ai-software|consumer-cpg,Read on 2026-12-30 from the text on file
 modern-intelligence,Modern Intelligence,defense|ai-software,Read on 2026-12-30 from the text on file
 modicus-prime,Modicus Prime,health-bio|ai-software,Read on 2026-12-30 from the text on file
-modopayments,ModoPayments,fintech,Read on 2026-12-30 from the text on file
+modopayments,ModoPayments,fintech,Read on https://modopayments.com/
 modulo-labs,Modulo Labs,fintech,Read on 2026-12-30 from the text on file
 modus,Modus,ai-software,Read on 2026-12-30 from the text on file
-molecula,Molecula,ai-software,Read on 2026-12-30 from the text on file
+molecula,Molecula,ai-software,Read on https://www.builtinaustin.com/articles/austin-top-fundings-august-2019
 molecular-rebar-design,Molecular Rebar Design,robotics-manufacturing,Read on 2026-12-30 from the award titles on file
 molecular-templates,Molecular Templates,health-bio,Read on 2026-12-30 from the text on file
 molecule,Molecule,energy-climate|ai-software,Read on 2026-12-30 from the text on file
@@ -1345,7 +1395,7 @@ morningbird-media,Morningbird Media,space|robotics-manufacturing,Read on 2026-12
 mosaic-eta,Mosaic ETA,other,Read on 2026-12-30 from the text on file
 moshi,Moshi,fintech|ai-software,Read on 2026-12-30 from the text on file
 mothership,Mothership,mobility,Read on https://www.builtinaustin.com/articles/mothership-raises-76m-short-haul-freight-tech-hiring
-motif-neurotech,Motif Neurotech,health-bio,Read on 2026-12-30 from the text on file
+motif-neurotech,Motif Neurotech,health-bio,Read on https://houston.innovationmap.com/rice-university-motif-neurotech-series-a-2667077269.html
 motive,Motive,ai-software,Read on 2026-12-30 from the text on file
 motive-biosciences,Motive Biosciences,health-bio,Read on 2026-12-30 from the text on file
 motive-drilling-technologies,Motive Drilling Technologies,energy-climate,Read on https://www.privateequityinternational.com/motive-drilling-technologies-lands-10-5-mln-series-a/
@@ -1379,17 +1429,21 @@ nanomedical-systems,Nanomedical Systems,health-bio,Read on 2026-12-30 from the t
 nanoracks,NanoRacks,space,Read on 2026-12-30 from the text on file
 nanoscope-instruments,Nanoscope Instruments,health-bio,Read on 2026-12-30 from the award titles on file
 nanoscope-technologies,Nanoscope Technologies,health-bio,Read on 2026-12-30 from the award titles on file
+nanoscope-therapeutics,Nanoscope Therapeutics,health-bio,Read on https://www.fightingblindness.org/news/nanoscope-s-investigational-rp-treatment-mogenry-advances-toward-fda-approval-4633
 nanotech,NanoTech,robotics-manufacturing|proptech,Read on 2026-12-30 from the text on file
 narrativedx,NarrativeDx,health-bio|ai-software,Read on 2026-12-30 from the text on file
 nearwave,Nearwave,health-bio,Read on 2026-12-30 from the text on file
+neighborfavor,NeighborFavor,mobility|consumer-cpg,Read on https://www.favordelivery.com/
 neighborhood-goods,Neighborhood Goods,consumer-cpg,Read on https://www.modernretail.co/operations/as-neighborhood-goods-shuts-down-brands-await-final-payments/
 nemalife,Nemalife,health-bio,Read on 2026-12-30 from the award titles on file
+neocova,Neocova,fintech|ai-software,Read on https://solutions.icba.org/1070/Revio
 neofluidics,Neofluidics,health-bio,Read on 2026-12-30 from the award titles on file
 neogenis-laboratories,Neogenis Laboratories,health-bio,Read on 2026-12-30 from the award titles on file
 neoneuron,Neoneuron,health-bio,Read on 2026-12-30 from the award titles on file
 neopure-technologies,NeoPure Technologies,energy-climate,Read on 2026-12-30 from the text on file
 neos-therapeutics,Neos Therapeutics,health-bio,Read on https://www.renaissancecapital.com/Profile/NEOS/Neos-Therapeutics/IPO
 nephrodite,Nephrodite,health-bio,Read on 2026-12-30 from the text on file
+nerd-kingdom,Nerd Kingdom,ai-software,Read on https://massivelyop.com/2019/06/28/lawful-neutral-tugs-nerd-kingdom-is-the-real-slim-shady/
 nerveli,Nerveli,health-bio,Read on 2026-12-30 from the text on file
 netrise,NetRise,cybersecurity,Read on https://netrise.io
 neurastasis,NeuraStasis,health-bio,Read on 2026-12-30 from the text on file
@@ -1419,12 +1473,14 @@ noda-ai,Noda AI,defense|ai-software,Read on 2026-12-30 from the text on file
 noiseaware,NoiseAware,ai-software,Read on 2026-12-30 from the text on file
 nokking,Nokking,mobility|ai-software,Read on 2026-12-30 from the text on file
 noleus-technologies,Noleus Technologies,health-bio,Read on 2026-12-30 from the text on file
-noninvasix,Noninvasix,health-bio,Read on 2026-12-30 from the text on file
+noninvasix,Noninvasix,health-bio,Read on https://www.tmc.edu/news/2021/02/noninvasix-raises-2-million-in-series-seed-funding-round/
+noodoe-group,Noodoe Group,mobility|energy-climate,Read on https://www.noodoe.com/
 nopalera,Nopalera,consumer-cpg,Read on 2026-12-30 from the text on file
 north-american-fuel-tanks,North American Fuel Tanks,defense,Read on 2026-12-30 from the award titles on file
 noscrubs,NoScrubs,other,Read on 2026-12-30 from the text on file
 notcommon,NotCommon,cybersecurity|fintech,Read on 2026-12-30 from the text on file
 nova,Nova,fintech,Read on 2026-12-30 from the text on file
+novaestiq,Novaestiq,health-bio,Read on https://modernaesthetics.com/news/obagi-medical-acquires-novaestiq-to-introduce-ha-injectables-in-us-market/2475814/
 novati-technologies,Novati Technologies,semiconductors,Read on 2026-12-30 from the award titles on file
 novazoi-theranostics,Novazoi Theranostics,health-bio,Read on 2026-12-30 from the award titles on file
 noveon-magnetics,Noveon Magnetics,robotics-manufacturing,Read on 2026-12-30 from the text on file
@@ -1450,13 +1506,14 @@ nvariate,Nvariate,robotics-manufacturing|ai-software,Read on 2026-12-30 from the
 nvenue,nVenue,ai-software,Read on https://dallasinnovates.com/dallas-sports-analytics-startup-raises-3-5m-to-predict-the-next-play-in-the-game/
 nxtech,Nxtech,health-bio,Read on 2026-12-30 from the award titles on file
 o9-solutions,o9 Solutions,ai-software,Read on https://dallasinnovates.com/dallas-o9-solutions-raises-116m-in-latest-funding-round-for-a-3-7b-valuation/
+oag-analytics,OAG Analytics,energy-climate,Read on https://houston.innovationmap.com/tag/oag-analytics
 oaktruss-group,Cyber Defense Labs,cybersecurity,Read on https://www.cyberdefenselabs.com/
 octagos-health,Octagos Health,health-bio,Read on https://www.octagos.com/
 octapulse,OctaPulse,agtech|robotics-manufacturing,Read on 2026-12-30 from the text on file
 octavo-systems,Octavo Systems,semiconductors,Read on https://mwrf.com/companies/company/21175086/octavo-systems
 oculogenex,Oculogenex,health-bio,Read on 2026-12-30 from the award titles on file
 odyssey-space-research-l-l-c,Odyssey Space Research L L C,space,Read on 2026-12-30 from the award titles on file
-ojo,OJO,proptech|ai-software,Read on 2026-12-30 from the text on file
+ojo,OJO,proptech|ai-software,Read on https://www.housingwire.com/articles/real-estate-tech-startup-ojo-labs-raises-62-5-million-acquires-movoto/
 ojo-labs,Ojo Labs,proptech|ai-software,Read on 2026-12-30 from the text on file
 olea-edge-analytics,Olea Edge Analytics,ai-software,Read on https://oleaedge.com/
 olera,Olera,health-bio,Read on 2026-12-30 from the text on file
@@ -1470,17 +1527,17 @@ omninano-pharmaceuticals,OmniNano Pharmaceuticals,health-bio,Read on 2026-12-30 
 omniscience,OmniScience,health-bio|ai-software,Read on 2026-12-30 from the text on file
 oncolix,Oncolix,health-bio,Read on 2026-12-30 from the text on file
 oncomagnetx,OncoMAGNETx,health-bio,Read on 2026-12-30 from the text on file
-onconano-medicine,OncoNano Medicine,health-bio,Read on 2026-12-30 from the text on file
-oncoresponse,OncoResponse,health-bio,Read on 2026-12-30 from the text on file
+onconano-medicine,OncoNano Medicine,health-bio,Read on https://dallasventuredeals.beehiiv.com/p/dallas-venture-deals-june-2025
+oncoresponse,OncoResponse,health-bio,Read on https://houston.innovationmap.com/q2-2023-vc-grant-funding-2662262786.html
 one-model,One Model,ai-software,Read on https://onemodel.co
 one-stop-wellness,One Stop Wellness,health-bio,Read on 2026-12-30 from the text on file
-oneday,OneDay,ai-software|health-bio,Read on 2026-12-30 from the text on file
+oneday,OneDay,ai-software,Read on https://oneday.com/
 oneseventeen-media,OneSeventeen Media,health-bio,Read on 2026-12-30 from the text on file
 onesource-virtual,OneSource Virtual,ai-software,Read on https://www.ta.com/news/onesource-virtual-announces-strategic-majority-growth-investment-from-ta/
 onespot,OneSpot,ai-software,Read on 2026-12-30 from the text on file
 onestep-power-solutions,OneStep Power Solutions,energy-climate|mobility,Read on 2026-12-30 from the text on file
 onexio,Onexio,health-bio,Read on 2026-12-30 from the text on file
-onit,Onit,ai-software,Read on 2026-12-30 from the text on file
+onit,Onit,ai-software,Read on https://onit.com/
 onnu,Onnu,fintech,Read on 2026-12-30 from the text on file
 onramp-bitcoin,Onramp Bitcoin,fintech,Read on https://onrampbitcoin.com/
 onramp-funds,Onramp Funds,fintech,Read on https://www.onrampfunds.com/
@@ -1493,7 +1550,7 @@ openkey,OpenKey,proptech,Read on https://dallasinnovates.com/openkey-raises-8-mi
 opensim-technology,Opensim Technology,energy-climate|ai-software,Read on 2026-12-30 from the award titles on file
 openteams,OpenTeams,ai-software,Read on 2026-12-30 from the text on file
 opsin-biotherapeutics,Opsin Biotherapeutics,health-bio,Read on 2026-12-30 from the text on file
-opslab,OpsLab,mobility|ai-software,Read on 2026-12-30 from the text on file
+opslab,OpsLab,mobility|ai-software,Read on https://opslab.com/
 optelos,Optelos,ai-software|energy-climate,Read on 2026-12-30 from the text on file
 optimus-os,Optimus OS,health-bio,Read on 2026-12-30 from the text on file
 optisense,Optisense,semiconductors|energy-climate,Read on 2026-12-30 from the text on file
@@ -1504,7 +1561,7 @@ ordoro,Ordoro,consumer-cpg|ai-software,Read on 2026-12-30 from the text on file
 organizational-wellness-learning-systems,Organizational Wellness & Learning Systems,health-bio,Read on 2026-12-30 from the award titles on file
 orthokinematics,OrthoKinematics,health-bio,Read on 2026-12-30 from the text on file
 orum,Orum,ai-software,Read on 2026-12-30 from the text on file
-osano,Osano,ai-software|cybersecurity,Read on 2026-12-30 from the text on file
+osano,Osano,ai-software|cybersecurity,Read on https://osano.com/
 osperity,Osperity,ai-software,Read on 2026-12-30 from the text on file
 ospri,Ospri,health-bio,Read on https://ospribio.com
 osteal-therapeutics,Osteal Therapeutics,health-bio,Read on https://ostealtx.com/
@@ -1533,9 +1590,9 @@ pana-bio,Pana Bio,health-bio,Read on 2026-12-30 from the award titles on file
 pandata-tech,Pandata Tech,ai-software,Read on 2026-12-30 from the text on file
 panther-therapeutics,PanTher Therapeutics,health-bio,Read on 2026-12-30 from the text on file
 paradigm-robotics,Paradigm Robotics,robotics-manufacturing,Read on 2026-12-30 from the text on file
-paradromics,Paradromics,health-bio,Read on 2026-12-30 from the text on file
+paradromics,Paradromics,health-bio,Read on https://paradromics.com/
 parasanti,Parasanti,ai-software,Read on 2026-12-30 from the text on file
-paratus-diagnostics,Paratus Diagnostics,health-bio,Read on 2026-12-30 from the award titles on file
+paratus-diagnostics,Paratus Diagnostics,health-bio,Read on https://communityimpact.com/san-marcos-buda-kyle/business/san-marcos-based-paratus-diagnostics-hopes-change-disease-detected/
 parker-health,Parker Health,health-bio,Read on https://dallasinnovates.com/dallas-and-d-c-based-biotech-raises-25m-to-propel-healthcare-innovation/
 parkhub,ParkHub,mobility|ai-software,Read on https://dallasinnovates.com/dallas-parkhub-and-u-k-s-justpark-to-merge-alongside-strategic-growth-investment/
 parlevel-systems,Parlevel Systems,consumer-cpg|ai-software,Read on 2026-12-30 from the text on file
@@ -1547,6 +1604,7 @@ pathfinder-electronics,Pathfinder Electronics,defense,Read on 2026-12-30 from th
 patient-io,Patient IO,health-bio|ai-software,Read on 2026-12-30 from the text on file
 pattern-bioscience,Pattern Bioscience,health-bio,Read on https://pattern.bio
 pawtree,PawTree,consumer-cpg,Read on https://dallasinnovates.com/follow-the-money-pawtree-reports-3m-raise-fort-worth-spacs-ipo-pulls-in-230m-cuban-invests-in-supply-chain-startup-and-more/
+paybook,Paybook,fintech,Read on https://www.builtinaustin.com/company/paybook
 payondelivery,PayOnDelivery,fintech|mobility,Read on 2026-12-30 from the text on file
 peak-nanosystems,Peak Nanosystems,robotics-manufacturing|energy-climate,Read on https://www.peaknano.com/
 pegwin-patient-safety-innovation,Pegwin - Patient Safety Innovation,health-bio|ai-software,Read on 2026-12-30 from the text on file
@@ -1558,21 +1616,21 @@ pensa-systems,Pensa Systems,consumer-cpg|ai-software,Read on 2026-12-30 from the
 percepto,Percepto,ai-software|robotics-manufacturing,Read on 2026-12-30 from the text on file
 percipio-health,Percipio Health,health-bio,Read on https://dallasinnovates.com/population-health-platform-percipio-health-launches-in-north-texas-with-20m-raised/
 performix,Performix,robotics-manufacturing|ai-software,Read on 2026-12-30 from the text on file
-perigon,Perigon,ai-software,Read on 2026-12-30 from the text on file
+perigon,Perigon,ai-software,Read on https://goperigon.com/
 perikinetics,Perikinetics,health-bio,Read on 2026-12-30 from the award titles on file
 perry-weather,Perry Weather,ai-software,Read on https://perryweather.com/
 persensys,Persensys,defense,Read on 2026-12-30 from the text on file
 perseus-defense,Perseus Defense,defense,Read on 2026-12-30 from the text on file
-persona-ai,Persona AI,robotics-manufacturing,Read on 2026-12-30 from the text on file
+persona-ai,Persona AI,robotics-manufacturing,Read on https://personainc.ai/
 personal-wine,Personal Wine,consumer-cpg,Read on 2026-12-30 from the text on file
 petaomics,Petaomics,health-bio,Read on 2026-12-30 from the award titles on file
 petrabytes,Petrabytes,energy-climate|ai-software,Read on 2026-12-30 from the text on file
 phage-refinery,Phage Refinery,health-bio,Read on 2026-12-30 from the award titles on file
-phantom-neuro,Phantom Neuro,health-bio,Read on 2026-12-30 from the text on file
+phantom-neuro,Phantom Neuro,health-bio,Read on https://phantomneuro.com/
 pharmareview,Pharmareview,health-bio,Read on 2026-12-30 from the award titles on file
 phiogen,Phiogen,health-bio,Read on 2026-12-30 from the text on file
 phlur,Phlur,consumer-cpg,Read on https://tsgconsumer.com/news/tsg-consumer-to-acquire-phlur
-phoenix-semiconductor,Phoenix Semiconductor,semiconductors,Read on 2026-12-30 from the award titles on file
+phoenix-semiconductor,Phoenix Semiconductor,semiconductors,Read on https://phoenixsemicorp.com/
 photon-sciences,Photon Sciences,semiconductors,Read on 2026-12-30 from the award titles on file
 photopica,Photopica,semiconductors|ai-software,Read on 2026-12-30 from the award titles on file
 photosound-technologies,Photosound Technologies,health-bio,Read on 2026-12-30 from the award titles on file
@@ -1606,6 +1664,7 @@ pointwise,Pointwise,ai-software|mobility,Read on 2026-12-30 from the award title
 polarpanel,PolarPanel,energy-climate|mobility,Read on 2026-12-30 from the text on file
 polestar-analytics,Polestar Analytics,ai-software,Read on https://dallasventuredeals.beehiiv.com/p/dallas-venture-deals-august-2025
 polly,Polly,fintech|proptech,Read on 2026-12-30 from the text on file
+polte,Polte,ai-software,Read on https://dallasinnovates.com/private-investors-find-poltes-location-platform-for-12-5m-investment/
 polygraf-ai,Polygraf AI,cybersecurity|ai-software,Read on 2026-12-30 from the text on file
 polykala-technologies,Polykala Technologies,robotics-manufacturing|energy-climate,Read on 2026-12-30 from the award titles on file
 polyqor-innova8e,PolyQor (Innova8e),energy-climate|proptech,Read on 2026-12-30 from the text on file
@@ -1614,6 +1673,7 @@ pond-life-technologies-limited-liability-company,Pond Life Technologies Limited 
 poppi,Poppi,consumer-cpg,Read on https://dallasinnovates.com/texas-based-poppi-pops-the-top-on-funding-round-proves-small-players-can-thrive-in-beverage-space/
 popspots,Popspots,consumer-cpg|ai-software,Read on 2026-12-30 from the text on file
 portal-aircraft-company,Portal Aircraft Company,defense|mobility,Read on 2026-12-30 from the text on file
+portalarium,Portalarium,ai-software,Read on https://en.wikipedia.org/wiki/Portalarium
 post-acute-analytics,Post Acute Analytics,ai-software|health-bio,Read on https://www.paanalytics.com/
 potion-labs,Potion Labs,consumer-cpg,Read on 2026-12-30 from the text on file
 power-polymer,Power Polymer,robotics-manufacturing,Read on 2026-12-30 from the text on file
@@ -1635,6 +1695,7 @@ pressure-core,Pressure Core,energy-climate,Read on 2026-12-30 from the text on f
 preventice-solutions,Preventice Solutions,health-bio,Read on https://www.preventicesolutions.com/
 principal-mineral,Principal Mineral,robotics-manufacturing,Read on 2026-12-30 from the text on file
 priority-investor-loans,Priority Investor Loans,fintech|proptech,Read on 2026-12-30 from the text on file
+prism-fm,Prism FM,ai-software,Read on https://prism.fm/
 prius-intelli,Prius Intelli,ai-software,Read on 2026-12-30 from the text on file
 private-label-by-velavida,Private Label by Velavida,consumer-cpg,Read on 2026-12-30 from the text on file
 proallostera,ProAllostera,health-bio,Read on 2026-12-30 from the award titles on file
@@ -1655,7 +1716,7 @@ protoflow-ai,ProtoFlow AI,semiconductors|ai-software,Read on 2026-12-30 from the
 protopia-ai,Protopia AI,ai-software|cybersecurity,Read on 2026-12-30 from the text on file
 psyc-tech,PSYC Tech,health-bio,Read on 2026-12-30 from the award titles on file
 psychedelic-games,Psychedelic Games,consumer-cpg,Read on https://dallasventuredeals.beehiiv.com/p/dallas-venture-deals-march-2026
-pullrequest,PullRequest,ai-software,Read on 2026-12-30 from the text on file
+pullrequest,PullRequest,ai-software,Read on https://www.builtinaustin.com/articles/december-fundings-week-austin-tech
 pulmonescence-diagnostics,Pulmonescence Diagnostics,health-bio,Read on 2026-12-30 from the text on file
 pulmotect,Pulmotect,health-bio,Read on 2026-12-30 from the text on file
 pulseforge,PulseForge,robotics-manufacturing,Read on https://pulseforge.com/
@@ -1678,6 +1739,7 @@ quansight-capital,Quansight Capital,ai-software,Read on 2026-12-30 from the awar
 quantum-interface,Quantum Interface,ai-software|edtech,Read on 2026-12-30 from the award titles on file
 quantum-new-energy,Quantum New Energy,energy-climate|ai-software,Read on 2026-12-30 from the text on file
 quantumfuture-scientific-software,Quantumfuture Scientific Software,ai-software,Read on 2026-12-30 from the award titles on file
+quarri-technologies,Quarri Technologies,cybersecurity,Read on https://www.builtinaustin.com/company/quarri-technologies
 querium,Querium,edtech,Read on 2026-12-30 from the text on file
 quext,Quext,proptech,Read on https://onequext.com/
 quickgredients,Quickgredients,consumer-cpg,Read on 2026-12-30 from the text on file
@@ -1707,6 +1769,7 @@ rapiddeploy,RapidDeploy,ai-software,Read on https://prnewswire.com/news-releases
 rare-earth-genomics-texas,Rare Earth Genomics Texas,agtech,Read on 2026-12-30 from the award titles on file
 rare-resource-recycling,Rare Resource Recycling,energy-climate|robotics-manufacturing,Read on 2026-12-30 from the award titles on file
 rarefied-studios,Rarefied Studios,space,Read on 2026-12-30 from the award titles on file
+razormetrics,RazorMetrics,health-bio,Read on https://www.razormetrics.com/about/
 rd-research-technology,RD Research Technology,semiconductors,Read on 2026-12-30 from the award titles on file
 re-3d,re:3D,robotics-manufacturing,Read on 2026-12-30 from the text on file
 re-vive,RE-ViVE,ai-software,Read on 2026-12-30 from the text on file
@@ -1718,7 +1781,7 @@ reality-imt,Reality IMT,ai-software,Read on 2026-12-30 from the text on file
 realmassive,RealMassive,proptech,Read on https://www.builtinaustin.com/articles/5-largest-reported-fundings-austin-may
 realsavvy,RealSavvy,proptech|ai-software,Read on 2026-12-30 from the text on file
 reata-pharmaceuticals,Reata Pharmaceuticals,health-bio,Read on https://dallasnews.com/business/2016/05/26/irving-pharmaceutical-company-reata-has-successful-debut-on-nasdaq
-rebellion-photonics,Rebellion Photonics,energy-climate|semiconductors,Read on 2026-12-30 from the text on file
+rebellion-photonics,Rebellion Photonics,energy-climate,Read on https://www.worldoil.com/news/2019/12/19/honeywell-acquires-intelligent-gas-monitor-maker-rebellion-photonics
 receipts-depositary,Receipts Depositary,fintech,Read on https://energycapitalhtx.com/houston-energy-startups-q1-q2-2026-funding
 rectify,Rectify,ai-software|cybersecurity,Read on 2026-12-30 from the text on file
 recuro-health,Recuro Health,health-bio,Read on https://recurohealth.com/
@@ -1730,8 +1793,9 @@ reflex,Reflex,other,Read on 2026-12-30 from the text on file
 reliance-health,Reliance Health,health-bio,Read on 2026-12-30 from the text on file
 reliant-immune-diagnostics,Reliant Immune Diagnostics,health-bio,Read on https://www.biospace.com/mobile-app-mdbox-offers-free-telemedicine-visit-during-coronavirus-outbreak
 reliantheart,ReliantHeart,health-bio,Read on https://en.wikipedia.org/wiki/ReliantHeart_Inc.
+remedy,Remedy,health-bio,Read on https://www.builtinaustin.com/2017/06/23/austin-fundings-june-week
 renascent-energy-management,Renascent Energy Management,energy-climate,Read on 2026-12-30 from the award titles on file
-renibus-therapeutics,Renibus Therapeutics,health-bio,Read on 2026-12-30 from the text on file
+renibus-therapeutics,Renibus Therapeutics,health-bio,Read on https://renibus.com/
 renovo-concepts,Renovo Concepts,health-bio|defense,Read on https://mtec-sc.org/life-sciences/renovo-concepts
 renu-robotics,Renu Robotics,robotics-manufacturing|energy-climate,Read on 2026-12-30 from the text on file
 renzoe-box,Renzoe Box,consumer-cpg,Read on 2026-12-30 from the text on file
@@ -1749,12 +1813,12 @@ rest,Rest,proptech,Read on 2026-12-30 from the text on file
 restore-hyper-wellness,Restore Hyper Wellness,consumer-cpg,Read on https://www.builtinaustin.com/articles/biggest-austin-tech-fundings-2021
 restream,Restream,consumer-cpg|ai-software,Read on 2026-12-30 from the text on file
 resurgent-industries,Resurgent Industries,robotics-manufacturing,Read on 2026-12-30 from the text on file
-retailmenot,RetailMeNot,consumer-cpg,Read on 2026-12-30 from the text on file
-returnsafe,ReturnSafe,health-bio,Read on 2026-12-30 from the text on file
+retailmenot,RetailMeNot,consumer-cpg,Read on https://en.wikipedia.org/wiki/RetailMeNot
+returnsafe,ReturnSafe,health-bio,Read on https://techcrunch.com/2020/12/22/austin-based-returnsafe-raises-3-25-million-for-its-employee-health-management-tools/
 revi-life-sciences,Revi Life Sciences,health-bio,Read on 2026-12-30 from the text on file
 revolt-battery-technology,Revolt Battery Technology,energy-climate|mobility,Read on 2026-12-30 from the text on file
 revolution-computing,Revolution Computing,semiconductors,Read on 2026-12-30 from the text on file
-revterra,Revterra,energy-climate,Read on 2026-12-30 from the text on file
+revterra,Revterra,energy-climate,Read on https://revterra.io/
 rex,REX,proptech,Read on https://www.realtrends.com/blog/2022/05/13/rex-closes-brokerage-hires-david-boies-in-zillow-lawsuit
 rex-eiserer,Rex Eiserer,defense,Read on 2026-12-30 from the award titles on file
 rf-code,RF Code,ai-software,Read on https://www.rfcode.com/
@@ -1767,7 +1831,7 @@ ridgeline-therapeutics,Ridgeline Therapeutics,health-bio,Read on 2026-12-30 from
 rightrev,RightRev,fintech|ai-software,Read on 2026-12-30 from the text on file
 rightsite-health,RightSite Health,health-bio,Read on https://www.rightsitehealth.com/about-us
 rignet,RigNet,energy-climate|ai-software,Read on 2026-12-30 from the text on file
-rigup,RigUp,other,Read on 2026-12-30 from the text on file
+rigup,RigUp,energy-climate|ai-software,Read on https://workrise.com/
 riis-technology,Riis Technology,health-bio|defense,Read on 2026-12-30 from the award titles on file
 rima-ai-formerly-garage,Rima AI (formerly Garage),fintech|ai-software,Read on 2026-12-30 from the text on file
 ringful,Ringful,health-bio|ai-software,Read on 2026-12-30 from the award titles on file
@@ -1784,9 +1848,9 @@ roboligent,Roboligent,health-bio|robotics-manufacturing,Read on 2026-12-30 from 
 rochal-industries,Rochal Industries,health-bio,Read on 2026-12-30 from the award titles on file
 rock-rigid-intelligence,Rock Rigid Intelligence,energy-climate|ai-software,Read on 2026-12-30 from the text on file
 rockdrill-research,Rockdrill Research,space,Read on 2026-12-30 from the award titles on file
-rocket-dollar,Rocket Dollar,fintech,Read on 2026-12-30 from the text on file
+rocket-dollar,Rocket Dollar,fintech,Read on https://rocketdollar.com/
 roka,ROKA,consumer-cpg,Read on https://roka.com
-rollick,Rollick,mobility|ai-software,Read on 2026-12-30 from the text on file
+rollick,Rollick,mobility|ai-software,Read on https://www.builtinaustin.com/articles/austin-funding-roundup-november-2017
 ronanrx,RonanRx,health-bio,Read on 2026-12-30 from the text on file
 roofer-com,Roofer.com,proptech|ai-software,Read on https://dallasinnovates.com/north-texas-based-roofer-com-raises-7-5m-for-its-drones-ai-based-modernized-roofing/
 roomored,Roomored,proptech|ai-software,Read on 2026-12-30 from the text on file
@@ -1794,7 +1858,7 @@ rosarium-health,Rosarium Health,health-bio,Read on https://www.rosariumhealth.co
 rosy-wellness,Rosy Wellness,consumer-cpg|health-bio,Read on https://builtin.com/articles/dfw-top-funding-rounds-november-2021
 routefusion,Routefusion,fintech,Read on 2026-12-30 from the text on file
 roverpass,Roverpass,proptech|ai-software,Read on 2026-12-30 from the text on file
-royal,Royal,consumer-cpg|ai-software,Read on 2026-12-30 from the text on file
+royal,Royal,consumer-cpg|ai-software,Read on https://cointelegraph.com/news/nft-music-marketplace-royal-raises-55m-in-series-a-round
 ruckus-games,Ruckus Games,consumer-cpg,Read on https://ruckusgames.com
 rugged-robotics,Rugged Robotics,robotics-manufacturing,Read on https://houston.innovationmap.com/rugged-robotics-series-a-bold-capital-brick-mortar-ventures-2657052494.html
 rumedical-nova-limited-liability-co,Rumedical Nova Limited Liability Co,health-bio,Read on 2026-12-30 from the award titles on file
@@ -1826,17 +1890,18 @@ sandbox-semiconductor,Sandbox Semiconductor,semiconductors|ai-software,Read on 2
 sandlot-solutions,Sandlot Solutions,ai-software,Read on https://healthexec.com/topics/health-it/medical-records/sandlot-solutions-raises-233-million-funding-led-lemhi-ventures
 sano-chemicals,Sano Chemicals,health-bio,Read on 2026-12-30 from the text on file
 saranas,Saranas,health-bio,Read on 2026-12-30 from the text on file
-saronic,Saronic,defense,Read on 2026-12-30 from the text on file
+saronic,Saronic,defense,Read on https://breakingdefense.com/2024/07/defense-tech-startup-saronic-announces-175m-in-series-b-funding/
 satsuma,Satsuma,consumer-cpg|ai-software,Read on 2026-12-30 from the text on file
 saturn-five,Saturn Five,other,Read on 2026-12-30 from the text on file
 sbir-advisors,SBIR Advisors,ai-software,Read on 2026-12-30 from the award titles on file
 scalefactor,ScaleFactor,ai-software,Read on https://globalventuring.com/blog/2019/01/21/scalefactor-to-grow-with-30m-series-b
+scalewith,ScaleWith,ai-software,Read on https://dallasventuredeals.beehiiv.com/p/dallas-venture-deals-march-2024
 scan-ninja,Scan Ninja,cybersecurity,Read on 2026-12-30 from the text on file
 schoolinks,SchooLinks,edtech|ai-software,Read on 2026-12-30 from the text on file
 schoox,Schoox,edtech|ai-software,Read on 2026-12-30 from the text on file
 scimitar-technologies,Scimitar Technologies,energy-climate|defense,Read on 2026-12-30 from the award titles on file
 scoot,Preciate,ai-software,Read on https://scoot.app/about
-scorability,Scorability,consumer-cpg|ai-software,Read on 2026-12-30 from the text on file
+scorability,Scorability,consumer-cpg|ai-software,Read on https://scorability.com/
 screen-skinz,Screen Skinz,consumer-cpg,Read on 2026-12-30 from the text on file
 scriberule,ScribeRule,cybersecurity,Read on 2026-12-30 from the text on file
 scriptco-pharmacy,ScriptCo Pharmacy,health-bio,Read on 2026-12-30 from the text on file
@@ -1850,6 +1915,7 @@ securelogix,Securelogix,cybersecurity|ai-software,Read on https://securelogix.co
 securitygate,SecurityGate,cybersecurity,Read on 2026-12-30 from the text on file
 securonix,Securonix,cybersecurity,Read on https://dallasinnovates.com/addison-tech-firm-securonix-raises-nearly-12m-in-new-funding/
 seekerpitch,SeekerPitch,ai-software,Read on 2026-12-30 from the text on file
+seekops,Seekops,energy-climate,Read on https://seekops.com/
 seismos,Seismos,energy-climate|ai-software,Read on https://www.seismos.com/
 sekco,Sekco,consumer-cpg,Read on 2026-12-30 from the text on file
 selery-fulfillment,Selery Fulfillment,mobility,Read on 2026-12-30 from the text on file
@@ -1870,18 +1936,20 @@ sentry-kiosk,Sentry Kiosk,health-bio,Read on https://www.kioskmarketplace.com/ne
 sera-star,Sera Star,defense|health-bio,Read on 2026-12-30 from the award titles on file
 sera-systems,Sera Systems,ai-software,Read on https://sera.tech
 seralogix,Seralogix,health-bio|ai-software,Read on 2026-12-30 from the award titles on file
-setpoint,Setpoint,fintech|ai-software,Read on 2026-12-30 from the text on file
+service-fusion,Service Fusion,ai-software,Read on https://vistapointadvisors.com/news/service-fusion-acquired-by-evercommerce
+setpoint,Setpoint,fintech|ai-software,Read on https://setpoint.io/
 sevco-security,Sevco Security,cybersecurity,Read on https://siliconangle.com/2026/02/23/arctic-wolf-networks-acquires-sevco-security-expand-exposure-assessment-capabilities/
 sharon-washington,Sharon Washington,edtech,Read on 2026-12-30 from the award titles on file
 sharp-vision-software,Sharp Vision Software,edtech|health-bio,Read on 2026-12-30 from the award titles on file
 shattuck-labs,Shattuck Labs,health-bio,Read on https://www.shattucklabs.com/
 shelfbucks,Shelfbucks,ai-software,Read on https://www.builtinaustin.com/articles/shelfbucks-adds-9m-funding
 shiftkey,ShiftKey,health-bio|ai-software,Read on https://dallasinnovates.com/against-all-odds-13-months-of-standout-funding-deals-in-north-texas/
-shiftsmart,Shiftsmart,ai-software,Read on 2026-12-30 from the text on file
+shiftsmart,Shiftsmart,ai-software,Read on https://dallasinnovates.com/?p=168153
 shipcom-federal-solutions,Shipcom Federal Solutions,defense|ai-software,Read on 2026-12-30 from the award titles on file
 shipshape,ShipShape,proptech|ai-software,Read on 2026-12-30 from the text on file
-shipwell,Shipwell,mobility|ai-software,Read on 2026-12-30 from the text on file
+shipwell,Shipwell,mobility|ai-software,Read on https://shipwell.com/
 shmoody,Shmoody,health-bio,Read on 2026-12-30 from the text on file
+shoutz,Shoutz,ai-software,Read on https://www.builtinaustin.com/articles/austin-based-shoutz-acquires-front-flip
 shower-stream,Shower Stream,proptech|energy-climate,Read on 2026-12-30 from the text on file
 siepe,Siepe,fintech,Read on https://prnewswire.com/news-releases/siepe-raises-30-million-to-transform-data-management-in-private-credit-and-clo-markets-302228040.html
 sigmasense,SigmaSense,semiconductors,Read on https://www.accessnewswire.com/newsroom/en/publishing-and-media/sigmasense-closes-24m-series-b-funding-round-666963
@@ -1924,7 +1992,9 @@ sluicebox,Sluicebox,ai-software|semiconductors,Read on 2026-12-30 from the text 
 slync-io,Slync.io,ai-software,Read on https://builtin.com/dallas-fort-worth/largest-dallas-startup-funding-rounds-2021
 small-molecule-ppi-mimics,Small Molecule PPI Mimics,health-bio,Read on 2026-12-30 from the award titles on file
 smart-electric-grid,Smart Electric Grid,energy-climate|ai-software,Read on 2026-12-30 from the award titles on file
+smart-flour-foods,Smart Flour Foods,consumer-cpg,Read on https://www.smartflourfoods.com/our-story
 smart-living-residential,Smart Living Residential,proptech,Read on 2026-12-30 from the text on file
+smart-picture-technologies,Smart Picture Technologies,ai-software,Read on https://www.plnar.ai/
 smartac-com,SmartAC.com,proptech|ai-software,Read on 2026-12-30 from the text on file
 smartasset,SmartAsset,fintech,Read on 2026-12-30 from the text on file
 smartdrone,SmartDrone,proptech|mobility,Read on 2026-12-30 from the text on file
@@ -1932,6 +2002,7 @@ smarter-reality,Smarter Reality,edtech|defense,Read on 2026-12-30 from the award
 smarter-sorting,Smarter Sorting,ai-software,Read on https://www.smartersorting.com/
 smartmoving,SmartMoving,mobility|ai-software,Read on 2026-12-30 from the text on file
 smartpipe-technologies,Smartpipe Technologies,energy-climate,Read on 2026-12-30 from the text on file
+smartvault,SmartVault,ai-software,Read on https://www.smartvault.com/about-us/
 smarty-ears,Smarty Ears,health-bio,Read on 2026-12-30 from the award titles on file
 smiley-transportation,Smiley Transportation,mobility,Read on 2026-12-30 from the text on file
 smooth-ag-solutions,Smooth Ag Solutions,agtech|robotics-manufacturing,Read on 2026-12-30 from the text on file
@@ -1945,6 +2016,7 @@ solenic-medical,Solenic Medical,health-bio,Read on https://texasnvc.org/2021-res
 solgro,SolGro,agtech,Read on 2026-12-30 from the text on file
 solidec,Solidec,energy-climate,Read on 2026-12-30 from the text on file
 solidion-technology,Solidion Technology,energy-climate,Read on 2026-12-30 from the award titles on file
+soliton,Soliton,health-bio,Read on https://houston.innovationmap.com/tag/soliton
 solmem,SolMem,energy-climate,Read on 2026-12-30 from the award titles on file
 solosuits,Solosuits,space,Read on 2026-12-30 from the award titles on file
 solovis,Solovis,fintech,Read on https://dallasinnovates.com/nasdaq-acquires-irving-based-fintech-startup-solovis/
@@ -1954,10 +2026,12 @@ solvcor,SolvCor,other,Read on 2026-12-30 from the text on file
 sonara-health,Sonara Health,health-bio,Read on 2026-12-30 from the text on file
 sourced-craft-cocktails,Sourced Craft Cocktails,consumer-cpg,Read on 2026-12-30 from the text on file
 sourceday,Sourceday,ai-software,Read on 2026-12-30 from the text on file
+sourcenergy,Sourcewater,energy-climate,Read on https://houston.innovationmap.com/sourcewater-closes-round-led-by-bison-technologies-2640276714.html
 south-plains-biotechnology,South Plains Biotechnology,health-bio,Read on 2026-12-30 from the award titles on file
 spacee,Spacee,ai-software,Read on 2026-12-30 from the text on file
+spanning-cloud-apps,Spanning Cloud Apps,ai-software,Read on https://www.siliconhillsnews.com/?s=spanning
 sparefoot,SpareFoot,proptech,Read on 2026-12-30 from the text on file
-spark-biomedical,Spark Biomedical,health-bio,Read on 2026-12-30 from the text on file
+spark-biomedical,Spark Biomedical,health-bio,Read on https://sparkbiomedical.com/
 spatial-laser,Spatial Laser,proptech|ai-software,Read on 2026-12-30 from the text on file
 spatiam,Spatiam,space|ai-software,Read on 2026-12-30 from the award titles on file
 spearix-technologies,Spearix Technologies,semiconductors,Read on 2026-12-30 from the text on file
@@ -1971,15 +2045,15 @@ sporos-bioventures,Sporos Bioventures,health-bio,Read on https://sporosbio.com
 spot,Spot,fintech,Read on 2026-12-30 from the text on file
 spot-on-sciences,Spot On Sciences,health-bio,Read on 2026-12-30 from the award titles on file
 spredfast,Spredfast,ai-software,Read on https://www.builtinaustin.com/articles/austin-startups-raised-over-100m-june
-spruce-services,Spruce Services,proptech,Read on 2026-12-30 from the text on file
+spruce-services,Spruce Services,proptech,Read on https://www.builtinaustin.com/2022/08/08/austin-top-funding-rounds-july-2022
 spycloud,SpyCloud,cybersecurity,Read on 2026-12-30 from the text on file
 square-robot,Square Robot,robotics-manufacturing,Read on https://www.squarerobot.com/
 squarecap,Squarecap,edtech|ai-software,Read on 2026-12-30 from the text on file
-stablecore,Stablecore,fintech,Read on 2026-12-30 from the text on file
+stablecore,Stablecore,fintech,Read on https://stablecore.com/
 stackengine,StackEngine,ai-software,Read on 2026-12-30 from the text on file
 stackpath,StackPath,ai-software|cybersecurity,Read on https://globalventuring.com/corporate/stackpath-216m-series-b-effort/
 stanley-jobs,Stanley Jobs,ai-software,Read on 2026-12-30 from the text on file
-starling-medical,Starling Medical,health-bio,Read on 2026-12-30 from the text on file
+starling-medical,Starling Medical,health-bio,Read on https://starlingmedical.com/
 statt,Statt,ai-software,Read on 2026-12-30 from the text on file
 staynow,StayNow,ai-software|proptech,Read on https://dallasventuredeals.beehiiv.com/p/dallas-venture-deals-october-2024
 steadily,Steadily,fintech|proptech,Read on 2026-12-30 from the text on file
@@ -1996,19 +2070,21 @@ stemperts,STEMperts,edtech,Read on 2026-12-30 from the text on file
 stemuli,Stemuli,edtech|ai-software,Read on 2026-12-30 from the text on file
 stexole,Stexole,health-bio,Read on 2026-12-30 from the award titles on file
 still-austin-whiskey-co,Still Austin Whiskey Co,consumer-cpg,Read on 2026-12-30 from the text on file
-stingray-therapeutics,Stingray Therapeutics,health-bio,Read on 2026-12-30 from the text on file
+stingray-therapeutics,Stingray Therapeutics,health-bio,Read on https://stingraytx.com/
 stirista,Stirista,ai-software,Read on https://www.stirista.com/about
+stocked-robotics,Stocked Robotics,robotics-manufacturing,Read on https://thenextweb.com/news/driverless-cars-are-years-away-but-self-driving-forklifts-have-arrived
 stone-aerospace,Stone Aerospace,space|robotics-manufacturing,Read on 2026-12-30 from the award titles on file
 stoplight,Stoplight,ai-software,Read on 2026-12-30 from the text on file
 storagedefender,Storagedefender,proptech|ai-software,Read on 2026-12-30 from the text on file
 storediq,Storediq,ai-software,Read on 2026-12-30 from the text on file
 stormentum,Stormentum,energy-climate,Read on 2026-12-30 from the text on file
 storx-technologies,Storx Technologies,health-bio|energy-climate,Read on 2026-12-30 from the award titles on file
+storyfit,StoryFit,ai-software,Read on https://www.builtinaustin.com/articles/authorsme-launches-storyfit-predict-success-novels
 strangeworks,Strangeworks,ai-software,Read on 2026-12-30 from the text on file
 stratajam,Stratajam,energy-climate,Read on 2026-12-30 from the award titles on file
 stratops-solutions,Stratops Solutions,ai-software|defense,Read on 2026-12-30 from the award titles on file
 stratos-perception,Stratos Perception,space|ai-software,Read on 2026-12-30 from the text on file
-stream-biomedical,Stream Biomedical,health-bio,Read on 2026-12-30 from the text on file
+stream-biomedical,Stream Biomedical,health-bio,Read on https://streambiomedical.com/
 streamfog,Streamfog,consumer-cpg|ai-software,Read on 2026-12-30 from the text on file
 streamsettle,StreamSettle,ai-software,Read on 2026-12-30 from the text on file
 street-smarts-vr,Street Smarts VR,edtech|defense,Read on 2026-12-30 from the text on file
@@ -2017,12 +2093,13 @@ strike-photonics,Strike Photonics,semiconductors|ai-software,Read on https://www
 strikeready,StrikeReady,cybersecurity,Read on https://dallasinnovates.com/north-texas-based-strikeready-raises-12m-for-ai-security-command-platform/
 striveworks,Striveworks,ai-software,Read on https://www.striveworks.com/
 strong-suit,Strong Suit,ai-software,Read on 2026-12-30 from the text on file
+strongsuit,CallidusAI,ai-software,Read on https://callidusai.com/
 structshare,StructShare,proptech|ai-software,Read on https://techstartups.com/2023/03/21/structshare-secures-8-million-to-solve-construction-procurement-woes/
 structured-polymers,Structured Polymers,robotics-manufacturing,Read on 2026-12-30 from the text on file
 stryve,Stryve,ai-software,Read on 2026-12-30 from the text on file
 stryve-foods,Stryve Foods,consumer-cpg|robotics-manufacturing,Read on https://stryve.com
 student-loan-genius,Student Loan Genius,fintech,Read on 2026-12-30 from the text on file
-sudozi,Sudozi,ai-software,Read on 2026-12-30 from the text on file
+sudozi,Sudozi,ai-software,Read on https://sudozi.com/
 sumatra,Sumatra,ai-software,Read on 2026-12-30 from the text on file
 sunbelt-design-development,Sunbelt Design & Development,defense|robotics-manufacturing,Read on 2026-12-30 from the award titles on file
 sunfish,Sunfish,robotics-manufacturing|ai-software,Read on 2026-12-30 from the award titles on file
@@ -2038,6 +2115,7 @@ surgic,Surgic,health-bio|edtech,Read on 2026-12-30 from the award titles on file
 surgical-sherpa,Surgical Sherpa,health-bio,Read on 2026-12-30 from the text on file
 survivr,Survivr,edtech|defense,Read on 2026-12-30 from the text on file
 sustain-energy,Sustain Energy,energy-climate,Read on 2026-12-30 from the text on file
+sustainment-technologies,Sustainment Technologies,ai-software|robotics-manufacturing,Read on https://www.builtinaustin.com/company/sustainment
 swarmer,Swarmer,defense|ai-software,Read on https://www.builtinaustin.com/company/swarmer
 sweatpals,SweatPals,consumer-cpg,Read on 2026-12-30 from the text on file
 sweet-addison-s,Sweet Addison's,consumer-cpg,Read on 2026-12-30 from the text on file
@@ -2064,10 +2142,11 @@ tactical-computing-laboratories,Tactical Computing Laboratories,semiconductors|a
 tacticum,Tacticum,mobility|defense,Read on 2026-12-30 from the award titles on file
 tailored-alloys,Tailored Alloys,robotics-manufacturing,Read on 2026-12-30 from the award titles on file
 tailos,Tailos,robotics-manufacturing|proptech,Read on 2026-12-30 from the text on file
-take-command-health,Take Command Health,fintech|health-bio,Read on 2026-12-30 from the text on file
+take-command-health,Take Command Health,fintech|health-bio,Read on https://takecommandhealth.com/
 talentguard,TalentGuard,ai-software,Read on 2026-12-30 from the text on file
 talk-coaches,Talk Coaches,edtech,Read on 2026-12-30 from the award titles on file
 talk-howdy,Talk Howdy,consumer-cpg,Read on 2026-12-30 from the text on file
+talkmap,Talkmap,ai-software,Read on https://dallasinnovates.com/dallas-startup-talkmap-raises-8m-to-extract-data-from-customers-voices/
 talon-lpe,Talon/lpe,energy-climate,Read on 2026-12-30 from the award titles on file
 tamosi,Tamosi,cybersecurity|semiconductors,Read on 2026-12-30 from the award titles on file
 tango,Tango,health-bio|fintech,Read on 2026-12-30 from the text on file
@@ -2083,8 +2162,9 @@ tau-systems,TAU Systems,semiconductors,Read on https://www.tausystems.com/
 taurus-vascular,Taurus Vascular,health-bio,Read on 2026-12-30 from the text on file
 tav-drones,Tav Drones,mobility,Read on 2026-12-30 from the text on file
 tax-status,Tax Status,fintech,Read on 2026-12-30 from the text on file
+taxa,TAXA,consumer-cpg|mobility,Read on https://houston.culturemap.com/news/travel/01-28-21-taxa-outdoors-campers-nasa-houston-architect/
 taxtaker,TaxTaker,fintech|ai-software,Read on 2026-12-30 from the text on file
-taysha-gene-therapies,Taysha Gene Therapies,health-bio,Read on 2026-12-30 from the text on file
+taysha-gene-therapies,Taysha Gene Therapies,health-bio,Read on https://dallasinnovates.com/taysha-gene-therapies-raises-150m-for-its-rare-disease-drug-pipeline/
 teale,Teale,energy-climate,Read on 2026-12-30 from the text on file
 teamtopia,TeamTopia,consumer-cpg|ai-software,Read on 2026-12-30 from the text on file
 techcomb,TechComb,edtech|consumer-cpg,Read on 2026-12-30 from the award titles on file
@@ -2102,11 +2182,11 @@ tenantcloud,TenantCloud,proptech|ai-software,Read on 2026-12-30 from the text on
 tenfold,Tenfold,ai-software,Read on 2026-12-30 from the text on file
 tensorlinks-ai,TensorLinks AI,health-bio|ai-software,Read on 2026-12-30 from the text on file
 terminus-industrials,Terminus Industrials,energy-climate|robotics-manufacturing,Read on 2026-12-30 from the text on file
-tern-ai,Tern AI,mobility,Read on 2026-12-30 from the text on file
+tern-ai,Tern AI,mobility,Read on https://tern.ai/
 terrafirma,Terrafirma,proptech|robotics-manufacturing,Read on 2026-12-30 from the text on file
 terraflow-energy,Terraflow Energy,energy-climate,Read on https://terraflowenergy.com/about
 terralytiq,Terralytiq,energy-climate|ai-software,Read on 2026-12-30 from the text on file
-tesoro-xp,Tesoro XP,consumer-cpg|fintech,Read on 2026-12-30 from the text on file
+tesoro-xp,Tesoro XP,consumer-cpg|fintech,Read on https://www.prnewswire.com/news-releases/tesoro-xp-raises-5-4m-seed-round-to-build-the-first-retail-funded-rewards-platform-for-free-to-play-games-302653268.html
 testfit,TestFit,proptech|ai-software,Read on 2026-12-30 from the text on file
 tethr-collabip,Tethr (CollabIP),ai-software,Read on 2026-12-30 from the text on file
 tevido-biodevices,TeVido BioDevices,health-bio,Read on 2026-12-30 from the text on file
@@ -2127,7 +2207,7 @@ the-etho,The Etho,consumer-cpg,Read on 2026-12-30 from the text on file
 the-gifted-collective,The Gifted Collective,consumer-cpg,Read on 2026-12-30 from the text on file
 the-good-jerky,The Good Jerky,consumer-cpg,Read on 2026-12-30 from the text on file
 the-guild,The Guild,proptech,Read on https://theguild.co/
-the-helper-bees,The Helper Bees,health-bio|fintech,Read on 2026-12-30 from the text on file
+the-helper-bees,The Helper Bees,health-bio|fintech,Read on https://www.thehelperbees.com/the-helper-bees-secures-35-million-to-expand-aging-in-place-platform/
 the-predict-health,The Predict Health,health-bio,Read on 2026-12-30 from the award titles on file
 the-sweet-i-am,The Sweet I Am,health-bio,Read on 2026-12-30 from the award titles on file
 the-zebra,The Zebra,fintech,Read on 2026-12-30 from the text on file
@@ -2162,7 +2242,7 @@ tomowave-laboratories,TomoWave Laboratories,health-bio,Read on 2026-12-30 from t
 top-grain-technologies,Top Grain Technologies,robotics-manufacturing,Read on 2026-12-30 from the text on file
 topgolf,Topgolf,consumer-cpg,Read on https://dallasnews.com/business/local-companies/2021/03/11/callaway-completes-merger-with-dallas-based-topgolf-valuing-company-at-19-billion
 topkey,Topkey,proptech|fintech,Read on 2026-12-30 from the text on file
-topl,Topl,fintech|ai-software,Read on 2026-12-30 from the text on file
+topl,Topl,fintech|ai-software,Read on https://www.builtinaustin.com/2022/08/08/austin-top-funding-rounds-july-2022
 torres-orbital-mining-inc-tom,Torres Orbital Mining Inc (TOM),robotics-manufacturing|space,Read on 2026-12-30 from the text on file
 tqa-holdco,TQA Holdco,ai-software,Read on https://www.prnewswire.com/news-releases/tqa-appoints-matt-morse-as-chief-executive-officer-and-announces-leadership-transition-302790497.html
 trace-matters-scientific,Trace Matters Scientific,space,Read on 2026-12-30 from the award titles on file
@@ -2174,6 +2254,7 @@ traysar,Traysar,defense,Read on https://www.traysar.com/
 treehouse,TreeHouse,consumer-cpg,Read on https://dallasnews.com/business/retail/2018/12/06/eco-friendly-home-improvement-retailer-treehouse-going-business
 tremedics-medical-devices,Tremedics Medical Devices,health-bio,Read on 2026-12-30 from the text on file
 trendkite,TrendKite,ai-software,Read on 2026-12-30 from the text on file
+trilogy-medwaste,Trilogy MedWaste,health-bio,Read on https://trilogymedwaste.com/
 trimeric,Trimeric,energy-climate,Read on 2026-12-30 from the award titles on file
 triplemoon,Triplemoon,health-bio,Read on 2026-12-30 from the text on file
 triseum,Triseum,edtech|consumer-cpg,Read on 2026-12-30 from the award titles on file
@@ -2188,6 +2269,8 @@ trustradius,TrustRadius,ai-software,Read on 2026-12-30 from the text on file
 trustwise,TrustWise,ai-software,Read on https://trustwise.ai/
 trygve-enterprises,Trygve Enterprises,energy-climate,Read on 2026-12-30 from the award titles on file
 ts-cyanergy,TS Cyanergy,energy-climate|mobility,Read on 2026-12-30 from the text on file
+tso-delivery,Tso Delivery,consumer-cpg,Read on https://www.tsodelivery.com/
+turbovets,Turbovets,ai-software,Read on https://www.turbovets.com/
 turn-medical,Turn Medical,health-bio,Read on https://turnmedical.com/
 turnkey-vacation-rentals,Turnkey Vacation Rentals,proptech,Read on 2026-12-30 from the text on file
 tva-medical,Tva Medical,health-bio,Read on 2026-12-30 from the text on file
@@ -2204,7 +2287,7 @@ u-s-electron,U.S. Electron,robotics-manufacturing,Read on 2026-12-30 from the aw
 uberspark,Uberspark,cybersecurity|energy-climate,Read on 2026-12-30 from the award titles on file
 ubuntu-life,Ubuntu Life,consumer-cpg,Read on 2026-12-30 from the text on file
 uforce-biotechnology,Uforce Biotechnology,health-bio,Read on 2026-12-30 from the text on file
-uhnder,Uhnder,semiconductors|mobility,Read on 2026-12-30 from the text on file
+uhnder,Uhnder,semiconductors|mobility,Read on https://uhnder.com/
 uhu-technologies,Uhu Technologies,defense|semiconductors,Read on 2026-12-30 from the award titles on file
 ultraview-ai,Ultraview AI,mobility|ai-software,Read on 2026-12-30 from the text on file
 ultrecovery,ULTRecovery,energy-climate,Read on 2026-12-30 from the award titles on file
@@ -2226,16 +2309,18 @@ upgrade,Upgrade,consumer-cpg,Read on 2026-12-30 from the text on file
 upgraded,Upgraded,consumer-cpg|fintech,Read on 2026-12-30 from the text on file
 upsmith,UpSmith,ai-software,Read on https://upsmith.com/
 upswing,Upswing,edtech,Read on https://upswing.io/
-uptiq,Uptiq,fintech|ai-software,Read on 2026-12-30 from the text on file
+uptiq,Uptiq,fintech|ai-software,Read on https://dallasventuredeals.beehiiv.com/p/dallas-venture-deals-february-2026
 uship,uShip,mobility,Read on 2026-12-30 from the text on file
 utility-global,Utility Global,energy-climate,Read on 2026-12-30 from the text on file
 vaas-international,VaaS International,ai-software,Read on https://dallasinnovates.com/north-texas-sees-numerous-companies-exit-during-2019/
 vaccinity,Vaccinity,health-bio|ai-software,Read on 2026-12-30 from the text on file
 valedor-energy,Valedor Energy,energy-climate,Read on 2026-12-30 from the text on file
+valiot,Valiot,robotics-manufacturing|ai-software,Read on https://valiot.io/
 valkim-technologies,Valkim Technologies,robotics-manufacturing|energy-climate,Read on 2026-12-30 from the text on file
+valstad-shipworks,Valstad Shipworks,robotics-manufacturing|defense,Read on https://www.valstad.com/
 vapogenix,Vapogenix,health-bio,Read on 2026-12-30 from the text on file
 vapor-io,Vapor IO,ai-software,Read on https://globalventuring.com/blog/2020/01/23/vapor-io-90m-series-c-close
-vascular-perfusion-solutions,Vascular Perfusion Solutions,health-bio,Read on 2026-12-30 from the text on file
+vascular-perfusion-solutions,Vascular Perfusion Solutions,health-bio,Read on https://vascularperfusion.solutions/
 vast,Vast,ai-software,Read on https://www.vast.com/
 vaulted-deep,Vaulted Deep,energy-climate,Read on https://vaulteddeep.com/
 vaxxinity,Vaxxinity,health-bio,Read on https://www.dallasnews.com/business/health-care/2021/11/11/dallas-based-vaxxinity-to-go-public-thursday-with-a-2-billion-valuation/
@@ -2248,12 +2333,13 @@ velostics,Velostics,mobility|ai-software,Read on 2026-12-30 from the text on fil
 veloxai,Veloxai,health-bio|ai-software,Read on 2026-12-30 from the award titles on file
 vemidoc,VeMiDoc,health-bio,Read on 2026-12-30 from the text on file
 vendorzs,Vendorzs,consumer-cpg|ai-software,Read on 2026-12-30 from the text on file
-venostent,Venostent,health-bio,Read on 2026-12-30 from the text on file
+venostent,Venostent,health-bio,Read on https://venostent.com/
 ventamatic,Ventamatic,proptech,Read on 2026-12-30 from the award titles on file
 venus-aerospace,Venus Aerospace,space|defense,Read on 2026-12-30 from the text on file
 veracity-forensics,Veracity Forensics,other,Read on 2026-12-30 from the text on file
 veravas,Veravas,health-bio,Read on 2026-12-30 from the text on file
-verb,Verb,edtech|ai-software,Read on 2026-12-30 from the text on file
+verax-ai,Verax AI,ai-software,Read on https://dallasinnovates.com/dallas-based-verax-ai-raises-7-6m-in-seed-funding-aims-to-mitigate-ai-risks-in-real-time/
+verb,Verb,edtech|ai-software,Read on https://www.siliconhillsnews.com/2019/12/19/verb-raises-6-4-million-to-bring-leadership-training-to-the-masses/
 verdant-orchards,Verdant Orchards,agtech,Read on 2026-12-30 from the text on file
 verifiable,Verifiable,health-bio|ai-software,Read on 2026-12-30 from the text on file
 verily,Verily,health-bio|ai-software,Read on https://verily.com
@@ -2272,16 +2358,17 @@ viewer-ready,Viewer Ready,consumer-cpg,Read on 2026-12-30 from the text on file
 vigilant-labels,Vigilant Labels,health-bio,Read on 2026-12-30 from the text on file
 viking-cold-solutions,Viking Cold Solutions,energy-climate,Read on https://vikingcold.com
 vinli,Vinli,ai-software,Read on https://dallasinnovates.com/startup-funding-who-got-the-money-in-2019/
-virdee,Virdee,proptech|ai-software,Read on 2026-12-30 from the text on file
+virdee,Virdee,proptech|ai-software,Read on https://virdee.co/
 vironix-health,Vironix Health,health-bio|ai-software,Read on 2026-12-30 from the text on file
 viroxis,ViroXis,health-bio,Read on 2026-12-30 from the text on file
 virti,Virti,edtech|ai-software,Read on 2026-12-30 from the award titles on file
 virtuix,Virtuix,consumer-cpg,Read on 2026-12-30 from the text on file
+visie,Advanced Scanners,health-bio,Read on https://visievision.com/
 visionary-fiber-technologies,Visionary Fiber Technologies,energy-climate,Read on 2026-12-30 from the award titles on file
 vital-farms,Vital Farms,consumer-cpg,Read on 2026-12-30 from the text on file
 vitalquan-limited-liability-company,Vitalquan Limited Liability Company,health-bio,Read on 2026-12-30 from the award titles on file
 vitaltech,VitalTech,health-bio|ai-software,Read on https://builtin.com/dallas-fort-worth/dfw-top-funding-rounds-may-2022
-vitls,Vitls,health-bio,Read on 2026-12-30 from the text on file
+vitls,Vitls,health-bio,Read on https://wearable-technologies.com/news/vitls-wins-fda-clearance-for-its-remote-patient-monitoring-platform
 vitro-technology,Vitro Technology,defense|ai-software,Read on 2026-12-30 from the award titles on file
 vivid-technologies,Vivid Technologies,health-bio,Read on 2026-12-30 from the award titles on file
 vividly,Vividly,ai-software,Read on https://govividly.com/
@@ -2297,9 +2384,9 @@ volumetric,Volumetric,health-bio,Read on 2026-12-30 from the text on file
 volusion,Volusion,ai-software,Read on https://www.volusion.com/
 vorago-technologies,Silicon Space Technology,space|semiconductors|ai-software,Read on https://voragotech.com/company
 voyager,Voyager,mobility|ai-software,Read on 2026-12-30 from the text on file
-voyager-biomedical,Voyager Biomedical,health-bio,Read on 2026-12-30 from the text on file
+voyager-biomedical,Voyager Biomedical,health-bio,Read on https://voyagerbiomedical.com/
 voythos,Voythos,health-bio|ai-software,Read on 2026-12-30 from the text on file
-vrgl,VRGL,fintech|ai-software,Read on 2026-12-30 from the text on file
+vrgl,VRGL,fintech|ai-software,Read on https://dallasinnovates.com/against-all-odds-13-months-of-standout-funding-deals-in-north-texas/
 vspatial,vSpatial,ai-software,Read on 2026-12-30 from the text on file
 vtel,Vtel,other,Read on 2026-12-30 from the text on file
 vulcan-alloys,Vulcan Alloys,energy-climate,Read on 2026-12-30 from the award titles on file
@@ -2318,6 +2405,7 @@ wander,Wander,proptech,Read on 2026-12-30 from the text on file
 wanderlust-wine-co,Wanderlust Wine Co,consumer-cpg,Read on 2026-12-30 from the text on file
 warhound,Warhound,defense|health-bio,Read on https://dallasventuredeals.beehiiv.com/p/dallas-venture-deals-october-2026
 water-lens,Water Lens,energy-climate,Read on 2026-12-30 from the text on file
+waterloo-sparkling-water,Waterloo Sparkling Water,consumer-cpg,Read on https://www.drinkwaterloo.com/pages/our-story
 watter,Watter,energy-climate,Read on https://dallasinnovates.com/dallas-based-watter-snags-5m-seed-funding-to-repurpose-waste-energy-to-heat-water-in-homes-businesses/
 wattsto-energy,WattSto Energy,energy-climate,Read on 2026-12-30 from the text on file
 wavcatcher,WavCatcher,other,Read on 2026-12-30 from the text on file
@@ -2340,6 +2428,7 @@ wheel,Wheel,health-bio,Read on 2026-12-30 from the text on file
 white-rock-granola,White Rock Granola,consumer-cpg,Read on 2026-12-30 from the text on file
 white-rock-therapeutics,White Rock Therapeutics,health-bio,Read on 2026-12-30 from the award titles on file
 whiteglove-health,Whiteglove Health,health-bio,Read on https://communityimpact.com/central-austin/news/health-care-services-use-mobile-devices-house-work-visits-3/
+wibole,Wibole,ai-software,Read on https://www.geekwire.com/2016/former-t-mobile-exec-cole-brodman-named-ceo-m87-mobile-networking-startup-raises-5m-qualcomm-madrona/
 wild-west-systems,Wild West Systems,defense,Read on https://www.jpost.com/defense-and-tech/article-912314
 wilder-systems,Wilder Systems,robotics-manufacturing|defense|mobility,Read on https://wsrobots.com/
 wildspark-technologies,WildSpark Technologies,mobility,Read on 2026-12-30 from the award titles on file
@@ -2349,15 +2438,15 @@ windmill-cardiovascular-systems,Windmill Cardiovascular Systems,health-bio,Read 
 wing-resources,Wing Resources,energy-climate,Read on 2026-12-30 from the text on file
 wireless-seismic,Wireless Seismic,energy-climate,Read on https://wirelessseismic.com
 wise-energie,Wise Energie,energy-climate,Read on 2026-12-30 from the text on file
-wisegate,Wisegate,ai-software,Read on 2026-12-30 from the text on file
+wisegate,Wisegate,ai-software,Read on https://www.siliconhillsnews.com/tag/wisegate/
 wisewear,WiseWear,health-bio,Read on 2026-12-30 from the award titles on file
 wizehire,WizeHire,ai-software,Read on 2026-12-30 from the text on file
 wntrix,Wntrix,health-bio,Read on 2026-12-30 from the award titles on file
 wolfia,Wolfia,ai-software,Read on 2026-12-30 from the text on file
 work-mother,Work & Mother,health-bio,Read on 2026-12-30 from the text on file
-work-shield,Work Shield,ai-software,Read on 2026-12-30 from the text on file
-workweek,Workweek,consumer-cpg,Read on 2026-12-30 from the text on file
-worlds,Worlds,ai-software|robotics-manufacturing,Read on 2026-12-30 from the text on file
+work-shield,Work Shield,ai-software,Read on https://workshield.com/
+workweek,Workweek,consumer-cpg,Read on https://workweek.com/
+worlds,Worlds,ai-software|robotics-manufacturing,Read on https://worlds.io/
 worldspark-studios,Worldspark Studios,consumer-cpg,Read on https://dallasinnovates.com/north-texas-video-game-developer-worldspark-studios-lands-3m-for-metaverse-platform/
 wp-engine,WP Engine,ai-software,Read on 2026-12-30 from the text on file
 writer-duet,Writer Duet,ai-software,Read on 2026-12-30 from the text on file
@@ -2366,6 +2455,7 @@ xcelocloud,Xcelocloud,ai-software,Read on 2026-12-30 from the text on file
 xebec,Xebec,consumer-cpg,Read on 2026-12-30 from the text on file
 xenex-disinfection-services,Xenex Disinfection Services,health-bio|robotics-manufacturing,Read on 2026-12-30 from the text on file
 xn-health,XN Health,health-bio,Read on 2026-12-30 from the text on file
+xor-data-exchange,XOR Data Exchange,fintech|cybersecurity,Read on https://www.builtinaustin.com/articles/xor-data-exchange-honored-austin-community-innovation
 xperf,XPerf,ai-software,Read on 2026-12-30 from the text on file
 xplosion-technology,Xplosion Technology,health-bio,Read on 2026-12-30 from the text on file
 xr-solutions,XR Solutions,defense|edtech,Read on 2026-12-30 from the award titles on file
@@ -2376,7 +2466,7 @@ yalochat,Yalochat,ai-software,Read on https://www.citybiz.co/article/70750/yalo-
 yaso-therapeutics,Yaso Therapeutics,health-bio,Read on 2026-12-30 from the award titles on file
 yearone,Yearone,health-bio,Read on 2026-12-30 from the award titles on file
 yellow-rose-labs,Yellow Rose Labs,semiconductors,Read on 2026-12-30 from the award titles on file
-yendo,Yendo,fintech,Read on 2026-12-30 from the text on file
+yendo,Yendo,fintech,Read on https://yendo.com/faqs
 yotta-energy,Yotta Energy,energy-climate,Read on 2026-12-30 from the text on file
 you-go-natural,You Go Natural,consumer-cpg,Read on https://dallasinnovates.com/dallas-based-hair-and-beauty-company-you-go-natural-raises-2-million-in-seed-funding-round/
 youearnedit,YouEarnedIt,ai-software,Read on https://www.siliconhillsnews.com/2017/01/31/youearnedit-gets-6-5-million-in-funding/

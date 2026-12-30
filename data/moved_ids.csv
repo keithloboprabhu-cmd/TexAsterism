@@ -67,6 +67,7 @@ startup,abai,re-vive
 startup,absolute-recomp-holdco,absolute-recomp
 startup,adbm,adbm-technologies
 startup,admetsys-advanced-metabolic-systems,admetsys
+startup,advanced-scanners,visie
 startup,aegis-aerospace-houston,aegis-aerospace
 startup,aeglea-biotherapeutics,spyre-therapeutics
 startup,aircon-air-freight,aircon
@@ -99,6 +100,7 @@ startup,austin-sensing-co,austin-sensing-company
 startup,avid-group,avid
 startup,avtal-austin,avtal
 startup,bairitone,bairitone-health
+startup,base-holograms,base-xperiential
 startup,bi02-medical,bio2-medical
 startup,bigcommerce,commerce-com
 startup,bild-austin,bild
@@ -110,6 +112,7 @@ startup,brain-haven-health-wellness,brain-haven
 startup,brius-technologies,brius
 startup,bsb-brown-sugar-blend,bsb-brown-sugar-bourbon
 startup,bucha-bio,rheom-materials
+startup,callidusai,strongsuit
 startup,cannon-workspace,the-cannon
 startup,carbon-removal-co,vaulted-deep
 startup,carestarter-technologies,carestarter
@@ -140,6 +143,7 @@ startup,deep-6-ai,deep-6-ai-2
 startup,deep-imaging-technologies,deepimaging
 startup,difusion,difusion-technologies
 startup,digerati-technologies,digerati
+startup,digitalex,mavvrik
 startup,dimax-cloud,dimax
 startup,direct-kinetic-solutions,direct-kinetic-solutions-dks
 startup,dispersol-technologies,austinpx
@@ -170,13 +174,15 @@ startup,fathom5-austin,fathom5
 startup,fervo-energy-2,fervo-energy
 startup,fetch-package,fetch
 startup,fiberio-technology,fiberio
-startup,firehawk-aerospace-dallas,firehawk-aerospace
+startup,firehawk-aerospace,firehawk-defense
+startup,firehawk-aerospace-dallas,firehawk-defense
 startup,fitchimp,lpm-lab
 startup,flashparking,flash
 startup,flo-recruit,flo
 startup,flueid-software,flueid
 startup,fluidity-technologies,fluidity
 startup,freede-solutions,freede
+startup,fsm-technologies,service-fusion
 startup,future-proof-brands,beatbox-beverages
 startup,gale-hsa,gale-payments
 startup,geokiln,geokiln-energy-innovation
@@ -195,6 +201,7 @@ startup,harbor-health,harbor-health-team
 startup,helical-solar-solutions,helical-solar
 startup,helix-earth-technologies,helix-earth
 startup,high-performance-innovations,high-performance-innovations-hpi
+startup,horse-facts,otto
 startup,huvr,huvrdata
 startup,hypergiant,hypergiant-industries
 startup,hyperwear,hyper-wear
@@ -322,6 +329,7 @@ startup,slync,slync-io
 startup,slync-southlake,slync-io
 startup,smartac,smartac-com
 startup,socrates-health-solutions,socrates
+startup,sourcewater,sourcenergy
 startup,sparkcognition,avathon
 startup,spruce,spruce-services
 startup,stage-select-formerly-key-performance-indicators,stage-select
@@ -352,9 +360,11 @@ startup,upswing-international,upswing
 startup,urban-mining-co,noveon-magnetics
 startup,vast-com,vast
 startup,vchain,codenotary
+startup,verb-2,verb
+startup,verb-3,verb
 startup,versa-materials-technology,versa-materials
 startup,virti-houston,virti
-startup,visie-vision,advanced-scanners
+startup,visie-vision,visie
 startup,vitls-2,vitls
 startup,vivante-health,cylinder-health
 startup,volcon,empery-digital

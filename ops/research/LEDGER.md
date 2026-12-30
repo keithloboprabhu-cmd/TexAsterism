@@ -42,3 +42,6 @@
 | Industries read from the text on file | 120 of 2,418, second reader | 5 (4.2%) differ on the main industry; in 3 of them both readers chose the other's as a second | 2,418 | Accepted. The share is disagreement, so the error is at most that. 69 had too little text and were not tagged. |
 | Investor headquarters, 120 without one | 50 of 73, blind | 0; 1 the second reader could not settle, left out | 71 | Accepted. 47 had no page that says. |
 | Outcomes and new names of 81 startups | 50 of 50 usable rows, blind | 1 (2.0%): a trade name taken for a new name | 37 outcomes, 10 names | Accepted; the wrong row was not used. 7 had no outcome a page could show, 15 were unsure and left out, 7 sold only assets. |
+| Descriptions, batch 5 (advertising or cut-off ones rewritten) | 50 of 129, blind | 2 (4.0%) | 129, corrected | Accepted. |
+| Descriptions, batch 6 | 50 of 100, blind | 1 (2.0%) description, 2 (4.0%) industries | 98, corrected | Accepted. |
+| Outcomes and new names met while describing | 35 of 35, every row read again | 3 (8.6%): two dates, one buyer | 18 outcomes, 6 names | **Rejected as collected.** Used only as the second reader found them, each with that reader's page. |

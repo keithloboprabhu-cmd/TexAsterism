@@ -1,4 +1,5 @@
 company_id,city,state,country,family,source_url,quote,checked_on
+adapt-com,San Francisco,CA,US,news,https://adapt.com/about,"Headquarters San Francisco, in the Presidio",2026-12-30
 aerones,Riga,,LV,news,https://www.eu-startups.com/2023/01/riga-based-aerones-secures-e27-7-million-to-propel-forward-efficiency-in-the-wind-turbine-maintenance-market,The Riga-based team is now ready to drive forward its expansion strategy,2026-12-30
 albedo,Broomfield,CO,US,news,https://en.wikipedia.org/wiki/Albedo_Space,"Albedo's headquarters are located in Broomfield, Colorado",2026-12-30
 alpha-cognition,Grapevine,TX,US,news,https://stockanalysis.com/stocks/acog/company/,"Alpha Cognition Inc. was founded in 2000 and is headquartered in Grapevine, Texas.",2026-12-30
@@ -31,6 +32,7 @@ informed-data-systems,New York,NY,US,news,https://coverager.com/company/one-drop
 iotamotion,St. Paul,MN,US,company_site,https://iotamotion.com/terms/,"its headquarters are located at: iotaMotion, Inc 4205 White Bear Parkway, Suite 600 St Paul, MN 55110",2026-12-30
 k-sciences-gp,Huntsville,AL,US,company_site,https://k-sciences.com,"We are located at: 4440 Evangel Circle NW Huntsville, AL 35816",2026-12-30
 lazarus-3d,Philomath,OR,US,news,https://mtec-sc.org/life_sciences/lazarus-3d,"Lazarus 3D Philomath, Oregon, United States",2026-12-30
+locateai,,,US,news,https://builtin.com/company/locate,HQ San Francisco; its SEC filing of June 2025 gives an Austin address,2026-12-30
 loop-health,Missouri City,TX,US,company_site,https://loophealth.io/terms-of-use/,"Missouri City, TX 77459",2026-12-30
 m-files,Tampere,,FI,news,https://www.m-files.com/about/,"Address (HQ): Peltokatu 34 C, 33100 Tampere, Finland",2026-12-30
 mp-cloud-technologies,Spartanburg,SC,US,news,https://www.ems1.com/ems-products/software/billing-software/mp-cloud-technologies-announces-advanceclaim-iq-the-ems-industrys-first-patented-fully-agentic-ai-revenue-cycle-management-platform,"Headquartered in Spartanburg, South Carolina, the company supports hundreds of EMS agencies",2026-12-30
@@ -61,5 +63,5 @@ vascudyne,Stillwater,MN,US,news,https://www.medicaldesignandoutsourcing.com/star
 veradermics,New Haven,CT,US,company_site,https://veradermics.com,"New Haven, CT 06513",2026-12-30
 waltech-international,Kiel,WI,US,company_site,https://shop.waltechrv.com/policies/terms-of-service,"Kiel, WI 53042",2026-12-30
 xeris-pharmaceuticals,Chicago,IL,US,news,https://diabetes.org/newsroom/press-releases/american-diabetes-association-and-xeris-pharmaceuticals-announce-national,"Xeris Biopharma Holdings is headquartered in Chicago, IL.",2026-12-30
-zephyr-ai,McLean,VA,US,news,https://virginiabusiness.com/mclean-ai-health-care-startup-raises-111-million/,the McLean-based company announced it had raised $111 million in a Series A funding round,2026-12-30
 yalochat,San Francisco,CA,US,news,https://techcrunch.com/2021/05/26/yalo-raises-50m-to-build-c-commerce-services-for-chat-apps-like-whatsapp,"Founded in Mexico, now based in San Francisco",2026-12-30
+zephyr-ai,McLean,VA,US,news,https://virginiabusiness.com/mclean-ai-health-care-startup-raises-111-million/,the McLean-based company announced it had raised $111 million in a Series A funding round,2026-12-30

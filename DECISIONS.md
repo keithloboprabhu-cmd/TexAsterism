@@ -288,11 +288,11 @@ Choices made while building, newest last. Each says what was chosen, why, and wh
 
 194. **A founding year later than the company's first dated record is not shown.** An earlier year on file is used when there is one; otherwise it is blank. 58 of 1,590 were wrong this way.
 
-195. **Industries are read, not guessed, for seven startups in ten.** Readers chose the tags of 2,418 startups from the text on file, or from award titles where there was no other text (`data/curated/industries_read.csv`). A second reader, who saw none of the first answers, chose the same main industry for 115 of 120. The keywords had put a sugar-chemicals maker first in Defense.
+195. **Industries are read, not guessed, for seven startups in ten.** Readers chose the tags of 2,418 startups, and of 226 more while describing them, from the text on file, or from award titles where there was no other text (`data/curated/industries_read.csv`). A second reader, who saw none of the first answers, chose the same main industry for 115 of 120. The keywords had put a sugar-chemicals maker first in Defense.
 
 196. **"Other Technology" on a Form D says nothing about the industry.** A chip maker and an app both tick that box. It used to mean AI & software; now a startup with nothing else on file is "Other or not classified", which holds 638 startups instead of 413.
 
-197. **Descriptions are written in our own words from a page a reader opened** (`data/curated/descriptions.csv`: one sentence under 160 characters, no praise, with the page and its words). 451 were added. Two samples, 110 rows, found one wrong.
+197. **Descriptions are written in our own words from a page a reader opened** (`data/curated/descriptions.csv`: one sentence under 160 characters, no praise, with the page and its words). 674 were added. Four samples, 210 rows, found four wrong.
 
 198. **Round sizes never assume an industry.** The page opens on every industry unless one is chosen, and choosing a metro no longer resets the stage.
 

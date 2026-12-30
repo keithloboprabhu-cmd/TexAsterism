@@ -75,4 +75,4 @@ formd 2026q2: 16640 filings, 1265 from Texas issuers
 formd 2026q3: 15952 filings, 1377 from Texas issuers
 formd extract: 57809 filings by 30152 issuers, 2010-01-04 to 2026-09-30
 formd recent: 0 notices read, 1112 Texas ones since 2026-09-30, 2 did not open
-sbir: FAILED CutShort: the new copy holds 12433 rows against 14254 before; the old one is kept
+sbir 12433

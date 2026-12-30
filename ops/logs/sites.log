@@ -5,7 +5,7 @@ active-capital: 66 rows -> data/curated/portfolio/active-capital.csv
 aggie-angel-network: 25 rows -> data/curated/portfolio/aggie-angel-network.csv
 alamo-angels: 22 rows -> data/curated/portfolio/alamo-angels.csv
 ati: 231 rows -> data/curated/programs/ati.csv
-atx-venture-partners: 37 rows -> data/curated/portfolio/atx-venture-partners.csv
+atx-venture-partners: 46 rows -> data/curated/portfolio/atx-venture-partners.csv
 austin-ventures: 87 rows -> data/curated/portfolio/austin-ventures.csv
 bain-capital-ventures: 33 rows -> data/curated/portfolio/bain-capital-ventures.csv
 battery-ventures: 674 rows -> data/curated/portfolio/battery-ventures.csv
@@ -19,7 +19,7 @@ capital-factory: 949 rows -> data/curated/programs/capital-factory.csv
 cathexis-holdings: 6 rows -> data/curated/portfolio/cathexis-holdings.csv
 cathexis-ventures: 89 rows -> data/curated/portfolio/cathexis-ventures.csv
 central-texas-angel-network: 159 rows -> data/curated/portfolio/central-texas-angel-network.csv
-chicago-ventures: 100 rows -> data/curated/portfolio/chicago-ventures.csv
+chicago-ventures: 101 rows -> data/curated/portfolio/chicago-ventures.csv
 cisco-investments: 285 rows -> data/curated/portfolio/cisco-investments.csv
 cottonwood-technology-fund: 35 rows -> data/curated/portfolio/cottonwood-technology-fund.csv
 cowtown-angels: 60 rows -> data/curated/portfolio/cowtown-angels.csv
@@ -41,11 +41,11 @@ flyover-capital: 35 rows -> data/curated/portfolio/flyover-capital.csv
 geekdom: 18 rows -> data/curated/programs/geekdom.csv
 geekdom-fund: 64 rows -> data/curated/portfolio/geekdom-fund.csv
 gener8tor-texas: 43 rows -> data/curated/programs/gener8tor-texas.csv
-general-catalyst: 99 rows -> data/curated/portfolio/general-catalyst.csv
+general-catalyst: 106 rows -> data/curated/portfolio/general-catalyst.csv
 golden-section: 42 rows -> data/curated/portfolio/golden-section.csv
 goose-capital: 36 rows -> data/curated/portfolio/goose-capital.csv
 green-park-golf-ventures: 63 rows -> data/curated/portfolio/green-park-golf-ventures.csv
-greentown-houston: 244 rows -> data/curated/programs/greentown-houston.csv
+greentown-houston: 259 rows -> data/curated/programs/greentown-houston.csv
 greylock: 163 rows -> data/curated/portfolio/greylock.csv
 grotech-ventures: 148 rows -> data/curated/portfolio/grotech-ventures.csv
 gv: 657 rows -> data/curated/portfolio/gv.csv
@@ -53,7 +53,7 @@ halliburton-labs: 32 rows -> data/curated/programs/halliburton-labs.csv
 hax: 12 rows -> data/curated/portfolio/hax.csv
 houston-angel-network: 127 rows -> data/curated/portfolio/houston-angel-network.csv
 initialized-capital: 188 rows -> data/curated/portfolio/initialized-capital.csv
-insight-partners: 793 rows -> data/curated/portfolio/insight-partners.csv
+insight-partners: 850 rows -> data/curated/portfolio/insight-partners.csv
 intel-capital: 137 rows -> data/curated/portfolio/intel-capital.csv
 interlock-partners: 12 rows -> data/curated/portfolio/interlock-partners.csv
 ironspring-ventures: 31 rows -> data/curated/portfolio/ironspring-ventures.csv
@@ -62,7 +62,7 @@ ivp: 158 rows -> data/curated/portfolio/ivp.csv
 jmi-equity: 136 rows -> data/curated/portfolio/jmi-equity.csv
 jumana-capital: 6 rows -> data/curated/portfolio/jumana-capital.csv
 jump-capital: 98 rows -> data/curated/portfolio/jump-capital.csv
-khosla-ventures: 121 rows -> data/curated/portfolio/khosla-ventures.csv
+khosla-ventures: 126 rows -> data/curated/portfolio/khosla-ventures.csv
 kleiner-perkins: 404 rows -> data/curated/portfolio/kleiner-perkins.csv
 lh-capital: 2 rows -> data/curated/portfolio/lh-capital.csv
 liveoak-ventures: 71 rows -> data/curated/portfolio/liveoak-ventures.csv
@@ -90,7 +90,7 @@ pear-vc: 223 rows -> data/curated/portfolio/pear-vc.csv
 perot-jain: 74 rows -> data/curated/portfolio/perot-jain.csv
 prelude-ventures: 63 rows -> data/curated/portfolio/prelude-ventures.csv
 ptv-healthcare-capital: 6 rows -> data/curated/portfolio/ptv-healthcare-capital.csv
-qed-investors: 100 rows -> data/curated/portfolio/qed-investors.csv
+qed-investors: 102 rows -> data/curated/portfolio/qed-investors.csv
 quake-capital: 101 rows -> data/curated/portfolio/quake-capital.csv
 qualcomm-ventures: 49 rows -> data/curated/portfolio/qualcomm-ventures.csv
 rbpc-texas: 32 rows -> data/curated/programs/rbpc-texas.csv
@@ -105,7 +105,7 @@ sentiero-ventures: 22 rows -> data/curated/portfolio/sentiero-ventures.csv
 signalfire: 131 rows -> data/curated/portfolio/signalfire.csv
 silverton-partners: 112 rows -> data/curated/portfolio/silverton-partners.csv
 sjf-ventures: 92 rows -> data/curated/portfolio/sjf-ventures.csv
-sku: 99 rows -> data/curated/programs/sku.csv
+sku: 102 rows -> data/curated/programs/sku.csv
 south-loop-ventures: 20 rows -> data/curated/portfolio/south-loop-ventures.csv
 springdale-ventures: 48 rows -> data/curated/portfolio/springdale-ventures.csv
 sputnik-atx: 12 rows -> data/curated/portfolio/sputnik-atx.csv
@@ -118,7 +118,7 @@ technovum: 8 rows -> data/curated/programs/technovum.csv
 texas-halo-fund: 55 rows -> data/curated/portfolio/texas-halo-fund.csv
 texas-next-capital: 4 rows -> data/curated/portfolio/texas-next-capital.csv
 the-artemis-fund: 33 rows -> data/curated/portfolio/the-artemis-fund.csv
-tmc-innovation: 265 rows -> data/curated/programs/tmc-innovation.csv
+tmc-innovation: 271 rows -> data/curated/programs/tmc-innovation.csv
 tritium-partners: 43 rows -> data/curated/portfolio/tritium-partners.csv
 triton-ventures: 10 rows -> data/curated/portfolio/triton-ventures.csv
 true-ventures: 227 rows -> data/curated/portfolio/true-ventures.csv

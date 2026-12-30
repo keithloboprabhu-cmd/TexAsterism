@@ -29,12 +29,12 @@ function find() {
   // a feature whose name covers every word typed comes before a request that could only be read in part
   items[/part not read$/.test(items[0]?.k) ? 'unshift' : 'push'](...own); items.push(...pages); if (!t || 'switch to light or dark theme'.includes(t)) items.push({ t: 'Switch between night and print', k: 'Theme', run: ctx.toggleTheme }); at = 0; draw();
 }
-const draw = () => { const l = box.querySelector('ul'); l.innerHTML = items.map((x, i) => `<li role="option" id="cm${i}" data-i="${i}" aria-selected="${i === at}"><span>${esc(x.t)}</span><small>${esc(x.k)}</small></li>`).join('') || '<li class="none">No tracked startup or investor by that name, and no part of it reads as a request.</li>'; box.querySelector('input').setAttribute('aria-activedescendant', items.length ? 'cm' + at : ''); l.children[at]?.scrollIntoView({ block: 'nearest' }); };
+const draw = () => { const l = box.querySelector('ul'); l.innerHTML = items.map((x, i) => `<li role="option" id="cm${i}" data-i="${i}" aria-selected="${i === at}"><span>${esc(x.t)}</span><small>${esc(x.k)}</small></li>`).join('') || '<li class="none">Nothing tracked by that name.</li>'; box.querySelector('input').setAttribute('aria-activedescendant', items.length ? 'cm' + at : ''); l.children[at]?.scrollIntoView({ block: 'nearest' }); };
 const run = i => { const x = items[i]; if (!x) return; box.close(); x.run ? x.run() : location.hash = x.go; };
 export async function open(c, typed = () => ['', false]) {
   ctx = c; if (box?.open) return box.close();
   if (!box) {
-    box = document.createElement('dialog'); box.className = 'command'; box.setAttribute('aria-label', 'Search or ask'); box.innerHTML = '<input type="text" placeholder="A startup, an investor, or a request: Austin fintech since 2024" aria-label="Search or ask" role="combobox" aria-expanded="true" aria-controls="cm-list" autocomplete="off" spellcheck="false"><ul id="cm-list" role="listbox"></ul>'; document.body.append(box);
+    box = document.createElement('dialog'); box.className = 'command'; box.setAttribute('aria-label', 'Search or ask'); box.innerHTML = '<input type="text" placeholder="Austin fintech since 2024" aria-label="Search or ask" role="combobox" aria-expanded="true" aria-controls="cm-list" autocomplete="off" spellcheck="false"><ul id="cm-list" role="listbox"></ul>'; document.body.append(box);
     const inp = box.querySelector('input'); inp.oninput = () => { early = false; find(); }; inp.onkeydown = e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); at = (at + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % Math.max(1, items.length); draw(); } else if (e.key === 'Enter') { e.preventDefault(); if (V || !inp.value.trim()) run(at); else early = true; } };
     box.onclose = () => { early = false; }; box.onclick = e => { if (e.target === box) return box.close(); const li = e.target.closest('[data-i]'); if (li) run(+li.dataset.i); };
   }

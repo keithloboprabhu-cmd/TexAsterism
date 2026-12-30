@@ -20,7 +20,7 @@ export async function render(main) {
     const here = tab === 'co' ? cos : inv;
     const one = here.length === 1, unmapped = last.inv.filter(v => !v.lat).length;
     list.querySelector('h2').textContent = `${num(here.length)} ${tab === 'co' ? (one ? 'startup' : 'startups') : (one ? 'Texas investor' : 'Texas investors')} in view`;
-    list.querySelector('p').textContent = tab === 'co' ? 'By equity raised. The list follows the map.' : `By tracked Texas startups linked to each.${unmapped ? ` ${num(unmapped)} more have no mapped city.` : ''}`;
+    list.querySelector('p').textContent = tab === 'co' ? 'By equity raised' : `By tracked startups.${unmapped ? ` ${num(unmapped)} more have no mapped city.` : ''}`;
     list.querySelector('ol').innerHTML = here.slice(0, 60).map(o => tab === 'co'
       ? `<li class="row" data-i="${o.i}"><span>${coLink(o)}<small>${where(o)}</small></span><em>${o.equity ? usd(o.equity) : ''}${locate(o)}</em></li>`
       : `<li class="row" data-v="${o.i}"><span>${invLink(o)}<small>${where(o)}</small></span><em>${num(o.n_tx)}${locate(o)}</em></li>`).join('')

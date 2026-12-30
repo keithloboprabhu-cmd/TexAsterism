@@ -19,10 +19,10 @@ no outside requests, so the same tokens and rules live in `site/css/almanac.css`
 4. **Type carries hierarchy.** Inter only. Size, weight and tight tracking separate levels; nothing is
    set in capitals, italics or a second face.
 5. **Whitespace before lines, lines before boxes, boxes before shadows.** Shadows are for things that float.
-6. **One main thing per page.** Tonight is one sentence over the sky. Explore is one request over one stage.
-   There are no stat cards; a number appears in a sentence, underlined, and opens its records.
+6. **One main thing per page.** Explore, the front page, is one row of filters over one stage.
+   There are no stat cards; a number is underlined and opens its records.
 7. **Every number opens its records**, and every chart has a table twin.
-8. **Say what is not known**, in a quiet note that shows its first sentence and opens for the rest.
+8. **Say what is not known**, behind a small Notes or Evidence control. Nothing explains itself in running text.
 
 ## Tokens
 
@@ -46,18 +46,18 @@ cards 24px, gaps 16 to 32px.
 
 ## Layout
 
-- **Shell.** Five destinations: Tonight, Explore, Investors, Issues, Data. Along the top on a desktop, along the
-  bottom on a phone. Older pages sit in a second row under the destination that owns them.
-- **Tonight.** A dated page. One finding in large type over the empty west of the sky; arrow keys turn the plate.
-  "Count them" moves the same stars into ranks so the finding can be counted.
-- **Explore.** A request written as a sentence. Under each part is the count left after it. Sky, map and table are
-  one result set on one stage, and the selection is kept between them.
+- **Shell.** Three destinations: Explore, Investors, Issues. Along the top on a desktop, along the bottom on a
+  phone. Older pages sit in a second row under the destination that owns them.
+- **Explore.** The front page. A row of filter buttons (metro, industry, equity raised, date, investor, more). A set
+  filter shows its value, the count left after it, and a cross. The totals appear only once something is set. Sky,
+  map, table and sizes are one result set on one stage, and the selection is kept between them.
+- **Findings.** Under Issues. A headline, one sentence with live counts, the sky, and folded evidence.
 - **Sky.** Across is metro, west to east; up is equity raised on a log scale; brightness is how recently a startup
   has a dated fact; a ring is an exit. The haze is the density of the tracked startups. In the light theme it
   prints as stepped contours and the stars as ink discs.
 - **Map.** A plain map: Texas as one flat shape, startups as points, investors as blue diamonds. County lines
   and roads appear only when zoomed in.
-- **Pages.** Title, one-sentence description, a line of underlined figures, then tables and charts.
+- **Pages.** Title, a line of underlined figures, then tables and charts. No description under the title.
 
 ## Rules
 

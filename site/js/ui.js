@@ -73,16 +73,16 @@ export function opener(el) {
   el.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('[data-open]:not(button)')) { e.preventDefault(); fns[+e.target.dataset.open]?.(); } });
   return fn => `data-open="${fns.push(fn) - 1}"`;
 }
-export const kpis = (open, items) => `<div class="kpis">${items.map(k => `<button class="kpi" ${open(k.open)}><span class="n">${k.n}</span><span class="l">${esc(k.l)}</span><span class="s">${esc(k.s || '')}</span></button>`).join('')}</div>`;
+export const kpis = (open, items) => `<div class="kpis">${items.map(k => `<button class="kpi" ${open(k.open)}><span class="n">${k.n}</span><span class="l">${esc(k.l)}</span></button>`).join('')}</div>`;
 
 export function bars(open, items, cls = '') {
   const max = Math.max(1, ...items.map(x => x.v));
   return `<div class="bars">${items.map(x => `<span class="lab">${x.html || esc(x.l)}</span><button class="bar ${cls}" style="width:${Math.max(.5, 100 * x.v / max)}%" ${x.open ? open(x.open) : ''} aria-label="${esc(x.l)}: ${esc(x.t)}. Open records"></button><span class="val">${esc(x.t)}</span>`).join('')}</div>`;
 }
-// A chart panel always carries its caption and a table twin.
+// A chart panel has a table twin; what limits it opens with Notes.
 export function panel(el, { title, cap = '', draw, head, rows, wide = false, id }) {
   const p = document.createElement('section'); p.className = 'panel' + (wide ? ' wide' : ''); if (id) p.id = 'chart-' + id;
-  p.innerHTML = `<div class="panel-head"><div><h2>${esc(title)}</h2><div class="cap">${cap}</div></div><div class="panel-tools"><button class="linkbtn" data-t aria-pressed="false">Table</button><button class="linkbtn" data-c>CSV</button>${id ? '<button class="linkbtn" data-e>Embed</button>' : ''}</div></div><div class="fig"></div>`;
+  p.innerHTML = `<div class="panel-head"><div><h2>${esc(title)}</h2><div class="cap" hidden>${cap}</div></div><div class="panel-tools">${cap ? '<button class="linkbtn" data-n aria-expanded="false">Notes</button>' : ''}<button class="linkbtn" data-t aria-pressed="false">Table</button><button class="linkbtn" data-c>CSV</button>${id ? '<button class="linkbtn" data-e>Embed</button>' : ''}</div></div><div class="fig"></div>`;
   el.append(p); const fig = p.querySelector('.fig'); let asTable = false;
   const paint = () => {
     fig.innerHTML = '';
@@ -90,6 +90,7 @@ export function panel(el, { title, cap = '', draw, head, rows, wide = false, id 
     else draw(fig);
   };
   p.querySelector('[data-t]').onclick = e => { asTable = !asTable; e.target.textContent = asTable ? 'Chart' : 'Table'; e.target.setAttribute('aria-pressed', asTable); paint(); };
+  const nb = p.querySelector('[data-n]'); if (nb) nb.onclick = () => { const c = p.querySelector('.cap'); c.hidden = !c.hidden; nb.setAttribute('aria-expanded', !c.hidden); };
   p.querySelector('[data-c]').onclick = () => download(`asterism-${(id || title).toLowerCase().replace(/[^a-z0-9]+/g, '-')}.csv`, [head, ...rows]);
   const eb = p.querySelector('[data-e]'); if (eb) eb.onclick = () => {
     const base = location.href.split('#')[0], path = location.hash.replace(/^#\/?/, '').split('?')[0];
@@ -127,10 +128,10 @@ export function foldNotes(root) {
     const b = p.querySelector('b'), html = p.innerHTML; if (!b) return;
     const rest = html.slice(html.indexOf('</b>') + 4).trim(), cut = rest.search(/\.\s/); if (cut < 0) return;
     const d = document.createElement('details'); d.className = 'note-box';
-    d.innerHTML = `<summary>${b.outerHTML} ${rest.slice(0, cut + 1)}</summary><p>${rest.slice(cut + 1).trim()}</p>`; p.replaceWith(d);
+    d.innerHTML = `<summary>Notes</summary><p>${rest}</p>`; p.replaceWith(d);
   });
 }
-export const head = (title, lede = '', tools = '') => `<div class="page-head"><div><h1>${title}</h1>${lede ? `<p class="lede">${lede}</p>` : ''}</div><div class="tools">${tools}</div></div>`;
+export const head = (title, lede, tools = '') => `<div class="page-head"><div><h1>${title}</h1></div><div class="tools">${tools}</div></div>`;
 // Lucide icons (ISC licence), 24px grid.
 export const icon = {
   insights: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6" /><path d="M10 22h4" />',

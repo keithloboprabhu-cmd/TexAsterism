@@ -1,14 +1,20 @@
-// Briefing: what the current selection shows, stated plainly, each with its basis and its records.
-import { D, F, day, esc, filtersOn, href, num } from '../core.js';
-import { head, openLedger, opener } from '../ui.js';
-import { insights, windows } from '../insights.js';
-const SEC = [['changed', 'What changed', 'The last two years against the two before.'], ['where', 'Where', 'How metros differ.'], ['who', 'Who', 'Investors, from rounds that name them.'], ['care', 'Read with care', 'What the totals hide.']];
-export function render(main) {
-  const s = window.__wc.sel(), page = document.createElement('div'); page.className = 'page'; main.append(page); const open = opener(page), all = insights(s), W = windows();
-  page.innerHTML = head('Briefing', `What the records show${filtersOn() ? ' for the current filters' : ''}, as of ${day(D.meta.as_of)}. Windows end on ${day(W.end)}, where the Form D data ends. A change can reflect what was collected as well as what happened, so each statement gives its counts. These are descriptions of public records, not forecasts or advice.`)
-    + (all.length ? SEC.map(([k, t, sub]) => { const xs = all.filter(x => x.sec === k); return xs.length ? `<section class="brief"><header><h2>${t}</h2><p>${sub}</p></header><div class="brief-grid">${xs.map(x => `<article class="insight"><h3>${esc(x.title)}</h3><p>${esc(x.body)}</p>
-      ${x.bars ? `<div class="bars pairbars">${(m => x.bars.map(([l, v, tx]) => `<span class="lab">${esc(l)}</span><span class="bar still" style="width:${Math.max(1, 100 * v / m)}%"></span><span class="val">${esc(tx)}</span>`).join(''))(Math.max(1e-9, ...x.bars.map(b => b[1])))}</div>` : ''}
-      <footer><button class="linkbtn" ${open(() => openLedger(x.kind, x.rows, x.title))}>Open the ${num(x.rows.length)} records</button>${x.to ? `<a href="${href(x.to)}">See it in context</a>` : ''}</footer></article>`).join('')}</div></section>` : ''; }).join('')
-      : '<div class="empty">Too few records in these filters to say anything with confidence. Clear a filter to see more.</div>');
+// Findings: every one that passed its tests, as a list. A number opens its records, a finding opens on the sky.
+import { loadSky } from '../sky.js';
+import { recKey, openRec, shut } from '../records.js';
+import { esc, evidence, live, loadInsights, num, openList } from '../findings.js';
+
+let root, INS, on = '';
+// the first sentence holds the counts; what was left out of them opens with the evidence
+const first = s => { const m = s.match(/^(.+?[.!?])\s+(?=[A-Z0-9])(.*)$/s); return m && m[1].length > 40 ? [m[1], m[2]] : [s, '']; };
+const at = id => INS.insights.find(x => x.id === id);
+function list() { const k = recKey(); if (!k) return shut(); const [id, key] = k.includes('~') ? k.split('~') : [on, k]; openList(at(id), key); }
+function mark(id) { on = at(id) ? id : ''; const g = root.querySelector('[data-gone]'); g.hidden = !id || !!on; g.textContent = g.hidden ? '' : `“${id}” no longer holds.`; const li = on && root.querySelector(`[data-id="${CSS.escape(on)}"]`); if (li) { li.querySelector('details').open = true; li.scrollIntoView({ block: 'start' }); } }
+export async function render(main, id) {
+  [INS] = await Promise.all([loadInsights(), loadSky()]); const c = INS.counts;
+  main.innerHTML = `<article class="findings"><header><h1 tabindex="-1">Findings</h1><p>${num(c.shipped)} held of <button class="num b" data-side="rej">${num(c.tried)} tried</button></p></header><p class="gone" data-gone role="status" hidden></p>
+    <ol>${INS.insights.map(x => `<li data-id="${esc(x.id)}"><h2>${esc(x.headline || x.question)}</h2><p>${live(first(x.finding)[0], x)}</p><div class="acts">${x.about.length > 1 ? `<a class="btn" href="#/explore?finding=${encodeURIComponent(x.id)}">See them in the sky</a>` : ''}<details><summary>${x.kind === 'comparison' ? 'Evidence' : 'Evidence, single fact'}</summary><div class="evidence">${first(x.finding)[1] ? `<p>${esc(first(x.finding)[1])}</p>` : ''}${evidence(x)}</div></details></div></li>`).join('')}</ol>${INS.insights.length ? '' : '<p class="gone">Nothing held this time.</p>'}</article>`;
+  root = main.firstElementChild; mark(id); list();
+  root.onclick = e => { const b = e.target.closest('[data-side]'); if (!b) return; const li = b.closest('[data-id]'); openRec(li ? `${li.dataset.id}~${b.dataset.side}` : b.dataset.side); };
 }
-export const update = main => { main.innerHTML = ''; render(main); };
+export function update(main, id) { if ((id || '') !== on) mark(id); list(); }
+export function leave() { root = null; shut(); }

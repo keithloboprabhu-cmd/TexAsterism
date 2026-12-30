@@ -6,7 +6,9 @@ const table = t => t.rows.map(r => { const o = {}; t.cols.forEach((c, i) => { o[
 const yr = s => s ? +s.slice(0, 4) : null;
 
 export async function load() {
-  const core = await (await fetch('data/core.json')).json();
+  // one dropped connection should not cost the reader the page: ask again once, then give up
+  const get = async () => { const r = await fetch('data/core.json'); if (r.ok === false) throw new Error(`core.json: ${r.status}`); return r.json(); };
+  const core = await get().catch(() => new Promise(ok => setTimeout(ok, 800)).then(get));
   Object.assign(D, { meta: core.meta, metros: core.metros, industries: core.industries, programs: Object.fromEntries(core.programs.map(p => [p.key, p])) });
   const V = core.meta.vocab;
   D.stages = V.stages.map(([key, label]) => ({ key, label }));

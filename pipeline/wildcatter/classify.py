@@ -24,7 +24,7 @@ TAXONOMY = [
     ("edtech", "Edtech"),
     ("robotics-manufacturing", "Robotics & manufacturing"),
     ("mobility", "Mobility"),
-    ("consumer-cpg", "Consumer & CPG"),
+    ("consumer-cpg", "Consumer goods"),
     ("proptech", "Proptech"),
     ("agtech", "Agtech"),
     ("cybersecurity", "Cybersecurity"),

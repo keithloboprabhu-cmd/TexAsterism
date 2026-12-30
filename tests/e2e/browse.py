@@ -206,7 +206,7 @@ with sync_playwright() as p:
         check(all(plain(ins["alternatives"][k]) in t for k in x["alternatives"]), f"{x['id']}: a doubt is missing from its evidence")
         about = {r[1] for k in ("a", "b") for r in ((x["sides"].get(k) or {}).get("rows") or [])} & set(x["records"]["companies"])
         check(len(about) < 2 or page.locator(f'[data-id="{x["id"]}"] a[href*="finding="]').count() == 1, f"{x['id']}: no way to its startups in the sky")
-    check(f"{c['shipped']:,} held of {c['tried']:,} tried" in plain(page.inner_text(".findings header")), "the findings do not say how many were tried")
+    check(f"{c['tried']:,} patterns tested, {c['shipped']:,} held up" in plain(page.inner_text(".findings header")), "the findings do not say how many were tried")
     page.click('.findings header [data-side="rej"]')
     page.wait_for_selector(".records[open] li")
     check(f"{c['rejected']:,}" in page.get_attribute(".records input", "placeholder") and "rec=rej" in page.url and page.locator(".records .rgroup").count() >= 2, "the stopped questions are not listed by the test that stopped them")

@@ -111,7 +111,18 @@ def check_not_same(path: Path):
                 errors.append(f"{path.name}:{n}: needs two different record ids and a reason")
 
 
+def check_same(p: Path, apart: Path):
+    """company_same.csv: two records no rule can join that a person found to be one company."""
+    no = {frozenset((r["a"], r["b"])) for r in csv.DictReader(apart.open(encoding="utf-8"))}
+    for i, r in enumerate(csv.DictReader(p.open(encoding="utf-8")), 2):
+        if not (r["a"] and r["b"] and r["name"] and r["reason"]) or r["a"] == r["b"]:
+            err(p, i, "needs two different record ids, a name and a reason")
+        if frozenset((r["a"], r["b"])) in no:
+            err(p, i, "the same pair is also listed as different companies")
+
+
 check_not_same(CUR / "company_not_same.csv")
+check_same(CUR / "company_same.csv", CUR / "company_not_same.csv")
 
 
 def check_investor_hq(path: Path):

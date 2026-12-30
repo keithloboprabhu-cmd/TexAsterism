@@ -24,7 +24,7 @@ Last updated 29 Dec 2026. Written so a new session can pick this up cold.
 | Stream | Brief | Folder, branch |
 |---|---|---|
 | O investors outside Texas | `ops/briefs/O-outside.md` | `/home/user/ast-outside`, `stream/outside`: checked (1.8% wrong), fixed and merged |
-| Q young startups | `ops/briefs/Q-young.md` | `/home/user/ast-young2`, `stream/young2`: collected, being checked |
+| Q young startups | `ops/briefs/Q-young.md` | `/home/user/ast-young2`, `stream/young2`: first check failed (8.3% wrong places), every place being reread |
 | R where investors are based | `ops/briefs/R-investor-hq.md` | `/home/user/ast-invhq`, `stream/invhq` |
 
 ## Next, in order

@@ -12,8 +12,10 @@ Stages (run in this order by `all`):
   places    street-level business addresses from filings and websites (network; run after fetch)
   hq        read where companies say they are based from their own sites (network, resumable; run after build-db)
   sky       the front door's small file, site/data/sky.json (from core.json, no database)
+  issues    the weekly issues that were set, each with what has changed on the record since (site/data/issues)
+  issue     set this week's issue from the present build and freeze it in data/issues (see issues.py; not part of build-db)
   insights-shuffle  rerun the insight engine on shuffled labels and write ops/insights/shuffle.md (slow; not part of build-db)
-`build-db` = load + resolve + build + export + insights + sky + momentum + coverage (no network; what CI runs).
+`build-db` = load + resolve + build + export + insights + sky + momentum + issues + coverage (no network; what CI runs).
 """
 from __future__ import annotations
 
@@ -21,7 +23,7 @@ import json
 import sys
 
 from . import build as build_mod
-from . import coverage, db, export as export_mod, geo, hq_web, insights, momentum, resolve, sky
+from . import coverage, db, export as export_mod, geo, hq_web, insights, issues, momentum, resolve, sky
 from .fetch import utc_today
 from .sources import curated, sbir
 
@@ -81,11 +83,14 @@ def main(argv=None) -> int:
     if stage == "insights-shuffle":
         print(json.dumps(insights.write_shuffle(db.connect(read_only=True), int(argv[1]) if len(argv) > 1 else 20)))
         return 0
+    if stage == "issue":
+        print("issue", json.dumps(issues.command(db.connect(read_only=True), argv[1:])))
+        return 0
     con = db.connect()
     steps = {"load": [load], "resolve": [lambda c: {k: resolve.run(c, k) for k in ("company", "investor")}],
              "build": [build_mod.build], "export": [export_mod.export], "insights": [insights.run], "sky": [sky.run], "momentum": [momentum.run],
-             "coverage": [coverage.run]}
-    order = ["load", "resolve", "build", "export", "insights", "sky", "momentum", "coverage"]
+             "issues": [issues.run], "coverage": [coverage.run]}
+    order = ["load", "resolve", "build", "export", "insights", "sky", "momentum", "issues", "coverage"]
     todo = order if stage in ("build-db", "all") else [stage]
     for s in todo:
         for fn in steps[s]:

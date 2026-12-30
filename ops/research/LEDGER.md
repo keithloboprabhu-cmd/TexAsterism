@@ -26,3 +26,4 @@
 | Out-of-state investors, ranks 1 to 75 | 60 random rows, blind, and all 21 new startups | 1 of 56 readable (1.8%); 2 of 21 new startups | 1 unlinked | Accepted, all fixed: one company had left Texas, one was a namesake, one had been sold. Statuses reread for the whole of three lists. |
 | Young startups, second batch (20 programs) | 60 of 114 rows, blind, and 5 doubtful ones | 5 (8.3%) | none | **Rejected.** Names and years held; places copied from 2023 lists were stale. Every place goes back to be read on the company's own site, then a fresh sample. |
 | Where investors are based | 60 random of 476 rows, blind, and 25 more in Texas | 1 (1.7%); 1 of the 25 | 2 cleared | Accepted. Both errors were namesakes. Ten investors held twice were joined. |
+| Young startups, second batch, reread | 60 of 107 rows, blind, new sample, different checker | 1 (1.7%) | corrected | Accepted. The error was Nominal, now Unconfirmed because pages disagree. |

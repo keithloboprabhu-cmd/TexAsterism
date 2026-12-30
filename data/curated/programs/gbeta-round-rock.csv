@@ -1,0 +1,5 @@
+company_name,company_url,hq_city,hq_state,cohort,year,description,sector,source_url,retrieved_at,extraction
+Nutt Bio,https://nuttbio.com,,,gBETA Round Rock Spring 2026,2026,Natural compound that removes boar taint from male pigs without surgery.,Agtech,https://roundrockchamber.org/gbeta-round-rock-announces-spring-2026-cohort/,2026-12-29,ai_extracted
+TillerXR,https://tillerxr.com,Austin,TX,gBETA Round Rock Fall 2025,2025,Software for making and sharing 360-degree virtual tours.,XR,https://roundrockchamber.org/gbeta-round-rock-announces-inaugural-cohort,2026-12-29,ai_extracted
+XPerf,https://xperf.ai,Round Rock,TX,gBETA Round Rock Fall 2025,2025,Checks AI server racks before use and keeps computing clusters healthy.,AI infrastructure,https://roundrockchamber.org/gbeta-round-rock-announces-inaugural-cohort,2026-12-29,ai_extracted
+Longhorn Life Sciences,https://longhornlifesciences.com,,,gBETA Round Rock Fall 2025,2025,Wearable sensor that detects infection in a wound before symptoms show.,Medtech,https://roundrockchamber.org/gbeta-round-rock-announces-inaugural-cohort,2026-12-29,ai_extracted

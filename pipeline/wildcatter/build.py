@@ -257,7 +257,7 @@ def build(con) -> dict:
                     st = o["country"]        # abroad: the country stands where the state would, so it counts as a place outside Texas
                 eff = o["obs_date"] or (o["retrieved_at"] if o["basis"] in ("listing", "stated_hq") else None)
                 obs.append({**o, "state": st, "family": m["family"], "eff": eff, "dated": o["obs_date"] is not None})
-        if cid in placed:
+        if cid in placed and (placed[cid]["city"] or placed[cid]["state"]):
             r = placed[cid]
             seen = date.fromisoformat(r["checked_on"])
             obs.append({"mention_id": None, "city": r["city"], "state": r["state"], "zip": None, "country": r["country"], "obs_date": None, "basis": "stated_hq",
@@ -448,6 +448,9 @@ def build(con) -> dict:
         if moved_out and status != "moved_out" and verdict["label"] in COUNTED:
             verdict = {**verdict, "label": "UNCONFIRMED",
                        "reasons": verdict["reasons"] + ["Label: UNCONFIRMED because its newest filing or award gives an address outside Texas and no page settles it"]}
+        if cid in placed and not (placed[cid]["city"] or placed[cid]["state"]) and verdict["label"] in COUNTED:
+            verdict = {**verdict, "label": "UNCONFIRMED",
+                       "reasons": verdict["reasons"] + ["Label: UNCONFIRMED because recent pages disagree on where its headquarters is"]}
         webs = Counter(m["domain"] for m in ms if m["domain"])
         domain = webs.most_common(1)[0][0] if webs else None
         if len(webs) > 1:

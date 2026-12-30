@@ -26,11 +26,12 @@ test('what changed since is said on its own', () => {
   const a = { ...base, amount: 1e6 };
   assert.equal(change({ how: ['amount'], old: a, new: { ...a, amount: 4e6 } }), '$1M → $4M'); assert.equal(change({ how: ['kind'], old: a, new: { ...a, kind: 'undisclosed' } }), 'equity → kind not stated'); assert.equal(change({ how: ['gone'], old: a, new: null }), 'no longer on record'); assert.equal(change({ how: ['date'], old: a, new: { ...a, date: '2026-02-20' } }), 'Mar 3 → February 20, 2026');
 });
+const plain = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');       // an issue keeps the spelling of the day it was set
 test('every issue on the site agrees with core.json and with the index', async () => {
   const cos = table('companies'), key = (c, d, a, k) => [c, d, a, k].join('|'), have = new Set(table('rounds').map(r => key(cos[r.c].id, r.date, r.amount, r.kind))), names = new Map(cos.map(c => [c.id, c.name])), IX = await loadIndex(); let n = 0;
   for (const r of IX.rows) {
     const p = await loadIssue(r.issue); assert.equal(p.raised.length, r.rounds, r.issue); assert.equal(Math.round(p.equity), r.equity); assert.equal(p.exits.length, r.exits); assert.equal(p.funds.length, r.funds); assert.equal(p.from, shift(r.issue, -7)); assert.equal(p.to, shift(r.issue, -1)); assert.doesNotMatch(text(p, 'x'), /undefined|NaN|null/);
-    if (!p.since.length) for (const x of p.rounds) { assert.ok(have.has(key(x.co, x.date, x.amount, x.kind)), `${r.issue} ${x.co}`); assert.equal(x.name, names.get(x.co)); n++; }
+    if (!p.since.length) for (const x of p.rounds) { assert.ok(have.has(key(x.co, x.date, x.amount, x.kind)), `${r.issue} ${x.co}`); assert.equal(plain(x.name), plain(names.get(x.co))); n++; }
   }
   assert.ok(n > 300, String(n)); assert.equal(IX.as_of, read('core').meta.as_of);
 });

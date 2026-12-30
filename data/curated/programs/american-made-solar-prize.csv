@@ -1,8 +1,7 @@
 company_name,company_url,hq_city,hq_state,cohort,year,description,sector,source_url,retrieved_at,extraction
-Gridwave,,Austin,TX,Round 7,2024,Pre-assembled modular solar carport for commercial sites; finalist.,Solar,https://www.energy.gov/cmei/systems/american-made-solar-prize-round-7,2026-12-30,ai_extracted
-VL Offshore,,Houston,TX,Round 7,2024,Floating offshore solar system that moves with the waves.,Solar,https://www.energy.gov/cmei/systems/american-made-solar-prize-round-7,2026-12-30,ai_extracted
-Voltic Shipping,,Whitney,TX,Round 7,2024,"Foldable solar panels that power canal, lake and marine cargo vessels.",Solar,https://www.energy.gov/cmei/systems/american-made-solar-prize-round-7,2026-12-30,ai_extracted
-Amaterra Tech,,Austin,TX,Round 7,2024,Distributed controls that let microgrids grow quickly; Power Up Contest winner.,Grid tech,https://www.energy.gov/cmei/systems/american-made-solar-prize-round-7,2026-12-30,ai_extracted
+Gridwave,,,,Round 7,2024,Pre-assembled modular solar carport for commercial sites; finalist.,Solar,https://www.energy.gov/cmei/systems/american-made-solar-prize-round-7,2026-12-30,ai_extracted
+VL Offshore,https://vloffshore.com,Houston,TX,Round 7,2024,Floating offshore solar system that moves with the waves.,Solar,https://www.energy.gov/cmei/systems/american-made-solar-prize-round-7,2026-12-30,ai_extracted
+Amaterra Tech,,,,Round 7,2024,Distributed controls that let microgrids grow quickly; Power Up Contest winner.,Grid tech,https://www.energy.gov/cmei/systems/american-made-solar-prize-round-7,2026-12-30,ai_extracted
 Full Charge Solar,,Austin,TX,Round 8,2025,"Collapsible solar array on a cart, with battery and inverter.",Solar,https://www.energy.gov/node/4841992,2026-12-30,ai_extracted
-PowerTechs,,Austin,TX,Round 8,2025,Platform that assesses and retrains workers for renewable energy jobs.,Workforce tech,https://www.energy.gov/node/4841992,2026-12-30,ai_extracted
+PowerTechs,https://powertechs.us,Austin,TX,Round 8,2025,Platform that assesses and retrains workers for renewable energy jobs.,Workforce tech,https://www.energy.gov/node/4841992,2026-12-30,ai_extracted
 Samtracs,https://samtracs.com,San Antonio,TX,Round 8,2025,Automates solar farm construction with mobile equipment and redesigned trackers.,Solar,https://www.energy.gov/node/4841992,2026-12-30,ai_extracted

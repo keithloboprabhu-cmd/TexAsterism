@@ -1,4 +1,3 @@
 company_name,company_url,hq_city,hq_state,cohort,year,description,sector,source_url,retrieved_at,extraction
-"Animal Deterrent Solutions, Inc.",,,TX,2027 semi-finalist (named August 2026),2026,Autonomous laser that keeps nuisance birds off farms and feedlots.,Agtech,https://texasfarmbureau.org/?p=50511,2026-12-30,ai_extracted
-Just-In Traps,,,TX,2025 semi-finalist,2025,Trap that recognizes feral hogs by camera and closes by itself.,Agtech,https://texasfarmbureau.org/?p=44122,2026-12-30,ai_extracted
+Just-In Traps,,,,2025 semi-finalist,2025,Trap that recognizes feral hogs by camera and closes by itself.,Agtech,https://texasfarmbureau.org/?p=44122,2026-12-30,ai_extracted
 Smooth Ag Solutions,https://smoothag.com,Graham,TX,2024 semi-finalist,2024,Autonomous vehicle that feeds cattle on set routes.,Agtech,https://texasfarmbureau.org/?p=40135,2026-12-30,ai_extracted

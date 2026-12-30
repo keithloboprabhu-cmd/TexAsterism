@@ -20,7 +20,7 @@ test('equity, loans and rounds of unstated kind are never added together', () =>
 });
 test('the text carries each record with its amount, investors, date and source', () => {
   const t = text(parts(issue({ quiet: true, rounds: [{ ...base, amount: 2e6, stage: 'series-a', lead: ['v'], inv: ['w'] }, { ...base, name: 'Bolt', amount: null }] }), file), 'https://x.test/#/issues/2026-03-09');
-  assert.match(t, /^Texas startups, March 2 to 8, 2026\n/); assert.match(t, /A quiet week\./); assert.match(t, /- Acme \(Austin\), \$2M, Series A, led by V Capital, with W Partners, Mar 3\n {2}https:\/\/news\.test\/a/); assert.match(t, /- Bolt \(Austin\), amount not stated, Mar 3/); assert.match(t, /SEC filings read through March 1, 2026/); assert.ok(t.endsWith('#/issues/2026-03-09')); assert.doesNotMatch(t, /<|undefined|null|NaN/);
+  assert.match(t, /^Texas startups, March 2 to 8, 2026\n/); assert.doesNotMatch(t, /quiet week/); assert.match(t, /- Acme \(Austin\), \$2M, Series A, led by V Capital, with W Partners, Mar 3\n {2}https:\/\/news\.test\/a/); assert.match(t, /- Bolt \(Austin\), amount not stated, Mar 3/); assert.match(t, /SEC filings read through March 1, 2026/); assert.ok(t.endsWith('#/issues/2026-03-09')); assert.doesNotMatch(t, /<|undefined|null|NaN/);
 });
 test('what changed since is said on its own', () => {
   const a = { ...base, amount: 1e6 };

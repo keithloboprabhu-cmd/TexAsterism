@@ -64,9 +64,9 @@ export function insights(s) {
 // ---- one startup or investor, in context ----
 export function companyFacts(c) {
   const f = [], peers = D.companies.filter(x => x.label < 2 && x.equity > 0), below = (set) => set.filter(x => x.equity < c.equity).length / set.length;
-  if (c.equity > 0) { const m = peers.filter(x => x.metroKey === c.metroKey), i = peers.filter(x => x.inds[0] === c.inds[0]);
+  if (c.equity > 0) { const m = peers.filter(x => x.metroKey === c.metroKey), ind = c.inds[0], i = peers.filter(x => x.inds.includes(ind));
     if (m.length >= 20 && c.metroKey) f.push(m.some(x => x.equity > c.equity) ? `Has raised more than ${Math.floor(100 * below(m))}% of the ${num(m.length)} tracked ${metroName(c.metroKey)} startups with a known amount.` : `Has raised the most of the ${num(m.length)} tracked ${metroName(c.metroKey)} startups with a known amount.`);
-    if (i.length >= 20 && c.inds.length) f.push(`Among ${num(i.length)} tracked ${indName(c.inds[0]).toLowerCase()} startups in Texas, it ranks ${num(i.filter(x => x.equity > c.equity).length + 1)} by equity raised.`); }
+    if (i.length >= 20 && c.inds.length) f.push(`Ranks ${num(i.filter(x => x.equity > c.equity).length + 1)} by equity among the ${num(i.length)} ${indName(ind)} startups with a known amount, of ${num(D.companies.filter(x => x.label < 2 && x.inds.includes(ind)).length)} tracked.`); }
   const rs = c.rounds.filter(r => r.kind === 'equity' && r.year).sort((a, b) => a.year - b.year); if (rs.length >= 2) f.push(`${num(rs.length)} dated equity rounds from ${rs[0].year} to ${rs.at(-1).year}.`);
   const vs = [...new Set(c.links.map(l => l.inv))].sort((a, b) => b.n_tx - a.n_tx); if (vs.length && vs[0].n_tx >= 5) f.push(`Its most connected investor here is ${vs[0].name}, linked to ${num(vs[0].n_tx)} tracked Texas startups.`);
   const W = windows(), yEnd = +W.end.slice(0, 4); if (c.statusName === 'active' && c.lastYear && c.lastYear <= yEnd - 3) f.push(`No dated public record since ${c.lastYear}. “No exit found” is not the same as active.`);
@@ -76,8 +76,8 @@ export function investorFacts(v) {
   const f = [], cos = [...new Set(v.links.map(l => l.co))].filter(c => c.label < 2); if (cos.length < 3) return f;
   const top = (key, name) => { const g = [...group(cos, key)].sort((a, b) => b[1].length - a[1].length)[0]; return g && g[1].length / cos.length >= .3 ? `${pct(g[1].length / cos.length)} of its tracked Texas startups are ${name(g[0])}` : null; };
   const m = top(c => c.metroKey, k => `in ${metroName(k)}`), i = (() => { const n = new Map(); for (const c of cos) for (const k of c.inds) n.set(k, (n.get(k) || 0) + 1); const g = [...n].sort((a, b) => b[1] - a[1])[0]; return g && g[1] / cos.length >= .3 ? `${num(g[1])} of its ${num(cos.length)} tracked Texas startups (${pct(g[1] / cos.length)}) are in ${indName(g[0])}` : null; })(); if (m || i) f.push([m, i].filter(Boolean).join('. ').replace(/\. (\d)/, '. $1') + '.');
-  const W = windows(), yEnd = +W.end.slice(0, 4), dated = v.links.filter(l => l.roundRow && l.year), recent = new Set(dated.filter(l => l.year >= yEnd - 1).map(l => l.co)).size;
-  if (dated.length) f.push(`Named in rounds of ${num(new Set(dated.map(l => l.co)).size)} tracked startups since ${Math.min(...dated.map(l => l.year))}${recent ? `, ${num(recent)} of them since ${yEnd - 1}` : ''}.`);
+  const W = windows(), yEnd = +W.end.slice(0, 4), dated = v.links.filter(l => l.roundRow && l.year && l.co.label < 2), recent = new Set(dated.filter(l => l.year >= yEnd - 1).map(l => l.co)).size;
+  if (dated.length) f.push(`Named in dated rounds of ${num(new Set(dated.map(l => l.co)).size)} tracked startups since ${Math.min(...dated.map(l => l.year))}${recent ? `, ${num(recent)} of them since ${yEnd - 1}` : ''}.`);
   const eq = cos.filter(c => c.equity > 0).sort((a, b) => b.equity - a.equity); if (eq.length >= 5) f.push(`The median tracked startup in its portfolio has raised ${usd(eq[Math.floor(eq.length / 2)].equity)}; the largest is ${eq[0].name} at ${usd(eq[0].equity)}. These are whole-company totals, not what it invested.`);
   return f;
 }

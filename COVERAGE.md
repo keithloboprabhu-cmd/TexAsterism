@@ -8,7 +8,7 @@ Generated 2026-12-30 by `python -m wildcatter coverage`. Counts are tracked star
 |---|---:|---:|
 | Form D filings | 1,695 | 703 |
 | News of rounds and exits | 1,115 | 289 |
-| Investor portfolio pages | 874 | 156 |
+| Investor portfolio pages | 873 | 156 |
 | Program and cohort pages | 1,058 | 372 |
 | Federal and state awards | 895 | 503 |
 
@@ -31,7 +31,7 @@ Among tracked startups that raised equity since 2015, Form D shows 1,570, news s
 | 2023 | 332 | 269 | 110 | 47 | 94 |
 | 2024 | 340 | 255 | 131 | 46 | 115 |
 | 2025 | 343 | 256 | 138 | 51 | 121 |
-| 2026 | 260 | 165 | 134 | 39 | 113 |
+| 2026 | 259 | 165 | 133 | 39 | 112 |
 
 ## By metro
 
@@ -48,10 +48,10 @@ Among tracked startups that raised equity since 2015, Form D shows 1,570, news s
 | el-paso | 2 | 14 | 7 |
 | waco | 1 | 8 | 4 |
 | permian | 1 | 5 | 5 |
-| killeen-temple | 0 | 8 | 1 |
 | corpus-christi | 1 | 4 | 4 |
-| east-texas | 0 | 3 | 3 |
+| killeen-temple | 0 | 8 | 1 |
 | abilene | 0 | 3 | 3 |
+| east-texas | 0 | 3 | 3 |
 | amarillo | 0 | 3 | 2 |
 | beaumont | 0 | 1 | 1 |
 | laredo | 0 | 1 | 0 |
@@ -60,7 +60,7 @@ Among tracked startups that raised equity since 2015, Form D shows 1,570, news s
 
 | Industry | Companies |
 |---|---:|
-| ai-software | 1,265 |
+| ai-software | 1,264 |
 | health-bio | 882 |
 | other | 422 |
 | energy-climate | 369 |
@@ -70,7 +70,7 @@ Among tracked startups that raised equity since 2015, Form D shows 1,570, news s
 | mobility | 188 |
 | fintech | 142 |
 | space | 120 |
-| proptech | 103 |
+| proptech | 102 |
 | cybersecurity | 76 |
 | semiconductors | 55 |
 | edtech | 55 |

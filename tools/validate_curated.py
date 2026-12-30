@@ -213,7 +213,7 @@ def check_labels(path: Path):
             seen.add((row["company"].lower(), row["ref"]))
             if not re.match(r"^(formd:\d{10}-\d{2}-\d{6}|news:(\d{4}-\d{2}-\d{2}|nd):\d*)$", row["ref"]):
                 errors.append(f"{where}: ref={row['ref']!r} is not a Form D accession or news:<date>:<amount>")
-            if row["label"] not in ("no_new_money", "outside_texas", "undisclosed", "debt"):
+            if row["label"] not in ("no_new_money", "outside_texas", "undisclosed", "debt", "tax_equity"):
                 errors.append(f"{where}: label={row['label']!r} is not known")
             if len(row["reason"]) < 40:
                 errors.append(f"{where}: the reason must say what the source shows")

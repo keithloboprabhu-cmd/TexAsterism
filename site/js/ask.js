@@ -74,7 +74,7 @@ const STATUS = { active: 'no exit found', acquired: 'acquired', public: 'went pu
 const INV = { none: 'no tracked investor', any: 'tracked investors', tx: 'Texas investors', 'no-tx': 'no Texas investor', 'no-known-tx': 'no known Texas investor', 'only-tx': 'only Texas investors', outside: 'out-of-state investors' };
 const TYPENAME = Object.fromEntries(Object.entries(TYPE).map(([k, v]) => [k, v.split('|')[0]]));
 const LISTS = set('metros|cities|inds|stages|status|backed|led|inv|vfrom|types|kinds'), RANGES = set('raised|round|awards|date|founded');
-const SIDE = ['metros', 'cities', 'inds', 'stages', 'kinds', 'status', 'conf', 'movedIn', 'founded', 'noEquity', 'noAwards', 'awards', 'raised', 'round', 'date', 'backed', 'led', 'inv'];   // filters that describe startups
+const SIDE = ['metros', 'cities', 'inds', 'words', 'stages', 'kinds', 'status', 'conf', 'movedIn', 'founded', 'noEquity', 'noAwards', 'awards', 'raised', 'round', 'date', 'backed', 'led', 'inv'];   // filters that describe startups
 function table(o) { const m = new Map(); for (const [v, s] of Object.entries(o)) for (const p of s.split('|')) m.set(p, v); return m; }
 
 // ---- tokens ---------------------------------------------------------------------------------------
@@ -180,6 +180,7 @@ export function label(kind, value, V, subject = 'startups') {
     case 'metros': return `${co}in ${V.names.metros[value] || value} metro`;
     case 'cities': return `${co}in the city of ${value}`;
     case 'inds': return V.names.inds[value] || value;
+    case 'words': return `${co}described with “${value}”`;
     case 'stages': return subject === 'rounds' ? V.names.stages[value] || value : `has a ${V.names.stages[value] || value} round`;
     case 'status': return value === 'exit' ? 'an exit found' : value === 'public' ? 'went public' : STATUS[value] || value;
     case 'conf': return { verified: 'verified only', all: 'including unconfirmed', unconfirmed: 'unconfirmed only' }[value] || value;
@@ -495,6 +496,19 @@ function basis(f, V) {
   return out;
 }
 
+// ---- words in a description -----------------------------------------------------------------------
+// A word the parser has no condition for ("geothermal", "industrial heat") is looked for in what each startup says it
+// does. Every word must begin a word of its name or description. Words that ask for a judgement the records do not
+// hold are never searched for.
+const JUDGE = set('money|capital|funding|fund|funds|raise|raising|startup|startups|company|companies|business|texas|need|best|good|great|hot|promising|top|most|least|lead|leads|leading|unicorn|unicorns|profitable|profit|revenue|valued|valuation|growing|growth|hiring|jobs|employees|ceo|founder|founders|women|woman|female|black|latino|hispanic|minority|veteran|city|cities|town|undervalued|successful|failed|failing|next|become|will|invest|invests|cofounder|email|phone|contact|when|where|what|why|how');
+const said = new WeakMap(), saying = c => { let t = said.get(c); if (!t) said.set(c, t = ' ' + `${c.name} ${c.desc || ''}`.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, ' ')); return t; };
+const asWords = s => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
+export const says = (c, words) => asWords(words).every(w => saying(c).includes(' ' + (w.length > 5 ? w.replace(/(ies|es|s)$/, '') : w)));
+export function withWords(p, D) {
+  if (p.filters.words) return p; const u = p.unread.filter(x => !x.why), ws = u.flatMap(x => asWords(x.text)); if (u.length !== p.unread.length || !ws.length || ws.length > 4 || ws.some(w => w.length < 4 || JUDGE.has(w) || /\d/.test(w))) return p;
+  const words = ws.join(' '); return D.companies.some(c => c.label < 2 && says(c, words)) ? { ...p, filters: { ...p.filters, words }, unread: [], words } : p;
+}
+
 // ---- apply ----------------------------------------------------------------------------------------
 // The matching startups, investors or rounds, by the rules the rest of the site uses: unconfirmed startups stay
 // out unless asked for, future-dated records are ignored, "raised" is equity only, and a condition matches only
@@ -510,7 +524,7 @@ export function apply(parsed, D) {
   const group = (vs, t) => t === 'none' ? !vs.length : t === 'any' ? vs.length > 0 : t === 'no-tx' ? vs.length > 0 && vs.every(v => v.region !== 'Unknown' && !v.tx) : t === 'no-known-tx' ? vs.length > 0 && !vs.some(v => v.tx) : t === 'only-tx' ? vs.length > 0 && vs.every(v => v.tx) : vs.some(v => is(v, t));
   const years = (lo, hi) => lo == null || (hi == null ? true : lo <= hi);
   // what the startup is
-  const attr = c => conf(c) && (!(metros || cities) || !!metros?.has(c.metroKey) || !!cities?.has(c.city)) && (!inds || c.inds.some(i => inds.has(D.industries[i].key)))
+  const attr = c => conf(c) && (!(metros || cities) || !!metros?.has(c.metroKey) || !!cities?.has(c.city)) && (!inds || c.inds.some(i => inds.has(D.industries[i].key))) && (!f.words || says(c, f.words))
     && (!f.status || f.status.some(s => s === 'exit' ? c.statusName !== 'active' : c.statusName === s)) && (!f.movedIn || !!c.moved_in)
     && (!f.founded || (c.founded != null && years(f.founded.from, c.founded) && years(c.founded, f.founded.to)))
     && (!f.noEquity || !c.rounds.some(r => ['equity', 'mixed', 'listed_sale', 'outside_texas', 'unconfirmed_amount'].includes(r.kind))) && (!f.noAwards || !c.grantRows.length);
@@ -548,7 +562,7 @@ export function apply(parsed, D) {
 }
 
 // ---- links ----------------------------------------------------------------------------------------
-const PARAM = { subject: 'a.subject', metros: 'a.metro', cities: 'a.city', inds: 'a.industry', stages: 'a.stage', status: 'a.status', conf: 'a.conf', movedIn: 'a.moved', noEquity: 'a.noequity', noAwards: 'a.noawards', awards: 'a.awards', raised: 'a.raised', round: 'a.round', date: 'a.date', founded: 'a.founded', backed: 'a.backed', led: 'a.led', inv: 'a.inv', vfrom: 'a.from', types: 'a.type', kinds: 'a.kind', order: 'a.order', limit: 'a.top' };
+const PARAM = { subject: 'a.subject', metros: 'a.metro', cities: 'a.city', inds: 'a.industry', words: 'a.words', stages: 'a.stage', status: 'a.status', conf: 'a.conf', movedIn: 'a.moved', noEquity: 'a.noequity', noAwards: 'a.noawards', awards: 'a.awards', raised: 'a.raised', round: 'a.round', date: 'a.date', founded: 'a.founded', backed: 'a.backed', led: 'a.led', inv: 'a.inv', vfrom: 'a.from', types: 'a.type', kinds: 'a.kind', order: 'a.order', limit: 'a.top' };
 const BOUND = { over: 'gt', min: 'ge', under: 'lt', max: 'le' }, FLAGS = set('movedIn|noEquity|noAwards'), DAY = /^\d{4}-\d{2}-\d{2}$/;
 // Filters as a flat object of strings, ready for a link. Keys start with "a." so they sit beside the site's own filters.
 export function toParams(f) {
@@ -573,6 +587,7 @@ export function fromParams(params) {
       const v = {}; for (const part of s === 'any' ? [] : s.split('.')) { const b = Object.keys(BOUND).find(x => BOUND[x] === part.slice(0, 2)), n = +part.slice(2); if (b && part.length > 2 && Number.isFinite(n) && n >= 0) v[b] = n; }
       if (s === 'any' || some(v)) f[k] = v;
     } else if (FLAGS.has(k)) { if (s === '1') f[k] = true; }
+    else if (k === 'words') { if (s.trim()) f.words = s.trim().slice(0, 60); }
     else if (k === 'limit') { if (/^\d{1,4}$/.test(s) && +s > 0) f.limit = +s; }
     else if (k === 'order' ? ['largest', 'recent'].includes(s) : ['verified', 'all', 'unconfirmed'].includes(s)) f[k] = s;
   }

@@ -102,6 +102,17 @@ def load_keep_apart() -> set[frozenset]:
         return {frozenset((r["a"], r["b"])) for r in csv.DictReader(fh)}
 
 
+def load_same() -> dict[frozenset, dict]:
+    """Hand-checked pairs of records that are one company although no rule can tell
+    (data/curated/company_same.csv: a, b, name, reason, source_url; a and b are record ids as in clean.mention,
+    name is what the joined company is called)."""
+    p = config.CURATED / "company_same.csv"
+    if not p.exists():
+        return {}
+    with p.open(newline="", encoding="utf-8") as fh:
+        return {frozenset((r["a"], r["b"])): r for r in csv.DictReader(fh)}
+
+
 def prepare(df: pd.DataFrame) -> list[dict]:
     recs = []
     renames = load_company_aliases()
@@ -295,7 +306,7 @@ def score_investor_pair(a: dict, b: dict) -> tuple[float, str, dict]:
     return s, rule, ev
 
 
-def cluster(recs: list[dict], scorer=None, apart: set[frozenset] | None = None) -> tuple[list[int], list[dict]]:
+def cluster(recs: list[dict], scorer=None, apart: set[frozenset] | None = None, same: dict | None = None) -> tuple[list[int], list[dict]]:
     """Return (cluster root per record, evidence rows for scored pairs >= REVIEW).
     A pair listed in `apart` is never joined directly, whatever it scores; the evidence row says so."""
     apart = apart or set()
@@ -316,6 +327,12 @@ def cluster(recs: list[dict], scorer=None, apart: set[frozenset] | None = None) 
                                  "accepted": s >= ACCEPT, "evidence": json.dumps(ev)})
             if s >= ACCEPT:
                 uf.union(i, j)
+    at = {r["id"]: i for i, r in enumerate(recs)}
+    for pair, row in (same or {}).items():
+        if row["a"] in at and row["b"] in at and pair not in apart:
+            uf.union(at[row["a"]], at[row["b"]])
+            evidence.append({"a": row["a"], "b": row["b"], "score": 1.0, "rule": "joined_by_review", "accepted": True,
+                             "evidence": json.dumps({"reason": row["reason"], "source_url": row.get("source_url") or None})})
     return [uf.find(i) for i in range(len(recs))], evidence
 
 
@@ -372,8 +389,10 @@ def run(con, kind: str = "company") -> dict:
             if r["norm"] in al:
                 r["norm"] = al[r["norm"]]
                 r["sq"] = squash(r["norm"])
+    same = load_same() if kind == "company" else {}
+    named = {x: r["name"] for r in same.values() if r.get("name") for x in (r["a"], r["b"])}
     roots, evidence = cluster(recs, score_investor_pair if kind == "investor" else None,
-                              apart=load_keep_apart() if kind == "company" else None)
+                              apart=load_keep_apart() if kind == "company" else None, same=same)
     groups = defaultdict(list)
     for r, root in zip(recs, roots):
         groups[root].append(r)
@@ -394,7 +413,7 @@ def run(con, kind: str = "company") -> dict:
         target = next((m["renamed_to"] for m in everyone if m.get("renamed_to")), None)
         renamed = [m for m in everyone if m["norm"] == target] if target else []
         canon = renamed[0] if renamed else next(m for m in members if m["norm"] == best_norm)
-        display = pretty_name(canon["name"])
+        display = next((named[m["id"]] for m in everyone if m["id"] in named), None) or pretty_name(canon["name"])
         slug = slugify(display)
         if slug in used:
             extra = next((m["city"] for m in members if m["city"]), None) or next((m["state"] for m in members if m["state"]), None)

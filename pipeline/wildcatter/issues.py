@@ -21,6 +21,7 @@ from __future__ import annotations
 import csv
 import gzip
 import json
+import re
 from collections import Counter, defaultdict
 from datetime import date, timedelta
 from pathlib import Path
@@ -266,6 +267,8 @@ def changes(old: dict, new: dict, why: dict | None = None, srcs: dict | None = N
     out += [row(co, "added" if co in old["companies"] else "came", None, y) for rows in extra.values() for co, y in rows]
     by_name = lambda c: name(c).lower()  # noqa: E731
     fresh, off = sorted(set(new["companies"]) - set(old["companies"]), key=by_name), sorted(set(old["companies"]) - set(new["companies"]), key=by_name)
+    kept = {by_name(c) for c in fresh} & {by_name(c) for c in off}                 # the same name under a new address
+    joined |= {c for c in fresh + off if by_name(c) in kept}
     return {"from": old["as_of"], "to": new["as_of"], "before": totals(old), "after": totals(new), "rounds": out,
             "startups": [[c, name(c), "renamed" if c in joined else "added", ""] for c in fresh]
             + [[c, name(c), "renamed" if c in joined else "gone", (why or {}).get(name(c), "")] for c in off]}
@@ -282,7 +285,7 @@ def digest(ch: dict) -> dict:
 def reasons() -> dict:
     """Why a company was taken out, where a person wrote it down."""
     with (config.CURATED / "exclusions.csv").open(newline="") as f:
-        return {r["name"]: r["reason"] for r in csv.DictReader(f)}
+        return {r["name"]: re.sub(r"\s*\(rule \w+ in DECISIONS \d+\)", "", r["reason"]) for r in csv.DictReader(f)}
 
 
 # ---- setting an issue ------------------------------------------------------------------------------------------

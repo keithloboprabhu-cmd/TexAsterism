@@ -2,7 +2,7 @@
 import { label, parse, money } from './ask.js';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], iso = s => s.replace(/(\d{4})-(\d\d)-(\d\d)/g, (m, y, a, d) => a === '01' && d === '01' ? y : `${MON[a - 1]} ${+d}, ${y}`);
-export const ORDER = ['metros', 'cities', 'inds', 'types', 'vfrom', 'kinds', 'status', 'movedIn', 'founded', 'stages', 'raised', 'round', 'awards', 'noAwards', 'noEquity', 'date', 'backed', 'led', 'inv', 'conf', 'order'];
+export const ORDER = ['metros', 'cities', 'inds', 'words', 'types', 'vfrom', 'kinds', 'status', 'movedIn', 'founded', 'stages', 'raised', 'round', 'awards', 'noAwards', 'noEquity', 'date', 'backed', 'led', 'inv', 'conf', 'order'];
 const or = a => a.length > 1 ? `${a.slice(0, -1).join(', ')} or ${a.at(-1)}` : a[0];
 
 // how each part reads in the sentence
@@ -12,6 +12,7 @@ export function phrase(k, v, V, s) {
     case 'metros': return `${s === 'investors' ? 'with startups in' : 'in'} ${or(v.map(m => N.metros[m] || m))}`;
     case 'cities': return `in the city of ${or(v)}`;
     case 'inds': return `in ${or(v.map(i => N.inds[i] || i))}`;
+    case 'words': return `described with “${v}”`;
     case 'stages': return s === 'rounds' ? `at ${or(v.map(x => N.stages[x] || x))}` : `with a ${or(v.map(x => N.stages[x] || x))} round`;
     case 'types': return `that are ${label(k, v, V, s)}`;
     case 'kinds': return `of ${or(v)}`;
@@ -31,9 +32,9 @@ export function sentence(f, V) {
   for (const k of ORDER) { if (k === 'order' ? !(f.order || f.limit) : f[k] == null) continue; acc = { ...acc, [k]: f[k] }; if (k === 'order') { acc.order = f.order || 'largest'; if (f.limit) acc.limit = f.limit; } out.push({ k, text: k === 'order' ? `${phrase(k, acc.order, V, s)}${f.limit ? `, first ${f.limit}` : ''}` : phrase(k, f[k], V, s), f: acc }); }
   return out;
 }
-const CAN = { startups: ['metros', 'inds', 'raised', 'date', 'stages', 'founded', 'status', 'backed', 'led', 'inv', 'awards', 'noEquity', 'cities', 'round', 'movedIn', 'conf', 'order'], rounds: ['metros', 'inds', 'round', 'date', 'stages', 'kinds', 'backed', 'led', 'inv', 'cities', 'conf', 'order'], investors: ['vfrom', 'types', 'metros', 'inds', 'stages', 'date', 'raised', 'cities', 'order'] };
+const CAN = { startups: ['metros', 'inds', 'words', 'raised', 'date', 'stages', 'founded', 'status', 'backed', 'led', 'inv', 'awards', 'noEquity', 'cities', 'round', 'movedIn', 'conf', 'order'], rounds: ['metros', 'inds', 'words', 'round', 'date', 'stages', 'kinds', 'backed', 'led', 'inv', 'cities', 'conf', 'order'], investors: ['vfrom', 'types', 'metros', 'inds', 'stages', 'date', 'raised', 'cities', 'order'] };
 export const BASE = { startups: ['metros', 'inds', 'raised', 'date', 'backed'], rounds: ['metros', 'inds', 'round', 'date', 'backed'], investors: ['vfrom', 'types', 'metros', 'inds'] };
-export const NAME = { metros: 'Metro', cities: 'City', inds: 'Industry', stages: 'Stage', raised: 'Equity raised', round: 'Size of a round', awards: 'Public awards', noEquity: 'No tracked equity', noAwards: 'No awards', date: 'Date', founded: 'Founded', status: 'Exit', backed: 'Backed by', led: 'Led by', inv: 'Where its investors are', vfrom: 'Where they are based', types: 'Type of investor', kinds: 'Kind of money', movedIn: 'Moved to Texas', conf: 'Confidence', order: 'Order and cut' };
+export const NAME = { metros: 'Metro', cities: 'City', inds: 'Industry', words: 'Words in a description', stages: 'Stage', raised: 'Equity raised', round: 'Size of a round', awards: 'Public awards', noEquity: 'No tracked equity', noAwards: 'No awards', date: 'Date', founded: 'Founded', status: 'Exit', backed: 'Backed by', led: 'Led by', inv: 'Where its investors are', vfrom: 'Where they are based', types: 'Type of investor', kinds: 'Kind of money', movedIn: 'Moved to Texas', conf: 'Confidence', order: 'Order and cut' };
 const start = { raised: { over: 5e6 }, round: { min: 1e7 }, awards: { min: 1e6 }, noEquity: true, movedIn: true, noAwards: true };
 
 // The editor under a part. `set(next)` hands back a whole filters object.
@@ -51,7 +52,9 @@ export function edit(box, k, f, V, D, set, note) {
   else if (k === 'types') list(['vc', 'cvc', 'angel_group', 'family_office', 'accelerator', 'university_fund', 'state_fund', 'growth_pe'].map(t => [t, label('types', t, V)])); else if (k === 'kinds') list([['equity', 'Equity'], ['debt', 'Debt'], ['undisclosed', 'Kind not stated by the source']]);
   else if (k === 'conf') list([['verified', 'Verified only'], ['all', 'Include unconfirmed'], ['unconfirmed', 'Unconfirmed only']], true);
   else if (k === 'inv' || k === 'vfrom') { const reg = Object.keys(V.names.regions).map(r => ['region:' + r, r]); list(k === 'inv' ? [['tx', 'A Texas investor'], ['no-tx', 'No Texas investor, every one placed'], ['no-known-tx', 'No known Texas investor'], ['outside', 'An investor from outside Texas'], ['none', 'No tracked investor'], ...reg] : [['tx', 'Texas'], ['outside', 'Outside Texas'], ...reg], k === 'inv'); }
-  else if (['raised', 'round', 'awards'].includes(k)) {
+  else if (k === 'words') {
+    box.innerHTML = head + `<form><label>Words <input name="w" placeholder="geothermal" value="${esc(cur || '')}" maxlength="60" autocomplete="off"></label><button class="btn small">Apply</button></form>` + foot; box.onsubmit = e => { e.preventDefault(); put(e.target.w.value.trim() || null); };
+  } else if (['raised', 'round', 'awards'].includes(k)) {
     const has = Object.keys(cur || {}), lo = cur?.over ?? cur?.min, hi = cur?.under ?? cur?.max; box.innerHTML = head + `<form><label>More than <input name="lo" placeholder="$5M" value="${lo != null ? money(lo) : ''}" autocomplete="off"></label><label>Less than <input name="hi" placeholder="no limit" value="${hi != null ? money(hi) : ''}" autocomplete="off"></label><p class="err" role="alert"></p><button class="btn small primary">Set</button></form>` + foot;
     box.onsubmit = e => { e.preventDefault(); const n = {}, read = t => { if (!t.trim()) return null; const m = parse(`raised over ${/^[\d.,]+$/.test(t.trim()) ? '$' + t.trim() : t.trim()}`, V).filters.raised?.over; if (m == null) throw t; return m; }; try { const a = read(e.target.lo.value), b = read(e.target.hi.value); if (a != null) n[has.includes('min') && a === cur.min ? 'min' : 'over'] = a; if (b != null) n[has.includes('max') && b === cur.max ? 'max' : 'under'] = b; put(n); } catch (t) { box.querySelector('.err').textContent = `“${t}” does not read as a sum. Write it like $5M or 750K.`; } };
   } else if (k === 'date' || k === 'founded') {

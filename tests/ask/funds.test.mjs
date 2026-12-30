@@ -20,10 +20,10 @@ test('earlier filings share the name up to the number and are earlier', () => { 
 test('program members and raises, for every time allowed', () => {
   const end = +as_of.slice(0, 4) - 1;
   for (const years of [1, 2, 3, 5]) for (const o of P.outcomes(years)) {
-    const first = {}; for (const m of mem) if (m.program === o.key) { first[m.c] ??= null; if (m.year && (first[m.c] === null || m.year < first[m.c])) first[m.c] = m.year; }
-    const all = Object.entries(first), base = all.filter(([, y]) => y !== null && y >= 2009 && y + years <= end), hit = base.filter(([c, y]) => rounds.some(r => r.c === +c && r.kind === 'equity' && r.date && +r.date.slice(0, 4) >= y + 1 && +r.date.slice(0, 4) <= y + years));
+    const first = {}; for (const m of mem) if (m.program === o.key && cos[m.c].label !== 2) { first[m.c] ??= null; if (m.year && (first[m.c] === null || m.year < first[m.c])) first[m.c] = m.year; }
+    const all = Object.entries(first), base = all.filter(([, y]) => y !== null && y >= 2009 && y + years <= end), hit = base.filter(([c, y]) => rounds.some(r => r.c === +c && ['equity', 'undisclosed', 'mixed'].includes(r.kind) && r.date && +r.date.slice(0, 4) >= y + 1 && +r.date.slice(0, 4) <= y + years));
     assert.equal(o.members.length, all.length, o.key); assert.equal(o.judged.length, base.length, o.key); assert.equal(o.raised.length, hit.length, o.key); assert.equal(o.judged.length + o.recent.length + o.undated.length + o.early.length, all.length, o.key);
   }
 });
-test('unconfirmed members stay in the base: leaving them out would flatter a program', () => { const o = P.outcomes(3)[0]; assert.ok(o.judged.some(h => h.c.label === 2)); assert.ok(o.judged.length > o.judged.filter(h => h.c.label < 2).length); });
+test('only tracked startups are in the base', () => { for (const o of P.outcomes(3)) assert.ok(o.members.every(h => h.c.label !== 2), o.key); });
 test('a raise in the cohort year is not counted as after it', () => { for (const o of P.outcomes(2)) for (const h of o.raised) assert.ok(h.r.year > h.y && h.r.year <= h.y + 2); assert.ok(cos.length > 0); });

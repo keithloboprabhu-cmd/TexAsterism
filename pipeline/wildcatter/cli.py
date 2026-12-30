@@ -15,7 +15,7 @@ Stages (run in this order by `all`):
   issues    the weekly issues that were set, each with what has changed on the record since (site/data/issues)
   issue     set this week's issue from the present build and freeze it in data/issues (see issues.py; not part of build-db)
   insights-shuffle  rerun the insight engine on shuffled labels and write ops/insights/shuffle.md (slow; not part of build-db)
-`build-db` = load + resolve + build + export + insights + sky + momentum + issues + coverage (no network; what CI runs).
+`build-db` = load + resolve + build + export + insights + sky + issues + coverage (no network; what CI runs).
 """
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ import json
 import sys
 
 from . import build as build_mod
-from . import coverage, db, export as export_mod, geo, hq_web, insights, issues, momentum, resolve, sky
+from . import coverage, db, export as export_mod, geo, hq_web, insights, issues, resolve, sky
 from .fetch import utc_today
 from .sources import curated, sbir
 
@@ -88,9 +88,9 @@ def main(argv=None) -> int:
         return 0
     con = db.connect()
     steps = {"load": [load], "resolve": [lambda c: {k: resolve.run(c, k) for k in ("company", "investor")}],
-             "build": [build_mod.build], "export": [export_mod.export], "insights": [insights.run], "sky": [sky.run], "momentum": [momentum.run],
+             "build": [build_mod.build], "export": [export_mod.export], "insights": [insights.run], "sky": [sky.run], 
              "issues": [issues.run], "coverage": [coverage.run]}
-    order = ["load", "resolve", "build", "export", "insights", "sky", "momentum", "issues", "coverage"]
+    order = ["load", "resolve", "build", "export", "insights", "sky", "issues", "coverage"]
     todo = order if stage in ("build-db", "all") else [stage]
     for s in todo:
         for fn in steps[s]:

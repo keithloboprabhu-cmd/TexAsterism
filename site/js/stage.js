@@ -148,7 +148,7 @@ export function text(s, x, y, { size = 12, weight = 400, color = '--ink-3', alig
 export const pen = { g, text, diamond: (x, y, r, k, a = 1, hollow = false) => { diamond(x, y, r, C(k), a, hollow); g.globalAlpha = 1; }, C, line(x0, y0, x1, y1, k = '--line', w = 1) { g.strokeStyle = C(k); g.lineWidth = w; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); } };
 
 function axis(a) {
-  if (a <= 0) return; const r = box(), S = T.scene, side = S.axis || 'right', X = side === 'right' ? r.r : r.l, dir = side === 'right' ? 1 : -1, foot = py(LO), hor = foot + BAND(), z = (T.cam.v1 - T.cam.v0);
+  if (a <= 0 || T.scene.axis === 'none') return; const r = box(), S = T.scene, side = S.axis || 'right', X = side === 'right' ? r.r : r.l, dir = side === 'right' ? 1 : -1, foot = py(LO), hor = foot + BAND(), z = (T.cam.v1 - T.cam.v0);
   g.globalAlpha = a; g.lineWidth = 1;
   for (let d = 4; d <= 10; d++) for (let k = 1; k < 10; k++) {
     const v = Math.log10(k) + d; if (v < Math.max(LO, T.cam.v0) || v > T.cam.v1) continue; const y = Math.round(py(v)) + .5; if (y > r.b || y < r.t - 1) continue;
@@ -173,8 +173,8 @@ function paint(t) {
   const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, C('--sky-0')); bg.addColorStop(1, C('--sky-1')); g.fillStyle = bg; g.fillRect(0, 0, W, H);
   const e = ease(t); if (T.old) drawHaze(T.old, 1 - e); drawHaze(T.haze, T.old ? e : e);
   const was = prev === S.mode ? 1 : e; if (S.mode === 'sky' && S.frame !== false) axis(was); if (S.mode === 'map') land(was);
-  S.under?.(e, pen);
-  T.segs = []; if (T.figs) T.figs.forEach(f => figure(f, 1 - (1 - clamp(t * 1.6 - .6, 0, 1)) ** 3));
+  T.segs = []; S.under?.(e, pen); if (S.lines) T.segs = S.lines();
+  if (T.figs) T.figs.forEach(f => figure(f, 1 - (1 - clamp(t * 1.6 - .6, 0, 1)) ** 3));
   // On the map many stars share one town. Added light would burn a city to a white blot, so there each star covers the last.
   if (T.dark && S.mode !== 'map') g.globalCompositeOperation = 'lighter';
   const tops = []; for (const s of SKY.stars) { const q = at(s, t); s.x = q.x; s.y = q.y; s.a = q.a; s.r = q.r; if (q.a < .015 || q.x < -12 || q.x > W + 12 || q.y < -12 || q.y > H + 12) continue; if (s.on && S.lit) tops.push(s); else star(s, q); }
@@ -187,12 +187,12 @@ function paint(t) {
 const crossed = b => (T.segs || []).some(([x0, y0, x1, y1]) => { const n = Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 6); for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n, y = y0 + (y1 - y0) * i / n; if (x > b[0] && x < b[2] && y > b[1] && y < b[3]) return true; } return false; });
 function names() {
   const S = T.scene; T.named = []; T.taken = []; if (!S.names) return; const max = S.names === true ? (T.W < 700 ? 6 : 14) : S.names, r = box(), taken = (S.quiet ? [[S.quiet[0], S.quiet[1], S.quiet[0] + S.quiet[2], S.quiet[1] + S.quiet[3]]] : []).concat(S.avoid || []), size = 12.5; g.font = `500 ${size}px ${FONT}`;
-  const near = new Map(), key = (x, y) => (x >> 5) + ',' + (y >> 5); for (const s of SKY.stars) if (s.a > .3) { const k = key(s.x, s.y); (near.get(k) || near.set(k, []).get(k)).push(s); }
+  const floor = S.mode === 'sky' ? py(LO) + BAND() - 1 : T.H, near = new Map(), key = (x, y) => (x >> 5) + ',' + (y >> 5); for (const s of SKY.stars) if (s.a > .3) { const k = key(s.x, s.y); (near.get(k) || near.set(k, []).get(k)).push(s); }
   const busy = b => { let n = 0; for (let i = b[0] >> 5; i <= b[2] >> 5; i++) for (let j = b[1] >> 5; j <= b[3] >> 5; j++) for (const s of near.get(i + ',' + j) || []) if (s.x + s.r > b[0] && s.x - s.r < b[2] && s.y + s.r > b[1] && s.y - s.r < b[3]) n++; return n; };
   let list = SKY.stars.filter(s => s.a > .25 && s.x > r.l && s.x < r.r && s.y > r.t - 10 && s.y < r.b && (!S.lit || s.on) && !s.put); if (S.lit && list.length > 400) list = list.filter(s => s.e1 > 0); list.sort((a, b) => (S.eq ? S.eq(b) - S.eq(a) : b.eq - a.eq));
   for (const s of list.slice(0, 500)) {
     if (T.named.length >= max) break; const w = g.measureText(s.name).width; if (w > 220) continue; const o = s === S.picked ? Math.max(6, s.r + 5) + 13 : s.r + 6, spots = [[s.x + o, s.y], [s.x - o - w, s.y], [s.x - w / 2, s.y - o - 7], [s.x - w / 2, s.y + o + 7]];
-    for (const [x, y, free] of [...spots.map(p => [...p, 1]), ...spots]) { const b = [x - 2, y - 8, x + w + 2, y + 8]; if (b[0] < 6 || b[2] > r.r - 2 || b[1] < 4 || taken.some(q => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]) || busy(b) || (free && crossed(b))) continue; taken.push([b[0] - 6, b[1] - 3, b[2] + 6, b[3] + 3]); text(s.name, x, y, { size, weight: 500, color: '--ink-2', halo: !free && crossed(b) }); T.named.push(s); break; }
+    for (const [x, y, free] of [...spots.map(p => [...p, 1]), ...spots]) { const b = [x - 2, y - 8, x + w + 2, y + 8]; if (b[0] < 6 || b[2] > r.r - 2 || b[1] < 4 || b[3] > floor || taken.some(q => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]) || busy(b) || (free && crossed(b))) continue; taken.push([b[0] - 6, b[1] - 3, b[2] + 6, b[3] + 3]); text(s.name, x, y, { size, weight: 500, color: '--ink-2', halo: !free && crossed(b) }); T.named.push(s); break; }
   }
   T.taken = taken;
 }
@@ -202,7 +202,9 @@ function reticle() {
 // ---- the names under the horizon and the tip: real elements, so they can be tapped and read out --------------------
 function labels() {
   const S = T.scene; if (S.mode !== 'sky' || S.frame === false) { layer.replaceChildren(); return; } const r = box(), placed = [], out = []; g.font = `500 13px ${FONT}`; const y = py(LO) + BAND() + (S.drop || 0); if (py(LO) + BAND() > T.H - 20) { layer.replaceChildren(); return; }
-  for (const c of [...L().cols].sort((a, b) => b.n - a.n)) { const x = px(c.x); if (x < r.l || x > r.r + 1) continue; for (const nm of [c.m.name, c.m.short]) { const w = g.measureText(nm).width + 16, b = [x - w / 2, x + w / 2]; if (b[0] < 0 || b[1] > T.W || placed.some(p => b[0] < p[1] && b[1] > p[0])) continue; if (nm === c.m.short && c.n < 60) break; placed.push(b); out.push([c, nm, x]); break; } }
+  const cols = [...L().cols].sort((a, b) => b.n - a.n), side = (nm, x) => { const w = g.measureText(nm).width + 16; return [x - w / 2, x + w / 2]; }, big = cols.filter(c => c.n >= 60 && px(c.x) >= r.l && px(c.x) <= r.r + 1).map(c => [c, side(c.m.short, px(c.x))]);   // a large metro always keeps room for its short name
+  for (const c of cols) { const x = px(c.x); if (x < r.l || x > r.r + 1) continue; for (const nm of [c.m.name, c.m.short]) { const b = side(nm, x); if (b[0] < 0 || b[1] > T.W || nm !== c.m.short && big.some(([o, q]) => o !== c && b[0] < q[1] && b[1] > q[0]) || placed.some(p => b[0] < p[1] && b[1] > p[0])) continue; if (nm === c.m.short && c.n < 60) break; placed.push(b); out.push([c, nm, x]); break; } }
+  if (!out.length) { const mid = (T.cam.u0 + T.cam.u1) / 2, c = [...L().cols].sort((a, b) => Math.abs(a.x - mid) / a.hw - Math.abs(b.x - mid) / b.hw)[0]; if (c) out.push([c, c.m.name, (r.l + r.r) / 2]); }          // between two names, the nearest metro still says where this is
   const yr = S.year, lit = S.tally && (S.lit || yr) ? new Map() : null; if (lit) for (const n of S.lit || SKY.stars.keys()) { if (SKY.stars[n].extra && !S.lit || yr && !yr(SKY.stars[n])) continue; const m = SKY.stars[n].m; lit.set(m, (lit.get(m) || 0) + 1); }
   layer.innerHTML = out.sort((a, b) => a[2] - b[2]).map(([c, nm, x]) => `<button class="mlabel${lit && !lit.get(c.i) ? " off" : ""}" data-metro="${c.m.key}" style="left:${x.toFixed(1)}px;top:${(y + 9).toFixed(1)}px" aria-label="${c.m.name}, ${c.n.toLocaleString('en-US')} startups. Zoom to it"><b>${nm}</b>${S.cityFigs?.get(c.i) ? `<span class="pair">${S.cityFigs.get(c.i)}</span>` : ''}<span>${lit ? `${(lit.get(c.i) || 0).toLocaleString('en-US')}${T.W < 700 || yr ? '' : ' of '}` : ''}${lit && (T.W < 700 || yr) ? '' : c.n.toLocaleString('en-US')}</span></button>`).join('');
 }
@@ -215,8 +217,11 @@ layer.onclick = e => { const b = e.target.closest('[data-metro]'); if (b) T.scen
 const reach = s => s.a > (T.scene.lit ? .2 : .03);
 function near(e) { const b = canvas.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; let best = null, d = (e.pointerType === 'touch' ? 24 : 13) ** 2; for (const s of SKY.stars) { if (!reach(s)) continue; const q = (s.x - x) ** 2 + (s.y - y) ** 2 - (s.on && T.scene.lit ? 40 : 0); if (q < d) { d = q; best = s; } } for (const s of T.extras) { if (s.dying) continue; const q = (s.xx - x) ** 2 + (s.yy - y) ** 2; if (q < d) { d = q; best = s; } } return best; }
 const touches = new Map(); let drag = null, settle = 0;
-function live0() { targets(); for (const s of SKY.stars) { s.x0 = s.x1; s.y0 = s.y1; s.a0 = s.a1; s.r0 = s.r1; } if (typeof T.scene.extras === 'function') T.extras = T.scene.extras().map(e => ({ ...e, x1: e.x, y1: e.y, a1: e.a ?? 1, r1: e.r ?? 3, h: 0 })); figs(); T.dur = 0; cancelAnimationFrame(T.raf); labels(); paint(1); clearTimeout(settle); settle = setTimeout(() => { if (!T.scene) return; if (T.scene.haze !== false) T.haze = haze(); T.scene.oncam?.(T.scene.mode === 'map' ? T.map : T.cam); paint(1); }, 140); }
+function live0() { tip(null); targets(); for (const s of SKY.stars) { s.x0 = s.x1; s.y0 = s.y1; s.a0 = s.a1; s.r0 = s.r1; } if (typeof T.scene.extras === 'function') T.extras = T.scene.extras().map(e => ({ ...e, x1: e.x, y1: e.y, a1: e.a ?? 1, r1: e.r ?? 3, h: 0 })); figs(); T.dur = 0; cancelAnimationFrame(T.raf); labels(); paint(1); clearTimeout(settle); settle = setTimeout(() => { if (!T.scene) return; if (T.scene.haze !== false) T.haze = haze(); T.scene.oncam?.(T.scene.mode === 'map' ? T.map : T.cam); paint(1); }, 140); }
+// Zooming in stops where fewer than eight stars would be left to look at.
+const enough = (x, y, k) => { const r = box(), x0 = x - (x - r.l) / k, x1 = x + (r.r - x) / k, y0 = y - (y - r.t) / k, y1 = y + (r.b - y) / k; let n = 0; for (const s of SKY.stars) if (reach(s) && s.x1 > x0 && s.x1 < x1 && s.y1 > y0 && s.y1 < y1 && ++n > 7) return true; return false; };
 function zoomAt(x, y, k) {
+  if (k > 1 && T.scene.mode === 'sky' && !enough(x, y, k)) return;
   const r = box(); if (T.scene.mode === 'map') { const m = T.map, h = mapHome(), n = clamp(m.k * k, h.k * .8, h.k * 900), lon = m.x + (x - (r.l + r.r) / 2) / .857 / m.k, lat = m.y - (y - (r.t + r.b) / 2) / m.k; T.map = { k: n, x: lon - (x - (r.l + r.r) / 2) / .857 / n, y: lat + (y - (r.t + r.b) / 2) / n }; return live0(); }
   const c = T.cam, f = fullCam(), a = (x - r.l) / (r.r - r.l), b = 1 - (y - r.t) / (r.b - BAND() - r.t), du = clamp((c.u1 - c.u0) / k, .004, 1), dv = clamp((c.v1 - c.v0) / k, .12, f.v1 - f.v0), u = c.u0 + a * (c.u1 - c.u0), v = c.v0 + b * (c.v1 - c.v0); T.cam = keep({ u0: u - a * du, u1: u - a * du + du, v0: v - b * dv, v1: v - b * dv + dv }); live0();
 }

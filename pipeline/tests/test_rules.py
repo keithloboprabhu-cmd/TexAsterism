@@ -10,7 +10,6 @@ from wildcatter.classify import classify
 from wildcatter.coverage import chapman
 from wildcatter.export import _shard, stage_bucket
 from wildcatter.fetch import Fetcher
-from wildcatter.momentum import auc, score, signals
 from wildcatter.names import normalize_domain, normalize_name
 from wildcatter.resolve import ACCEPT, prepare, score_investor_pair, score_pair
 from wildcatter.rounds import event_ref, load_decisions, priced_stage, reconcile, round_date
@@ -344,14 +343,6 @@ def test_deny_list():
     assert Fetcher.denied("https://www.crunchbase.com/x") and not Fetcher.denied("https://notcrunchbase.com.example.org/")
 
 
-def test_momentum_uses_no_future_facts():
-    t = date(2022, 12, 31)
-    past = signals([(date(2022, 6, 1), 5e6)], [], 2, t)
-    assert past == signals([(date(2022, 6, 1), 5e6), (date(2023, 6, 1), 9e8)], [date(2023, 2, 1)], 2, t)
-    assert 0 < score(past) < 100 and score(signals([], [], 0, t)) == 0
-    assert auc([(1, 0), (2, 1)]) == 1 and auc([(1, 0), (1, 1)]) == .5
-
-
 def test_overlap_estimate():
     e = chapman(100, 80, 40)
     assert 190 < e["estimate"] < 200 and e["low"] >= 140
@@ -361,6 +352,17 @@ def test_filler_duns_numbers_never_join_companies():
     from wildcatter.sources.sbir import valid_duns
     assert valid_duns("184758308") == "184758308"
     assert not any(valid_duns(d) for d in ("000000000", "9", "111111111", None)) and valid_duns("184758308", {"184758308": 9}) is None
+
+
+def test_a_reviewed_pair_joins_and_a_kept_apart_pair_wins():
+    from wildcatter.resolve import cluster
+    r = recs(dict(name="Carbon Removal Co.", city="Houston", state="TX"), dict(name="Vaulted Deep", city="Houston", state="TX"))
+    pair = frozenset((r[0]["id"], r[1]["id"]))
+    row = {pair: {"a": r[0]["id"], "b": r[1]["id"], "name": "Vaulted Deep", "reason": "same rounds", "source_url": ""}}
+    assert len(set(cluster(r)[0])) == 2
+    roots, ev = cluster(r, same=row)
+    assert len(set(roots)) == 1 and ev[-1]["rule"] == "joined_by_review"
+    assert len(set(cluster(r, apart={pair}, same=row)[0])) == 2
 
 
 def test_numbered_sister_entities_do_not_merge():

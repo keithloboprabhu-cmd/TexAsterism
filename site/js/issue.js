@@ -3,7 +3,7 @@
 import { single } from './fundlist.js';
 
 const RAISE = new Set(['equity', 'undisclosed', 'mixed']);
-export const KIND = { equity: 'equity', undisclosed: 'kind not stated', mixed: 'equity and debt', debt: 'debt', grant: 'grant', listed_sale: 'sale by a listed company', no_new_money: 'no new money', outside_texas: 'raised outside Texas', unconfirmed_amount: 'amount not confirmed' };
+export const KIND = { equity: 'equity', undisclosed: 'kind not stated', mixed: 'equity and debt', debt: 'debt', grant: 'grant', listed_sale: 'sale by a listed company', tax_equity: 'tax equity for projects', no_new_money: 'no new money', outside_texas: 'raised outside Texas', unconfirmed_amount: 'amount not confirmed' };
 const STAGE = { 'pre-seed': 'Pre-seed', seed: 'Seed', growth: 'Growth', extension: 'Extension' };
 export const stage = s => !s || s === 'unstated' ? '' : STAGE[s] || s.replace(/-/g, ' ').replace(/^series (\w)/, (m, x) => 'Series ' + x.toUpperCase()).replace(/^\w/, c => c.toUpperCase());
 export const usd = n => { const a = Math.abs(n); return a >= 1e9 ? `$${(n / 1e9).toFixed(1).replace(/\.0$/, '')}B` : a >= 1e6 ? `$${(n / 1e6).toFixed(a >= 1e8 ? 0 : 1).replace(/\.0$/, '')}M` : a >= 1e3 ? `$${Math.round(n / 1e3)}K` : `$${Math.round(n)}`; };
@@ -46,7 +46,7 @@ export function change(c) {
 // the whole issue as plain text, for the body of an email
 export function text(p, link) {
   const out = [`Texas startups, ${span(p.from, p.to)}`, ''], line = (...x) => x.filter(Boolean).join(', '), src = r => r.src.map(s => s[1]).join(' ');
-  if (p.quiet) out.push('A quiet week.'); out.push([plural(p.raised.length, 'round'), p.equity ? `${usd(p.equity)} equity` : '', p.unstated ? `${usd(p.unstated)} mixed or not stated` : '', plural(p.exits.length, 'exit'), plural(p.whole.length, 'fund'), plural(p.first.length, 'new startup')].filter(Boolean).join(', ') + '.'); if (p.late) out.push(`SEC filings read through ${long(p.formd_through)}.`);
+  out.push([plural(p.raised.length, 'round'), p.equity ? `${usd(p.equity)} equity` : '', p.unstated ? `${usd(p.unstated)} mixed or not stated` : '', plural(p.exits.length, 'exit'), plural(p.whole.length, 'fund'), plural(p.first.length, 'new startup')].filter(Boolean).join(', ') + '.'); if (p.late) out.push(`SEC filings read through ${long(p.formd_through)}.`);
   const part = (t, rows, f) => rows.length && out.push('', t.toUpperCase(), ...rows.map(r => `- ${f(r)}\n  ${src(r)}`)), money = r => r.amount == null ? 'amount not stated' : usd(r.amount);
   part('Rounds', p.raised, r => line(`${r.name} (${r.city || 'Texas'})`, money(r), what(r), who(r, p.name), short(r.date))); part('Exits', p.exits, r => line(`${r.name} (${r.city || 'Texas'})`, r.label, r.amount ? usd(r.amount) : '', short(r.date)));
   part('New startups', p.first, r => line(`${r.name} (${r.city || 'Texas'})`, r.via === 'award' ? `${money(r)} award` : money(r), short(r.date))); part('Funds', p.whole, f => line(`${f.name}${f.city ? ` (${f.city})` : ''}`, sold(f), sought(f), short(f.date)));

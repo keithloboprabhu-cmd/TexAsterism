@@ -82,6 +82,6 @@ export function groupFor(f, rounds) {
   let rs = rounds.filter(fits); if (!rs.length) return null; const as = B.meta.as_of, one = (l, ok = () => true) => l?.length === 1 && ok(l[0]) ? l[0] : null;
   const last = Math.max(...rs.map(r => r.year)), span = f.date ? { from: f.date.from || rs.map(r => r.date).sort()[0].slice(0, 4) + '-01-01', to: f.date.to || `${as.slice(0, 4)}-12-31` } : { from: `${last - 2}-01-01`, to: `${last}-12-31` };
   const near = rs.filter(r => r.date >= span.from && r.date <= span.to); if (near.length) rs = near;
-  const stage = one(f.stages, s => !VAGUE.has(s)) || commonest(rs.map(r => r.stage)), at = rs.filter(r => r.stage === stage), ind = one(f.inds, known) || commonest(at.map(r => main(r.co)).filter(known)) || 'any';
-  return { stage, ind, ...span };
+  const stage = one(f.stages, s => !VAGUE.has(s)) || commonest(rs.map(r => r.stage)), at = rs.filter(r => r.stage === stage), ind = one(f.inds, known) || commonest(at.map(r => main(r.co)).filter(known)) || 'any', g = { stage, ind, ...span };
+  return !one(f.inds, known) && ind !== 'any' && pool(g).length < MIN ? { ...g, ind: 'any' } : g;
 }

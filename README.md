@@ -26,8 +26,7 @@ Open http://localhost:8000. Nothing needs installing, because the built data is 
 3. Set **Metro** to Houston and **Industry** to Energy & climate, then copy the address. The link holds the filters.
 4. Open **Capital flow**, then any arc, to see the investor and startup pairs in it.
 5. Open **Metro face-off** and switch to per 100,000 people.
-6. Open **Momentum** and read the box at the top, which says the score barely beats sorting by the last raise.
-7. Open **Coverage** to see what the site misses.
+6. Open **Investors**, then **For your raise**, and type what you are raising.
 
 | Capital flow | Metro face-off |
 |---|---|

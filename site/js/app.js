@@ -5,11 +5,11 @@ const $ = s => document.querySelector(s);
 const DEST = [['explore', 'Explore'], ['investors', 'Investors'], ['issues', 'Issues']];
 // Where every older page lives now. Each keeps its own address.
 export const SUB = {
-  explore: [['explore', 'Sky'], ['industries', 'Industries'], ['metros', 'Metros'], ['momentum', 'Momentum'], ['map', 'Street map']],
-  investors: [['investors', 'Directory'], ['network', 'Co-investors'], ['flow', 'Capital flow']],
+  explore: [['explore', 'Sky'], ['industries', 'Industries'], ['metros', 'Metros'], ['map', 'Street addresses']],
+  investors: [['investors', 'Directory'], ['match', 'For your raise'], ['network', 'Co-investors'], ['flow', 'Capital flow']],
   issues: [['issues', 'By week'], ['pulse', 'Latest rounds'], ['insights', 'Findings'], ['stories', 'Stories']],
 };
-const OWNER = { startup: 'explore', investor: 'investors', compare: 'investors', match: 'investors', path: 'investors', watch: 'explore', funds: 'investors', programs: 'investors', story: 'issues' };
+const OWNER = { startup: 'explore', investor: 'investors', compare: 'investors', path: 'investors', watch: 'explore', funds: 'investors', programs: 'investors', story: 'issues' };
 for (const [k, l] of Object.entries(SUB)) l.forEach(([v]) => { OWNER[v] = k; });
 const FILE = { map: 'home', startup: 'profile', investor: 'dossier', investors: 'directory', story: 'stories' }, NEW = new Set(['explore', 'insights', 'investor', 'compare', 'match', 'path', 'watch', 'funds', 'programs', 'issues']);
 let current = null, token = 0, coreP, oldP;
@@ -24,6 +24,7 @@ const parts = () => { const [path, q] = location.hash.replace(/^#\/?/, '').split
 // Old addresses that became part of Explore keep their meaning: the sky and the startup list are now lenses there.
 function moved(view, q, id) {
   if (view === 'issues' && !id && ['y', 'm', 'i', 's', 'v', 'c', 'embed', 'chart'].some(k => q.has(k))) return `#/pulse?${q}`;     // Issues was the filtered list of latest rounds
+  if (view === 'momentum') return '#/explore?a.subject=rounds&lens=table&sort=date.d';      // the score did little better than the date of the last raise, so its page is now the rounds by date
   if (view.startsWith('tonight')) { const id = view.split('/')[1]; return id && id !== 'all' ? `#/insights/${id}` : id ? '#/insights' : '#/explore'; }
   if (!['sky', 'startups', 'overview'].includes(view)) return null; const p = new URLSearchParams(), put = (k, v) => v && p.set(k, v), list = k => (q.get(k) || '').split(',').filter(Boolean).join('|');
   put('a.metro', list('m')); put('a.industry', list('i')); put('a.stage', list('s')); put('a.backed', q.get('v')); put('a.conf', { verified: 'verified', all: 'all' }[q.get('c')]); const [a, b] = (q.get('y') || '').split('-'); if (a) put('a.date', `${a}-01-01..${b ? b + '-12-31' : ''}`);

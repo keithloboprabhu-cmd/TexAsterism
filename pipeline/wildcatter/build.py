@@ -61,6 +61,9 @@ def _records(con, sql: str) -> list[dict]:
 
 _NOTE = re.compile(r"\s*[\[(][^\[\]()]*\b(?:stage|status|round|fund|acq|acquired|ipo|nyse|nasdaq|syndicate|angel)\b[^\[\]()]*(?:\([^()]*\))?[^\[\]()]*[\])]\s*$", re.I)
 _ONLY_NOTE = re.compile(r"^(?:listed (?:on|under|as)|name derived|stage at|fund \w+\b|syndicate|angel\b|acquired by|strategic acquisition|veteran-led|seed\b|exited)", re.I)
+# What a company did at an event or where a list names it: true, and not what it does.
+_PART = re.compile(r"^(?:(?:pitching|presenting)(?: company)?(?: (?:&|and) office hours)?$|office hours(?: company)?$|participating in office hours\b"
+                   r"|student(?:-led team from| venture,) .{0,120}$|named (?:one of the|as a previous|on the \d{4})\b|listed (?:with|in the)\b|finalist in\b|alumni pitch track\b|(?:[^.:;]{3,80}\b(?:prize|award)(?: for [^.:;]{3,60})?(?:;\s*|$)){1,6}$)", re.I)
 _AWARD = re.compile(r"^(?:.*--\s*title\s*--\s*|(?:sbir|sttr)[^:]{0,40}:\s*|(?:sbir|sttr)\s+(?:fast[- ]track|phase\s+(?:i{1,3}b?|[123]))\b[\s:–-]*|full phase \w+ proposal$|small business (?:innovat\w+|technology transfer) research.{0,200}$)", re.I)
 
 
@@ -70,7 +73,7 @@ def tidy_description(text, family=None) -> str | None:
     while (n := _NOTE.sub("", t)) != t:
         t = n
     t = re.sub(r"\.{3}$", "…", t.strip(" ;·"))
-    if len(t) < 6 or _ONLY_NOTE.match(t):
+    if len(t) < 6 or _ONLY_NOTE.match(t) or _PART.match(t):
         return None
     if family == "federal_awards":
         t = _AWARD.sub("", t).strip()

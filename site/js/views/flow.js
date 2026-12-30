@@ -11,11 +11,11 @@ export async function render(main) {
   usP ||= fetch('geo/us-albers.json').then(r => r.json()).then(lower48); const us = await usP;
   const s = sel(), page = document.createElement('div'); page.className = 'page'; main.append(page); const open = opener(page);
   const pairs = uniq(s.links), known = pairs.filter(l => l.inv.region !== 'Unknown'), out = known.filter(l => !l.inv.tx), tx = known.filter(l => l.inv.tx);
-  const r0 = s.rounds.filter(r => r.kind !== 'debt' && r.kind !== 'grant'), named = r0.filter(r => r.investors.length), un = r0.filter(r => !r.investors.length);
+  const r0 = s.equity, named = r0.filter(r => r.investors.length), un = r0.filter(r => !r.investors.length);
   page.innerHTML = head('Capital flow', 'Where the investors in tracked Texas startups are based, and what they back.')
     + kpis(open, [{ n: known.length ? pct(out.length / known.length) : 'n/a', l: 'of known investor links come from outside Texas', s: `${num(out.length)} of ${num(known.length)} links`, open: () => openLedger('links', out, 'Links from out-of-state investors') },
-      { n: num(tx.length), l: 'links from Texas investors', open: () => openLedger('links', tx, 'Links from Texas investors') }, { n: usd(sum(named, r => r.amount)), l: 'in rounds that name an investor', s: `${num(named.length)} rounds, full size`, open: () => openLedger('rounds', named, 'Rounds with a named investor') },
-      { n: usd(sum(un, r => r.amount)), l: 'in rounds that name none', s: `${num(un.length)} rounds, mostly Form D`, open: () => openLedger('rounds', un, 'Rounds with no investor named', 'Form D never lists the investors') }])
+      { n: num(tx.length), l: 'links from Texas investors', open: () => openLedger('links', tx, 'Links from Texas investors') }, { n: usd(sum(named, r => r.amount)), l: 'in rounds that name an investor', s: `${num(named.length)} equity rounds, full size`, open: () => openLedger('rounds', named, 'Rounds with a named investor') },
+      { n: usd(sum(un, r => r.amount)), l: 'in rounds that name none', s: `${num(un.length)} equity rounds, mostly Form D`, open: () => openLedger('rounds', un, 'Rounds with no investor named', 'Form D never lists the investors') }])
     + '<p class="note-box"><b>Read this first.</b> Arcs and bands count links, not dollars. Portfolio pages are read where they can be fetched, not chosen at random, and many investors named in the news have no sourced headquarters. Treat the out-of-state share as indicative.</p><div data-c class="stack"></div>';
   const box = page.querySelector('[data-c]');
   if (!known.length) { box.innerHTML = '<div class="empty">No sourced investor links match these filters.</div>'; return; }
@@ -24,8 +24,8 @@ export async function render(main) {
     head: ['From', 'To', 'Links'], rows: arcs.map(x => [x.tx ? metroName(x.a) : x.a, metroName(x.b), x.ls.length]), draw: f => drawArcs(f, us, arcs.slice(0, 70)) });
   matrixPanel(box, pairs, { id: 'region-metro', title: 'Where each metro’s investors are based', key: l => l.co.metroKey, name: metroName, take: 6, all: 'All metros',
     cap: 'Investor and startup pairs, by the investor’s home region and the startup’s metro. A darker cell is a larger share of that metro’s column. “Unknown” means the investor was named in the news with no sourced headquarters.' });
-  matrixPanel(box, pairs, { id: 'region-industry', title: 'What investors from each region back', key: l => l.co.inds[0], name: indName, take: 8, all: 'All industries',
-    cap: 'The same pairs, by the startup’s main industry. A darker cell is a larger share of that industry’s column.' });
+  matrixPanel(box, pairs, { id: 'region-industry', title: 'What investors from each region back', key: l => l.co.inds, name: indName, take: 8, all: 'All industries',
+    cap: 'The same pairs, by each industry the startup is tagged with, so the columns overlap. A darker cell is a larger share of that industry’s column.' });
   const reg = [...group(pairs, l => l.inv.region)].sort((a, b) => b[1].length - a[1].length), g = document.createElement('div'); g.className = 'cols'; box.append(g);
   panel(g, { title: 'Links by investor region', cap: 'Unknown means we found the name in news but no sourced headquarters.', head: ['Region', 'Links'], rows: reg.map(([k, v]) => [k, v.length]), draw: f => { const o = opener(f); f.innerHTML = bars(o, reg.map(([k, v]) => ({ l: k, v: v.length, t: num(v.length), open: () => openLedger('links', v, `Links from ${k}`) })), 'b'); } });
   const mm = D.metros.map(m => { const ls = known.filter(l => l.co.metroKey === m.key), o = ls.filter(l => !l.inv.tx); return { m, ls, o }; }).filter(x => x.ls.length >= 15).sort((a, b) => b.o.length / b.ls.length - a.o.length / a.ls.length);
@@ -53,7 +53,7 @@ export function drawArcs(f, us, arcs) {
   });
   const put = []; // largest first; a label that would land on another moves below its dot or is dropped
   for (const [k, t] of [...src].sort((a, b) => b[1].n - a[1].n)) {
-    const x = t.x / t.n, y = t.y / t.n, txt = `${k} ${num(t.n)}`, w = txt.length * fs * .52, an = x > 820 ? 'end' : x < 90 ? 'start' : 'middle', x0 = an === 'end' ? x - w : an === 'start' ? x : x - w / 2;
+    const x = t.x / t.n, y = t.y / t.n, txt = `${k} ${num(t.n)}`, w = txt.length * fs * .56, an = x + w / 2 > 960 ? 'end' : x - w / 2 < 14 ? 'start' : 'middle', x0 = an === 'end' ? x - w : an === 'start' ? x : x - w / 2;
     sv('circle', { cx: x, cy: y, r: 3, fill: color(k) }, s); if (t.n < 12) continue;
     const yy = [y - 9, y + fs + 6, y - 9 - fs * 1.2].find(q => !put.some(b => x0 < b[0] + b[2] && b[0] < x0 + w && Math.abs(q - b[1]) < fs * 1.15)); if (yy === undefined) continue;
     put.push([x0, yy, w]); sv('text', { x, y: yy, 'text-anchor': an, class: 'lbl' }, s).textContent = txt;
@@ -63,7 +63,8 @@ export function drawArcs(f, us, arcs) {
 // Investor region down the side, a startup attribute across the top. Each cell opens its links.
 function matrixPanel(box, pairs, { id, title, cap, key, name, take, all }) {
   const regs = [...group(pairs, l => l.inv.region)].sort((a, b) => (a[0] === 'Unknown') - (b[0] === 'Unknown') || b[1].length - a[1].length);
-  const cols = [...group(pairs, key)].sort((a, b) => b[1].length - a[1].length).slice(0, take), cell = group(pairs, l => l.inv.region + '|' + key(l));
+  const by = new Map(), cell = new Map(), add = (m, k, l) => (m.get(k) || m.set(k, []).get(k)).push(l); for (const l of pairs) for (const k of [key(l)].flat()) { add(by, k, l); add(cell, l.inv.region + '|' + k, l); }
+  const cols = [...by].sort((a, b) => b[1].length - a[1].length).slice(0, take);
   panel(box, { id, wide: true, title, cap, head: ['Investor region', ...cols.map(c => name(c[0])), all], rows: regs.map(([r, ls]) => [r, ...cols.map(c => (cell.get(r + '|' + c[0]) || []).length), ls.length]), draw: f => {
     const o = opener(f);
     f.innerHTML = `<div class="xscroll"><table class="matrix"><thead><tr><th></th>${cols.map(c => `<th scope="col">${esc(name(c[0]))}</th>`).join('')}<th scope="col">${all}</th></tr></thead><tbody>${regs.map(([r, ls]) => `<tr><th scope="row">${esc(r)}</th>${cols.map(c => {

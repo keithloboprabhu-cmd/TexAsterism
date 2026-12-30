@@ -5,8 +5,8 @@ import { records, shut, usd } from './records.js';
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])), num = n => Math.round(n).toLocaleString('en-US');
 export const longDay = (s, w = true) => new Date(s + 'T12:00:00Z').toLocaleDateString('en-US', { ...(w ? { weekday: 'long' } : {}), year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 let INS, RECS, REJ, C0;
-// `about`: the startups the sentence itself counts. The records also hold those it left out, which belong in the lists, not behind "Explore these".
-const about = x => { const all = new Set(x.records.companies), said = [...new Set(['a', 'b'].flatMap(k => (x.sides?.[k]?.rows || []).map(r => r[1])))].filter(c => all.has(c)); return said.length ? said : [...all]; };
+// `about`: the startups the headline speaks of: those in its count where it says "N of M", else each one it lists. The rest belong in the lists.
+const about = x => { const all = new Set(x.records.companies), rows = ['a', 'b'].flatMap(k => x.sides?.[k]?.rows || []), hit = rows.filter(r => r[3] === 1), said = [...new Set((hit.length ? hit : rows).map(r => r[1]))].filter(c => all.has(c)); return said.length ? said : [...all]; };
 export const loadInsights = () => INS ||= fetch('data/insights.json').then(r => r.json()).then(d => { d.insights.forEach(x => { x.about = about(x); }); C0 = d; return d; });
 export const loadRecords = () => RECS ||= fetch('data/insights_records.json').then(r => r.json());
 export const loadRejected = () => REJ ||= fetch('data/rejected.json').then(r => r.json()).catch(() => ({ rows: [] }));
@@ -42,18 +42,20 @@ const sideName = (x, k) => { const s = x.sides[k]; return x.record_type === 'inv
 const cap = s => s ? s[0].toUpperCase() + s.slice(1) : '';
 
 // ---- the lists
-const rowItem = (R, flagged, x) => r => {
+// The third value of a row is money, except in these two lists, where it is the days from one raise to the next.
+const inDays = (x, k) => x.id.startsWith('again.') || k === 'also:gaps_measured';
+const rowItem = (R, flagged, x, k) => r => {
   const s = R.funds[r[0]] ? null : SKY.byId.get(r[1]) || SKY.byId.get(r[0]), rd = R.rounds[r[0]], fd = R.funds[r[0]], iv = R.investors[r[0]], pr = r[0].includes('|') && r[0].split('|').map(i => R.investors[i] || i).join(' and '), group = flagged ? (r[3] === 1 ? 'In the count' : 'In the total only') : undefined;
   if (fd) { const a = r[2] ?? fd[3]; return { group, name: fd[0], meta: [fd[1], fd[2] && `first filed ${fd[2]}`].filter(Boolean).join(', '), amount: a == null ? 'not stated' : a === 0 ? '$0 sold when it filed' : `${usd(a)} sold`, n: a, url: fd[4] }; }
   if (pr || iv) return { group, name: pr || iv, href: iv ? `#/investor/${r[0]}` : '', meta: `in ${s?.name || R.companies[r[1]] || r[1]}` };
-  if (rd) { const a = r[2] ?? rd[2]; return { group, name: s?.name || R.companies[rd[0]], href: `#/startup/${rd[0]}`, meta: rd[1], amount: a ? usd(a) : 'not stated', n: a, url: rd[3], rk: `${rd[0]}|${rd[1]}` }; }
+  if (rd) { const days = inDays(x, k), a = days ? rd[2] : r[2] ?? rd[2]; return { group, name: s?.name || R.companies[rd[0]], href: `#/startup/${rd[0]}`, meta: days && r[2] != null ? `${rd[1]}, next raise ${num(r[2])} days later` : rd[1], amount: a ? usd(a) : 'not stated', n: a, url: rd[3], rk: `${rd[0]}|${rd[1]}` }; }
   return { group, name: s?.name || R.companies[r[1]] || r[1], href: `#/startup/${r[1]}`, meta: [s?.city, SKY.industries[s?.inds[0]]?.label].filter(Boolean).join(', '), amount: r[2] ? usd(r[2]) + (x.id.startsWith('awards') ? ' in awards' : '') : '', n: r[2] ?? null };
 };
 async function openSide(x, k, key) {
   const R = await loadRecords(); const alsoK = k.startsWith('also:') && k.slice(5), top = k === 'top' && x.ranking?.[0].investors.join('|');
   const side = alsoK ? { ...x.sides.also[alsoK], label: alsoName(alsoK) } : top ? { label: x.ranking[0].names.join(' and '), rows: x.sides.a.rows.filter(r => r[0] === top) } : x.sides[k]; if (!side?.rows) return shut();
   const flagged = side.rows.some(r => r[3] === 1), dated = r => (R.rounds[r[0]]?.[1]) || R.funds[r[0]]?.[2] || '', sort = [...side.rows].sort((a, b) => (b[3] || 0) - (a[3] || 0) || (b[2] || 0) - (a[2] || 0) || dated(b).localeCompare(dated(a)));
-  const items = sort.map(rowItem(R, flagged, x)), on = side.rows.filter(r => r[3] === 1).length, zero = items.some(i => i.n === 0 && R.funds[sort[items.indexOf(i)][0]]);
+  const items = sort.map(rowItem(R, flagged, x, k)), on = side.rows.filter(r => r[3] === 1).length, zero = items.some(i => i.n === 0 && R.funds[sort[items.indexOf(i)][0]]);
   records(cap(side.label), x.finding, items, { key, groups: flagged ? [['In the count', ''], ['In the total only', '']] : null,
     note: [flagged ? `${num(on)} of these ${num(side.rows.length)} are in the count the sentence gives; they come first. The other ${num(side.rows.length - on)} are in the total only.` : '', flagged || items.some(i => i.n) ? 'Largest first.' : '', zero ? '$0 means the filing reported nothing sold yet on the day it was made, not that nothing was raised.' : ''].filter(Boolean).join(' ') });
 }

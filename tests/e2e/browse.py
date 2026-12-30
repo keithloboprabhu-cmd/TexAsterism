@@ -62,7 +62,7 @@ ins = json.loads((SITE / "data" / "insights.json").read_text())
 cap = next(r for r in core["investors"]["rows"] if r[icols.index("id")] == "liveoak-ventures") if any(r[icols.index("id")] == "liveoak-ventures" for r in core["investors"]["rows"]) else top_inv
 ASK = "explore?ask=Houston+energy+startups+that+raised+over+%245M+since+2024+and+are+profitable"
 NEW = ["explore", "issues", "issues/all", "explore?year=2019", "explore?a.metro=austin&year=2016-q2&lens=table", "insights", f"insights/{ins['insights'][0]['id']}", f"explore?finding={ins['insights'][0]['id']}", ASK, "explore?a.metro=houston&lens=map", "explore?a.metro=houston&lens=table", "explore?ask=Austin+Series+A+rounds+since+2023&lens=sizes", f"explore?at={big[0]}", f"investor/{top_inv[0]}", "compare/liveoak-ventures,silverton-partners", "funds", "funds?period=2021&turn=first", "programs", "programs?years=5", "watch", f"watch?s={big[0]}&i=liveoak-ventures|{top_inv[0]}&since=2026-01-15", "path", "path/investor:liveoak-ventures,investor:8vc", "match", "match?ask=Austin+software+startup+raising+a+%2410M+Series+A", "tonight/no.such.finding"]
-VIEWS = [*NEW, "map", "flow", "investors", "network", "industries", "metros", "momentum", "pulse", "stories", "story/outside-money", "story/defense-and-space",
+VIEWS = [*NEW, "map", "flow", "investors", "network", "industries", "metros", "pulse", "stories", "story/outside-money", "story/defense-and-space",
          "story/semiconductors", "story/three-metros", "story/overlooked-regions", f"startup/{big[0]}"]
 READY = "document.body.classList.contains('ready') && document.querySelector('#main').children.length > 0"
 problems, notes = [], {}
@@ -493,7 +493,7 @@ with sync_playwright() as p:
         who, cs = li.locator(".mwho a").inner_text(), set(li.locator(".mcos a:not(.src)").all_inner_texts())
         check(names.get(who) == cs, f"the startups beside {who} are not the ones that put it there")
     t = page.inner_text(".match")
-    check("Latest first" in t and ("no investor" in t or "not state" in t), "the match cannot be reordered, or does not speak of rounds it could not check")
+    check(page.locator(".sorts button").count() == 2 and ("no investor" in t or "not state" in t), "the match cannot be reordered, or does not speak of rounds it could not check")
     check(not re.search(r"\bscore\b|\bbest\b|%", t), "the match shows a score, a percentage or a best")
     page.click(".mlist .mn .num >> nth=0")
     page.wait_for_selector(".records[open] li")
@@ -504,7 +504,7 @@ with sync_playwright() as p:
     check(page.locator(".mlist li").count() > 0, "taking the stage out of a match empties it")
     page.goto(BASE + "#/match?ask=I+need+money")
     page.wait_for_selector(".match .lead.small")
-    check(page.locator(".mlist li").count() == 0 and "need money" in page.inner_text(".who"), "a line with nothing readable in it still names investors")
+    check(page.locator(".mlist li").count() == 0 and "could be read in that" in page.inner_text(".who"), "a line with nothing readable in it still names investors")
     page.keyboard.press("Control+k")
     page.fill(".command input", "raising $3M seed for fintech in Dallas")
     page.wait_for_function("document.querySelector('.command li')?.textContent.startsWith('Investors in rounds like')")
@@ -636,8 +636,8 @@ with sync_playwright() as p:
         if r[MC.index("program")] == key0 and r[MC.index("year")]:
             c0 = r[MC.index("c")]
             yr_of[c0] = min(yr_of.get(c0, 9999), r[MC.index("year")])
-    done = {c0: y for c0, y in yr_of.items() if 2009 <= y <= int(YEAR) - 4}
-    after = sum(any(r[0] == c0 and r[RC["kind"]] == "equity" and r[1] and y < int(r[1][:4]) <= y + 3 for r in RR) for c0, y in done.items())
+    done = {c0: y for c0, y in yr_of.items() if 2009 <= y <= int(YEAR) - 4 and CR[c0][cols.index("label")] != 2}
+    after = sum(any(r[0] == c0 and r[RC["kind"]] in ("equity", "undisclosed", "mixed") and r[1] and y < int(r[1][:4]) <= y + 3 for r in RR) for c0, y in done.items())
     line = plain(page.inner_text(".plist .pc p >> nth=0"))
     check(line == f"{after:,} of {len(done):,}", f"{name0}: the page says {line}, the data gives {after} of {len(done)}")
     check(page.locator(".plist li >> nth=0").locator(".marks i").count() == len(done), "a program does not show one mark for each member")
@@ -742,15 +742,12 @@ with sync_playwright() as p:
     page.wait_for_selector("#chart-metro-trend svg")
     check(page.is_hidden(".top"), "embed mode still shows the menu")
     page.goto(BASE + "#/industries")
-    page.wait_for_selector(".tree button")
-    page.click("#chart-treemap [data-t]")
-    check(page.locator("#chart-treemap .tbl tbody tr").count() >= 10, "table twin is empty")
-    page.goto(BASE + "#/momentum")
-    page.wait_for_selector("[data-w]")
-    first = page.inner_text(".mom .tbl tbody tr")
-    page.eval_on_selector('[data-w="grants"]', "e => { e.value = 60; e.dispatchEvent(new Event('input', {bubbles: true})); }")
-    page.eval_on_selector('[data-w="size"]', "e => { e.value = 0; e.dispatchEvent(new Event('input', {bubbles: true})); }")
-    check(page.inner_text(".mom .tbl tbody tr") != first, "moving the weights does not re-rank")
+    page.wait_for_selector(".ilist li")
+    page.click("#chart-industries [data-t]")
+    check(page.locator("#chart-industries .tbl tbody tr").count() >= 10, "table twin is empty")
+    page.goto(BASE + "#/momentum")                          # retired: its address is now the rounds, newest first
+    page.wait_for_selector(".explore .table tbody tr")
+    check("a.subject=rounds" in page.url and "sort=date.d" in page.url, "the old Momentum address goes nowhere")
     page.goto(BASE + "#/network")
     page.wait_for_selector(".tbl tbody tr .share")
     check(page.locator(".tbl tbody tr").count() > 5, "co-investors lists few investors")

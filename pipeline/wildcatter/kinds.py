@@ -12,6 +12,7 @@ and sources, is shown on the startup's page under its own label with the reason,
       shows the company was already listed on that day; earlier rounds are then left alone. An exit in the data of
       the kind ipo, spac or direct_listing with a date counts as a listing too.
   data/curated/round_labels.csv  one record of one company, read by a person, with the page that settles it:
+      'tax_equity'     money for a project, paid back in tax credits; it buys no share of the startup
       'no_new_money'   shares or tokens given for something other than money: a share exchange, a merger, a grant to staff
       'outside_texas'  raised while the company was based outside Texas
       'undisclosed'    no source shows how much of the amount was equity
@@ -36,7 +37,7 @@ from .names import normalize_name
 
 LISTINGS = config.CURATED / "listings.csv"
 LABELS_FILE = config.CURATED / "round_labels.csv"
-LABELS = {"no_new_money", "outside_texas", "undisclosed", "debt"}
+LABELS = {"no_new_money", "outside_texas", "undisclosed", "debt", "tax_equity"}
 SUPPORT = config.CURATED / "amount_support.csv"
 SLIP_MIN_AMOUNT = 30_000_000
 SLIP_RATIO = 15            # times the company's next largest offering

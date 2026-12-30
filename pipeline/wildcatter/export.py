@@ -130,6 +130,13 @@ def _src_name(source: str) -> str:
     return SOURCE_INFO.get(source.split(":")[0], (source, ""))[0]
 
 
+def _shows(srcs: list[dict], amount) -> str | None:
+    """The page to link beside a round: an announcement that states the amount shown, else any source that does, else an announcement."""
+    same = [s for s in srcs if amount and s["amount"] == amount]
+    news = [s for s in srcs if s["type"] == "round"]
+    return next((s["source_url"] for s in [*(s for s in same if s["type"] == "round"), *same, *news, *srcs] if s["source_url"]), None)
+
+
 def export(con) -> dict:
     out = config.SITE_DATA
     out.mkdir(parents=True, exist_ok=True)
@@ -177,7 +184,7 @@ def export(con) -> dict:
         leads = sorted({iidx[p["investor_id"]] for p in part_by_round[r["round_id"]] if p["relation"] == "round_lead" and p["investor_id"] in iidx})
         r_rows.append([cidx[r["company_id"]], _iso(r["date"]), r["amount"], r["amount_kind"], stage_bucket(r["stage"]), r["amount_basis"],
                        invs, leads, int(bool(r["has_formd"])), int(bool(r["has_announcement"])),
-                       next((s["source_url"] for s in srcs if s["type"] == "round"), srcs[0]["source_url"] if srcs else None)])
+                       _shows(srcs, r["amount"])])
     # ---- grants ------------------------------------------------------------------------------------
     agencies = sorted({g["agency"] or "State of Texas" for g in grants})
     subtypes = sorted({g["subtype"] or "" for g in grants})

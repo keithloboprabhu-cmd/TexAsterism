@@ -43,7 +43,7 @@ test('a group survives its address, and a broken one is refused', () => {
 });
 
 test('a startup that left Texas is shown and never counted', () => {
-  const raw = JSON.parse(readFileSync(new URL('../../site/data/core.json', import.meta.url))), at = Object.fromEntries(raw.companies.cols.map((k, i) => [k, i])), out = raw.statuses.indexOf('moved_out'), rows = raw.companies.rows;
+  const raw = core, at = Object.fromEntries(raw.companies.cols.map((k, i) => [k, i])), out = raw.statuses.indexOf('moved_out'), rows = raw.companies.rows;
   assert.equal(raw.labels[3], 'LEFT_TEXAS');
   assert.ok(rows.some(r => r[at.label] === 3));
   assert.deepEqual(rows.filter(r => r[at.label] < 2 && (r[at.status] === out || r[at.moved_out])).map(r => r[at.id]), []);

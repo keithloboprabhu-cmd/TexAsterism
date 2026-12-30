@@ -1,0 +1,10 @@
+company_name,company_url,hq_city,hq_state,status,description,sector,first_investment_year,source_url,retrieved_at,extraction
+Take Command,https://www.takecommandhealth.com/,Dallas,TX,unknown,,,2023,https://www.edisonpartners.com/portfolio/takecommand,2026-12-29,ai_extracted
+LawnStarter,https://LawnStarter.com,Austin,TX,unknown,,,2019,https://www.edisonpartners.com/portfolio/lawnstarter,2026-12-29,ai_extracted
+MacroFab,https://macrofab.com,Houston,TX,unknown,,,2021,https://www.edisonpartners.com/portfolio/macrofab,2026-12-29,ai_extracted
+ClearJet,https://www.clearjet.com/,Austin,TX,unknown,,,2026,https://www.edisonpartners.com/portfolio/clearjet,2026-12-29,ai_extracted
+RapidDeploy,https://www.rapiddeploy.com/,Austin,TX,exited,,,2023,https://www.edisonpartners.com/portfolio/rapiddeploy,2026-12-29,ai_extracted
+Seismos,https://www.seismos.com/,Austin,TX,unknown,,,2024,https://www.edisonpartners.com/portfolio/seismos,2026-12-29,ai_extracted
+Solutions by Text,https://solutionsbytext.com/,Dallas,TX,unknown,,,2021,https://www.edisonpartners.com/portfolio/sbt,2026-12-29,ai_extracted
+Overhaul,https://over-haul.com,Austin,TX,unknown,,,2020,https://www.edisonpartners.com/portfolio/overhaul,2026-12-29,ai_extracted
+Slingshot Aerospace,https://slingshotaerospace.com/,,,unknown,,,2022,https://www.edisonpartners.com/portfolio/slingshotaerospace,2026-12-29,ai_extracted

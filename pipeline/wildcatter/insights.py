@@ -243,7 +243,7 @@ def load(con) -> Data:
                                      lat IS NOT NULL AS on_map
                               FROM analytics.company WHERE tracked"""):
         comps[c["company_id"]] = {"id": c["company_id"], "name": c["name"], "metro": c["metro"], "sector": (c["industries"] or [None])[0],
-                                  "headline": c["label"] != "UNCONFIRMED", "status": c["status"], "equity": c["equity_total"] or 0,
+                                  "headline": c["label"] in ("VERIFIED", "LIKELY"), "status": c["status"], "equity": c["equity_total"] or 0,
                                   "grants": c["grant_total"] or 0, "moved_out": bool(c["moved_out"]), "on_map": bool(c["on_map"])}
     for cid, tag in blind_sectors(con, comps).items():
         comps[cid]["sector_blind"] = tag

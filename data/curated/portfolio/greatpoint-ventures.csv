@@ -1,0 +1,4 @@
+company_name,company_url,hq_city,hq_state,status,description,sector,first_investment_year,source_url,retrieved_at,extraction
+Spot,http://getspot.com,,,unknown,,,,https://www.gpv.com/companies,2026-12-29,ai_extracted
+ZenBusiness,https://www.zenbusiness.com/,,,unknown,,,,https://www.gpv.com/companies,2026-12-29,ai_extracted
+RapidDeploy,https://www.rapiddeploy.com/,,,unknown,,,,https://www.gpv.com/companies,2026-12-29,ai_extracted

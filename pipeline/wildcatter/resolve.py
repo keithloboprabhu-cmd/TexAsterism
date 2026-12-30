@@ -75,6 +75,13 @@ def added_sources() -> set[str]:
     return set(p.read_text().split()) if p.exists() else set()
 
 
+def late_sources() -> set[str]:
+    """Checked batches collected after the site had its page addresses. They count like any source, but the
+    earlier sources keep the company's name (so its address does not move) and its match score."""
+    p = config.CURATED / "late_sources.txt"
+    return set(p.read_text().split()) if p.exists() else set()
+
+
 def load_company_aliases() -> dict[str, str]:
     """Hand-checked renames that no rule could infer (Firefly Research -> Firefly Aerospace)."""
     p = config.CURATED / "company_aliases.csv"
@@ -324,6 +331,8 @@ def pretty_name(name: str) -> str:
         toks.pop()
         if toks and toks[-1].endswith(","):
             toks[-1] = toks[-1].rstrip(",")
+    if len(toks) == 2 and toks[0].lower() == "the" and len(s.split(" ")) > 2:      # The Embryo Corporation is not The Embryo
+        toks = s.split(" ")
     s = " ".join(toks).strip(" ,")
     letters = [c for c in s if c.isalpha()]
     if letters and (sum(c.isupper() for c in letters) / len(letters) > 0.85 and len(letters) > 4):
@@ -368,7 +377,7 @@ def run(con, kind: str = "company") -> dict:
         groups[root].append(r)
     fam = dict(zip(df["mention_id"], df["family"]))
     rows, used = [], {}
-    added = added_sources()
+    added = added_sources() | late_sources()
     core_of = lambda ms: ([m for m in ms if m["source"] not in added and m["family"] != "company_site"]      # noqa: E731
                           or [m for m in ms if m["family"] != "company_site"] or ms)
     # earlier companies name themselves first, so their page addresses do not move

@@ -503,7 +503,7 @@ export function apply(parsed, D) {
   const f = parsed.filters || parsed, today = D.meta.as_of, S = k => f[k] && new Set(f[k]), win = f.date || {}, total = (a, g) => a.reduce((t, x) => t + (g(x) || 0), 0);
   const metros = S('metros'), cities = S('cities'), inds = S('inds'), stages = S('stages'), kinds = S('kinds');
   const inWin = d => d == null ? !f.date : d <= today && (!win.from || d >= win.from) && (!win.to || d <= win.to);
-  const conf = { verified: c => c.label === 0, all: () => true, unconfirmed: c => c.label === 2 }[f.conf] || (c => c.label < 2);
+  const conf = { verified: c => c.label === 0, all: () => true, unconfirmed: c => c.label === 2 }[f.conf] || (c => c.label < 2 || (c.label === 3 && f.status?.includes('moved_out')));
   const idx = new Map(D.investors.map(v => [v.id, v.i])), at = id => idx.has(id) ? idx.get(id) : -1;
   const range = (r, x) => x != null && (r.over == null || x > r.over) && (r.min == null || x >= r.min) && (r.under == null || x < r.under) && (r.max == null || x <= r.max);
   const is = (v, t) => t === 'tx' ? !!v.tx : t === 'outside' ? !v.tx && v.region !== 'Unknown' : t.startsWith('region:') ? v.region === t.slice(7) : t.startsWith('metro:') ? !!v.tx && v.metroKey === t.slice(6) : !!v.tx && v.city === t.slice(5);
@@ -541,7 +541,7 @@ export function apply(parsed, D) {
       if ((l.year != null && (l.year > y || l.year < y0 || l.year > y1)) || (stages && !(l.roundRow && stages.has(l.roundRow.stage))) || !match(l.co)) continue;
       const h = hit.get(l.inv) || hit.set(l.inv, { cos: new Set(), last: 0 }).get(l.inv); h.cos.add(l.co); h.last = Math.max(h.last, l.year || 0);
     }
-    rows = D.investors.filter(v => (!f.vfrom || f.vfrom.some(t => is(v, t))) && (!f.types || f.types.includes(v.typeName)) && (!side || hit.has(v)));
+    rows = D.investors.filter(v => (!D.moment || v.links.length) && (!f.vfrom || f.vfrom.some(t => is(v, t))) && (!f.types || f.types.includes(v.typeName)) && (!side || hit.has(v)));
     rows = sort(rows, v => hit.get(v)?.cos.size, v => hit.get(v)?.last || '', v => v.name);
   } else rows = sort(D.companies.filter(match), c => match(c).raised, c => match(c).last, c => c.name);
   const out = f.limit ? rows.slice(0, f.limit) : rows; out.matched = rows.length; return out;

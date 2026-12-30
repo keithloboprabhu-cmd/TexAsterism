@@ -6,7 +6,7 @@
 --compare adds the values measured before any correction (ops/truth/facts-before.json, commit a5f1b4b).
 
 "Tracked startups" here are the ones the site counts in its headline: tracked, placed in Texas, and labelled
-VERIFIED or LIKELY (UNCONFIRMED ones are shown on the site but never in a headline number).
+VERIFIED or LIKELY (UNCONFIRMED and LEFT_TEXAS ones are shown but never in a headline number).
 Every line below is the exact expression that produced its number.
 """
 import json
@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 core = json.loads((ROOT / "site/data/core.json").read_text())
 T = {k: [dict(zip(v["cols"], r)) for r in v["rows"]] for k, v in core.items() if isinstance(v, dict) and "cols" in v}
 C, R, L, I = T["companies"], T["rounds"], T["links"], T["investors"]
-head = {i for i, c in enumerate(C) if c["label"] < 2}            # label 0 VERIFIED, 1 LIKELY, 2 UNCONFIRMED
+head = {i for i, c in enumerate(C) if c["label"] < 2}            # label 0 VERIFIED, 1 LIKELY, 2 UNCONFIRMED, 3 LEFT_TEXAS
 HR = [r for r in R if r["c"] in head]                               # rounds of headline startups
 EQ = [r for r in HR if r["kind"] in ("equity", "undisclosed", "mixed")]   # equity-like, the site's "rounds"
 Y0 = core["meta"]["start_year"]
@@ -66,8 +66,8 @@ FACTS = [
      "sum(r['amount'] for r in HR if r['kind'] == 'mixed' and r['amount'] and dated(r) and int(r['date'][:4]) >= Y0)",
      lambda: sum(r["amount"] for r in HR if r["kind"] == "mixed" and r["amount"] and dated(r) and int(r["date"][:4]) >= Y0)),
     ("total tracked equity in the database, dated or not",
-     "SELECT sum(r.amount) FROM analytics.round r JOIN analytics.company c USING (company_id) WHERE c.tracked AND c.lat IS NOT NULL AND c.label <> 'UNCONFIRMED' AND r.amount_kind = 'equity'",
-     lambda: con.execute("SELECT sum(r.amount) FROM analytics.round r JOIN analytics.company c USING (company_id) WHERE c.tracked AND c.lat IS NOT NULL AND c.label <> 'UNCONFIRMED' AND r.amount_kind = 'equity'").fetchone()[0]),
+     "SELECT sum(r.amount) FROM analytics.round r JOIN analytics.company c USING (company_id) WHERE c.tracked AND c.lat IS NOT NULL AND c.label IN ('VERIFIED', 'LIKELY') AND r.amount_kind = 'equity'",
+     lambda: con.execute("SELECT sum(r.amount) FROM analytics.round r JOIN analytics.company c USING (company_id) WHERE c.tracked AND c.lat IS NOT NULL AND c.label IN ('VERIFIED', 'LIKELY') AND r.amount_kind = 'equity'").fetchone()[0]),
 ]
 
 

@@ -1,0 +1,5 @@
+company_name,company_url,hq_city,hq_state,status,description,sector,first_investment_year,source_url,retrieved_at,extraction
+AmplifAI,https://www.amplifai.com/,,,active,,,2021,https://www.greycroft.com/portfolio/,2026-12-29,ai_extracted
+Handoff,https://www.handoff.ai/,,,active,,,2021,https://www.greycroft.com/portfolio/,2026-12-29,ai_extracted
+ZenBusiness,https://www.zenbusiness.com/,,,active,,,2017,https://www.greycroft.com/portfolio/,2026-12-29,ai_extracted
+Howdy,https://www.howdy.com/,,,active,,,2021,https://www.greycroft.com/portfolio/,2026-12-29,ai_extracted

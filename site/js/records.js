@@ -6,7 +6,7 @@ export const usd = n => { const a = Math.abs(n); return a >= 1e9 ? `$${(n / 1e9)
 let box, quiet = false, pushed = null, shownKey = null, SRC;
 
 // ---- the address of a list ---------------------------------------------------------------------------
-const split = () => { const [p, q] = location.hash.split('?'); return [p || '#/tonight', new URLSearchParams(q || '')]; };
+const split = () => { const [p, q] = location.hash.split('?'); return [p || '#/explore', new URLSearchParams(q || '')]; };
 const join = (p, q) => { const s = q.toString().replace(/%7C/g, '|').replace(/%2C/g, ',').replace(/%3A/g, ':'); return p + (s ? '?' + s : ''); };
 export const recKey = () => split()[1].get('rec');
 export function openRec(key) { const [p, q] = split(); if (q.get('rec') === key && box?.open) return; q.set('rec', key); location.hash = join(p, q); pushed = location.hash; }

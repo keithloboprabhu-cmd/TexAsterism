@@ -1,0 +1,9 @@
+company_name,company_url,hq_city,hq_state,status,description,sector,first_investment_year,source_url,retrieved_at,extraction
+Atmosphere,https://atmosphere.tv,Austin,TX,active,,,2020,https://www.valorep.com/atmosphere,2026-12-29,ai_extracted
+Base Power,https://www.basepowercompany.com/,Austin,TX,active,,,2024,https://www.valorep.com/base-power-company-profile,2026-12-29,ai_extracted
+Unchained,https://unchained.com,Austin,TX,active,,,2022,https://www.valorep.com/unchained-company-profile,2026-12-29,ai_extracted
+Aalo Atomics,,,,unknown,,,,https://www.valorep.com/portfolio,2026-12-29,ai_extracted
+Saronic,,,,unknown,,,,https://www.valorep.com/portfolio,2026-12-29,ai_extracted
+Solugen,,,,unknown,,,,https://www.valorep.com/portfolio,2026-12-29,ai_extracted
+Brassica,,,,unknown,,,,https://www.valorep.com/portfolio,2026-12-29,ai_extracted
+Slingshot Aerospace,,,,unknown,,,,https://www.valorep.com/portfolio,2026-12-29,ai_extracted

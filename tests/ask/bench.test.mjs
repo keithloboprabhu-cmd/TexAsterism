@@ -5,7 +5,7 @@ import { as_of, core, table } from './raw.mjs';
 const C = await import('../../site/js/core.js'); await C.load();
 const B = await import('../../site/js/bench.js');
 const cos = table('companies'), rounds = table('rounds'), inds = core.industries.map(i => i.key);
-const mine = (stage, ind, y0, y1) => { const out = []; for (const r of rounds) { const c = cos[r.c]; if (r.kind !== 'equity' || !r.amount || !r.date || r.date > as_of || c.label === 2 || r.stage !== stage) continue; const y = Number(r.date.slice(0, 4)); if (y < y0 || y > y1) continue; if (ind && !c.inds.includes(inds.indexOf(ind))) continue; out.push(r.amount); } return out.sort((a, b) => a - b); };
+const mine = (stage, ind, y0, y1) => { const out = []; for (const r of rounds) { const c = cos[r.c]; if (r.kind !== 'equity' || !r.amount || !r.date || r.date > as_of || c.label > 1 || r.stage !== stage) continue; const y = Number(r.date.slice(0, 4)); if (y < y0 || y > y1) continue; if (ind && !c.inds.includes(inds.indexOf(ind))) continue; out.push(r.amount); } return out.sort((a, b) => a - b); };
 // a median the long way: the middle one, or halfway between the two in the middle
 const mid = v => v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2;
 
@@ -40,4 +40,11 @@ test('a round is never compared with itself, and under 20 it is not placed', () 
 test('a group survives its address, and a broken one is refused', () => {
   const g = { stage: 'series-a', ind: 'any', from: '2023-01-01', to: '2025-12-31' }; assert.deepEqual(B.readGroup(B.groupKey(g)), g);
   for (const s of ['', 'unstated.any.2023-01-01.2025-12-31', 'seed.nope.2023-01-01.2025-12-31', 'seed.any.2025-01-01.2023-12-31', 'seed.any.x.y']) assert.equal(B.readGroup(s), null);
+});
+
+test('a startup that left Texas is shown and never counted', () => {
+  const raw = core, at = Object.fromEntries(raw.companies.cols.map((k, i) => [k, i])), out = raw.meta.vocab.statuses.indexOf('moved_out'), rows = raw.companies.rows;
+  assert.equal(raw.meta.vocab.labels[3], 'LEFT_TEXAS');
+  assert.ok(rows.some(r => r[at.label] === 3));
+  assert.deepEqual(rows.filter(r => r[at.label] < 2 && (r[at.status] === out || r[at.moved_out])).map(r => r[at.id]), []);
 });

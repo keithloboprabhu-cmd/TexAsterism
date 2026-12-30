@@ -57,6 +57,7 @@ Equity, debt, grants, contracts, fund raises and sale prices are kept apart. "Ra
 - **Verified:** two independent kinds of source place the headquarters in Texas.
 - **Likely:** one kind does.
 - **Unconfirmed:** something is inferred or weak. Kept out of headline numbers.
+- **Left Texas:** a page places the headquarters outside Texas now. Shown with that page, never counted. When only a newer filing or award address says so, the startup is Unconfirmed instead, because filing addresses were wrong for 7 of 29 companies tested.
 
 Where sources disagree, every value is kept in `analytics.conflict` with the rule that chose the one shown.
 

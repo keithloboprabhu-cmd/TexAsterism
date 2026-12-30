@@ -24,19 +24,15 @@ export function render(main) {
     const on = new Set(s.links.map(l => l.inv)), rows = D.investors.filter(v => (v.profiled || v.tx) && !Object.keys(sel.f || {}).length ? true : on.has(v)).filter(v => on.has(v) || v.tx);
     const n = new Map(), rd = new Map(), tot = new Map(), lastY = new Map();
     const seenR = new Set(); s.links.forEach(l => { if (!n.has(l.inv)) n.set(l.inv, new Set()); n.get(l.inv).add(l.co); if (l.roundRow) { const k = l.i + '|' + l.round; const kk = l.inv.id + l.round; if (!seenR.has(kk)) { seenR.add(kk); rd.set(l.inv, (rd.get(l.inv) || 0) + 1); tot.set(l.inv, (tot.get(l.inv) || 0) + (l.roundRow.amount || 0)); } } if (l.year && l.year <= D.maxYear) lastY.set(l.inv, Math.max(lastY.get(l.inv) || 0, l.year)); });
-    const tx = rows.filter(v => v.tx), out = rows.filter(v => !v.tx && v.region !== 'Unknown'), unk = rows.filter(v => v.region === 'Unknown');
-    page.innerHTML = head('Investors', 'Firms, angel groups, accelerators and funds with a sourced link to a tracked Texas startup, plus Texas-based investors.', '<input id="find" type="search" class="find" placeholder="Filter this list" aria-label="Filter this list">')
-      + '<nav class="ways" aria-label="More about investors"><a href="#/match">Find investors for a raise</a><a href="#/path">Trace a path between two</a><a href="#/funds">Funds that filed to raise</a><a href="#/programs">Program outcomes</a><a href="#/watch">Watchlist</a></nav>'
-      + kpis(open, [{ n: num(tx.length), l: 'based in Texas', open: () => openLedger('investors', tx, 'Texas-based investors') }, { n: num(out.length), l: 'based elsewhere', s: 'with a tracked Texas deal', open: () => openLedger('investors', out, 'Out-of-state investors with Texas deals') },
-        { n: num(unk.length), l: 'headquarters not known', s: 'named in news only', open: () => openLedger('investors', unk, 'Investors whose headquarters we could not source') }, { n: num(s.links.length), l: 'investor to startup links', open: () => openLedger('links', s.links, 'Investor to startup links') }])
-      + '<p class="note-box"><b>How to read the ranking.</b> “Startups” counts tracked Texas companies linked to the investor by its own portfolio page or by news of a round. Firms whose portfolio pages we read look bigger than firms we know only from news. “Size of rounds joined” is the full size of those rounds. It is not what the investor put in, which is almost never public.</p><div data-t></div>';
+    page.innerHTML = head('Investors', '', '<input id="find" type="search" class="find" placeholder="Filter this list" aria-label="Filter this list">')
+      + '<nav class="ways" aria-label="More about investors"><a href="#/match">Match a raise</a><a href="#/path">Path between two</a><a href="#/funds">New funds</a><a href="#/programs">Program outcomes</a><a href="#/watch">Watchlist</a></nav>' + '<div data-t></div>';
     const cols = [
       { label: 'Investor', val: v => v.name, html: v => `${invLink(v)}<div class="d meta">${esc([typeLabel[v.typeName], v.city].filter(Boolean).join(' · '))}</div>`, nw: true },
-      { label: 'About', val: v => v.desc || null, html: v => `<div class="d about" title="${esc(v.desc || '')}">${esc(v.desc || '')}</div>`, hide: true }, { label: 'Type', val: v => typeLabel[v.typeName], hide: true },
+      { label: 'Type', val: v => typeLabel[v.typeName], hide: true },
       { label: 'Based in', val: v => [v.city, v.state || v.country].filter(Boolean).join(', '), html: v => esc([v.city, v.state || v.country].filter(Boolean).join(', ')) || '<span class="muted">not known</span>', hide: true },
       { label: 'Startups', val: v => n.get(v)?.size || 0, num: true }, { label: 'Rounds joined', val: v => rd.get(v) || 0, num: true, hide: true, xl: true },
-      { label: 'Size of rounds joined', val: v => tot.get(v) || 0, html: v => tot.get(v) ? usd(tot.get(v)) : '', num: true, hide: true }, { label: 'Latest dated deal', val: v => lastY.get(v) || null, num: true, hide: true }];
-    wire(page, rows, cols, 4, 'investors', v => `${v.name} ${v.desc} ${v.city} ${v.sectors.join(' ')} ${v.stages.join(' ')}`);
+      { label: 'Total size of rounds joined', val: v => tot.get(v) || 0, html: v => tot.get(v) ? usd(tot.get(v)) : '', num: true, hide: true }, { label: 'Latest dated deal', val: v => lastY.get(v) || null, num: true, hide: true }];
+    wire(page, rows, cols, 3, 'investors', v => `${v.name} ${v.desc} ${v.city} ${v.sectors.join(' ')} ${v.stages.join(' ')}`);
   }
 }
 function wire(page, rows, cols, sort, name, text) {

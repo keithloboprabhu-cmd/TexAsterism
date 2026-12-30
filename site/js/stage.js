@@ -53,7 +53,7 @@ function targets() {
       if (S.quiet) { const [qx, qy, qw, qh] = S.quiet, d = Math.max(qx - x, x - qx - qw, qy - y, y - qy - qh); a *= clamp(d / 40, lit && on ? .16 : .1, 1); if (d < 0) s.hush = true; else s.hush = false; } else s.hush = false;
       if (S.year && !S.year(s)) a = 0;
     }
-    s.x1 = x; s.y1 = y; s.a1 = hid ? 0 : a; s.r1 = lit && on && !p ? r * (S.boost ?? 1.12) : lit && !on && !p ? .8 + (r - .8) * .4 : r; s.on = on; s.put = !!p;
+    s.x1 = x; s.y1 = y; s.a1 = hid ? 0 : a; s.r1 = lit && on && !p ? r * (S.boost ?? 1.12) : lit && !on && !p ? .8 + (r - .8) * .4 : r; s.on = on; s.put = !!p; s.e1 = S.eq ? S.eq(s) : s.eq; s.g1 = S.gone ? S.gone(s) : s.gone;
   }
 }
 const figs = () => { const f = T.scene.figures; T.figs = typeof f === 'function' ? f() : f || null; T.figs?.forEach(x => { x.edges = null; }); };
@@ -81,10 +81,10 @@ function at(s, t) {
 }
 // ---- the Milky Way: the density of the stars themselves -------------------------------------------------
 function haze() {
-  const S = T.scene, W = T.W, H = T.H, q = 6, w = Math.ceil(W / q) + 1, h = Math.ceil(H / q) + 1; let f = new Float32Array(w * h), n = 0;
-  for (const s of SKY.stars) { if (s.a1 < .02 || s.put) continue; const x = s.x1 / q, y = s.y1 / q, i = x | 0, j = y | 0; if (i < 0 || j < 0 || i >= w - 1 || j >= h - 1) continue; const k = (s.eq > 0 ? 1 : .3) * (S.lit && !s.on ? (S.faintHaze ?? .8) : 1), a = x - i, b = y - j; n++; f[j * w + i] += k * (1 - a) * (1 - b); f[j * w + i + 1] += k * a * (1 - b); f[(j + 1) * w + i] += k * (1 - a) * b; f[(j + 1) * w + i + 1] += k * a * b; }
+  const S = T.scene, z = S.quick ? 3 : 1, w = Math.ceil(T.W / 6) + 1, h = Math.ceil(T.H / 6) + 1, W = Math.ceil(T.W / z), H = Math.ceil(T.H / z), q = 6 / z; let f = new Float32Array(w * h), n = 0;
+  for (const s of SKY.stars) { if (s.a1 < .02 || s.put) continue; const x = s.x1 / 6, y = s.y1 / 6, i = x | 0, j = y | 0; if (i < 0 || j < 0 || i >= w - 1 || j >= h - 1) continue; const k = (s.e1 > 0 ? 1 : .3) * (S.lit && !s.on ? (S.faintHaze ?? .8) : 1), a = x - i, b = y - j; n++; f[j * w + i] += k * (1 - a) * (1 - b); f[j * w + i + 1] += k * a * (1 - b); f[(j + 1) * w + i] += k * (1 - a) * b; f[(j + 1) * w + i + 1] += k * a * b; }
   if (n < 40) return null;
-  const R = Math.max(3, Math.round(Math.min(W, H) / 150)), blur = (src, dx, dy) => { const out = new Float32Array(w * h), N = dx ? h : w, M = dx ? w : h, st = dx ? 1 : w, ln = dx ? w : 1; for (let a = 0; a < N; a++) { let acc = 0; const o = a * ln; for (let b = -R; b < M; b++) { if (b + R < M) acc += src[o + (b + R) * st]; if (b - R - 1 >= 0) acc -= src[o + (b - R - 1) * st]; if (b >= 0) out[o + b * st] = acc / (2 * R + 1); } } return out; };
+  const R = Math.max(3, Math.round(Math.min(T.W, T.H) / 150)), blur = (src, dx, dy) => { const out = new Float32Array(w * h), N = dx ? h : w, M = dx ? w : h, st = dx ? 1 : w, ln = dx ? w : 1; for (let a = 0; a < N; a++) { let acc = 0; const o = a * ln; for (let b = -R; b < M; b++) { if (b + R < M) acc += src[o + (b + R) * st]; if (b - R - 1 >= 0) acc -= src[o + (b - R - 1) * st]; if (b >= 0) out[o + b * st] = acc / (2 * R + 1); } } return out; };
   for (let k = 0; k < 3; k++) f = blur(blur(f, 1, 0), 0, 1);
   let top = 0; for (const v of f) if (v > top) top = v; top = Math.max(top, .02);
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d'), im = c.createImageData(W, H), d = im.data, A = rgb(C('--mw-1')), B = rgb(C('--mw-2')), D = rgb(C('--mw-3')), dark = T.dark;
@@ -115,11 +115,11 @@ function star(s, q) {
   const col = inkOf(s);
   if (T.dark) {
     g.globalAlpha = clamp(q.a, 0, 1); const heat = q.a > .72 ? .95 : q.a > .4 ? .45 : 0, z = q.r * 4.6;
-    if (s.gone) { g.strokeStyle = col; g.lineWidth = 1.1; g.beginPath(); g.arc(q.x, q.y, q.r + 1.1, 0, TAU); g.stroke(); } else g.drawImage(sprite(col, heat), q.x - z, q.y - z, z * 2, z * 2);
+    const gone = s.g1 ?? s.gone; if (gone) { g.strokeStyle = col; g.lineWidth = 1.1; g.beginPath(); g.arc(q.x, q.y, q.r + 1.1, 0, TAU); g.stroke(); } else g.drawImage(sprite(col, heat), q.x - z, q.y - z, z * 2, z * 2);
   } else {                                      // ink on paper: older facts print lighter, and every disc keeps a hairline of paper round it
-    const a = clamp(q.a, 0, 1); if (a < .03) return; const paper = C('--bg'), c = mix(paper, col, Math.min(1, .16 + a * .92)), r = q.r * 1.04; g.globalAlpha = Math.min(1, a * 8);
-    g.beginPath(); g.arc(q.x, q.y, r + (s.gone ? 1 : .1), 0, TAU);
-    if (s.gone) { g.fillStyle = paper; g.fill(); g.strokeStyle = c; g.lineWidth = 1.1; g.stroke(); } else { g.fillStyle = c; g.fill(); if (q.r > 1.2 && a > .5) { g.strokeStyle = paper; g.lineWidth = .7; g.stroke(); } }
+    const a = clamp(q.a, 0, 1); if (a < .03) return; const paper = C('--bg'), c = mix(paper, col, Math.min(1, .16 + a * .92)), r = q.r * 1.04, gone = s.g1 ?? s.gone; g.globalAlpha = Math.min(1, a * 8);
+    g.beginPath(); g.arc(q.x, q.y, r + (gone ? 1 : .1), 0, TAU);
+    if (gone) { g.fillStyle = paper; g.fill(); g.strokeStyle = c; g.lineWidth = 1.1; g.stroke(); } else { g.fillStyle = c; g.fill(); if (q.r > 1.2 && a > .5) { g.strokeStyle = paper; g.lineWidth = .7; g.stroke(); } }
   }
 }
 function diamond(x, y, r, color, a, hollow) { g.globalAlpha = a; g.beginPath(); g.moveTo(x, y - r); g.lineTo(x + r, y); g.lineTo(x, y + r); g.lineTo(x - r, y); g.closePath(); if (hollow) { g.strokeStyle = color; g.lineWidth = 1; g.stroke(); } else { g.fillStyle = color; g.fill(); } }
@@ -136,10 +136,10 @@ function edges(pts) {
 }
 // A figure is drawn only when it can be read: few enough stars, and not so close that lines run together.
 export function readable(ns, x = s => s.x1) {
-  const small = T.W < 700, pts = ns.filter(s => s.eq > 0), cap = small ? 40 : 64; if (pts.length < 2 || pts.length > cap) return false; const d = tree(pts).map(([a, b]) => Math.hypot(a.x1 - b.x1, a.y1 - b.y1)).sort((a, b) => a - b); return d[d.length >> 1] >= (small ? 6 : 10);
+  const small = T.W < 700, pts = ns.filter(s => (s.e1 ?? s.eq) > 0), cap = small ? 40 : 64; if (pts.length < 2 || pts.length > cap) return false; const d = tree(pts).map(([a, b]) => Math.hypot(a.x1 - b.x1, a.y1 - b.y1)).sort((a, b) => a - b); return d[d.length >> 1] >= (small ? 6 : 10);
 }
 function figure(f, grow) {
-  const pts = f.pts.filter(s => s.a1 > .02 && (s.eq > 0 || f.all)); if (pts.length < 2) return; g.strokeStyle = C(f.color || '--flare'); g.globalAlpha = T.dark ? .5 : .75; g.lineWidth = 1; g.beginPath();
+  const pts = f.pts.filter(s => s.a1 > .02 && ((s.e1 ?? s.eq) > 0 || f.all)); if (pts.length < 2) return; g.strokeStyle = C(f.color || '--flare'); g.globalAlpha = T.dark ? .5 : .75; g.lineWidth = 1; g.beginPath();
   for (const [a, b] of f.edges ||= edges(pts)) { const dx = b.x1 - a.x1, dy = b.y1 - a.y1, d = Math.hypot(dx, dy), s = a.r1 + 4, e = d - b.r1 - 4; if (e - s < 2) continue; T.segs.push([a.x1, a.y1, b.x1, b.y1]); const t = s + (e - s) * grow; g.moveTo(a.x1 + dx * s / d, a.y1 + dy * s / d); g.lineTo(a.x1 + dx * t / d, a.y1 + dy * t / d); } g.stroke(); g.globalAlpha = 1;
 }
 // ---- painting ----------------------------------------------------------------------------------------
@@ -189,7 +189,7 @@ function names() {
   const S = T.scene; T.named = []; T.taken = []; if (!S.names) return; const max = S.names === true ? (T.W < 700 ? 6 : 14) : S.names, r = box(), taken = (S.quiet ? [[S.quiet[0], S.quiet[1], S.quiet[0] + S.quiet[2], S.quiet[1] + S.quiet[3]]] : []).concat(S.avoid || []), size = 12.5; g.font = `500 ${size}px ${FONT}`;
   const near = new Map(), key = (x, y) => (x >> 5) + ',' + (y >> 5); for (const s of SKY.stars) if (s.a > .3) { const k = key(s.x, s.y); (near.get(k) || near.set(k, []).get(k)).push(s); }
   const busy = b => { let n = 0; for (let i = b[0] >> 5; i <= b[2] >> 5; i++) for (let j = b[1] >> 5; j <= b[3] >> 5; j++) for (const s of near.get(i + ',' + j) || []) if (s.x + s.r > b[0] && s.x - s.r < b[2] && s.y + s.r > b[1] && s.y - s.r < b[3]) n++; return n; };
-  let list = SKY.stars.filter(s => s.a > .25 && s.x > r.l && s.x < r.r && s.y > r.t - 10 && s.y < r.b && (!S.lit || s.on) && !s.put); if (S.lit && list.length > 400) list = list.filter(s => s.eq > 0); list.sort((a, b) => (S.eq ? S.eq(b) - S.eq(a) : b.eq - a.eq));
+  let list = SKY.stars.filter(s => s.a > .25 && s.x > r.l && s.x < r.r && s.y > r.t - 10 && s.y < r.b && (!S.lit || s.on) && !s.put); if (S.lit && list.length > 400) list = list.filter(s => s.e1 > 0); list.sort((a, b) => (S.eq ? S.eq(b) - S.eq(a) : b.eq - a.eq));
   for (const s of list.slice(0, 500)) {
     if (T.named.length >= max) break; const w = g.measureText(s.name).width; if (w > 220) continue; const o = s === S.picked ? Math.max(6, s.r + 5) + 13 : s.r + 6, spots = [[s.x + o, s.y], [s.x - o - w, s.y], [s.x - w / 2, s.y - o - 7], [s.x - w / 2, s.y + o + 7]];
     for (const [x, y, free] of [...spots.map(p => [...p, 1]), ...spots]) { const b = [x - 2, y - 8, x + w + 2, y + 8]; if (b[0] < 6 || b[2] > r.r - 2 || b[1] < 4 || taken.some(q => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]) || busy(b) || (free && crossed(b))) continue; taken.push([b[0] - 6, b[1] - 3, b[2] + 6, b[3] + 3]); text(s.name, x, y, { size, weight: 500, color: '--ink-2', halo: !free && crossed(b) }); T.named.push(s); break; }

@@ -114,6 +114,31 @@ def check_not_same(path: Path):
 check_not_same(CUR / "company_not_same.csv")
 
 
+def check_investor_hq(path: Path):
+    """investors/hq.csv: one place per investor, never without one, and always with the words or the filing it rests on."""
+    if not path.exists():
+        return
+    seen = set()
+    with path.open(newline="", encoding="utf-8") as fh:
+        for i, row in enumerate(csv.DictReader(fh), start=2):
+            where, st, co = f"{path.relative_to(ROOT)}:{i}", row["hq_state"], row["hq_country"]
+            if row["slug"] in seen or row["name"].lower() in seen:
+                errors.append(f"{where}: investor listed twice")
+            seen |= {row["slug"], row["name"].lower()}
+            if not co or not (row["hq_city"] or st):
+                errors.append(f"{where}: needs a country and a city or state; leave an unplaced investor out")
+            if (co == "US") != bool(re.match(r"^[A-Z]{2}$", st)):
+                errors.append(f"{where}: a U.S. place needs its two-letter state, and only a U.S. place has one")
+            how = re.match(r"^(own site|Form ADV|Form D): .{15,}", row["notes"])
+            if not how:
+                errors.append(f"{where}: notes must start 'own site: ', 'Form ADV: ' or 'Form D: ' and say what the source shows")
+            elif (how.group(1) == "own site") == ("sec.gov" in row["source_url"]):
+                errors.append(f"{where}: notes name another kind of source than source_url")
+
+
+check_investor_hq(CUR / "investors" / "hq.csv")
+
+
 def check_decisions(path: Path):
     """round_decisions.csv: which records are (or are not) the same money, each with a reason a reader can check."""
     want = "company,a,b,verdict,reason,source_url,decided_on".split(",")

@@ -23,6 +23,8 @@ from .kinds import hold_back, listing_of, load_labels, load_listings, load_suppo
 from .names import normalize_name
 from .resolve import added_sources
 from .rounds import event_ref, load_decisions, reconcile
+from .sources.adv import LANDING as ADV_URL, lookup as adv_lookup, match_key
+from .sources.curated import investor_places
 from .startup import IMPLIES_TEXAS, evaluate, program_signal
 
 BASIS_RANK = {"stated_hq": 0, "listing": 1, "award_address": 2, "filing_address": 3}
@@ -134,6 +136,24 @@ def profile_totals(rounds: list[dict]) -> dict:
     add = lambda rs, dated: sum(r["amount"] or 0 for r in rs if bool(r["date"]) == dated)  # noqa: E731
     return {"equity_total": add(equity, True), "unstated_total": add(unstated, True),
             "undated_equity": add(equity, False), "undated_unstated": add(unstated, False)}
+
+
+def investor_place(ms: list[dict], hq_rows: dict[str, dict], adv: dict[str, dict]) -> tuple:
+    """(city, state, country, basis, source link) of one investor: its profile, then hq.csv, then the adviser register by name."""
+    profs = [m for m in ms if m["source"] == "investor_list"]
+    for m in profs:              # two profiles of one firm: the one that gives a place speaks
+        if m["city"] or m["state"]:
+            return m["city"], m["state"], m["country"], "own_site", m["source_url"]
+    names = list(dict.fromkeys(m["name"] for m in ms))
+    row = next((hq_rows[k] for k in map(normalize_name, names) if k in hq_rows), None)
+    if row:
+        return (row["hq_city"] or None, row["hq_state"] or None, row["hq_country"],
+                "form_d" if "sec.gov/Archives" in row["source_url"] else "form_adv" if "sec.gov" in row["source_url"] else "own_site", row["source_url"])
+    hit = next((adv[k] for k in map(match_key, names) if k in adv), None)
+    if hit:
+        us = (hit["country"] or "").lower().startswith("united states")
+        return str(hit["city"]).title(), hit["state"] if us else None, "US" if us else (hit["country"] or "").title() or None, "form_adv", ADV_URL
+    return None, None, profs[0]["country"] if profs else None, None, None
 
 
 def build(con) -> dict:
@@ -456,22 +476,14 @@ def build(con) -> dict:
     comp_by_id = {c["company_id"]: c for c in companies}
     # ---- investors -----------------------------------------------------------------------------------
     investors, participations = [], []
-    from .sources.adv import LANDING as ADV_URL, lookup as adv_lookup, match_key
-    adv = adv_lookup()
+    adv, hq_rows = adv_lookup(), investor_places()
     for (kind, iid), mids in sorted(members.items()):
         if kind != "investor":
             continue
         ms = [mentions[i] for i in sorted(mids)]
         prof = next((m for m in ms if m["source"] == "investor_list"), None)
         x = prof["extra"] if prof else {}
-        city, state, country = (prof["city"], prof["state"], prof["country"]) if prof else (None, None, None)
-        hq_basis, hq_url = ("own_site", prof["source_url"]) if prof and (city or state) else (None, None)
-        if not (city or state):
-            hit = next((adv[k] for k in dict.fromkeys(match_key(m["name"]) for m in ms) if k in adv), None)
-            if hit:
-                country = "US" if (hit["country"] or "").lower().startswith("united states") else (hit["country"] or "").title() or None
-                city, state = str(hit["city"]).title(), hit["state"] if country == "US" else None
-                hq_basis, hq_url = "form_adv", ADV_URL
+        city, state, country, hq_basis, hq_url = investor_place(ms, hq_rows, adv)
         st = (state or "").upper()
         region = geo.region_of(city, st, country) if (st or country) else "Unknown"
         pt, metro = None, None

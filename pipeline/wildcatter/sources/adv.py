@@ -80,6 +80,9 @@ def lookup() -> dict[str, dict]:
             k = match_key(nm)
             if len(k) < 4:
                 continue
+            if not r["city"]:        # the SEC withholds an office that is also a home: the firm is listed, its place is not
+                out[k] = None
+                continue
             hq = (str(r["city"]).title(), r["state"], r["country"])
             prev = out.get(k)
             if k in out and prev is None:

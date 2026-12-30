@@ -74,6 +74,17 @@ def investor_names(s: str) -> list[str]:
     return [x for x in split_names(s) if not NOT_INVESTORS.match(x)]
 
 
+INVESTOR_HQ = CUR / "investors" / "hq.csv"
+
+
+def investor_places(path: Path = INVESTOR_HQ) -> dict[str, dict]:
+    """Normalised investor name -> the row of hq.csv that says where it is based.
+
+    hq.csv has the columns of the other investor files, but it only answers one question about investors that are
+    already on record (named in a round or on a page), so it adds no investor, no profile and no spelling."""
+    return {normalize_name(r["name"]): r for r in _rows(path)} if path.exists() else {}
+
+
 def load(con) -> dict:
     from ..db import reset_source
     for prefix in ("investor_list", "portfolio:", "program:", "program_index", "news:", "newsinv", "exits:", "state:"):
@@ -86,6 +97,8 @@ def load(con) -> dict:
     # --- investors -------------------------------------------------------------
     inv_slugs = {}
     for f in sorted((CUR / "investors").glob("*.csv")):
+        if f == INVESTOR_HQ:
+            continue
         for r in _rows(f):
             mid = f"investor_list:{r['slug']}"
             inv_slugs[r["slug"]] = mid

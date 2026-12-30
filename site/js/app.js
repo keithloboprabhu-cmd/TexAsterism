@@ -1,5 +1,6 @@
 // Shell: three destinations, the router, the theme and the command box. The first screen loads only what the sky
 // needs; core.json (every record) follows once it is drawn, or at once when a page needs it.
+import { forward } from './forward.js';
 const $ = s => document.querySelector(s);
 const DEST = [['explore', 'Explore'], ['investors', 'Investors'], ['issues', 'Issues']];
 // Where every older page lives now. Each keeps its own address.
@@ -36,7 +37,7 @@ async function route() {
   if (view === 'explore' && !current && !window.__wc) dawn(me);
   const week = view === 'issues'; if (!week) await core(); if (me !== token) return;       // a week needs only its own small file
   let o = null; const legacy = !NEW.has(view); if (legacy || view === 'investors') o = await old(); if (me !== token) return;
-  const C = week ? null : await core(); if (C) { C.readFilters(q); C.invalidate(); }
+  const C = week ? null : await core(); if (C) { const to = await forward(C.D, location.hash); if (me !== token) return; if (to) { history.replaceState(null, '', to); return route(); } C.readFilters(q); C.invalidate(); }
   const sub = $('#sub'), items = SUB[dest]; sub.hidden = !(items && view !== 'startup' && (legacy || dest === 'issues')); $('#filters').hidden = !legacy; if (!sub.hidden) { $('#subnav').innerHTML = items.map(([k, l]) => `<a href="${C && k !== 'issues' ? C.href(k) : '#/' + k}" ${k === view || (view === 'story' && k === 'stories') ? 'aria-current="page"' : ''}>${l}</a>`).join(''); if (legacy) o.f.filterBar({ startup: 'about', story: 'stories' }[view] || view, setFilters); }
   const key = view + '/' + (view === 'explore' || view === 'insights' ? '' : id || ''), mod = await import(`./views/${FILE[view] || view}.js`); if (me !== token) return;
   const main = $('#main'); if (current?.key === key && current.mod.update) { current.mod.update(main, id, q); return; }

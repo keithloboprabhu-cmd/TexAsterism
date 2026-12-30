@@ -48,8 +48,8 @@ Among tracked startups that raised equity since 2015, Form D shows 1,567, news s
 | el-paso | 3 | 13 | 7 |
 | waco | 1 | 8 | 4 |
 | permian | 1 | 5 | 5 |
-| killeen-temple | 0 | 8 | 1 |
 | corpus-christi | 1 | 4 | 4 |
+| killeen-temple | 0 | 8 | 1 |
 | east-texas | 0 | 3 | 3 |
 | abilene | 0 | 3 | 3 |
 | amarillo | 0 | 3 | 2 |

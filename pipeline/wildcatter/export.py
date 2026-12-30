@@ -21,6 +21,26 @@ from . import config, geo
 from .build import _records
 from .classify import TAXONOMY
 
+def moved_ids(here: dict[str, set[str]], path=None) -> dict[str, dict[str, str]]:
+    """Old address -> current one, for records that were joined to another (data/moved_ids.csv, written by tools/old_links.py).
+    A chain is followed to its end; an address that has a record of its own, or leads nowhere, is left out."""
+    path, out = path or config.DATA / "moved_ids.csv", {}
+    if not path.exists():
+        return {"startup": {}, "investor": {}}
+    with path.open(newline="", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    for kind, ids in here.items():
+        step, out[kind] = {r["old"]: r["new"] for r in rows if r["kind"] == kind}, {}
+        for old in step:
+            new, seen = step[old], {old}
+            while new not in ids and new in step and new not in seen:
+                seen.add(new)
+                new = step[new]
+            if old not in ids and new in ids:
+                out[kind][old] = new
+    return out
+
+
 def live_site(url: str | None, lapsed: dict | None = None) -> str | None:
     """The web address to show, or None when the domain has lapsed and now shows someone else's (often gambling) page."""
     if not url:
@@ -314,6 +334,7 @@ def export(con) -> dict:
                   "rows": [[cidx[x["company_id"]], x["exit_type"], _iso(x["date"]), x["amount"], x["label"], x["source_url"]] for x in exits if x["company_id"] in cidx]},
     }
     (out / "core.json").write_text(json.dumps(core, separators=(",", ":"), default=str))
+    (out / "moved.json").write_text(json.dumps(moved_ids({"startup": {r[0] for r in c_rows}, "investor": {r[0] for r in i_rows}}), separators=(",", ":"), sort_keys=True))
     return {"companies": len(c_rows), "investors": len(i_rows), "rounds": len(r_rows), "grants": len(g_rows), "links": len(l_rows),
             "core_bytes": (out / "core.json").stat().st_size, "shards": len(shards)}
 

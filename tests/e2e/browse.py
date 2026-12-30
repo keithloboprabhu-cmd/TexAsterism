@@ -171,6 +171,12 @@ with sync_playwright() as p:
     page = ctx.new_page()
     watch(page, "use")
     plain = lambda t: " ".join(t.replace("\u00a0", " ").split())
+    moved = json.loads((SITE / "data" / "moved.json").read_text())      # a link to a record that was joined to another
+    for kind in ("startup", "investor"):
+        was, now = next(iter(moved[kind].items()))
+        page.goto(f"{BASE}#/{kind}/{was}")
+        page.wait_for_function("h => location.hash === h", arg=f"#/{kind}/{now}")
+        page.wait_for_selector("h1")
     page.goto(BASE)
     page.wait_for_function(READY, timeout=40000)
     c = ins["counts"]

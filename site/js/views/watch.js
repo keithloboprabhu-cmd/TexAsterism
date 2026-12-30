@@ -4,7 +4,8 @@ import { D, day, esc, indName, num } from '../core.js';
 import { SKY, loadSky } from '../sky.js';
 import { fullCam, stage, starTip } from '../stage.js';
 import { bare, openRec, recKey, records, shut } from '../records.js';
-import { drop, has, kept } from '../star.js';
+import { renew } from '../forward.js';
+import { drop, has, kept, load, save } from '../star.js';
 import { add, changes, current, find, fromLink, sinceText, toLink } from '../watch.js';
 
 let root, list = [], shared = false, was = '', open = {};
@@ -31,7 +32,7 @@ async function carry(btn) {
   let ok = false; try { await navigator.clipboard.writeText(text); ok = true; } catch { /* selected instead */ } if (!box.isConnected) return; ta.focus({ preventScroll: true }); ta.select(); box.querySelector('p').textContent = ok ? 'Copied. The link holds the names and today’s data date; opened later, it shows what has been dated since.' : 'Selected below. Copy it with Ctrl C, or Cmd C on a Mac.';
 }
 export async function render(main, id, q) {
-  await loadSky(); shared = fromLink(q) ? new URLSearchParams(q) : false; was = bare(); document.title = 'Watchlist · Asterism';
+  await loadSky(); const now = await renew(D, load()); if (now) save(now); shared = fromLink(q) ? new URLSearchParams(q) : false; was = bare(); document.title = 'Watchlist · Asterism';
   main.innerHTML = '<article class="dossier watch"><header class="dhead"><div class="sheet"></div><div class="who"></div><p class="figcap"></p></header><div class="dbody"></div></article>'; root = main.firstElementChild;
   root.onclick = e => { const t = e.target.closest('button'); if (!t) return; if (t.dataset.rec) openRec(t.dataset.rec); else if ('link' in t.dataset) carry(t); else if ('keep' in t.dataset) { add(list); location.hash = '#/watch'; } else if (t.dataset.drop) { const [k, ...r] = t.dataset.drop.split(':'); drop(k, r.join(':')); page(); root.querySelector('h1').focus({ preventScroll: true }); } };
   stage.mount(root.querySelector('.sheet'), 'The sky with the starred startups lit. The same names are listed below.'); page(); showRec();

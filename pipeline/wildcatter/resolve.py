@@ -64,7 +64,8 @@ def investor_states() -> dict[str, str]:
     for f in sorted((config.CURATED / "investors").glob("*.csv")):
         with f.open(newline="", encoding="utf-8") as fh:
             for r in csv.DictReader(fh):
-                out.setdefault(r["slug"], r["hq_state"] or "")
+                if not out.get(r["slug"]):          # a file that gives no place never hides one that does
+                    out[r["slug"]] = r["hq_state"] or ""
     return out
 
 

@@ -616,7 +616,10 @@ with sync_playwright() as p:
         page.wait_for_function("!location.hash.includes('rec=')")
     page.select_option('[data-f="turn"]', "first")
     page.wait_for_function("location.hash.includes('turn=first')")
-    check(page.locator(".flist li").count() == min(40, groups[2]), "the first funds alone are a different number")
+    try:                                   # the address changes before the list is drawn again
+        page.wait_for_function("n => document.querySelectorAll('.flist li').length === n", arg=min(40, groups[2]), timeout=5000)
+    except Exception:
+        check(False, f"the first funds alone are {page.locator('.flist li').count()}, not {min(40, groups[2])}")
     page.click(".funds .acts a >> text=Program outcomes")
     page.wait_for_selector(".plist li")
     MC, MR = core["memberships"]["cols"], core["memberships"]["rows"]

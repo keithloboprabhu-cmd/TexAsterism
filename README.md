@@ -8,7 +8,7 @@ A dashboard of the Texas startup ecosystem, built only from public sources: who 
 
 Asterism (formerly Caprock and Wildcatter; the repository and Python package keep the old name). The front page is a night sky: every tracked startup is a star above the Texas horizon, placed west to east by metro and raised by the equity it has taken in, with filters for metro, industry, equity raised, date and investor above it. The same results show as a map, a table or round sizes. Tested findings sit under Issues, each with its counts, doubts and records. A command bar opens on Ctrl or Cmd K. The interface follows [DESIGN.md](DESIGN.md).
 
-As of December 30, 2026 it tracks **3,441 startups**, **2,498 investors** (261 based in Texas) and **$55.6B** in equity raised since 2015. Another $4.3B was announced without any source saying it was equity, so it is counted apart. [CORRECTIONS.md](CORRECTIONS.md) says what was wrong before. "Tracked" means found in public sources. It misses a lot, and the [Coverage page](COVERAGE.md) says how much.
+As of December 30, 2026 it tracks **3,462 startups**, **2,520 investors** (261 based in Texas) and **$56.4B** in equity raised since 2015. Another $4.3B was announced without any source saying it was equity, so it is counted apart. [CORRECTIONS.md](CORRECTIONS.md) says what was wrong before. "Tracked" means found in public sources. It misses a lot, and the [Coverage page](COVERAGE.md) says how much.
 
 ## See it run
 
@@ -41,7 +41,7 @@ These describe the tracked records. They are not causes, and they are not advice
 - **Most of the money names an investor, most of the rounds do not.** Rounds worth 23% of tracked equity name nobody, but three in four rounds do not, mostly because Form D does not ask.
 - **Bigger rounds bring outside money.** Among rounds with an investor we can place, 67% of those under $5M had someone from outside Texas, against 98% of those of $50M or more.
 - **Austin leads per person by a wide margin:** 53 tracked startups per 100,000 people, against 12 in Dallas–Fort Worth and 10 in Houston. College Station is second at 13.
-- **Money has come back since 2024.** Tracked equity was $7.9B in 2021, fell to $4.2B in 2024, and reached $11.3B so far in 2026, much of it in a few very large rounds.
+- **Money has come back since 2024.** Tracked equity was $7.9B in 2021, fell to $4.2B in 2024, and reached $11.9B in 2026, much of it in a few very large rounds.
 - **Nine in ten tracked startups are in three metros.** Outside them, research awards are often the only public record.
 
 ## How it works

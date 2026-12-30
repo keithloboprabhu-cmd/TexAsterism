@@ -834,3 +834,6 @@ zephyr-ai,"The news story names an officer who is also on the filing; it places 
 zipcodexpress,"Same name, and nothing on the pages opened points to another company; one site (zipcodexpress.com); one place (Austin).","[""program:capital-factory:zipcodexpress"", ""program:texas-venture-labs:zipcodexpress""]"
 zirtue,The descriptions show the same business under the same name.,"[""news:dfw:zirtue"", ""portfolio:revolution-s-rise-of-the-rest-seed-fund:zirtue"", ""program:capital-factory:zirtue""]"
 zs-pharma,Same full name in Coppell and nothing conflicts.,"[""exits:texas:zs-pharma"", ""formd:1459266"", ""news:names_2026:zs-pharma"", ""state:extras:zs-pharma-inc""]"
+hylio,"Same full name; the farm-drone maker files from Richmond, near Houston, and Capital Factory lists it in Houston.","[""company_site:hyl.io"", ""formd:1859835"", ""program:capital-factory:hylio-inc""]"
+lucier-pharmaceuticals,Same full legal name; the SEC notice says Bryan and the NIH award Cypress.,"[""formd:2158290"", ""nih:lucier-pharmaceuticals""]"
+ollin-biosciences,"Same name in Austin; the notice, the $330M round and the sale to Johnson & Johnson are one company's.","[""exits:texas:ollin-biosciences"", ""formd:2141184"", ""news:fresh_2026c:ollin-biosciences"", ""news:names_2026:ollin-biosciences""]"

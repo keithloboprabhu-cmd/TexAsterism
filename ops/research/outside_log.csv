@@ -1,0 +1,76 @@
+rank,investor_id,outcome,page,read_on,companies_listed,texas_recorded,place_not_found,notes
+1,y-combinator,read,https://www.ycombinator.com/companies,2026-12-25,115,,,Already read; programs/yc-texas.csv is under 60 days old and was not collected again.
+2,insight-partners,read,https://www.insightpartners.com/portfolio/,2026-12-25,801,,,Already read; portfolio/insight-partners.csv is under 60 days old and was not collected again.
+3,andreessen-horowitz,read,https://a16z.com/portfolio/,2026-12-25,905,,,Already read; portfolio/a16z.csv is under 60 days old and was not collected again.
+4,techstars-venture-capital-fund,list needs a browser we may not use,https://www.techstars.com/portfolio,2026-12-29,30,1,22,Only about 30 featured companies are in the page; the search needs a browser. One of the 30 is Texan.
+5,bessemer-venture-partners,read,https://www.bvp.com/companies,2026-12-25,545,,,Already read; portfolio/bessemer-venture-partners.csv is under 60 days old and was not collected again.
+6,norwest-venture-partners,read,https://www.nvp.com/companies,2026-12-25,494,,,Already read; portfolio/norwest.csv is under 60 days old and was not collected again.
+7,noro-moseley-partners,read,https://www.noromoseley.com/portfolio/,2026-12-25,63,,,Already read; portfolio/noro-moseley-partners.csv is under 60 days old and was not collected again.
+8,alumni-ventures,list needs a browser we may not use,https://www.av.vc/portfolio,2026-12-29,72,1,71,Page 1 of 25 is readable.
+9,draper-associates,read,https://www.draper.vc/portfolio,2026-12-29,390,34,1,"Four pages, each company with its place. Left out: Tesla (Austin; not a startup), Toystack AI (Dallas and Bangalore), Lucky Robots (list says Austin, its own site San Francisco). Potion Labs is linked to another company's site, so no address is recorded for it."
+10,revolution-s-rise-of-the-rest-seed-fund,read,https://revolution.com/portfolio,2026-12-29,249,14,0,"One list for all of Revolution, 42 pages, each company with place and fund. 14 are Rise of the Rest; BigCommerce and SpareFoot are Revolution Growth and went to revolution-growth.csv. Left out: The Continental (a building), Underline (Austin, but region given as Northeast). Slingshot Aerospace is placed in Colorado Springs here."
+11,tiger-global-management,no public list,https://www.tigerglobal.com/,2026-12-29,,,,
+12,floodgate,read,https://www.floodgate.com/companies,2026-12-25,117,,,Already read; portfolio/floodgate.csv is under 60 days old and was not collected again.
+13,lightspeed-venture-partners,read,https://lsvp.com/companies,2026-12-29,689,7,589,One page per company. Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv).
+14,liquid-2-ventures,read,https://liquid2.vc/portfolio,2026-12-29,70,4,56,"Seven pages; the list gives web addresses, not names. Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv)."
+15,lux-capital,read,https://luxcapital.com/companies/,2026-12-25,28,,,Already read; portfolio/lux-capital.csv is under 60 days old and was not collected again.
+16,ra-capital-management,read,https://www.racap.com/portfolio,2026-12-29,231,2,190,One page per company. Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv).
+17,sjf-ventures,read,https://www.sjfventures.com/portfolio/,2026-12-25,92,,,Already read; portfolio/sjf-ventures.csv is under 60 days old and was not collected again.
+18,centana-growth-partners,read,https://www.centana.com/portfolio,2026-12-29,35,4,24,"Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv). CertifID names two offices and no headquarters, so it is not recorded."
+19,chicago-ventures,read,https://www.chicagoventures.com/companies,2026-12-29,4,1,3,"Our file held page 1 only; page 2 adds four companies, one Texan. Counts are for the pages added now."
+20,flyover-capital,read,https://flyovercapital.com/portfolio/,2026-12-25,35,,,Already read; portfolio/flyover-capital.csv is under 60 days old and was not collected again.
+21,founders-fund,read,https://foundersfund.com/portfolio/,2026-12-29,64,2,62,Names only. Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv).
+22,gv-google-ventures,read,https://www.gv.com/portfolio/,2026-12-25,657,,,Already read; portfolio/gv.csv is under 60 days old and was not collected again.
+23,lowercarbon-capital,read,https://lowercarbon.com/companies/,2026-12-25,103,,,Already read; portfolio/lowercarbon-capital.csv is under 60 days old and was not collected again.
+24,moneta-ventures,read,https://www.moneta.vc/portfolio,2026-12-25,53,,,Already read; portfolio/moneta-ventures.csv is under 60 days old and was not collected again.
+25,nea,read,https://www.nea.com/portfolio,2026-12-25,925,,,Already read; portfolio/nea.csv is under 60 days old and was not collected again.
+26,valor-equity-partners,read,https://www.valorep.com/portfolio,2026-12-29,224,8,158,Places come from its profile pages; the rest are names. Mythic (Redwood City and Austin) left out. Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv).
+27,vista-equity-partners,read,https://www.vistaequitypartners.com/companies/,2026-12-29,,,,"Buyout firm: it owns the companies outright, so none is recorded (decision 39). Not counted."
+28,blackrock,no public list,https://www.blackrock.com/,2026-12-29,,,,
+29,edison-partners,read,https://www.edisonpartners.com/portfolio,2026-12-29,56,9,0,"One page per company, with place and year. Exited companies are pictures without names. momoGood left out: Edison says Plano, its own site Seattle."
+30,general-catalyst,read,https://www.generalcatalyst.com/portfolio,2026-12-29,534,7,329,Our file held page 1 only; pages 2 to 7 read. The /list page is closed by robots.txt. Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv). Counts are for the pages added now.
+31,jump-capital,read,https://www.jumpcap.com/portfolio,2026-12-25,98,,,Already read; portfolio/jump-capital.csv is under 60 days old and was not collected again.
+32,qed-investors,read,https://www.qedinvestors.com/companies,2026-12-29,166,2,0,"Our file held page 1 only; page 2 read (Rabbet, Wander). Austin or Houston, which the page states, added to three rows already held. Names on page 2 come from the link addresses. Counts are for the pages added now and page 1."
+33,sageview-capital,read,https://www.sageviewcapital.com/portfolio/,2026-12-29,42,5,9,One page per company; the year is the date of investment. Cadence Bancorp left out (a bank).
+34,urban-capital-network,read,https://urbancapitalnetwork.com/portfolio/,2026-12-25,23,,,Already read; portfolio/urban-capital-network.csv is under 60 days old and was not collected again.
+35,accel,read,https://www.accel.com/relationships,2026-12-25,791,,,Already read; portfolio/accel.csv is under 60 days old and was not collected again.
+36,altos-ventures,read,https://altos.vc/,2026-12-29,204,3,201,Names only. Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv).
+37,battery-ventures,read,https://www.battery.com/list-of-all-companies/,2026-12-25,674,,,Already read; portfolio/battery-ventures.csv is under 60 days old and was not collected again.
+38,box-group,read,https://www.boxgroup.com/portfolio,2026-12-29,365,4,313,"Ten pages of web addresses. Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv). Light is linked as light.dev; we hold it as poweredbylight.com, which shows the same site."
+39,brand-foundry,no answer,https://www.brandfoundry.vc/,2026-12-29,,,,brandfoundry.com is an empty holding page.
+40,coatue-management,list needs a browser we may not use,https://www.coatue.com/privates-portfolio,2026-12-29,74,0,60,About 75 of more than 250 are readable.
+41,dcvc,read,https://www.dcvc.com/companies/,2026-12-25,305,,,Already read; portfolio/dcvc.csv is under 60 days old and was not collected again.
+42,eic-rose-rock,read,https://eicroserock.com/portfolio-companies,2026-12-29,8,2,5,Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv).
+43,felicis,read,https://www.felicis.com/portfolio,2026-12-25,287,,,Already read; portfolio/felicis.csv is under 60 days old and was not collected again.
+44,georgian-partners,list needs a browser we may not use,https://georgian.io/portfolio/,2026-12-29,,,,
+45,goldman-sachs,list needs a browser we may not use,https://growth.gs.com/portfolio,2026-12-29,,,,Growth equity arm; the page says its list is a selection.
+46,greycroft-partners,read,https://www.greycroft.com/portfolio/,2026-12-29,237,4,203,"Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv). Its Petabyte Technology link opens a different company in Frisco, so it is not recorded."
+47,kleiner-perkins,read,https://kleinerperkins.com/partnerships/,2026-12-25,404,,,Already read; portfolio/kleiner-perkins.csv is under 60 days old and was not collected again.
+48,lerer-hippeau,list needs a browser we may not use,https://www.lererhippeau.com/portfolio,2026-12-29,84,2,69,About 88 are readable; the rest load on a click. Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv).
+49,magnetar-capital,no public list,https://www.magnetar.com/,2026-12-29,,,,
+50,missionog,read,https://missionog.com/partner-companies/,2026-12-29,35,3,26,Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv).
+51,paradigm,read,https://www.paradigm.xyz/portfolio,2026-12-29,17,0,17,Names only; no page we read places any of them in Texas.
+52,prelude-ventures,read,https://www.preludeventures.com/portfolio,2026-12-25,63,,,Already read; portfolio/prelude-ventures.csv is under 60 days old and was not collected again.
+53,redpoint-ventures,list needs a browser we may not use,https://www.redpoint.com/companies/,2026-12-29,,,,
+54,sequoia-capital,list needs a browser we may not use,https://www.sequoiacap.com/our-companies/,2026-12-29,,,,Only featured stories are in the page.
+55,silicon-valley-bank,no public list,https://www.svb.com/recent-transactions,2026-12-29,,,,"A bank; the page lists loans, not investments."
+56,tdf-ventures,read,https://www.tdfventures.com/companies,2026-12-25,57,,,Already read; portfolio/tdf-ventures.csv is under 60 days old and was not collected again.
+57,adams-street-partners,list needs a browser we may not use,https://www.adamsstreetpartners.com/entrepreneurs/venture-growth-investments/,2026-12-29,24,0,0,"Readable up to about the letter C. Alula left out: the list says Texas, its own site St. Paul, Minnesota."
+58,autotech-ventures,read,https://www.autotechvc.com/portfolio,2026-12-29,30,1,23,Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv).
+59,bain-capital-ventures,list needs a browser we may not use,https://baincapitalventures.com/portfolio/,2026-12-29,33,,,Our file of 2026-12-25 holds the 32 readable companies; the rest load on a click.
+60,ballast-point-ventures,no answer,https://www.ballastpointventures.com/,2026-12-29,,,,The /portfolio address answers 404 without the secure connection.
+61,breakthrough-energy-ventures,list needs a browser we may not use,https://www.breakthroughenergy.org/our-work/breakthrough-energy-ventures/bev-portfolio,2026-12-29,,,,
+62,canada-pension-plan-investment-board,no answer,https://www.cppinvestments.com/,2026-12-29,,,,Answers 202 with nothing to read.
+63,cisco-investments,read,https://www.ciscoinvestments.com/portfolio,2026-12-25,285,,,Already read; portfolio/cisco-investments.csv is under 60 days old and was not collected again.
+64,fidelity-management-and-research-company,no public list,https://www.fidelity.com/,2026-12-29,,,,No list of private holdings found from the home page.
+65,fifth-wall-ventures,read,https://fifthwall.com/portfolio,2026-12-29,66,1,57,Four pages. Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv).
+66,fj-labs,read,https://www.fjlabs.com/portfolio,2026-12-29,1260,10,596,Fourteen pages; gives the country only. Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv).
+67,franklin-templeton-venture-fund,list needs a browser we may not use,https://www.franklintempleton.com/investments/venture,2026-12-29,,,,The page is empty without one.
+68,general-atlantic,list needs a browser we may not use,https://www.generalatlantic.com/portfolio/,2026-12-29,22,0,20,The first 22 are readable; none placed in Texas.
+69,ggv-capital,read,https://www.notablecap.com/companies,2026-12-29,137,1,136,"ggvc.com says GGV split in 2024 into Granite Asia and Notable Capital, and its companies page opens Notable Capital. Two firms, so no alias. Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv)."
+70,global-founders-capital,no public list,https://www.globalfounderscapital.com/,2026-12-29,,,,"One page, no list."
+71,greatpoint-ventures,read,https://www.gpv.com/companies,2026-12-29,90,3,74,Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv).
+72,grotech-ventures,read,https://grotech.com/portfolio/,2026-12-25,148,,,Already read; portfolio/grotech-ventures.csv is under 60 days old and was not collected again.
+73,ibm-ventures,read,https://www.ibm.com/ventures,2026-12-29,34,2,27,Place not on the list; taken from each company's own site or another investor's list (outside_hq.csv).
+74,initialized-capital,read,https://initialized.com/companies,2026-12-25,188,,,Already read; portfolio/initialized-capital.csv is under 60 days old and was not collected again.
+75,invus,refused,https://www.invus.com/,2026-12-29,,,,robots.txt closes the site.

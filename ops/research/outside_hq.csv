@@ -1,0 +1,74 @@
+investor_id,company_name,domain,city,state,how,page,words,read_on
+draper-associates,Autolane,goautolane.com,Austin,TX,only address on the site,https://goautolane.com/,"Austin, TX",2026-12-29
+sageview-capital,Atmosphere TV,atmosphere.tv,Austin,TX,another investor's list,https://www.valorep.com/atmosphere,valor-equity-partners,2026-12-29
+sageview-capital,Grocery TV,grocerytv.com,Austin,TX,another investor's list,https://www.silvertonpartners.com/portfolio/,silverton-partners,2026-12-25
+valor-equity-partners,Aalo Atomics,aalo.com,Austin,TX,headquarters named,https://aalo.com/contact,"Headquarters & Manufacturing … Austin, Texas",2026-12-29
+valor-equity-partners,Saronic,saronic.com,Austin,TX,another investor's list,https://www.overmatch.vc/portfolio,overmatch-ventures,2026-12-25
+valor-equity-partners,Solugen,solugen.com,Houston,TX,only address on the site,https://solugen.com/,"Houston, TX 77035",2026-12-29
+valor-equity-partners,Brassica,brassicafin.com,Houston,TX,another investor's list,https://www.mercuryfund.com/portfolio,mercury-fund,2026-12-25
+valor-equity-partners,Slingshot Aerospace,slingshotaerospace.com,Austin,TX,another investor's list,https://www.draper.vc/portfolio?4e961c0f_page=4,draper-associates,2026-12-29
+liquid-2-ventures,Colossal Biosciences,colossal.com,Dallas,TX,another investor's list,https://www.draper.vc/portfolio,draper-associates,2026-12-29
+liquid-2-ventures,Solugen,solugen.com,Houston,TX,only address on the site,https://solugen.com/,"Houston, TX 77035",2026-12-29
+liquid-2-ventures,Jasper,jasper.ai,Austin,TX,another investor's list,https://www.insightpartners.com/portfolio/,insight-partners,2026-12-25
+liquid-2-ventures,Sana,sanabenefits.com,Austin,TX,headquarters named,https://www.sanabenefits.com/who-we-are/,"HQ: Austin, TX",2026-12-29
+box-group,Solugen,solugen.com,Houston,TX,only address on the site,https://solugen.com/,"Houston, TX 77035",2026-12-29
+box-group,Light,poweredbylight.com,Austin,TX,address in the page markup,https://light.dev/,"schema.org address: Austin, TX. BoxGroup links light.dev; https://www.poweredbylight.com/, the address we already hold, shows the same site",2026-12-29
+box-group,Workrise,workrise.com,Austin,TX,only address on the site,https://workrise.com/,"Austin, TX 78701",2026-12-29
+box-group,Strangeworks,strangeworks.com,,TX,headquarters named,https://strangeworks.com/press,"Strangeworks Inc., a Texas-based technology company, to streamline",2026-12-29
+ra-capital-management,Secretome Therapeutics,secretometherapeutics.com,Plano,TX,headquarters named,https://secretometherapeutics.com/contact,"Corporate Headquarters: Plano, TX",2026-12-29
+ra-capital-management,CG Oncology,cgoncology.com,Dallas,TX,headquarters named,https://cgoncology.com/contact/,"Corporate Headquarters: Dallas, TX",2026-12-29
+lightspeed-venture-partners,1AU,1autechnologies.com,Austin,TX,another investor's list,https://clutch.vc/portfolio,clutch,2026-12-28
+lightspeed-venture-partners,Base Power,basepowercompany.com,Austin,TX,address in the page markup,https://www.basepowercompany.com/,"schema.org address: Austin, TX",2026-12-29
+lightspeed-venture-partners,Mstack,mstack.ai,Houston,TX,only address on the site,https://mstack.ai/contact,"Houston, TX 77056",2026-12-29
+lightspeed-venture-partners,SailPoint,sailpoint.com,Austin,TX,address in the page markup,https://sailpoint.com/,"schema.org address: Austin, TX",2026-12-29
+lightspeed-venture-partners,Saronic,saronic.com,Austin,TX,another investor's list,https://www.overmatch.vc/portfolio,overmatch-ventures,2026-12-25
+lightspeed-venture-partners,Wheel,wheel.com,Austin,TX,another investor's list,https://www.silvertonpartners.com/portfolio/,silverton-partners,2026-12-25
+lightspeed-venture-partners,Waveset,,Austin,TX,another investor's list,https://www.silvertonpartners.com/portfolio/,silverton-partners,2026-12-25
+centana-growth-partners,RepeatMD,repeatmd.com,Houston,TX,only address on the site,https://www.repeatmd.com/,"Houston, TX 77056",2026-12-29
+centana-growth-partners,SpyCloud,spycloud.com,Austin,TX,headquarters named,https://spycloud.com/company/,"a cyber security company based in Austin, Texas",2026-12-29
+centana-growth-partners,The Helper Bees,thehelperbees.com,Austin,TX,headquarters named,https://www.thehelperbees.com/company/careers,"Headquarters in: Austin, TX",2026-12-29
+centana-growth-partners,Vividly,govividly.com,Spring,TX,only address on the site,https://www.govividly.com/privacy-policy,"Vividly Inc., … Spring, TX",2026-12-29
+general-catalyst,Saronic,saronic.com,Austin,TX,another investor's list,https://www.overmatch.vc/portfolio,overmatch-ventures,2026-12-25
+general-catalyst,Ladder,joinladder.com,Austin,TX,address in the page markup,https://joinladder.com/,"schema.org address: Austin, TX",2026-12-29
+general-catalyst,Literati,literati.com,Austin,TX,another investor's list,https://www.silvertonpartners.com/portfolio/,silverton-partners,2026-12-25
+general-catalyst,Vulcan Technologies,vulcan-tech.com,Austin,TX,address in the page markup,https://vulcan-tech.com/,"schema.org address: Austin, TX",2026-12-29
+general-catalyst,Oceans Healthcare,oceanshealthcare.com,Plano,TX,only address on the site,https://oceanshealthcare.com/,"Plano, TX 75024",2026-12-29
+general-catalyst,Fundbox,fundbox.com,Dallas,TX,address in the page markup,https://fundbox.com/,"schema.org address: Dallas, TX",2026-12-29
+general-catalyst,Disclo,disclo.com,Austin,TX,another investor's list,https://www.ycombinator.com/companies/disclo,yc-texas,2026-12-25
+autotech-ventures,Fox Robotics,foxrobotics.com,Austin,TX,address in the page markup,https://foxrobotics.com/,"schema.org address: Austin, TX",2026-12-29
+greycroft-partners,AmplifAI,amplifai.com,Plano,TX,address in the page markup,https://www.amplifai.com/,"schema.org address: Plano, TX",2026-12-29
+greycroft-partners,Handoff,handoff.ai,Austin,TX,headquarters named,https://www.handoff.ai/official-information-about-handoff,"Handoff is based in Austin, Texas.",2026-12-29
+greycroft-partners,ZenBusiness,zenbusiness.com,Austin,TX,headquarters named,https://www.zenbusiness.com/contact-us/,"The ZenBusiness headquarters are in Austin, Texas",2026-12-29
+greycroft-partners,Howdy,howdy.com,Austin,TX,another investor's list,https://www.ycombinator.com/companies/howdy-com,yc-texas,2026-12-25
+lerer-hippeau,Conflixis,conflixis.com,Dallas,TX,address in the page markup,https://www.conflixis.com/,"schema.org address: Dallas, TX",2026-12-29
+lerer-hippeau,ZenBusiness,zenbusiness.com,Austin,TX,headquarters named,https://www.zenbusiness.com/contact-us/,"The ZenBusiness headquarters are in Austin, Texas",2026-12-29
+missionog,Alkami,alkami.com,Dallas,TX,another investor's list,https://www.s3vc.com/companies,s3-ventures,2026-12-25
+missionog,Billd,billd.com,Austin,TX,only address on the site,https://billd.com/,"Austin, TX 78701",2026-12-29
+missionog,VRGL,vrglwealth.com,Dallas,TX,another investor's list,https://flyovercapital.com/portfolio/,flyover-capital,2026-12-25
+greatpoint-ventures,Spot,getspot.com,Austin,TX,address in the page markup,https://getspot.com/,"schema.org address: Austin, TX",2026-12-29
+greatpoint-ventures,ZenBusiness,zenbusiness.com,Austin,TX,headquarters named,https://www.zenbusiness.com/contact-us/,"The ZenBusiness headquarters are in Austin, Texas",2026-12-29
+greatpoint-ventures,RapidDeploy,rapiddeploy.com,Austin,TX,another investor's list,https://www.edisonpartners.com/portfolio/rapiddeploy,edison-partners,2026-12-29
+ibm-ventures,HiddenLayer,hiddenlayer.com,Austin,TX,only address on the site,https://hiddenlayer.com/privacy,"… Austin, TX",2026-12-29
+ibm-ventures,Strangeworks,strangeworks.com,,TX,headquarters named,https://strangeworks.com/press,"Strangeworks Inc., a Texas-based technology company, to streamline",2026-12-29
+eic-rose-rock,Element3,element3.io,Fort Worth,TX,only address on the site,https://www.element3.io/,"Fort Worth, TX 76107",2026-12-29
+eic-rose-rock,Fluid Efficiency,fluidefficiency.com,Houston,TX,only address on the site,https://fluidefficiency.com/,"Houston, TX",2026-12-29
+techstars-venture-capital-fund,Self,self.inc,Austin,TX,another investor's list,https://www.silvertonpartners.com/portfolio/,silverton-partners,2026-12-25
+fj-labs,AgVend,agvend.com,Austin,TX,headquarters named,https://agvend.com/about,"Headquarters in: Austin, TX",2026-12-29
+fj-labs,Boom & Bucket,boomandbucket.com,Austin,TX,only address on the site,https://boomandbucket.com/,"Contact … Austin, Texas",2026-12-29
+fj-labs,ControlRooms,controlrooms.ai,Austin,TX,address in the page markup,https://controlrooms.ai/,"schema.org address: Austin, TX",2026-12-29
+fj-labs,FluxCo,fluxco.com,Austin,TX,address in the page markup,https://fluxco.com/,"schema.org address: Austin, TX",2026-12-29
+fj-labs,Fundbox,fundbox.com,Dallas,TX,address in the page markup,https://fundbox.com/,"schema.org address: Dallas, TX",2026-12-29
+fj-labs,LawnStarter,lawnstarter.com,Austin,TX,another investor's list,https://www.edisonpartners.com/portfolio/lawnstarter,edison-partners,2026-12-29
+fj-labs,Paradromics,paradromics.com,Austin,TX,headquarters named,https://paradromics.com/company/,"Headquarters: Austin, TX",2026-12-29
+fj-labs,Sindri,sindri.ai,Houston,TX,headquarters named,https://sindri.ai/en/about-us,"Houston, Texas (Headquarters)",2026-12-29
+fj-labs,SmartAsset,smartasset.com,Austin,TX,another investor's list,https://www.ycombinator.com/companies/smartasset,yc-texas,2026-12-25
+fj-labs,Workrise,workrise.com,Austin,TX,only address on the site,https://workrise.com/,"Austin, TX 78701",2026-12-29
+founders-fund,Solugen,solugen.com,Houston,TX,only address on the site,https://solugen.com/,"Houston, TX 77035",2026-12-29
+founders-fund,Workrise,workrise.com,Austin,TX,only address on the site,https://workrise.com/,"Austin, TX 78701",2026-12-29
+altos-ventures,Self,self.inc,Austin,TX,another investor's list,https://www.silvertonpartners.com/portfolio/,silverton-partners,2026-12-25
+altos-ventures,SpyCloud,spycloud.com,Austin,TX,headquarters named,https://spycloud.com/company/,"a cyber security company based in Austin, Texas",2026-12-29
+altos-ventures,OutboundEngine,outboundengine.com,Austin,TX,another investor's list,https://www.silvertonpartners.com/portfolio/,silverton-partners,2026-12-25
+alumni-ventures,Aalo Atomics,aalo.com,Austin,TX,headquarters named,https://aalo.com/contact,"Headquarters & Manufacturing … Austin, Texas",2026-12-29
+chicago-ventures,ZenBusiness,zenbusiness.com,Austin,TX,headquarters named,https://www.zenbusiness.com/contact-us/,"The ZenBusiness headquarters are in Austin, Texas",2026-12-29
+ggv-capital,BigCommerce,bigcommerce.com,Austin,TX,another investor's list,https://revolution.com/portfolio/?54438386_page=5,revolution-growth,2026-12-29
+fifth-wall-ventures,Polly,polly.io,Frisco,TX,address in the page markup,https://polly.io/,"schema.org address: Frisco, TX",2026-12-29

@@ -21,7 +21,7 @@ from . import config, geo
 from .classify import classify
 from .kinds import hold_back, listing_of, load_labels, load_listings, load_support, relabel
 from .names import normalize_name
-from .resolve import added_sources
+from .resolve import added_sources, late_sources
 from .rounds import event_ref, load_decisions, reconcile
 from .startup import IMPLIES_TEXAS, evaluate, program_signal
 
@@ -138,6 +138,7 @@ def profile_totals(rounds: list[dict]) -> dict:
 
 def build(con) -> dict:
     added = added_sources()
+    late = added | late_sources()
     reviewed = set()
     for f in sorted((config.DATA / "labels").glob("added_review*.csv")):
         with f.open(newline="", encoding="utf-8") as fh:
@@ -344,7 +345,8 @@ def build(con) -> dict:
             exits_out.append({"company_id": cid, "exit_type": e["subtype"], "date": e["event_date"], "amount": e["amount"],
                               "label": e["label"], "acquirer": e["detail"].get("acquirer"), "source_url": e["source_url"],
                               "retrieved_at": e["retrieved_at"], "confidence": e["confidence"]})
-        listed_exited = any(m["extra"].get("status") == "exited" for m in ms)
+        says = lambda w: len({m["source"] for m in ms if m["extra"].get("status") == w})                 # noqa: E731
+        listed_exited = says("exited") >= max(1, says("active"))     # one investor leaving does not outvote two that stay
         # ---- text, industries ------------------------------------------------------------------------
         descs = sorted([(FAMILY_DESC_RANK.get(m["family"], 9), -len(m["description"] or ""), m) for m in ms if m["description"]], key=lambda t: t[:2])
         descs = [d for d in descs if tidy_description(d[2]["description"], d[2]["family"])]
@@ -373,7 +375,7 @@ def build(con) -> dict:
             formd_age_over_five=any(e["detail"].get("over_five") for e in events if e["type"] == "formd"),
             formd_revenue=sorted({e["detail"].get("revenue_range") for e in events if e["type"] == "formd" and e["detail"].get("revenue_range")}),
             sister_entities=max((sisters.get(str(m["cik"]), 0) for m in ms if m["cik"]), default=0),
-            min_match_score=min((scores[m["mention_id"]] for m in ([x for x in ms if x["source"] not in added] or ms)), default=1.0),
+            min_match_score=min((scores[m["mention_id"]] for m in ([x for x in ms if x["source"] not in late] or ms)), default=1.0),
         )
         counted = lambda v: v["tracked"] and v["label"] != "UNCONFIRMED"              # noqa: E731
         if counted(verdict) and any(m["source"] in added for m in ms):
@@ -388,7 +390,7 @@ def build(con) -> dict:
                 formd_age_over_five=any(e["detail"].get("over_five") for e in events if e["type"] == "formd"),
                 formd_revenue=sorted({e["detail"].get("revenue_range") for e in events if e["type"] == "formd" and e["detail"].get("revenue_range")}),
                 sister_entities=max((sisters.get(str(m["cik"]), 0) for m in ms if m["cik"]), default=0),
-                min_match_score=min((scores[m["mention_id"]] for m in ([x for x in ms if x["source"] not in added] or ms)), default=1.0),
+                min_match_score=min((scores[m["mention_id"]] for m in ([x for x in ms if x["source"] not in late] or ms)), default=1.0),
             ) if earlier else None
             if base is None or not counted(base):
                 needs_review.append({"company_id": cid, "name": ent_name[(kind, cid)]})

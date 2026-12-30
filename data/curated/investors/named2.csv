@@ -2,9 +2,9 @@ slug,name,type,hq_city,hq_state,hq_country,website,portfolio_url,stages,sectors,
 cottonwood-venture-partners,Cottonwood Venture Partners,vc,Houston,TX,US,,,,,,,https://builtin.com/company/cottonwood-venture-partners,2026-12-25,Since renamed Montrose Lane
 blackrock,BlackRock,growth_pe,New York,NY,US,https://www.blackrock.com,,,,,Global asset manager.,https://en.wikipedia.org/wiki/BlackRock,2026-12-25,
 goldman-sachs,Goldman Sachs,growth_pe,New York,NY,US,https://www.goldmansachs.com,,,,,Global investment bank and asset manager.,https://en.wikipedia.org/wiki/Goldman_Sachs,2026-12-25,
-eic-rose-rock,EIC Rose Rock,vc,Tulsa,OK,US,,,seed|early-stage,energy transition|sustainability|energy digitization,,Early-stage energy technology investor.,https://eicroserock-website.pages.dev/,2026-12-25,
-autotech-ventures,Autotech Ventures,vc,Menlo Park,CA,US,https://www.autotechvc.com,,seed|series-a|series-b|series-c,ground transportation|deep tech|marketplaces|fintech|SaaS,,Venture firm focused on ground transportation technology.,https://builtin.com/company/autotech-ventures,2026-12-25,Stages and sectors from the firm's own site
-revolutions-rise-of-the-rest-seed-fund,Revolution's Rise of the Rest Seed Fund,vc,Washington,DC,US,https://revolution.com,,seed,,,Seed fund run by Revolution.,https://revolution.com/entity/rotr/,2026-12-25,
+eic-rose-rock,EIC Rose Rock,vc,Tulsa,OK,US,https://eicroserock.com,https://eicroserock.com/portfolio-companies,seed|early-stage,energy transition|sustainability|energy digitization,,Early-stage energy technology investor.,https://eicroserock-website.pages.dev/,2026-12-25,"Its own site, https://eicroserock.com/, says it is based in Tulsa, Oklahoma (read 2026-12-29)."
+autotech-ventures,Autotech Ventures,vc,Menlo Park,CA,US,https://www.autotechvc.com,https://www.autotechvc.com/portfolio,seed|series-a|series-b|series-c,ground transportation|deep tech|marketplaces|fintech|SaaS,,Venture firm focused on ground transportation technology.,https://builtin.com/company/autotech-ventures,2026-12-25,"Stages and sectors from the firm's own site. Its own site, https://www.autotechvc.com/connect, gives a Menlo Park address (read 2026-12-29)."
+revolution-s-rise-of-the-rest-seed-fund,Revolution's Rise of the Rest Seed Fund,vc,Washington,DC,US,https://revolution.com,https://revolution.com/portfolio,seed,,,Seed fund run by Revolution.,https://revolution.com/entity/rotr/,2026-12-25,https://revolution.com/contact/ states the headquarters (read 2026-12-29).
 macquarie-capital,Macquarie Capital,growth_pe,Sydney,,Australia,,,,,,Advisory and investing arm of Macquarie Group.,https://en.wikipedia.org/wiki/Macquarie_Group,2026-12-25,"HQ is that of the parent, Macquarie Group"
 victorum-capital,Victorum Capital,vc,Oklahoma City,OK,US,https://www.victorumcapital.com,,,,,,https://www.victorumcapital.com,2026-12-25,
 chicago-ventures,Chicago Ventures,vc,Chicago,IL,US,https://www.chicagoventures.com,,seed,,,Venture firm that leads seed rounds.,https://www.chicagoventures.com,2026-12-25,
@@ -12,7 +12,7 @@ cpp-investments,CPP Investments,growth_pe,Toronto,,Canada,https://www.cppinvestm
 equinor-ventures,Equinor Ventures,cvc,Stavanger,,Norway,,,,,,Venture arm of energy company Equinor.,https://en.wikipedia.org/wiki/Equinor,2026-12-25,"HQ is that of the parent, Equinor"
 equinor-technology-ventures,Equinor Technology Ventures,cvc,Stavanger,,Norway,,,,,,Venture arm of energy company Equinor.,https://en.wikipedia.org/wiki/Equinor,2026-12-25,"HQ is that of the parent, Equinor"
 peak-6,Peak 6,growth_pe,Austin,TX,US,https://peak6.com,,,,,Investment and technology firm that also takes stakes in private companies.,https://peak6.com,2026-12-25,
-paradigm,Paradigm,vc,San Francisco,CA,US,https://www.paradigm.xyz,,,,,Crypto-focused investment firm.,https://en.wikipedia.org/wiki/Paradigm_(venture_capital_firm),2026-12-25,
+paradigm,Paradigm,vc,San Francisco,CA,US,https://www.paradigm.xyz,https://www.paradigm.xyz/portfolio,,,,Crypto-focused investment firm.,https://en.wikipedia.org/wiki/Paradigm_(venture_capital_firm),2026-12-25,
 franklin-templeton-venture-fund,Franklin Templeton Venture Fund,growth_pe,San Mateo,CA,US,,,,,,Venture investing by asset manager Franklin Templeton.,https://en.wikipedia.org/wiki/Franklin_Templeton_Investments,2026-12-25,"HQ is that of the parent, Franklin Templeton"
 ge-ventures,GE Ventures,cvc,Menlo Park,CA,US,,,,,,Former venture arm of General Electric.,https://en.wikipedia.org/wiki/GE_Ventures,2026-12-25,
 baillie-gifford,Baillie Gifford,growth_pe,Edinburgh,,United Kingdom,https://www.bailliegifford.com,,,,,Investment management partnership.,https://en.wikipedia.org/wiki/Baillie_Gifford,2026-12-25,
@@ -25,14 +25,14 @@ human-capital,Human Capital,vc,San Francisco,CA,US,https://human.capital,,,,,Mul
 samsung-catalyst-fund,Samsung Catalyst Fund,cvc,San Jose,CA,US,https://www.samsungcatalyst.com,,,,,Samsung venture fund.,https://www.samsungcatalyst.com,2026-12-25,Lists San Jose first; other offices in Seoul and Tel Aviv
 hall-group,HALL Group,family_office,Dallas,TX,US,https://www.hallgroup.com,,,,,,https://www.hallgroup.com,2026-12-25,
 first-star-ventures,First Star Ventures,vc,Cambridge,MA,US,https://www.firststar.vc,,,,,,https://www.firststar.vc,2026-12-25,
-lightspeed-venture-partners,Lightspeed Venture Partners,vc,Menlo Park,CA,US,https://lsvp.com,,,,,,https://en.wikipedia.org/wiki/Lightspeed_Venture_Partners,2026-12-25,
+lightspeed-venture-partners,Lightspeed Venture Partners,vc,Menlo Park,CA,US,https://lsvp.com,https://lsvp.com/companies,,,,,https://en.wikipedia.org/wiki/Lightspeed_Venture_Partners,2026-12-25,"Its own site, https://lsvp.com/, states the headquarters (read 2026-12-29)."
 grotech-ventures,Grotech Ventures,vc,Owings Mills,MD,US,https://www.grotech.com,,,,,,https://www.grotech.com,2026-12-25,
 plug-and-play-ventures,Plug and Play Ventures,accelerator,Sunnyvale,CA,US,https://www.plugandplaytechcenter.com,,,,,Startup accelerator and early-stage investor.,https://en.wikipedia.org/wiki/Plug_and_Play_Tech_Center,2026-12-25,
 2-the-moon-ventures,2 the Moon Ventures,vc,,FL,US,https://www.2themoonventures.com,,,,,,https://www.2themoonventures.com,2026-12-25,Site says only that it is based in Florida
-greatpoint-ventures,GreatPoint Ventures,vc,San Francisco,CA,US,https://gpv.com,,,,,,https://gpv.com/,2026-12-25,
+greatpoint-ventures,GreatPoint Ventures,vc,San Francisco,CA,US,https://gpv.com,https://www.gpv.com/companies,,,,,https://gpv.com/,2026-12-25,
 blackstone,Blackstone,growth_pe,New York,NY,US,https://www.blackstone.com,,,,,Global alternative asset manager.,https://en.wikipedia.org/wiki/The_Blackstone_Group,2026-12-25,
 tpg-sixth-street-partners,TPG Sixth Street Partners,growth_pe,San Francisco,CA,US,https://sixthstreet.com,,,,,,https://en.wikipedia.org/wiki/Sixth_Street_Partners,2026-12-25,Now Sixth Street
-box-group,Box Group,vc,New York,NY,US,https://www.boxgroup.com,,,,,,https://en.wikipedia.org/wiki/BoxGroup,2026-12-25,
+box-group,Box Group,vc,New York,NY,US,https://www.boxgroup.com,https://www.boxgroup.com/portfolio,,,,,https://en.wikipedia.org/wiki/BoxGroup,2026-12-25,
 washington-university-in-st-louis,Washington University in St. Louis,university_fund,St. Louis,MO,US,https://washu.edu,,,,,Private research university.,https://en.wikipedia.org/wiki/Washington_University_in_St._Louis,2026-12-25,
 mufg-bank,MUFG Bank,growth_pe,Tokyo,,Japan,,,,,,Japanese bank.,https://en.wikipedia.org/wiki/MUFG_Bank,2026-12-25,
 pfizer-ventures,Pfizer Ventures,cvc,New York,NY,US,,,,,,Venture arm of Pfizer.,https://en.wikipedia.org/wiki/Pfizer,2026-12-25,"HQ is that of the parent, Pfizer"

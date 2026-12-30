@@ -203,7 +203,7 @@ def awards_list(f):
     here = lambda x: [c for c in x if c not in GONE]
     tied = set(LINK[LINK.relation.isin(["portfolio", "round_participant", "round_lead"])].company_id)
     stay, backed = [c for c in here(none) if c not in tied], [c for c in here(none) if c in tied]
-    gone = [c for c in none if c in GONE]
+    gone = [c for c in [*none, *unknown] if c in GONE]          # decision 156: gone comes before a round of unknown kind
     top = max(stay, key=won.get)
     f.n("startups", len(stay), r"F:^(\d+)", r"H:^(\d+)")
     f.n("left out, unknown kind", len(unknown), r"F:Left out: (\d+)", rule=len(here(unknown)),

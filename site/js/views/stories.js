@@ -64,7 +64,7 @@ let io;
 export function render(main, id) {
   const page = document.createElement('div'); page.className = 'page'; main.append(page);
   if (!S[id]) {
-    page.innerHTML = `<div class="page-head"><div><h1>Stories</h1><p class="lede">Five short reads from the data. The numbers update with each refresh, and every bar opens its records.</p></div></div><div class="story-list">${Object.entries(S).map(([k, s]) => `<a href="${href('story/' + k)}"><h2>${esc(s.title)}</h2><p>${esc(s.dek)}</p><span class="key">${KEY[k]()[0]}<small>${esc(KEY[k]()[1])}</small></span></a>`).join('')}</div>`; return;
+    page.innerHTML = `<div class="page-head"><div><h1>Stories</h1></div></div><div class="story-list">${Object.entries(S).map(([k, s]) => `<a href="${href('story/' + k)}"><h2>${esc(s.title)}</h2><p>${esc(s.dek)}</p><span class="key">${KEY[k]()[0]}<small>${esc(KEY[k]()[1])}</small></span></a>`).join('')}</div>`; return;
   }
   const s = S[id], steps = s.steps(), ks = Object.keys(S), nx = ks[(ks.indexOf(id) + 1) % ks.length]; document.title = `${s.title} · Asterism`;
   page.classList.add('story'); page.innerHTML = `<div class="crumbs"><a href="${href('stories')}">Stories</a></div><h1>${esc(s.title)}</h1><p class="dek">${esc(s.dek)}</p><div class="scrolly"><div class="steps">${steps.map(([t], i) => `<section class="step" data-i="${i}">${t}</section>`).join('')}</div><div class="stage"><div class="panel"><div class="fig"></div></div></div></div>

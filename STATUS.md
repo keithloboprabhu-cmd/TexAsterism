@@ -16,7 +16,7 @@ Last updated 29 Dec 2026. Written so a new session can pick this up cold.
 - **Truth.** Correctness, headquarters and the doubtful large rounds are settled and checked. 3,427 tracked startups, 2,410 investors, $54.1B equity since 2015, $3.3B of a kind no source states. History in `CORRECTIONS.md`; error rate of every batch in `ops/research/LEDGER.md`.
 - **The slice.** The Almanac design won and is the site.
 - **Insight engine.** 426 questions tried, 12 findings ship, each recounted with separate code (`ops/truth/recount.py`). Notes in `ops/truth/recount.md`.
-- **Features.** Tonight, Ask, investor and startup dossiers, Compare, Cite this, round sizes, investor match, paths, watchlist, funds, program outcomes.
+- **Features.** Explore with filter buttons, Ask (in search), findings, investor and startup dossiers, Compare, round sizes, investor match, paths, watchlist, funds, program outcomes.
 - **Coverage on four lists we never collect from** is measured at every build and written to `COVERAGE.md`. Strong on funded firms, weak on young ones.
 
 ## Running

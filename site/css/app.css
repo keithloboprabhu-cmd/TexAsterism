@@ -216,9 +216,8 @@ input[type="range"]:focus-visible { outline: none; } input[type="range"]:focus-v
 .kpi .l { color: var(--ink); } .kpi .s { color: var(--ink-3); font-size: 13px; }
 .note-box { color: var(--ink-2); margin: 0 0 32px; max-width: 80ch; font-size: 13px; line-height: 1.6; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--r3); }
 .note-box b { color: var(--ink); font-weight: 500; }
-details.note-box summary { cursor: pointer; list-style: none; } details.note-box summary::-webkit-details-marker { display: none; }
-details.note-box summary::after { content: "More"; margin-left: 8px; color: var(--ink-3); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; }
-details.note-box[open] summary::after { content: "Less"; } details.note-box summary:hover::after { color: var(--ink); } details.note-box p { margin-top: 8px; }
+details.note-box summary { cursor: pointer; width: fit-content; }
+details.note-box { border: 0; padding: 0; } details.note-box summary:hover { color: var(--ink); } details.note-box p { margin-top: 8px; }
 
 .tbl-wrap { overflow: auto; border: 1px solid var(--line); border-radius: var(--r3); }
 table.tbl { border-collapse: collapse; width: 100%; font-size: 14px; }

@@ -53,7 +53,7 @@ function page() {
       ${p.finding ? part('Finding', `<p class="find">${esc(p.finding.headline)} ${btn('find', `${num(p.finding.rows.length)} records`)}</p>`) : ''}
       ${p.since.length ? part(`Changed since ${long(p.set)}`, `<ol class="wk fix">${p.since.map(c => { const r = c.new || c.old; return `<li><div class="w">${r.co ? co(r) : `<span class="name">${esc(r.name)}</span>`}</div><div class="m">${esc({ rounds: 'Round', exits: 'Exit', funds: 'Fund', first: 'New startup', awards: 'Award' }[c.what])}: ${esc(change(c))}</div><time datetime="${r.date}">${short(r.date)}</time><div class="s">${src(r)}</div></li>`; }).join('')}</ol>`) : ''}
       ${p.record ? part(`The record, ${short(p.record.from)} to ${short(p.record.to)}`, record()) : ''}
-      <footer><span>Set ${long(p.set)}</span><a href="#/issues/all">All issues</a><a href="#/pulse">Latest records</a><a href="#/insights">Briefing</a><a href="#/stories">Stories</a></footer>
+      <footer><span>Set ${long(p.set)}</span><a href="#/issues/all">All issues</a></footer>
     </div>`;
   document.title = `${span(p.from, p.to)} · Asterism`; sky(); root.querySelector('.weeks [aria-current]')?.scrollIntoView?.({ block: 'nearest', inline: 'center' });
 }

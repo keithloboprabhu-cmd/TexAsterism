@@ -36,7 +36,6 @@ export function match(w, order) {
   // unnamed: like it, but no source says who invested. unknown: right place and industry, but no source states the stage or the amount asked about.
   return { rows, rounds, unnamed: rounds.filter(r => !r.investors.length), unknown: base.filter(r => !stated(r) && (VAGUE.has(r.stage) || !w.stages || w.stages.includes(r.stage)) && (!r.amount || !w.size || (r.amount >= w.size.min && r.amount <= w.size.max))) };
 }
-export const RULE = { most: 'Ordered by how many startups each has joined in rounds like this, then by its latest such round.', recent: 'Ordered by its latest round like this, then by how many startups it has joined in them.' };
 // what leaving out one condition would bring, so that a short answer has a next step
 export const wider = w => ['size', 'stages', 'metros', 'inds'].filter(k => w[k]).map(k => { const n = { ...w }; delete n[k]; return [k, n]; }).filter(([, n]) => !empty(n)).map(([k, n]) => [k, n, match(n).rows.length]);
 export const sizeText = z => z.max === Infinity ? `at least ${money(z.min)}` : !z.min ? `up to ${money(z.max)}` : `${money(z.min)} to ${money(z.max)}`;

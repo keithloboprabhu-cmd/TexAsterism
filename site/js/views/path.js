@@ -4,7 +4,6 @@ import { D, day, esc, num, stageName, usd } from '../core.js';
 import { SKY, loadSky } from '../sky.js';
 import { fullCam, stage, starTip } from '../stage.js';
 import { bare, openRec, recKey, records, shut } from '../records.js';
-import { cite, citeBtn } from '../cite.js';
 import { findName, named, pathHref, readEnd, shortest } from '../path.js';
 
 let root, a, b, P = null, was = '', open = {};
@@ -22,11 +21,11 @@ function draw() {
   open = {}; P = a && b ? shortest(a, b) : null; const same = a && b && a.x === b.x, both = a && b && !same, lone = both && !P ? [a, b].filter(e => !named(e).length) : [];
   if (P) open.steps = [`Rounds from ${a.x.name} to ${b.x.name}`, P.steps.map(s => item(s.r)), 'In the order of the chain. An amount is the whole round, never one investor’s part.'];
   root.querySelector('.who').innerHTML = `<p class="dateline"><a href="#/investors">Investors</a></p><h1 tabindex="-1">${both ? `${esc(a.x.name)} <span class="amp">to</span> ${esc(b.x.name)}` : 'A path through shared rounds'}</h1>
-    <p class="lead">${P ? `The shortest chain between them is <button class="num b" data-rec="steps">${plural(P.steps.length, 'round')}</button>.` : same ? 'Those are the same. Name two different investors or startups.' : both ? 'No chain of tracked rounds joins them.' : 'Name two investors or startups. The answer is the shortest chain of tracked rounds between them.'}</p>
-    <form class="ends"><label>From <input name="a" list="ends-list" value="${a ? esc(label(a)) : ''}" autocomplete="off" spellcheck="false" placeholder="An investor or startup"></label><label>To <input name="b" list="ends-list" value="${b ? esc(label(b)) : ''}" autocomplete="off" spellcheck="false" placeholder="An investor or startup"></label><datalist id="ends-list"></datalist><span class="citerow"><button class="btn primary">Trace</button>${both ? citeBtn() : ''}</span></form>`;
-  root.querySelector('.dbody').innerHTML = P ? `<section class="wide"><h2>Step by step</h2><ol class="chain">${node(P.steps[0].from)}${P.steps.map(s => `<li class="hop">${step(s)}</li>${node(s.to)}`).join('')}</ol><p class="soft">Being in one round is not proof that people know each other. ${P.only ? 'No other chain of tracked rounds is this short.' : 'Other chains are as short; this is the one whose oldest round is most recent.'} Rounds that name no investor, as Form D filings do not, cannot join anyone, so a shorter chain may exist.</p></section>`
-    : both ? `<section class="wide"><p class="lede">${lone.length ? `${lone.map(e => e.kind === 'investor' ? `${link(e)} is named in no tracked round` : `No tracked round of ${link(e)} names an investor`).join('. ')}, so nothing can lead from there.` : 'Each is in tracked rounds, but no run of shared investors leads from one to the other.'} Rounds that name no investor, as Form D filings do not, cannot join anyone, so a chain may exist that is not on record.</p></section>` : '';
-  root.querySelector('.dbody').hidden = !both; root.querySelector('.figcap').textContent = P ? 'Gold: startups. Blue: investors.' : ''; scene();
+    <p class="lead">${P ? `The shortest chain between them is <button class="num b" data-rec="steps">${plural(P.steps.length, 'round')}</button>.` : same ? 'Those are the same. Name two different investors or startups.' : both ? 'No chain of tracked rounds joins them.' : ''}</p>
+    <form class="ends"><label>From <input name="a" list="ends-list" value="${a ? esc(label(a)) : ''}" autocomplete="off" spellcheck="false" placeholder="An investor or startup"></label><label>To <input name="b" list="ends-list" value="${b ? esc(label(b)) : ''}" autocomplete="off" spellcheck="false" placeholder="An investor or startup"></label><datalist id="ends-list"></datalist><span class="citerow"><button class="btn primary">Trace</button></span></form>`;
+  root.querySelector('.dbody').innerHTML = P ? `<section class="wide"><h2>Step by step</h2><ol class="chain">${node(P.steps[0].from)}${P.steps.map(s => `<li class="hop">${step(s)}</li>${node(s.to)}`).join('')}</ol><p class="soft">Being in one round does not mean two people know each other.</p></section>`
+    : both ? `<section class="wide"><p class="lede">${lone.length ? `${lone.map(e => e.kind === 'investor' ? `${link(e)} is named in no tracked round` : `No tracked round of ${link(e)} names an investor`).join('. ')}, so nothing can lead from there.` : 'Each is in tracked rounds, but no run of shared investors leads from one to the other.'}</p></section>` : '';
+  root.querySelector('.dbody').hidden = !both; root.querySelector('.figcap').textContent = ''; scene();
 }
 const node = e => `<li class="${e.kind}"><b>${link(e)}</b> <span>${esc(e.kind === 'investor' ? [e.x.city, e.x.state || e.x.country].filter(Boolean).join(', ') || 'investor' : [e.x.city, 'startup'].filter(Boolean).join(', '))}</span></li>`;
 
@@ -52,16 +51,12 @@ function scene() {
     onpick: s => { if (s) location.hash = s.kind === 'investor' ? `#/investor/${s.id}` : `#/startup/${s.id}`; } }, P ? 900 : 0);
 }
 function showRec() { const k = recKey(), o = k && open[k]; if (!o) return shut(); records(o[0], '', o[1], { key: k, note: o[2] }); }
-function citeParts() {
-  const text = s => `${s.from.x.name} and ${s.to.x.name}, ${what(s.r)} of ${s.r.co.name} (${said(s.r)})`;
-  return { sentence: P ? `The shortest chain of tracked rounds from ${a.x.name} to ${b.x.name}: ${P.steps.map(text).join('; ')}.` : `No chain of tracked rounds joins ${a.x.name} and ${b.x.name}.`, numbers: P ? [`rounds in the chain: ${P.steps.length}`] : [], counted: 'A step is one round of a tracked startup that names both investors, or one of the startup’s own rounds at an end that is a startup. Being in one round is not proof that people know each other. Rounds that name no investor cannot join anyone.', sources: P ? [...new Set(P.steps.map(s => s.r.url).filter(Boolean))] : ['news and press releases'], asOf: D.meta.as_of, link: location.href.split('#')[0] + bare() };
-}
 function load(id) { [a, b] = String(id || '').split(',').map(readEnd); a ||= null; b ||= null; if (!a && b) { a = b; b = null; } was = bare(); document.title = `${a && b ? `${a.x.name} to ${b.x.name}` : 'Paths'} · Asterism`; }
 export async function render(main, id) {
   await loadSky(); load(id); main.innerHTML = '<article class="dossier path"><header class="dhead"><div class="sheet"></div><div class="who"></div><p class="figcap"></p></header><div class="dbody"></div></article>'; root = main.firstElementChild;
   root.addEventListener('input', e => { if (!e.target.list) return; e.target.setCustomValidity(''); const t = e.target.value.trim().toLowerCase(); if (t.length < 2) return; const rank = n => { n = n.toLowerCase(); return n.startsWith(t) ? 0 : n.includes(' ' + t) ? 1 : 9; }, hit = (l, k, w) => l.map(x => [rank(x.name), -w(x), { kind: k, x }]).filter(h => h[0] < 9).sort((p, q) => p[0] - q[0] || p[1] - q[1]).slice(0, 7); root.querySelector('datalist').innerHTML = [...hit(D.investors, 'investor', v => v.n_tx || 0), ...hit(D.companies.filter(c => c.label < 2), 'startup', c => c.equity || 0)].sort((p, q) => p[0] - q[0]).map(h => `<option value="${esc(label(h[2]))}">${h[2].kind}</option>`).join(''); });
   root.addEventListener('submit', e => { e.preventDefault(); const f = e.target, got = ['a', 'b'].map(k => { const v = f[k].value.trim(), hit = v && findName(v); f[k].setCustomValidity(hit ? '' : v ? 'No tracked investor or startup by that name' : 'Name an investor or a startup'); return hit; }); if (!got[0] || !got[1]) return f.reportValidity(); location.hash = pathHref(...got); });
-  root.onclick = e => { const t = e.target.closest('button'); if (!t) return; if (t.dataset.rec) openRec(t.dataset.rec); else if ('cite' in t.dataset) cite(t, citeParts()); };
+  root.onclick = e => { const t = e.target.closest('button'); if (!t) return; if (t.dataset.rec) openRec(t.dataset.rec); };
   stage.mount(root.querySelector('.sheet'), a && b ? `The sky with the chain from ${a.x.name} to ${b.x.name} drawn as a line. The same chain is listed below.` : 'The sky'); draw(); showRec(); if (!b && innerWidth > 860) root.querySelector(a ? '[name=b]' : '[name=a]').focus();
 }
 export function update(main, id, q) { if (root && bare() === was) return showRec(); return render(main, id, q); }

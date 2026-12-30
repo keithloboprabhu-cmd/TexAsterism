@@ -7,8 +7,7 @@ import { bare, openRec, recKey, records, report, shut } from '../records.js';
 import { starBtn } from '../star.js';
 import { usable } from '../path.js';
 import { benchHtml, benchOpen } from '../bench.js';
-import { cardCite, climb } from '../card.js';
-import { cite, citeBtn } from '../cite.js';
+import { climb } from '../card.js';
 import { bars, dataTable, openLedger, opener } from '../ui.js';
 
 let was = '', here = null;
@@ -38,7 +37,7 @@ export async function render(main, id) {
     ${context(companyFacts(c))}
     ${climb(c, innerWidth < 700 ? {} : { w: 640, h: 190 })}
     ${benchHtml(c, (k, t) => `<button class="num" data-rec="bench.${k}">${t}</button>`, innerWidth < 700 ? innerWidth - 32 : 800)}
-    <figure class="minisky" hidden><div data-sky></div><figcaption>Where it sits among tracked startups: metros west to east, higher for more equity raised. <a href="${href('sky')}">Open the night sky</a></figcaption></figure>
+    <figure class="minisky" hidden><div data-sky></div></figure>
     <section><h2>Timeline <span class="c">${ev.length} dated facts</span></h2><ol class="tl">${ev.map(e => `<li><span class="when">${e.yearOnly && e.date ? e.date.slice(0, 4) : day(e.date)}</span><span class="mk ${e.k}"></span><span class="what"><b>${esc(e.t)}</b><span class="sub"> ${e.s.filter(Boolean).join(' · ')}</span></span><span class="amt">${esc(e.amt || '')}</span></li>`).join('') || '<li><span></span><span></span><span class="what">No dated events in the sources read so far.</span></li>'}</ol></section>
     ${d.investors.length ? `<section><h2>Investors and programs <span class="c">${kind.size}</span></h2><div class="kv-list">${[...kind].map(([i, xs]) => `<a href="${href('investor/' + i)}"><b>${esc(xs[0].name)}</b><span>${[...new Set(xs.map(x => REL[x.relation]))].join(', ')}</span></a>`).join('')}</div>${c.rounds.some(usable) ? `<p class="more"><a href="#/path/startup:${encodeURIComponent(c.id)}">Trace a path from here to an investor or another startup</a></p>` : ''}</section>` : ''}
     <section><h2>Where it has been <span class="c">as stated in filings, awards and listings</span></h2><ol class="tl">${d.locations.slice(-8).reverse().map(l => `<li><span class="when">${l.dated ? day(l.date) : 'undated'}</span><span class="mk loc"></span><span class="what">${esc([l.city, l.state].filter(Boolean).join(', '))}<span class="sub"> ${BASIS[l.basis] || ''} · ${src(l.url, l.source)}</span></span></li>`).join('')}</ol></section>
@@ -48,8 +47,7 @@ export async function render(main, id) {
     <details class="side-card"><summary><h3>Records merged into this profile <span class="muted">${d.evidence.length}</span></h3></summary><ul>${d.evidence.map(e => `<li>${src(e.url, e.source)}: “${esc(e.seen_as)}”${e.where ? ', ' + esc(e.where) : ''}</li>`).join('')}</ul></details>
     ${d.conflicts.length ? `<div class="side-card"><h3>Sources disagree</h3><ul>${d.conflicts.map(k => `<li>${{ hq: 'Headquarters', founded_year: 'Founding year', website: 'Website' }[k.attribute] || esc(k.attribute)}: showing <b>${esc(k.shown)}</b>. Also seen: ${[...new Set(k.candidates.map(x => String(x.value)))].filter(v => v !== String(k.shown)).slice(0, 4).map(esc).join('; ') || 'older entries'}.</li>`).join('')}</ul></div>` : ''}
     <div class="side-card"><h3>Similar tracked startups</h3><div class="kv-list">${sim.map(x => `<a href="${href('startup/' + x.id)}"><b>${esc(x.name)}</b><span>${esc(x.city || '')}</span></a>`).join('')}</div></div>
-    <p class="citerow">${citeBtn()} <a class="btn" href="${esc(report(c.name, c.id))}" target="_blank" rel="noopener">Suggest a correction</a></p></aside></div>`;
-  page.querySelector('[data-cite]').onclick = e => cite(e.currentTarget, cardCite(c, location.href));
+    <p class="citerow"><a class="btn" href="${esc(report(c.name, c.id))}" target="_blank" rel="noopener">Suggest a correction</a></p></aside></div>`;
   here = c; was = bare(); page.addEventListener('click', e => { const b = e.target.closest('[data-rec]'); if (b) openRec(b.dataset.rec); }); showRec();
   sky(page, { company: c });
 }

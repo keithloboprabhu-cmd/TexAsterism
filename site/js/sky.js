@@ -14,7 +14,7 @@ function normal(p) {
   if (p > 1 - .02425) return -normal(1 - p); const q = p - .5, r = q * q;
   return (((((-39.69683028665376 * r + 220.9460984245205) * r - 275.9285104469687) * r + 138.357751867269) * r - 30.66479806614716) * r + 2.506628277459239) * q / (((((-54.47609879822406 * r + 161.5858368580409) * r - 155.6989798598866) * r + 66.80131188771972) * r - 13.28068155288572) * r + 1);
 }
-const bright = (ym, now) => { if (!ym) return .16; const age = Math.max(0, (now / 100 | 0) - (ym / 100 | 0) + (now % 100 - ym % 100) / 12); return .2 + .8 * Math.exp(-age / 3.1); };
+export const bright = (ym, now) => { if (!ym) return .16; const age = Math.max(0, (now / 100 | 0) - (ym / 100 | 0) + (now % 100 - ym % 100) / 12); return .2 + .8 * Math.exp(-age / 3.1); };
 
 let once;
 export const loadSky = () => once ||= fetch('data/sky.json').then(r => r.json()).then(d => {

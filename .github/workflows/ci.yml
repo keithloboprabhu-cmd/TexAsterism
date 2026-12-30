@@ -24,6 +24,8 @@ jobs:
       - run: playwright install --with-deps chromium > /dev/null
       - name: Browse the site
         run: python tests/e2e/browse.py --shots /tmp/shots 2>&1 | tee /tmp/e2e.log; exit ${PIPESTATUS[0]}
+      - name: Use the Issues page
+        run: python tests/e2e/issues.py --shots /tmp/shots/issues
       - name: Keep the screenshots on the ci-shots branch
         if: always() && github.event_name != 'pull_request'
         run: |

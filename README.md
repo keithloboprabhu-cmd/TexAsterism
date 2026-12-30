@@ -70,6 +70,7 @@ Rebuild everything offline in about 40 seconds:
 ```bash
 pip install -r requirements.txt
 PYTHONPATH=pipeline python -m wildcatter build-db
+PYTHONPATH=pipeline python -m wildcatter issue      # each Monday, after a build: set the week's issue in data/issues (never rewritten)
 PYTHONPATH=pipeline python -m pytest -q pipeline/tests
 ```
 

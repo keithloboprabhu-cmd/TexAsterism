@@ -63,7 +63,7 @@ def _iso(d):
 def facts(con, as_of: str) -> dict:
     """Every dated item an issue can hold, from the database: tracked startups only, dated no later than the data."""
     cos = {c["company_id"]: c for c in _records(con, """SELECT company_id, name, hq_city, industries, first_seen_year FROM analytics.company
-                                                       WHERE tracked AND lat IS NOT NULL AND label <> 'UNCONFIRMED'""")}
+                                                       WHERE tracked AND lat IS NOT NULL AND label IN ('VERIFIED', 'LIKELY')""")}
 
     def who(cid):
         c = cos[cid]

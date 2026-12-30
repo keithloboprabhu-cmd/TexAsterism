@@ -38,7 +38,7 @@ function features() {
   const s = sel(), eq = group(s.rounds.filter(r => r.kind === 'equity' && r.year != null && r.year <= year), r => r.c);
   const cos = s.companies.filter(alive);
   const co = [], cz = [], ap = [];
-  for (const c of cos) { const raised = sum(eq.get(c.i) || [], r => r.amount), s = c.addr ? 1 : c.was && layers.old ? 2 : 0, p = { i: c.i, r: raised, u: c.label === 2 ? 1 : 0, s, fresh: c.first_seen === year ? 1 : 0 }, pt = xy => ({ type: 'Feature', geometry: { type: 'Point', coordinates: xy }, properties: p });
+  for (const c of cos) { const raised = sum(eq.get(c.i) || [], r => r.amount), s = c.addr ? 1 : c.was && layers.old ? 2 : 0, p = { i: c.i, r: raised, u: c.label > 1 ? 1 : 0, s, fresh: c.first_seen === year ? 1 : 0 }, pt = xy => ({ type: 'Feature', geometry: { type: 'Point', coordinates: xy }, properties: p });
     if (s) co.push(pt(posOf(c))); else if (c.lat != null) { cz.push(pt(scatter(c))); ap.push(pt([c.lon, c.lat])); } }
   const on = new Set(s.links.map(l => l.inv));
   const inv = D.investors.filter(v => v.tx && (!F.metros.size || F.metros.has(v.metroKey)) && (!(F.inds.size || F.stages.size || F.investor) || on.has(v)));

@@ -23,7 +23,7 @@ from .kinds import hold_back, listing_of, load_labels, load_listings, load_suppo
 from .names import normalize_name
 from .resolve import added_sources, late_sources
 from .rounds import event_ref, load_decisions, reconcile
-from .startup import IMPLIES_TEXAS, evaluate, program_signal
+from .startup import COUNTED, IMPLIES_TEXAS, evaluate, program_signal
 
 BASIS_RANK = {"stated_hq": 0, "listing": 1, "award_address": 2, "filing_address": 3}
 FAMILY_DESC_RANK = {"company_site": 0, "investor_page": 1, "program_page": 2, "university": 3, "news": 4,
@@ -139,6 +139,11 @@ def profile_totals(rounds: list[dict]) -> dict:
 def build(con) -> dict:
     added = added_sources()
     late = added | late_sources()
+    placed = {}                                       # headquarters read from a page by hand, one row for each company checked
+    p = config.CURATED / "hq_checked.csv"
+    if p.exists():
+        with p.open(newline="", encoding="utf-8") as fh:
+            placed = {r["company_id"]: r for r in csv.DictReader(fh)}
     reviewed = set()
     for f in sorted((config.DATA / "labels").glob("added_review*.csv")):
         with f.open(newline="", encoding="utf-8") as fh:
@@ -232,6 +237,11 @@ def build(con) -> dict:
                     st = o["country"]        # abroad: the country stands where the state would, so it counts as a place outside Texas
                 eff = o["obs_date"] or (o["retrieved_at"] if o["basis"] in ("listing", "stated_hq") else None)
                 obs.append({**o, "state": st, "family": m["family"], "eff": eff, "dated": o["obs_date"] is not None})
+        if cid in placed:
+            r = placed[cid]
+            seen = date.fromisoformat(r["checked_on"])
+            obs.append({"mention_id": None, "city": r["city"], "state": r["state"], "zip": None, "country": r["country"], "obs_date": None, "basis": "stated_hq",
+                        "source": "hq_checked", "source_url": r["source_url"], "retrieved_at": seen, "family": r["family"], "eff": seen, "dated": False})
         tx_fams = sorted({o["family"] for o in obs if o["state"] == "TX" and o["eff"] and o["eff"].year >= 2015})
         tx_hist = any(o["state"] == "TX" for o in obs)
         dated = sorted([o for o in obs if o["eff"] and o["state"]], key=lambda o: (o["eff"], -BASIS_RANK.get(o["basis"], 9)))
@@ -377,7 +387,7 @@ def build(con) -> dict:
             sister_entities=max((sisters.get(str(m["cik"]), 0) for m in ms if m["cik"]), default=0),
             min_match_score=min((scores[m["mention_id"]] for m in ([x for x in ms if x["source"] not in late] or ms)), default=1.0),
         )
-        counted = lambda v: v["tracked"] and v["label"] != "UNCONFIRMED"              # noqa: E731
+        counted = lambda v: v["tracked"] and v["label"] in COUNTED                 # noqa: E731
         if counted(verdict) and any(m["source"] in added for m in ms):
             earlier = [m for m in ms if m["source"] not in added]
             base = evaluate(
@@ -407,12 +417,17 @@ def build(con) -> dict:
             status = "public"
         elif ex and ex[-1]["subtype"] == "shutdown":
             status = "shut_down"
-        elif moved_out or (ex and ex[-1]["subtype"] == "moved_out"):
+        elif (ex and ex[-1]["subtype"] == "moved_out") or (moved_out and current["basis"] in ("stated_hq", "listing")):
             status = "moved_out"
+            if verdict["tracked"]:                    # a Texas startup has its headquarters in Texas: this one is shown, not counted
+                verdict = {**verdict, "label": "LEFT_TEXAS", "reasons": verdict["reasons"] + ["Label: LEFT TEXAS because a page places the headquarters elsewhere now"]}
         elif listed_exited:
             status = "exited"
         else:
             status = "active"
+        if moved_out and status != "moved_out" and verdict["label"] in COUNTED:
+            verdict = {**verdict, "label": "UNCONFIRMED",
+                       "reasons": verdict["reasons"] + ["Label: UNCONFIRMED because its newest filing or award gives an address outside Texas and no page settles it"]}
         webs = Counter(m["domain"] for m in ms if m["domain"])
         domain = webs.most_common(1)[0][0] if webs else None
         if len(webs) > 1:

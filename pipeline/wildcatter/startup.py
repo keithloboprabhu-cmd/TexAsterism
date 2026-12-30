@@ -15,6 +15,9 @@ CONTRACTOR_MIN_SPAN = 10        # ... across at least this many years, with no e
 EQUITY_SIGNALS = {"portfolio", "announced_round", "formd_equity", "program"}
 PRIMARY_SIGNALS = {"sbir", "state_award", "portfolio", "program", "formd_equity", "university_spinout", "announced_round"}
 
+# The labels a headline number counts. LEFT_TEXAS and UNCONFIRMED startups are shown, never counted.
+COUNTED = ("VERIFIED", "LIKELY")
+
 # Program types that place an entry in Texas when nothing else states a location (it stays UNCONFIRMED).
 IMPLIES_TEXAS = {"accelerator", "incubator", "competition", "university_spinout_list", "state_program"}
 

@@ -62,8 +62,8 @@ def mark(values, p):
 
 # ---------------------------------------------------------------- the tables, read once
 
-# "Tracked": every label but Unconfirmed, which METHODOLOGY keeps out of headline numbers.
-con.execute("create temp view co as select * from analytics.company where tracked and label <> 'UNCONFIRMED'")
+# "Tracked": the labels Verified and Likely; METHODOLOGY keeps Unconfirmed and Left Texas out of headline numbers.
+con.execute("create temp view co as select * from analytics.company where tracked and label IN ('VERIFIED', 'LIKELY')")
 CO = q("select * from co").set_index("company_id")
 MAIN = CO.industries.apply(lambda x: x[0] if len(x) else None)
 GONE = set(CO.index[CO.status != "active"])                     # moved, sold, public, closed, "exited"

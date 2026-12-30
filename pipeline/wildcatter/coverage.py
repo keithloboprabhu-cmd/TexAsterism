@@ -45,7 +45,7 @@ def heldout(con) -> list[dict]:
         for r in rows:
             hit = by_dom.get(normalize_domain(r.get("website")) or "-", set()) | by_name.get(normalize_name(r["name"]).replace(" ", ""), set())
             cs = [ids[i] for i in hit]
-            state = "tracked" if any(c["tracked"] and c["label"] != "UNCONFIRMED" for c in cs) else \
+            state = "tracked" if any(c["tracked"] and c["label"] in ("VERIFIED", "LIKELY") for c in cs) else \
                 "unconfirmed" if any(c["tracked"] for c in cs) else "in_database" if cs else "missing"
             res.append({"name": r["name"], "state": state, "why": next((c["category"] for c in cs if not c["tracked"]), None) if state == "in_database" else None})
         c = Counter(x["state"] for x in res)
@@ -57,7 +57,7 @@ def heldout(con) -> list[dict]:
 
 def run(con) -> dict:
     comps = _records(con, "SELECT * FROM analytics.company WHERE tracked AND lat IS NOT NULL")
-    head = [c for c in comps if c["label"] != "UNCONFIRMED"]
+    head = [c for c in comps if c["label"] in ("VERIFIED", "LIKELY")]
     routes = {k: {c["company_id"] for c in head if set(c["families"]) & f} for k, f in ROUTES.items()}
     names = list(routes)
     pairs = [{"a": a, "b": b, **chapman(len(routes[a]), len(routes[b]), len(routes[a] & routes[b]))}
@@ -67,7 +67,7 @@ def run(con) -> dict:
     raised_n = {r["company_id"] for r in _records(con, "SELECT DISTINCT company_id FROM analytics.round WHERE has_announcement AND year(date) >= 2015")}
     ids = {c["company_id"] for c in head}
     raised_f, raised_n = raised_f & ids, raised_n & ids
-    rounds = _records(con, "SELECT r.*, c.metro, c.label FROM analytics.round r JOIN analytics.company c USING (company_id) WHERE c.tracked AND c.label <> 'UNCONFIRMED' AND r.amount_kind IN ('equity','undisclosed','mixed')")
+    rounds = _records(con, "SELECT r.*, c.metro, c.label FROM analytics.round r JOIN analytics.company c USING (company_id) WHERE c.tracked AND c.label IN ('VERIFIED', 'LIKELY') AND r.amount_kind IN ('equity','undisclosed','mixed')")
     named = {p["round_id"] for p in _records(con, "SELECT DISTINCT round_id FROM analytics.participation WHERE round_id IS NOT NULL")}
     years = {}
     for r in rounds:

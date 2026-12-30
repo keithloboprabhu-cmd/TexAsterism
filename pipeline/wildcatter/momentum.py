@@ -65,7 +65,7 @@ def auc(pairs: list[tuple[float, int]]) -> float:
 
 
 def backtest(con) -> dict:
-    comps = {r["company_id"] for r in _records(con, "SELECT company_id FROM analytics.company WHERE tracked AND label <> 'UNCONFIRMED'")}
+    comps = {r["company_id"] for r in _records(con, "SELECT company_id FROM analytics.company WHERE tracked AND label IN ('VERIFIED', 'LIKELY')")}
     hist = {}
     for e in _records(con, "SELECT event_id, detail FROM clean.event WHERE type = 'formd'"):
         hist[e["event_id"]] = [(date.fromisoformat(d), a) for d, a in _js(e["detail"]).get("history", []) if a]

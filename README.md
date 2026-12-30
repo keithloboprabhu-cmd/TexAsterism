@@ -8,7 +8,7 @@ A dashboard of the Texas startup ecosystem, built only from public sources: who 
 
 Asterism (formerly Caprock and Wildcatter; the repository and Python package keep the old name). The front page is a night sky: every tracked startup is a star above the Texas horizon, placed west to east by metro and raised by the equity it has taken in, with filters for metro, industry, equity raised, date and investor above it. The same results show as a map, a table or round sizes. Tested findings sit under Issues, each with its counts, doubts and records. A command bar opens on Ctrl or Cmd K. The interface follows [DESIGN.md](DESIGN.md).
 
-As of December 30, 2026 it tracks **3,452 startups**, **2,410 investors** (177 based in Texas) and **$54.1B** in equity raised since 2015. Another $3.3B was announced without any source saying it was equity, so it is counted apart. [CORRECTIONS.md](CORRECTIONS.md) says what was wrong before. "Tracked" means found in public sources. It misses a lot, and the [Coverage page](COVERAGE.md) says how much.
+As of December 30, 2026 it tracks **3,398 startups**, **2,410 investors** (177 based in Texas) and **$53.6B** in equity raised since 2015. Another $3.3B was announced without any source saying it was equity, so it is counted apart. [CORRECTIONS.md](CORRECTIONS.md) says what was wrong before. "Tracked" means found in public sources. It misses a lot, and the [Coverage page](COVERAGE.md) says how much.
 
 ## See it run
 

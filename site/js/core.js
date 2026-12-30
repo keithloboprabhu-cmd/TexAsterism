@@ -114,7 +114,7 @@ export function href(path, extra = {}) {
 }
 export const coLink = c => `<a class="name" href="${href('startup/' + c.id)}">${esc(c.name)}</a>`;
 export const invLink = v => `<a class="name" href="${href('investor/' + v.id)}">${esc(v.name)}</a>`;
-export const badge = c => `<span class="badge ${c.labelName}">${{ VERIFIED: 'Verified', LIKELY: 'Likely', UNCONFIRMED: 'Unconfirmed' }[c.labelName]}</span>`;
+export const badge = c => `<span class="badge ${c.labelName}">${{ VERIFIED: 'Verified', LIKELY: 'Likely', UNCONFIRMED: 'Unconfirmed', LEFT_TEXAS: 'Left Texas' }[c.labelName]}</span>`;
 const fnv = s => { let h = 2166136261; for (const b of new TextEncoder().encode(s)) h = Math.imul(h ^ b, 16777619) >>> 0; return h; };
 const shards = new Map();
 export async function detail(kind, id) {

@@ -36,7 +36,7 @@ def _lapsed() -> dict[str, str]:
 
 
 LAPSED = _lapsed()
-LABELS = ["VERIFIED", "LIKELY", "UNCONFIRMED"]
+LABELS = ["VERIFIED", "LIKELY", "UNCONFIRMED", "LEFT_TEXAS"]       # a headline counts the first two
 STATUSES = ["active", "acquired", "public", "shut_down", "moved_out", "exited"]
 SIGNALS = ["portfolio", "announced_round", "formd_equity", "sbir", "state_award", "program", "university_spinout"]
 FAMILIES = ["sec", "federal_awards", "state", "investor_page", "program_page", "news", "company_site", "university", "patent"]
@@ -53,6 +53,7 @@ SOURCE_INFO = {  # key prefix -> (display name, licence / terms note)
     "usaspending": ("USAspending.gov", "U.S. government public data"),
     "exits": ("News and press releases (exits)", "Extracted facts and links only"),
     "state": ("State of Texas records", "Public records"),
+    "hq_checked": ("Headquarters read by hand", "Facts and links only"),
     "company_site": ("Company's own website", "Facts and links only"),
     "investor_list": ("Investor's own site", "Facts and links only"),
 }
@@ -220,7 +221,7 @@ def export(con) -> dict:
         ps = parts_by_inv[inv["investor_id"]]
         listed = {p["company_id"] for p in ps}
         located = {c for c in listed if all_by_id[c]["current_state"] or all_by_id[c]["hq_city"]}
-        tx = {c for c in listed if c in cidx and comps[cidx[c]]["label"] != "UNCONFIRMED"}
+        tx = {c for c in listed if c in cidx and comps[cidx[c]]["label"] in ("VERIFIED", "LIKELY")}
         at = spots.investor(inv)
         i_rows.append([inv["investor_id"], inv["name"], INVESTOR_TYPES.index(inv["type"] if inv["type"] in INVESTOR_TYPES else "unknown"),
                        inv["hq_city"], inv["hq_state"], inv["hq_country"], inv["region"], int(bool(inv["tx_based"])),
@@ -280,11 +281,11 @@ def export(con) -> dict:
     src_rows = _records(con, """SELECT split_part(source, ':', 1) AS key, count(*) AS mentions, max(retrieved_at) AS retrieved_at,
                                  count(DISTINCT source) AS n_sources FROM clean.mention GROUP BY 1 ORDER BY 1""")
     as_of = max((s["retrieved_at"] for s in src_rows if s["retrieved_at"]), default=None)
-    headline = [c for c in comps if c["label"] != "UNCONFIRMED"]
+    headline = [c for c in comps if c["label"] in ("VERIFIED", "LIKELY")]
     meta = {
         "name": "Asterism", "as_of": _iso(as_of), "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
         "start_year": config.START_YEAR,
-        "counts": {"companies_tracked": len(headline), "companies_unconfirmed": len(comps) - len(headline),
+        "counts": {"companies_tracked": len(headline), "companies_unconfirmed": sum(c["label"] == "UNCONFIRMED" for c in comps), "companies_left": sum(c["label"] == "LEFT_TEXAS" for c in comps),
                    "investors": len(investors), "investors_tx": sum(1 for i in investors if i["tx_based"]),
                    "rounds": len(r_rows), "grants": len(g_rows), "links": len(l_rows),
                    "records_examined": len(comps_all),

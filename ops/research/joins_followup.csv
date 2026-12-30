@@ -1,0 +1,5 @@
+entity_id,verdict,groups,reason,evidence_url,members
+lantern,split,"[[""news:dfw:lantern"", ""portfolio:central-texas-angel-network:edhc""], [""portfolio:insight-partners:lantern""]]",Insight's list gives only the name Lantern; nothing opened ties it to the Dallas company at lanterncare.com,https://www.insightpartners.com/portfolio/,"[""news:dfw:lantern"", ""portfolio:central-texas-angel-network:edhc"", ""portfolio:insight-partners:lantern""]"
+mia,one,,"heymia.com is a phone agent for car dealers, the business of Mia Labs, and the $9M round is the one on its SEC filing",https://heymia.com,"[""formd:2069045"", ""news:austin:mia-labs"", ""news:dfw:mia""]"
+ommo,one,,"Joined on the rare name and neighbouring cities (Plano, Carrollton) only; the 2016 filing does not describe the business",https://ommo.co,"[""formd:1697308"", ""news:dfw:ommo""]"
+waldo-photos,one,,waldo.photos and waldophotos.com are the photo-sharing company of Austin,https://www.capitalfactory.com/portfolio/waldo,"[""formd:1664823"", ""news:austin:waldo-photos"", ""portfolio:geekdom-fund:waldo"", ""program:capital-factory:waldo""]"

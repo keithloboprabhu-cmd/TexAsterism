@@ -161,7 +161,8 @@ def score_pair(a: dict, b: dict) -> tuple[float, str, dict]:
     if the list is an out-of-state investor's, and a shared web address counts only when the two names
     also resemble each other (a listing sometimes links the acquirer's or another firm's site)."""
     score, rule, ev = _score_pair(a, b)
-    if (a.get("renamed_to") == b["norm"] or b.get("renamed_to") == a["norm"]) and score >= ACCEPT:
+    checked = a.get("renamed_to") == b["norm"] or b.get("renamed_to") == a["norm"]
+    if checked and (score >= ACCEPT or score >= 0.70 and ev.get("same_state") and not ev.get("domain_conflict")):
         return max(score, 0.95), rule + "+reviewed_rename", ev     # a person or reviewer checked this pair of names
     if score < ACCEPT or rule.startswith("shared_") or rule == "own_website" or not (a.get("added") or b.get("added")):
         return score, rule, ev

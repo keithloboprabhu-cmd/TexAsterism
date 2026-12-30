@@ -6,50 +6,50 @@ Generated 2026-12-30 by `python -m wildcatter coverage`. Counts are tracked star
 
 | Route | Companies | Found by this route alone |
 |---|---:|---:|
-| Form D filings | 1,693 | 699 |
-| News of rounds and exits | 1,107 | 285 |
-| Investor portfolio pages | 874 | 155 |
-| Program and cohort pages | 1,057 | 371 |
-| Federal and state awards | 892 | 500 |
+| Form D filings | 1,695 | 703 |
+| News of rounds and exits | 1,115 | 289 |
+| Investor portfolio pages | 874 | 156 |
+| Program and cohort pages | 1,058 | 372 |
+| Federal and state awards | 895 | 503 |
 
 ## How much is probably missing
 
-Among tracked startups that raised equity since 2015, Form D shows 1,567, news shows 996, and 527 appear in both. Capture-recapture puts the total near 2,960 (95% interval 2,819 to 3,101). The two routes are not independent, so treat this as a scale, not a count.
+Among tracked startups that raised equity since 2015, Form D shows 1,570, news shows 1,003, and 528 appear in both. Capture-recapture puts the total near 2,981 (95% interval 2,838 to 3,123). The two routes are not independent, so treat this as a scale, not a count.
 
 ## By year of round
 
 | Year | Rounds | In Form D | Announced | Both | Investors named |
 |---|---:|---:|---:|---:|---:|
 | 2015 | 298 | 264 | 77 | 43 | 55 |
-| 2016 | 293 | 268 | 66 | 41 | 48 |
+| 2016 | 294 | 269 | 66 | 41 | 48 |
 | 2017 | 307 | 263 | 92 | 48 | 68 |
-| 2018 | 367 | 329 | 110 | 72 | 58 |
-| 2019 | 359 | 285 | 139 | 65 | 92 |
-| 2020 | 337 | 268 | 119 | 50 | 96 |
-| 2021 | 440 | 349 | 162 | 71 | 139 |
-| 2022 | 418 | 336 | 159 | 77 | 122 |
-| 2023 | 329 | 266 | 110 | 47 | 94 |
-| 2024 | 339 | 254 | 131 | 46 | 115 |
-| 2025 | 342 | 256 | 136 | 50 | 119 |
-| 2026 | 258 | 165 | 132 | 39 | 112 |
+| 2018 | 368 | 329 | 111 | 72 | 59 |
+| 2019 | 358 | 282 | 141 | 65 | 92 |
+| 2020 | 339 | 268 | 121 | 50 | 97 |
+| 2021 | 443 | 351 | 163 | 71 | 140 |
+| 2022 | 422 | 339 | 160 | 77 | 123 |
+| 2023 | 332 | 269 | 110 | 47 | 94 |
+| 2024 | 340 | 255 | 131 | 46 | 115 |
+| 2025 | 343 | 256 | 138 | 51 | 121 |
+| 2026 | 260 | 165 | 134 | 39 | 113 |
 
 ## By metro
 
 | Metro | Verified | Likely | Unconfirmed |
 |---|---:|---:|---:|
-| austin | 357 | 994 | 1,435 |
-| houston | 187 | 599 | 1,243 |
-| dfw | 271 | 731 | 575 |
-| san-antonio | 40 | 123 | 112 |
+| austin | 355 | 1,000 | 1,440 |
+| houston | 185 | 605 | 1,241 |
+| dfw | 274 | 735 | 567 |
+| san-antonio | 40 | 124 | 111 |
 | lubbock | 2 | 16 | 89 |
 | rgv | 0 | 5 | 89 |
 | college-station | 10 | 24 | 29 |
 | rest-of-texas | 1 | 23 | 21 |
-| el-paso | 3 | 13 | 7 |
+| el-paso | 2 | 14 | 7 |
 | waco | 1 | 8 | 4 |
 | permian | 1 | 5 | 5 |
-| corpus-christi | 1 | 4 | 4 |
 | killeen-temple | 0 | 8 | 1 |
+| corpus-christi | 1 | 4 | 4 |
 | east-texas | 0 | 3 | 3 |
 | abilene | 0 | 3 | 3 |
 | amarillo | 0 | 3 | 2 |
@@ -60,21 +60,21 @@ Among tracked startups that raised equity since 2015, Form D shows 1,567, news s
 
 | Industry | Companies |
 |---|---:|
-| ai-software | 1,262 |
-| health-bio | 878 |
-| other | 417 |
-| energy-climate | 368 |
-| consumer-cpg | 310 |
-| robotics-manufacturing | 246 |
-| defense | 240 |
-| mobility | 187 |
-| fintech | 141 |
+| ai-software | 1,265 |
+| health-bio | 882 |
+| other | 422 |
+| energy-climate | 369 |
+| consumer-cpg | 309 |
+| robotics-manufacturing | 247 |
+| defense | 241 |
+| mobility | 188 |
+| fintech | 142 |
 | space | 120 |
-| proptech | 102 |
-| cybersecurity | 75 |
+| proptech | 103 |
+| cybersecurity | 76 |
 | semiconductors | 55 |
+| edtech | 55 |
 | agtech | 55 |
-| edtech | 54 |
 
 ## Held-out lists
 

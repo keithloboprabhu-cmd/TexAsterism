@@ -2,6 +2,10 @@
 
 What was wrong in the money data, what was changed, and what each change did to the totals. Written by the data-correctness stream on 2026-12-29. Every figure here can be re-measured with `PYTHONPATH=pipeline python3 ops/truth/facts.py --compare` after a build; the full table is in `ops/truth/facts.md`.
 
+## December 30, 2026: records that joined two companies
+
+52 startup records held facts of more than one company, or facts nothing tied to it. They were split. Tracked startups went from 3,438 to 3,454, because Texas companies hidden inside another record now have their own, and equity since 2015 from $53.2B to $53.4B. Some pages lost investors or an exit that belonged to a namesake: Sana Benefits, Spire and Profit are no longer shown as exited.
+
 ## December 30, 2026: startups that had left Texas were still counted
 
 57 startups whose headquarters had moved out of Texas stood in the headline count. Each was read again. 35 have a page that places them elsewhere and are now labelled Left Texas. 18 rest on a filing address alone, or on pages that disagree, and are Unconfirmed. Three are still in Texas and one was never here. Tracked startups went from 3,452 to 3,398 and equity since 2015 from $54.1B to $53.6B. One finding, on defense award winners, no longer passed its tests and was withdrawn.

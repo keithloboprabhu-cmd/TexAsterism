@@ -48,8 +48,9 @@ These describe the tracked records. They are not causes, and they are not advice
 
 ```mermaid
 flowchart LR
-  A[Public sources] -->|GitHub Actions, weekly| B[data/extracts]
-  N[News facts read by AI] --> C[data/curated]
+  A[Public sources] -->|GitHub Actions, every Monday| B[data/extracts]
+  Q[Outlets' open feeds] -->|every Monday| R[data/queue: headlines to read]
+  R --> N[Articles read by AI, then checked] --> C[data/curated]
   B --> D[(DuckDB: raw, clean, analytics)]
   C --> D
   D -->|match, reconcile, label| E[site/data JSON]
@@ -69,18 +70,21 @@ Rebuild everything offline in about 80 seconds:
 ```bash
 pip install -r requirements.txt
 PYTHONPATH=pipeline python -m wildcatter build-db
-PYTHONPATH=pipeline python -m wildcatter issue      # each Monday, after a build: set the week's issue in data/issues (never rewritten)
 PYTHONPATH=pipeline python -m pytest -q pipeline/tests
 ```
 
-To refresh the sources, put a command such as `fetch formd` in `ops/request.txt` and push. The job needs a repository secret named `SEC_CONTACT_EMAIL`, because SEC asks automated clients to say who they are.
+### Every Monday
+
+`.github/workflows/collect.yml` reads what is new: each Form D filed since SEC's last quarterly file, federal awards, and investors' and programs' own pages. It lists new deal headlines in `data/queue/news.csv` for reading. Then `ops/refresh.sh` rebuilds the site data, sets the week's issue (never rewritten afterwards) and runs every check, and a gate compares the totals with last week's.
+
+If a check fails or a total jumps, `main` stays as it is, the attempt goes to the branch `refresh-held`, and GitHub mails the owner. Run it by hand under Actions, collect, Run workflow. The job needs a repository secret named `SEC_CONTACT_EMAIL`, because SEC asks automated clients to say who they are.
 
 ## Limits
 
 - An AI read the news, labelled the test pairs and checked the samples. No person has reviewed them. Every fact links to its source.
 - On four published lists it never collects from, it had 7 of 49, 17 of 38, 24 of 29 and 8 of 42 names. Young companies are the weak spot.
 - Out-of-state investors are undercounted, because Texas portfolio pages are the ones read in full.
-- News rounds do not refresh by themselves. Federal filings and portfolio pages do.
+- Headlines are found every Monday, but a round enters only after its article was read and checked. Filings, awards and portfolio pages refresh by themselves.
 - Industries were read from text for seven startups in ten; a second reader agreed on 115 of 120. The rest come from the box a filing ticks, or are not classified.
 
 Read more: [METHODOLOGY](METHODOLOGY.md), [DECISIONS](DECISIONS.md), [WALKTHROUGH](WALKTHROUGH.md), [SPEC](SPEC.md), [STATUS](STATUS.md), [BACKLOG](BACKLOG.md).

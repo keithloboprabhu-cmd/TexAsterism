@@ -20,6 +20,7 @@ import pandas as pd
 from .. import config
 from ..fetch import Fetcher
 from ..names import aliases, clean_display_name, normalize_name, zip5
+from . import held, whole
 
 EXTRACT = config.EXTRACTS / "federal_recent_tx.parquet"
 FAMILY = "federal_awards"
@@ -137,6 +138,7 @@ def build_extract(retrieved_at: str) -> pd.DataFrame:
     df["amount"] = pd.to_numeric(df["amount"], errors="coerce")
     df["date"] = pd.to_datetime(df["date"])
     df = df[df["company"].notna() & (df["date"] >= START)].drop_duplicates(["source", "award_id", "date"])
+    whole(len(df), held(EXTRACT), 0.97)
     df["retrieved_at"] = retrieved_at
     df = df.sort_values(["source", "date", "award_id"]).reset_index(drop=True)
     df.to_parquet(EXTRACT, index=False, compression="zstd")

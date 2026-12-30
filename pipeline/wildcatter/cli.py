@@ -47,7 +47,7 @@ def main(argv=None) -> int:
         geo.build()
         return 0
     if stage == "fetch":
-        want = set(argv[1:]) or {"sbir", "formd", "federal_recent", "adv"}
+        want = set(argv[1:]) or {"sbir", "formd", "formd_recent", "federal_recent", "adv"}
         failed = 0
         for name in sorted(want):
             try:
@@ -56,6 +56,9 @@ def main(argv=None) -> int:
                 elif name == "formd":
                     from .sources import formd
                     formd.build_extract(utc_today())
+                elif name == "formd_recent":        # after formd: only what the quarterly file does not hold yet
+                    from .sources import formd_recent
+                    formd_recent.refresh(utc_today())
                 elif name == "adv":
                     from .sources import adv
                     print("adv", len(adv.build_extract(utc_today())))
@@ -77,6 +80,9 @@ def main(argv=None) -> int:
         hq_crawl.crawl()
         hq_web.build()
         return 0
+    if stage == "news":
+        from . import news_queue
+        return news_queue.run()
     if stage == "sites":
         from .sources import sites
         return sites.main(argv[1:] or ["--all"])

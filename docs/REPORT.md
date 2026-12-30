@@ -35,7 +35,7 @@ Issues, then the raises of the week in their sector. Then "young, raised, no inv
 ## Still weak
 
 - **Young companies.** 7 of 49 on a 2019 accelerator list. Nothing public exists for many of them.
-- **News.** SEC filings end on September 30 and the press is read by hand, so recent weeks are thin.
+- **News.** SEC filings are now read weekly, but a round in the press still needs a reader and a checker before it enters.
 - **Investors.** Most Form D raises name none, so "none found" often means "not known".
 - **Stage.** One equity round in five states a stage, which leaves many size comparisons too small to show.
 - **Not tested:** a real phone, a public host, and a real investor's ten minutes.

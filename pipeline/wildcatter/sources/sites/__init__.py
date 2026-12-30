@@ -28,6 +28,7 @@ from urllib.parse import urlparse
 
 from ... import config
 from ...fetch import Blocked, Fetcher, utc_today
+from .. import whole
 
 PORTFOLIO_COLS = ["company_name", "company_url", "hq_city", "hq_state", "status", "description",
                   "sector", "first_investment_year", "source_url", "retrieved_at", "extraction"]
@@ -95,6 +96,9 @@ def run(slug: str) -> Path:
             rec.setdefault("extraction", "scraper")
             rows.append({c: rec.get(c, "") or "" for c in cols})
     out = config.CURATED / ("programs" if mod.KIND == "program" else mod.KIND) / f"{mod.SLUG}.csv"
+    if out.exists():
+        with out.open(newline="", encoding="utf-8") as fh:
+            whole(len(rows), sum(1 for _ in csv.DictReader(fh)), 0.7)
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=cols)

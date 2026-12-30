@@ -348,9 +348,10 @@ def compose(F: dict, issue: date, back: bool, issues: dict, insights: dict | Non
 
 
 def set_issues(F: dict, issues: dict, insights: dict | None = None, record: dict | None = None, back_from: date | None = None, names: dict | None = None) -> list[str]:
-    """Adds what is missing and returns the dates added. An issue that exists is never touched."""
+    """Adds what is missing and returns the dates added. An issue that exists is never touched. Weeks missed since the last
+    issue, when a refresh did not run, are filled in and marked as set afterwards."""
     top, added = newest(F["as_of"]), []
-    d = monday(back_from) if back_from else top
+    d = monday(back_from) if back_from else min(top, date.fromisoformat(max(issues)) + WEEK) if issues else top
     while d <= top:
         k = d.isoformat()
         if k not in issues:

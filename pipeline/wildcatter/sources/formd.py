@@ -25,9 +25,11 @@ import pandas as pd
 
 from .. import config
 from ..names import aliases, clean_display_name, normalize_name, zip5
+from . import held, whole
 
 LANDING = "https://www.sec.gov/data-research/sec-markets-data/form-d-data-sets"
 EXTRACT = config.EXTRACTS / "formd_tx.parquet"
+RECENT = config.EXTRACTS / "formd_recent_tx.parquet"      # written by formd_recent.py
 SOURCE = "formd"
 FAMILY = "sec"
 FIRST_YEAR = 2010
@@ -135,6 +137,7 @@ def build_extract(retrieved_at: str) -> pd.DataFrame:
     tx_cik = set(full.loc[full["state"] == "TX", "cik"].dropna())
     tx = full[(full["state"] == "TX") | full["cik"].isin(tx_cik)].drop_duplicates("accession")
     tx = tx.sort_values(["filing_date", "accession"]).reset_index(drop=True)
+    whole(len(tx), held(EXTRACT), 0.998)         # a quarter that did not open must not vanish from the record
     tx["retrieved_at"] = retrieved_at
     config.EXTRACTS.mkdir(parents=True, exist_ok=True)
     tx.to_parquet(EXTRACT, index=False, compression="zstd")
@@ -208,7 +211,10 @@ def collapse_offerings(filings: list[dict]) -> list[dict]:
 def load(con) -> dict:
     from ..db import reset_source
     reset_source(con, SOURCE)
-    con.execute(f"CREATE OR REPLACE TABLE raw.formd AS SELECT * FROM read_parquet('{EXTRACT}')")
+    con.execute(f"CREATE OR REPLACE TABLE raw.formd AS SELECT * REPLACE (trim(file_num) AS file_num) FROM read_parquet('{EXTRACT}')")
+    if RECENT.exists():         # the notices filed since the quarterly file; the quarterly file wins where both hold one
+        con.execute(f"""INSERT INTO raw.formd BY NAME SELECT * FROM read_parquet('{RECENT}')
+                        WHERE accession NOT IN (SELECT accession FROM raw.formd)""")
     cur = con.execute("SELECT * FROM raw.formd WHERE name IS NOT NULL AND cik IS NOT NULL ORDER BY cik, filing_date, accession")
     cols = [c[0] for c in cur.description]
     by_cik: dict[str, list[dict]] = {}

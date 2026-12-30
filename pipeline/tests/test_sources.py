@@ -72,10 +72,11 @@ def test_any_other_round_needs_a_link(tmp_path):
     assert any("missing source_url" in e for e in round_errors(tmp_path, amount_kind="undisclosed"))
 
 
-def test_an_award_file_that_lost_rows_is_refused():
+def test_a_copy_that_shrank_is_refused(tmp_path):
     import pytest
-    from wildcatter.sources import sbir
-    sbir.check_complete(14300, 14254)
-    sbir.check_complete(14200, 14254)
-    with pytest.raises(ValueError):
-        sbir.check_complete(12433, 14254)
+    from wildcatter.sources import CutShort, held, whole
+    whole(14300, 14254, 0.98)
+    whole(14200, 14254, 0.98)
+    whole(5, held(tmp_path / "none.parquet"), 0.98)
+    with pytest.raises(CutShort):
+        whole(12433, 14254, 0.98)

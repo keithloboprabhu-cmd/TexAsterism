@@ -45,3 +45,5 @@
 | Descriptions, batch 5 (advertising or cut-off ones rewritten) | 50 of 129, blind | 2 (4.0%) | 129, corrected | Accepted. |
 | Descriptions, batch 6 | 50 of 100, blind | 1 (2.0%) description, 2 (4.0%) industries | 98, corrected | Accepted. |
 | Outcomes and new names met while describing | 35 of 35, every row read again | 3 (8.6%): two dates, one buyer | 18 outcomes, 6 names | **Rejected as collected.** Used only as the second reader found them, each with that reader's page. |
+| Weekly reading, December 30 (October to December 2026) | 28 of 28 rows, blind | 13 (46%): 7 dates a few days off, 2 ceilings taken for sums, 4 not ours or not closed | 14 rounds, 7 exits | **Rejected as collected.** Entered only as the second reader found them. The brief now says how to treat ceilings, agreed sales and convertible notes. Two older facts met on the way (TerraFirma's Series A, 4E Therapeutics' sale) were read once. |
+| SEC notices read one by one | 160 notices the quarterly file also holds, 26 fields each | 0 | about 1,000 Texas notices since October 1 | Accepted. |

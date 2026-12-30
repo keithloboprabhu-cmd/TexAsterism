@@ -302,4 +302,16 @@ Choices made while building, newest last. Each says what was chosen, why, and wh
 
 201. **Hand-read files follow a merge.** They name a startup by its id, and a merge can change it. `tools/follow_ids.py` moves the rows; run it after `tools/old_links.py`.
 
-202. **Main's automatic refresh of December 28 was set aside in the merge.** It changed the dates on which lists were read, swapped 41 names on one investor's page, added one federal award, and lost 1,821 older research awards (12,433 against 14,254). The checked data of this branch stays. The collector now refuses an award file that holds under 98% of the awards already on record.
+202. **Main's automatic refresh of December 28 was set aside in the merge.** It changed the dates on which lists were read, swapped 41 names on one investor's page, added one federal award, and lost 1,821 older research awards (12,433 against 14,254). The checked data of this branch stays. The collector now refuses a copy that clearly shrank (see 205).
+
+203. **New Form D filings are read one by one from SEC's nightly index** (`sources/formd_recent.py`). The quarterly file comes out up to three months late. The index does not give a state, so every notice is opened once, at most six a second (SEC allows ten), and only Texas issuers and issuers already on record are kept. 160 notices the quarterly file also holds were read this way first: every field agreed, apart from one list of more than twelve officers cut at a different name. The quarterly file replaces these copies as soon as it covers them.
+
+204. **An amendment by an issuer we have never seen waits.** Its first notice, and so the date of its raise, is not known until the quarterly file.
+
+205. **A copy that shrank is refused.** Award and filing extracts may not lose rows beyond a sliver (2% and 0.2%), a portfolio page not more than 30%. The last good copy stays and the log says so.
+
+206. **The Monday job may only replace the site when every check passes.** Unit tests, the separate recount, the browser run, and a gate on six totals (for example startups between -1% and +5%, equity between -2% and +5%). Otherwise main stays, the attempt is kept on `refresh-held` and the run fails, which GitHub mails. A real event can trip the gate; then a person looks and releases it.
+
+207. **A headline is a lead, not a source.** The job lists deal headlines from outlets with an open feed (`data/queue/news.csv`). Outlets whose robots.txt closes the feed are left out. Nothing in the queue is read by the build. `ops/briefs/weekly_news.md` says how a lead becomes a row, with a second reader.
+
+208. **A week the job missed is filled in** and marked as set afterwards, so the issues have no gap.

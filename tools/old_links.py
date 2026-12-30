@@ -57,6 +57,12 @@ def main(files):
                 else:
                     removed[kind] += 1
                     kept.pop((kind, r[0]), None)
+    for (kind, old), new in list(kept.items()):          # a record can move twice: follow it to where it is now
+        for _ in range(9):
+            if new in here[kind] or (kind, new) not in kept:
+                break
+            new = kept[(kind, new)]
+        kept[(kind, old)] = new
     kept = {k: v for k, v in kept.items() if k[1] not in here[k[0]]}
     with OUT.open("w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh, lineterminator="\n")

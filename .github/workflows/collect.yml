@@ -1,5 +1,6 @@
-# Gathers public data on GitHub's runners and commits the small extracts back to the repo.
-# Runs weekly, by hand, or when ops/request.txt changes (one pipeline command per line).
+# Every Monday: gathers what is new, rebuilds, sets the week's issue, runs every check, and only then replaces the data on main.
+# If a check fails, main stays as it is, the attempt goes to the branch refresh-held, and the run fails, so GitHub sends a mail.
+# Also runs by hand (Actions, collect, Run workflow), or when ops/request.txt changes (one pipeline command per line).
 name: collect
 on:
   schedule:
@@ -16,32 +17,43 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 170
+    timeout-minutes: 200
     env:
-      SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
       PYTHONPATH: pipeline
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: { python-version: "3.12", cache: pip }
       - run: pip install -q -r requirements.txt
       - run: playwright install --with-deps chromium > /dev/null
-      - name: Run the requested stages
+      - name: Collect
+        env:
+          SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
         run: |
           mkdir -p ops/logs
-          if [ "${{ github.event_name }}" = "push" ]; then cp ops/request.txt /tmp/req; else printf 'fetch\nsites\n' > /tmp/req; fi
+          if [ "${{ github.event_name }}" = "push" ]; then cp ops/request.txt /tmp/req; else printf 'fetch\nsites\nnews\n' > /tmp/req; fi
           grep -v '^#' /tmp/req | while read -r line; do
             [ -z "$line" ] && continue
             log="ops/logs/$(echo "$line" | tr -c 'a-z0-9\n' '-' | cut -c1-40).log"
             echo "== $line"; python -m wildcatter $line < /dev/null 2>&1 | tee "$log" || true
           done
-      - name: Commit refreshed data
+          { echo "## Collected"; echo; grep -hE "FAILED" ops/logs/*.log | cut -c1-160 | sed 's/^/- /' || true; echo; tail -n 1 ops/logs/news.log 2>/dev/null || true; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Rebuild and check
+        id: check
+        continue-on-error: true
+        run: bash ops/refresh.sh /tmp/refresh 2>&1 | tee ops/logs/refresh.log; exit ${PIPESTATUS[0]}
+      - name: Replace the data on main, or hold it
         run: |
           git config user.name "wildcatter-collect"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          python -m wildcatter build-db > ops/logs/build-db.log 2>&1 && python -m pytest -q pipeline/tests >> ops/logs/build-db.log 2>&1 \
-            || { echo "::warning::rebuild or tests failed; the site keeps its last good data"; git checkout -- site/data COVERAGE.md ops/insights; git clean -fdq site/data; }
           git add data ops/logs ops/insights site/data COVERAGE.md
           git diff --cached --quiet && exit 0
           git commit -qm "Refresh collected data"
-          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && exit 0; sleep 5; done; exit 1
+          if [ "${{ steps.check.outcome }}" = "success" ]; then
+            for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done; exit 1
+          fi
+          git push -qf origin HEAD:refresh-held
+          echo "::error::A check failed. Main is unchanged; the attempt is on the branch refresh-held and ops/logs/refresh.log says why."; exit 1
+      - name: Say so when the SEC could not be read
+        run: |
+          if grep -hE "^formd(_recent)?: FAILED" ops/logs/fetch*.log; then echo "::error::New SEC filings were not read this week."; exit 1; fi

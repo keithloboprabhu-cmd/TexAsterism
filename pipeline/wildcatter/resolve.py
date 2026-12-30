@@ -102,6 +102,16 @@ def load_keep_apart() -> set[frozenset]:
         return {frozenset((r["a"], r["b"])) for r in csv.DictReader(fh)}
 
 
+def load_names() -> dict[str, str]:
+    """What a company calls itself now, where a page says it changed its name
+    (data/curated/company_names.csv: record, name, was, source_url; record is an id as in clean.mention)."""
+    p = config.CURATED / "company_names.csv"
+    if not p.exists():
+        return {}
+    with p.open(newline="", encoding="utf-8") as fh:
+        return {r["record"]: r["name"] for r in csv.DictReader(fh)}
+
+
 def load_same() -> dict[frozenset, dict]:
     """Hand-checked pairs of records that are one company although no rule can tell
     (data/curated/company_same.csv: a, b, name, reason, source_url; a and b are record ids as in clean.mention,
@@ -391,6 +401,7 @@ def run(con, kind: str = "company") -> dict:
                 r["sq"] = squash(r["norm"])
     same = load_same() if kind == "company" else {}
     named = {x: r["name"] for r in same.values() if r.get("name") for x in (r["a"], r["b"])}
+    now = load_names() if kind == "company" else {}
     roots, evidence = cluster(recs, score_investor_pair if kind == "investor" else None,
                               apart=load_keep_apart() if kind == "company" else None, same=same)
     groups = defaultdict(list)
@@ -413,7 +424,7 @@ def run(con, kind: str = "company") -> dict:
         target = next((m["renamed_to"] for m in everyone if m.get("renamed_to")), None)
         renamed = [m for m in everyone if m["norm"] == target] if target else []
         canon = renamed[0] if renamed else next(m for m in members if m["norm"] == best_norm)
-        display = next((named[m["id"]] for m in everyone if m["id"] in named), None) or pretty_name(canon["name"])
+        display = next((now[m["id"]] for m in everyone if m["id"] in now), None) or next((named[m["id"]] for m in everyone if m["id"] in named), None) or pretty_name(canon["name"])
         slug = slugify(display)
         if slug in used:
             extra = next((m["city"] for m in members if m["city"]), None) or next((m["state"] for m in members if m["state"]), None)

@@ -13,7 +13,7 @@ export const loadRejected = () => REJ ||= fetch('data/rejected.json').then(r => 
 
 export function live(text, x) {
   let html = esc(text).replace(/(January|February|March|April|May|June|July|August|September|October|November|December) (\d+), (\d{4})/g, '$1\u00a0$2, $3'); const used = new Set(), wrap = (t, side) => { if (!t || used.has(side)) return; const re = new RegExp(`(^|[^\\d,.$])(${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?![\\d%]|,\\d)`); if (re.test(html)) { used.add(side); html = html.replace(re, (m, a, b) => `<span class="nw">${a}<button class="num ${kindOf(x, side)}" data-side="${side}">${b}</button></span>`); } };
-  const { a, b } = x.sides, N = x.numbers; if (N.x_a != null) { wrap(`${num(N.x_a)} of ${num(a.n)}`, 'a'); if (b) wrap(`${num(N.x_b)} of ${num(b.n)}`, 'b'); } else { if (a.n > 1) { wrap(num(a.n), 'a'); if (+x.filled?.n === N.n_pairs) wrap(x.filled.n, 'a'); else if (x.ranking && x.record_type === 'pairs') wrap(x.filled?.n, 'top'); } if (b && b.n > 1) wrap(num(b.n), 'b'); }
+  const { a, b } = x.sides, N = x.numbers; if (N.x_a != null) { wrap(`${num(N.x_a)} of ${num(a.n)}`, 'a'); if (b) wrap(`${num(N.x_b)} of ${num(b.n)}`, 'b'); } else { if (a.n > 1) { wrap(num(a.n), 'a'); if (+x.filled?.n === N.n_pairs) wrap(x.filled.n, 'a'); else if (x.ranking && x.record_type === 'pairs' && x.filled?.n !== num(a.n)) wrap(x.filled?.n, 'top'); } if (b && b.n > 1) wrap(num(b.n), 'b'); }
   return html;
 }
 const kindOf = (x, side) => side === 'top' ? 'b' : !(x.record_type === 'funds' && side === 'a') && x.test !== 'count_ratio' && x.record_type !== 'investors' && x.record_type !== 'pairs' ? 'g' : 'b';

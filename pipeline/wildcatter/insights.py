@@ -328,10 +328,12 @@ def blind_sectors(con, comps: dict) -> dict:
     from .classify import classify
     from .names import normalize_name
     path = config.CURATED / "industry_overrides.csv"
-    overrides = {}
+    overrides, read = {}, set()
     if path.exists():
         with path.open(newline="", encoding="utf-8") as fh:
-            overrides = {normalize_name(r["name"]): r["tags"].split("|") for r in _csv.DictReader(fh)}
+            rows = list(_csv.DictReader(fh))
+            overrides = {normalize_name(r["name"]): r["tags"].split("|") for r in rows}
+            read = {normalize_name(r["name"]) for r in rows if r["basis"].startswith("Read on ")}
     mentions = {m["mention_id"]: m for m in _records(con, "SELECT mention_id, family, description, sector_hint FROM clean.mention")}
     members, shown = defaultdict(list), {}
     for mid, cid, name in con.execute("SELECT mention_id, entity_id, display_name FROM analytics.entity_map WHERE kind = 'company'").fetchall():
@@ -353,7 +355,8 @@ def blind_sectors(con, comps: dict) -> dict:
 
         def tag(formd_groups):
             tags = classify(text, hints, agencies, formd_groups, name=shown[cid])
-            return (overrides.get(normalize_name(shown[cid]), tags) if tags == ["other"] else tags)[0]
+            named = normalize_name(shown[cid])
+            return (overrides.get(named, tags) if tags == ["other"] or named in read else tags)[0]
         if tag(groups) != comps[cid]["sector"]:
             wrong.append(cid)
         out[cid] = tag([])

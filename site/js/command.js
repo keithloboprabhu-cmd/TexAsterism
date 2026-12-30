@@ -29,7 +29,7 @@ let PROG; const programs = () => PROG ||= (() => { const n = new Map(); for (con
 function find() {
   const text = box.querySelector('input').value.trim(), t = text.toLowerCase(); items = [];
   if (t.length > 1) {
-    const cos = SKY.stars.filter(s => !s.extra).map(s => [rank(s.name, t), -s.eq, s]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 6).map(([r, , s]) => ({ r, t: s.name, k: s.city || 'Texas', go: `#/explore?at=${encodeURIComponent(s.id)}` }));
+    const also = C?.D.also || new Map(), cos = SKY.stars.filter(s => !s.extra).map(s => { const r = rank(s.name, t), old = r < 9 ? null : (also.get(s.id) || []).find(n => rank(n, t) < 9); return [old ? rank(old, t) + .02 : r, -s.eq, s, old]; }).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 6).map(([r, , s, old]) => ({ r, t: s.name, k: old ? `Also ${old}` : s.city || 'Texas', go: `#/explore?at=${encodeURIComponent(s.id)}` }));
     const inv = C ? C.D.investors.map(v => [rank(v.name, t), -v.n_tx, v]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 5).map(([r, , v]) => ({ r: r - .1, t: v.name, k: 'Investor', go: `#/investor/${v.id}` })) : [];
     const progs = C ? programs().map(([p, n]) => [rank(p.name, t), -n, p]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 3).map(([r, n, p]) => ({ r: r + .05, t: p.name, k: `Program, ${-n} tracked`, go: `#/programs?rec=${encodeURIComponent(p.key)}.list` })) : [];
     items = [...cos, ...inv, ...progs].sort((a, b) => a.r - b.r);

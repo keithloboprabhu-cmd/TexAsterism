@@ -16,6 +16,8 @@ import shutil
 from collections import Counter, defaultdict
 from datetime import date, datetime, timezone
 
+from .names import core_name, normalize_name, squash
+from .resolve import pretty_name
 from .places import Places, address_line
 from . import config, geo
 from .build import _records
@@ -323,8 +325,15 @@ def export(con) -> dict:
                   "investor_types": INVESTOR_TYPES, "agencies": agencies, "grant_subtypes": subtypes, "regions": geo.REGION_ORDER, "stages": STAGES},
         "population_vintage": json.loads(geo.METRO_FILE.read_text())["population_vintage"],
     }
+    also = defaultdict(set)                      # other names the record holds for one startup, so that a search finds it
+    for cid, name in con.execute("SELECT e.entity_id, m.name FROM analytics.entity_map e JOIN clean.mention m USING (mention_id) WHERE m.kind = 'company'").fetchall():
+        if cid in cidx:
+            n, d = (squash(core_name(normalize_name(x)) or normalize_name(x)) for x in (name, comps[cidx[cid]]["name"]))
+            if n and n not in d and d not in n:
+                also[cidx[cid]].add(pretty_name(name))
     core = {
         "meta": meta,
+        "also": [[i, *sorted(also[i])[:3]] for i in sorted(also)],
         "metros": [{"key": k, **{f: v[f] for f in ("name", "short", "population", "lat", "lon")}, "n_counties": len(v["counties"])} for k, v in metros.items()],
         "industries": [{"key": k, "label": l} for k, l in TAXONOMY],
         "programs": [{"key": k, "name": v["name"], "type": v["type"], "city": v["hq_city"], "state": v["hq_state"], "url": v["website"]} for k, v in sorted(programs.items())],

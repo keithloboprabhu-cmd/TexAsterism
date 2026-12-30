@@ -182,7 +182,9 @@ def build(con) -> dict:
     emap = _records(con, "SELECT * FROM analytics.entity_map")
     ent_of = {r["mention_id"]: r["entity_id"] for r in emap}
     with (config.CURATED / "industry_overrides.csv").open(newline="", encoding="utf-8") as fh:
-        tag_overrides = {normalize_name(r["name"]): r["tags"].split("|") for r in csv.DictReader(fh)}
+        rows = list(csv.DictReader(fh))
+        tag_overrides = {normalize_name(r["name"]): r["tags"].split("|") for r in rows}
+        tags_read = {normalize_name(r["name"]) for r in rows if r["basis"].startswith("Read on ")}      # these win over the keywords too
     sisters = _sisters(con)
     ent_name = {(r["kind"], r["entity_id"]): r["display_name"] for r in emap}
     members = defaultdict(list)
@@ -200,7 +202,15 @@ def build(con) -> dict:
         links_by_company_m[k["company_mention_id"]].append(k)
     programs = {r["slug"]: r for r in _records(con, "SELECT * FROM raw.program_index")}
     scores = defaultdict(lambda: 1.0)
+    read_as_one = defaultdict(set)                       # joins a person has read: their score no longer matters
+    with (config.CURATED / "joins_read.csv").open(newline="", encoding="utf-8") as fh:
+        csv.field_size_limit(10 ** 7)
+        for i, r in enumerate(csv.DictReader(fh)):
+            for x in json.loads(r["members"]):
+                read_as_one[x].add(i)
     for r in _records(con, "SELECT a, b, score FROM analytics.match_evidence WHERE accepted"):
+        if read_as_one.get(r["a"], set()) & read_as_one.get(r["b"], set()):
+            continue
         new = [x for x in (r["a"], r["b"]) if x in mentions and mentions[x]["source"] in added]
         # a weak match to an added record says nothing about the older record it was matched to
         for x in (new if len(new) == 1 else (r["a"], r["b"])):
@@ -263,7 +273,7 @@ def build(con) -> dict:
         if cid in placed and (placed[cid]["city"] or placed[cid]["state"]):
             r = placed[cid]
             seen = date.fromisoformat(r["checked_on"])
-            obs.append({"mention_id": None, "city": r["city"], "state": r["state"], "zip": None, "country": r["country"], "obs_date": None, "basis": "stated_hq",
+            obs.append({"mention_id": None, "city": r["city"], "state": r["state"] or r["country"], "zip": None, "country": r["country"], "obs_date": None, "basis": "stated_hq",
                         "source": "hq_checked", "source_url": r["source_url"], "retrieved_at": seen, "family": r["family"], "eff": seen, "dated": False})
         tx_fams = sorted({o["family"] for o in obs if o["state"] == "TX" and o["eff"] and o["eff"].year >= 2015})
         tx_hist = any(o["state"] == "TX" for o in obs)
@@ -278,6 +288,9 @@ def build(con) -> dict:
             votes = Counter((o["state"], geo.city_key(o["city"])) for o in top)
             win = votes.most_common(1)[0][0]
             current = next(o for o in reversed(top) if (o["state"], geo.city_key(o["city"])) == win)
+            hand = next((o for o in dated if o["source"] == "hq_checked"), None)
+            if hand and latest_day <= hand["eff"]:       # a person read the page to settle the place: nothing older outvotes it
+                current = hand
             alts = {(o["state"], geo.city_key(o["city"])) for o in window}
             if len({a[0] for a in alts}) > 1 or len(alts) > 1 and len({a[1] for a in alts if a[1]}) > 1:
                 conflicts.append({"entity_id": cid, "attribute": "hq", "shown": f"{current['city'] or ''}, {current['state']}".strip(", "),
@@ -392,9 +405,10 @@ def build(con) -> dict:
         agencies = Counter(e["detail"].get("agency") for e in g_events if e["detail"].get("agency"))
         formd_groups = sorted({e["detail"].get("industry_group") for e in events if e["type"] == "formd" and e["detail"].get("industry_group")})
         tags, why = classify(text, hints, agencies, formd_groups, explain=True, name=ent_name[(kind, cid)])
-        if tags == ["other"] and normalize_name(ent_name[(kind, cid)]) in tag_overrides:
-            tags = tag_overrides[normalize_name(ent_name[(kind, cid)])]
-            why = {t: ["tagged by hand, no source text"] for t in tags}
+        named = normalize_name(ent_name[(kind, cid)])
+        if named in tag_overrides and (tags == ["other"] or named in tags_read):
+            tags = tag_overrides[named]
+            why = {t: ["tagged by hand from a page" if named in tags_read else "tagged by hand, no source text"] for t in tags}
         # ---- the definition ----------------------------------------------------------------------------
         n_sbir = sum(1 for e in g_events if (e["subtype"] or "").startswith(("sbir", "sttr")))
         sbir_years = sorted({_year(e["event_date"]) for e in g_events if e["event_date"]})
@@ -444,10 +458,14 @@ def build(con) -> dict:
             status = "moved_out"
             if verdict["tracked"]:                    # a Texas startup has its headquarters in Texas: this one is shown, not counted
                 verdict = {**verdict, "label": "LEFT_TEXAS", "reasons": verdict["reasons"] + ["Label: LEFT TEXAS because a page places the headquarters elsewhere now"]}
+        elif listings.get(key) and not listings[key]["delisted_on"]:
+            status = "public"
         elif listed_exited:
             status = "exited"
         else:
             status = "active"
+        if moved_out and status != "moved_out" and verdict["label"] in COUNTED and cid in placed and current["source"] == "hq_checked":
+            verdict = {**verdict, "label": "LEFT_TEXAS", "reasons": verdict["reasons"] + ["Label: LEFT TEXAS because a page places the headquarters elsewhere now"]}
         if moved_out and status != "moved_out" and verdict["label"] in COUNTED:
             verdict = {**verdict, "label": "UNCONFIRMED",
                        "reasons": verdict["reasons"] + ["Label: UNCONFIRMED because its newest filing or award gives an address outside Texas and no page settles it"]}

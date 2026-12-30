@@ -28,3 +28,12 @@
 | Where investors are based | 60 random of 476 rows, blind, and 25 more in Texas | 1 (1.7%); 1 of the 25 | 2 cleared | Accepted. Both errors were namesakes. Ten investors held twice were joined. |
 | Young startups, second batch, reread | 60 of 107 rows, blind, new sample, different checker | 1 (1.7%) | corrected | Accepted. The error was Nominal, now Unconfirmed because pages disagree. |
 | Company joins | 172 flagged, 369 short names (every one read); 120 others blind | 3 of 120 (2.5%) | 52 split | Accepted after the splits. |
+| Largest unnamed rounds, sweep A | 67 rows, all read again | 4 (6.0%) | none as collected | **Rejected.** Corrected row by row, then read in full by a third reader (below). |
+| Largest unnamed rounds, sweep B | 68 rows, all read again | 6 (8.8%) | none as collected | **Rejected.** As above. |
+| Largest unnamed rounds, sweep C | 53 rows, all read again | 12 (22.6%) | none as collected | **Rejected.** As above. |
+| The three sweeps, corrected: rounds | 91 of 91 rows, new reader | 7 (7.7%), all the place of the headquarters when the round was raised; amounts, dates and investors held | 91 | The place column was not used: every place is blank unless the page gives it, and where each company was based at each raise was then read separately. 43 rounds raised outside Texas are labelled and left out. |
+| The three sweeps, corrected: names and outcomes | 77 of 77 rows, new reader | 0 | 72 | Accepted. Five new names were left out because the page never names the old company. |
+| Tag pages replaced by articles | 70 of 70 rows | 1 (1.4%) | 70, corrected | Accepted. |
+| Companies held twice | 50 of 88 joins, blind | 0 | 110 | Accepted, with a second list of 22. |
+| Portfolio records without a place | 65 of 166, blind | 0 contradicted; 9 the second reader could not settle | 86 joined, 80 not | Accepted. |
+| Listed companies, what became of them | 34 of 47 rows, every hard one | 1 (2.9%) | 47, corrected | Accepted. The error was a headquarters that had moved to Pittsburgh. |

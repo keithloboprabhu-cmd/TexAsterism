@@ -23,6 +23,7 @@ export async function load() {
   D.rounds = table(core.rounds).map((r, i) => Object.assign(r, { i, year: yr(r.date), co: D.companies[r.c] }));
   D.grants = table(core.grants).map((g, i) => Object.assign(g, { i, year: yr(g.date), co: D.companies[g.c], agencyName: V.agencies[g.agency], sub: V.grant_subtypes[g.subtype] }));
   D.links = table(core.links).map((l, i) => Object.assign(l, { i, co: D.companies[l.c], inv: D.investors[l.i], relName: V.relations[l.rel], roundRow: l.round >= 0 ? D.rounds[l.round] : null }));
+  D.also = new Map((core.also || []).map(([i, ...names]) => [D.companies[i].id, names]));
   D.exits = table(core.exits).map((x, i) => Object.assign(x, { i, year: yr(x.date), co: D.companies[x.c] }));
   D.funds = table(core.funds).map((f, i) => Object.assign(f, { i, year: yr(f.date), metroKey: f.metro >= 0 ? D.metros[f.metro].key : null }));
   D.rounds.forEach(r => r.co.rounds.push(r)); D.grants.forEach(g => g.co.grantRows.push(g)); D.exits.forEach(x => x.co.exits.push(x));

@@ -409,7 +409,7 @@ body.embed .embed-credit { display: block; position: fixed; right: 8px; bottom: 
   .kpis { gap: 0 24px; } .kpi { min-height: 44px; }
   .tbl th, .tbl td { padding: 12px; }
   .tbl .hide-phone { display: none; } .share i { display: none; } .tbl th button { white-space: normal; text-align: inherit; }
-  .ilist li { grid-template-columns: minmax(0, 1fr) 52px 72px 34px; } .ilist i { display: none; } .ilist li > * { min-height: 44px; display: flex; align-items: center; } .ilist .linkbtn { justify-content: flex-end; }
+  .ilist li { grid-template-columns: minmax(0, 1fr) 52px 72px 34px; } .ilist i { display: none; } .ilist li > :not(i) { min-height: 44px; display: flex; align-items: center; } .ilist .linkbtn { justify-content: flex-end; }
   .tbl td .d.meta { display: block; } .tbl td.nw { white-space: normal; }
   .panel { padding: 16px; } .panel .tbl { display: block; overflow-x: auto; }
   .profile { grid-template-columns: minmax(0, 1fr); gap: 32px; } .profile h1 { font-size: 28px; } .profile .desc { font-size: 16px; }

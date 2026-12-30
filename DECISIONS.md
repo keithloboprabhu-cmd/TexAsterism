@@ -259,3 +259,19 @@ Choices made while building, newest last. Each says what was chosen, why, and wh
 179. **Every doubtful join is read by a person or a reader, and the build lists new ones.** A chain could join two companies through a record that gives only a bare name: Branch Therapeutics with Branch Energy, Lantern Pharma with a surgery-benefit firm. 541 startups had a sign of it (two names that each have a word the other lacks, two websites, or a name of seven letters or fewer with nothing else to tie it). 49 were two companies or could not be tied, and were split. A blind sample of 120 other joins found three wrong (2.5%); two were short names, which is why the short names were then read too. `tools/joins.py` lists what nobody has read (today: none) and writes the pairs to `company_not_same.csv`. What is left unread is long names with one website, where the sample found 1 wrong in 60.
 
 180. **After a split, look for the company's other half.** Splitting took away the bare record that had held Mia Labs together with its own earlier round, so $9M was counted twice until the two were joined by hand. A reviewed rename now joins two records in Texas even when the name is short, unless their websites differ.
+
+181. **Two records can be joined by a person, with the reason and the page.** `data/curated/company_same.csv` names pairs no rule can tell are one company (an earlier name, a portfolio page with no place). `company_not_same.csv` still wins over it. A join a person has read no longer counts as a weak match, so 57 startups moved from Unconfirmed to Likely.
+
+182. **A company carries the name it uses now, and a search finds the old one.** `data/curated/company_names.csv` holds the change and the page that states it. Where the page does not name the old company, nothing was renamed.
+
+183. **A headquarters read by hand outranks a list.** An investor's page can be years old and still be read today. `hq_checked.csv` settles the place until a later filing says otherwise. A company whose own page puts it outside Texas is labelled as having left, also when it was later sold or listed.
+
+184. **Money raised while a company was based elsewhere is not Texas money.** Each such round keeps its page and carries the label "raised outside Texas". The place comes from the filing of the round or a page of the time.
+
+185. **An amount given only by unnamed sources is left blank.** Lancium's two rounds of 2024 and 2026 are recorded without one.
+
+186. **A listed company shows as public.** 38 with a listing on file still read as active. What became of each was read: 11 were sold or closed, 6 are based elsewhere.
+
+187. **Industry counts use every tag of a startup**, so a startup can count in two industries. The page's Notes say so.
+
+188. **An outcome with no place can join two companies.** A sale recorded as "Arcos" tied a Houston device maker to a legal software company of the same name; "Forte" did the same. Both were split, and new outcomes are now read against `tools/joins.py` before each commit.

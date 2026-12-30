@@ -275,3 +275,5 @@ Choices made while building, newest last. Each says what was chosen, why, and wh
 187. **Industry counts use every tag of a startup**, so a startup can count in two industries. The page's Notes say so.
 
 188. **An outcome with no place can join two companies.** A sale recorded as "Arcos" tied a Houston device maker to a legal software company of the same name; "Forte" did the same. Both were split, and new outcomes are now read against `tools/joins.py` before each commit.
+
+189. **The filing decides where money was raised.** When every version of a Form D gives an address outside Texas, and no record puts the company in Texas until more than 90 days later, the round is labelled "raised outside Texas" and leaves the totals. This took $1.05B out of tracked equity: $43M for Vermillion in Fremont, $46M for the company that became Forte Biosciences in San Diego, $101M for Topgolf in Wood Dale, Illinois. Rounds of companies already on record in Texas keep counting, because lawyers and new executives often file from their own offices.

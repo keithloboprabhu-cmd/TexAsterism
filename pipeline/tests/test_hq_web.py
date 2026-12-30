@@ -292,7 +292,7 @@ def test_a_website_joins_a_company_from_an_added_out_of_state_list():
 def small_db(tmp_path, monkeypatch, rows, extra_locations=()):
     """Three made-up companies in a Texas accelerator, then the website rows, through load, matching and the definition."""
     con = db.connect(":memory:")
-    con.execute("CREATE TABLE raw.formd (cik VARCHAR, name VARCHAR, people VARCHAR, fund_type VARCHAR, state VARCHAR, filing_date DATE, accession VARCHAR)")
+    con.execute("CREATE TABLE raw.formd (cik VARCHAR, name VARCHAR, people VARCHAR, fund_type VARCHAR, city VARCHAR, state VARCHAR, filing_date DATE, accession VARCHAR, file_num VARCHAR)")
     con.execute("CREATE TABLE raw.program_index AS SELECT 'p' AS slug, 'Prog' AS name, 'accelerator' AS type, 'Austin' AS hq_city, 'TX' AS hq_state")
     for n in ("Acmelytics", "Bravonix", "Cobaltier"):
         mid, d = f"program:p:{n.lower()}", f"{n.lower()}.test"

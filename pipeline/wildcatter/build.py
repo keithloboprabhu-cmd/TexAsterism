@@ -19,7 +19,7 @@ import pandas as pd
 
 from . import config, geo
 from .classify import classify
-from .kinds import hold_back, listing_of, load_labels, load_listings, load_support, relabel
+from .kinds import hold_back, listing_of, load_labels, load_listings, load_support, raised_elsewhere, relabel
 from .names import normalize_name
 from .resolve import added_sources, late_sources
 from .rounds import event_ref, load_decisions, reconcile
@@ -186,6 +186,10 @@ def build(con) -> dict:
         tag_overrides = {normalize_name(r["name"]): r["tags"].split("|") for r in rows}
         tags_read = {normalize_name(r["name"]) for r in rows if r["basis"].startswith("Read on ")}      # these win over the keywords too
     sisters = _sisters(con)
+    filed_from = defaultdict(list)                       # where each offering was filed from, in every version of its Form D
+    for first, city, state in con.execute("""SELECT f.accession, g.city, g.state FROM raw.formd f JOIN raw.formd g ON g.cik = f.cik AND (g.accession = f.accession OR g.file_num = f.file_num)
+                                             ORDER BY f.accession, g.filing_date, g.accession""").fetchall():
+        filed_from["formd:" + first].append((city, state))
     ent_name = {(r["kind"], r["entity_id"]): r["display_name"] for r in emap}
     members = defaultdict(list)
     for r in emap:
@@ -365,6 +369,7 @@ def build(con) -> dict:
         not_found = []
         relabel(rounds, listing, round_labels.get(key), {e["event_id"]: event_ref(e) for e in events if e["type"] in ("round", "formd")}, not_found)
         hold_back(rounds, events, support.get(key), supported)
+        raised_elsewhere(rounds, filed_from, [o["eff"] for o in obs if o["state"] == "TX" and o["eff"]])
         unlisted.discard(key)
         lost = {d["ref"] for d in not_found}
         for d in round_labels.get(key, []):
@@ -389,7 +394,7 @@ def build(con) -> dict:
         ex = sorted([e for e in events if e["type"] == "exit"], key=lambda e: (e["event_date"] or date(1900, 1, 1)))
         for e in ex:
             exits_out.append({"company_id": cid, "exit_type": e["subtype"], "date": e["event_date"], "amount": e["amount"],
-                              "label": e["label"], "acquirer": e["detail"].get("acquirer"), "source_url": e["source_url"],
+                              "label": (e["label"] or "").replace("|", " and ") or None, "acquirer": e["detail"].get("acquirer"), "source_url": e["source_url"],
                               "retrieved_at": e["retrieved_at"], "confidence": e["confidence"]})
         says = lambda w: len({m["source"] for m in ms if m["extra"].get("status") == w})                 # noqa: E731
         listed_exited = says("exited") >= max(1, says("active"))     # one investor leaving does not outvote two that stay

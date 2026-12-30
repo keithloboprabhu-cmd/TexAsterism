@@ -14,23 +14,23 @@ Generated 2026-12-30 by `python -m wildcatter coverage`. Counts are tracked star
 
 ## How much is probably missing
 
-Among tracked startups that raised equity since 2015, Form D shows 1,604, news shows 1,024, and 549 appear in both. Capture-recapture puts the total near 2,990 (95% interval 2,852 to 3,128). The two routes are not independent, so treat this as a scale, not a count.
+Among tracked startups that raised equity since 2015, Form D shows 1,597, news shows 1,024, and 549 appear in both. Capture-recapture puts the total near 2,977 (95% interval 2,840 to 3,114). The two routes are not independent, so treat this as a scale, not a count.
 
 ## By year of round
 
 | Year | Rounds | In Form D | Announced | Both | Investors named |
 |---|---:|---:|---:|---:|---:|
-| 2015 | 297 | 263 | 77 | 43 | 55 |
-| 2016 | 290 | 269 | 63 | 42 | 45 |
-| 2017 | 310 | 266 | 94 | 50 | 68 |
-| 2018 | 380 | 342 | 114 | 76 | 61 |
-| 2019 | 368 | 291 | 144 | 67 | 94 |
-| 2020 | 350 | 275 | 126 | 51 | 101 |
-| 2021 | 451 | 354 | 170 | 73 | 144 |
-| 2022 | 436 | 348 | 166 | 78 | 128 |
-| 2023 | 342 | 273 | 120 | 51 | 107 |
-| 2024 | 353 | 265 | 136 | 48 | 120 |
-| 2025 | 358 | 266 | 144 | 52 | 128 |
+| 2015 | 273 | 239 | 77 | 43 | 55 |
+| 2016 | 273 | 252 | 63 | 42 | 45 |
+| 2017 | 285 | 241 | 93 | 49 | 67 |
+| 2018 | 352 | 314 | 114 | 76 | 61 |
+| 2019 | 349 | 272 | 144 | 67 | 94 |
+| 2020 | 329 | 254 | 126 | 51 | 101 |
+| 2021 | 433 | 336 | 170 | 73 | 144 |
+| 2022 | 420 | 332 | 166 | 78 | 128 |
+| 2023 | 331 | 262 | 120 | 51 | 107 |
+| 2024 | 340 | 252 | 136 | 48 | 120 |
+| 2025 | 352 | 260 | 144 | 52 | 128 |
 | 2026 | 277 | 173 | 146 | 42 | 125 |
 
 ## By metro
@@ -48,10 +48,10 @@ Among tracked startups that raised equity since 2015, Form D shows 1,604, news s
 | el-paso | 2 | 14 | 7 |
 | waco | 1 | 8 | 4 |
 | permian | 1 | 5 | 5 |
-| corpus-christi | 1 | 4 | 4 |
 | killeen-temple | 0 | 8 | 1 |
-| east-texas | 0 | 3 | 3 |
+| corpus-christi | 1 | 4 | 4 |
 | abilene | 0 | 3 | 3 |
+| east-texas | 0 | 3 | 3 |
 | amarillo | 0 | 3 | 2 |
 | beaumont | 0 | 1 | 1 |
 | laredo | 0 | 1 | 0 |

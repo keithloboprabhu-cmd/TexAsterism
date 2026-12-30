@@ -30,7 +30,7 @@ from __future__ import annotations
 
 import csv
 from collections import defaultdict
-from datetime import date
+from datetime import date, timedelta
 
 from . import config
 from .names import normalize_name
@@ -111,6 +111,31 @@ def relabel(rounds: list[dict], listing: dict | None = None, labels: list[dict] 
                                 f"{'by' if listing.get('date_basis') == 'listed_by' else 'from'} {listing['listed_on'].isoformat()}")
     if unused is not None:
         unused += [d for ref, d in by_ref.items() if ref not in met]
+    return rounds
+
+
+ELSEWHERE = {"equity", "mixed", "undisclosed", "debt"}
+SETTLED = timedelta(days=90)          # a move and a raise announced in one season count as Texas
+
+
+def raised_elsewhere(rounds: list[dict], places: dict[str, list[tuple]], texas_days: list[date]) -> list[dict]:
+    """Label rounds whose Form D gives an address outside Texas in every version filed, when no record puts the
+    company in Texas until more than 90 days after. `places` maps a Form D event id to its (city, state) pairs.
+    A label set by hand stands."""
+    first = min(texas_days, default=None)
+    for r in rounds:
+        if r["amount_kind"] not in ELSEWHERE or r.get("kind_reason"):
+            continue
+        at = [places.get(e) or [] for e in r["event_ids"] if e.startswith("formd:")]
+        if not at or not all(at) or any(state in (None, "", "TX") for ps in at for _, state in ps):
+            continue
+        days = [s["date"] for s in r["sources"] if s["date"]] or ([r["date"]] if r["date"] else [])
+        if not days or first and first <= max(days) + SETTLED:
+            continue
+        city, state = at[0][0]
+        r["amount_kind"] = "outside_texas"
+        r["kind_reason"] = f"The filing gives {(city or '').title()}, {state}, and no record places the company in Texas until {'later' if first else 'now'}"
+        r["kind_url"] = next((x.get("source_url") or x.get("url") for x in r["sources"] if x.get("source_url") or x.get("url")), None)
     return rounds
 
 

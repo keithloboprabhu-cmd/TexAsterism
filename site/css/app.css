@@ -245,7 +245,7 @@ table.tbl { border-collapse: collapse; width: 100%; font-size: 14px; }
 .crumbs a { color: var(--ink-2); }
 .profile { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 64px; }
 .profile h1 { font-size: 34px; line-height: 1.15; letter-spacing: -.035em; }
-.profile .where { color: var(--ink-2); margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+.profile .where { color: var(--ink-2); margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
 .profile .desc { font-size: 17px; line-height: 1.6; margin: 20px 0 8px; max-width: 62ch; color: var(--ink); }
 .profile .src { color: var(--ink-3); font-size: 12.5px; margin-bottom: 14px; }
 .profile section { margin-top: 48px; }

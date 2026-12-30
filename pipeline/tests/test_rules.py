@@ -559,3 +559,17 @@ def test_an_amendment_belongs_to_the_offering_whose_first_sale_it_states():
     assert [o["amount"] for o in collapse_offerings([*old, f("c", "1", date(2018, 7, 26), date(2018, 6, 15), 20e6)])] == [20e6]
     # a small change of the stated date is a correction, not another raise
     assert [o["amount"] for o in collapse_offerings([*old, f("c", "1", date(2018, 7, 26), date(2016, 4, 1), 3e6)])] == [3e6]
+
+
+def test_a_raise_filed_from_outside_texas_before_any_texas_record_is_not_texas_money():
+    from wildcatter.kinds import raised_elsewhere
+    def one(day=date(2013, 5, 20), kind="equity", reason=None):
+        return {"event_ids": ["formd:a"], "amount_kind": kind, "kind_reason": reason, "date": day, "sources": [{"date": day, "source_url": "https://www.sec.gov/x"}]}
+    away, home, moved = {"formd:a": [("SAN DIEGO", "CA")]}, {"formd:a": [("DALLAS", "TX")]}, {"formd:a": [("SAN DIEGO", "CA"), ("DALLAS", "TX")]}
+    assert raised_elsewhere([one()], away, [date(2023, 8, 9)])[0]["amount_kind"] == "outside_texas"
+    assert "San Diego, CA" in raised_elsewhere([one()], away, [date(2023, 8, 9)])[0]["kind_reason"]
+    assert raised_elsewhere([one()], away, [])[0]["amount_kind"] == "outside_texas"
+    # in Texas before, or within a season of the raise: it stays; so does a filing that gave Texas in any version, a label set by hand, and a round with no filing
+    for places, days in ((away, [date(2012, 1, 1)]), (away, [date(2013, 7, 1)]), (home, []), (moved, []), ({}, [])):
+        assert raised_elsewhere([one()], places, days)[0]["amount_kind"] == "equity"
+    assert raised_elsewhere([one(kind="debt", reason="read")], away, [])[0]["amount_kind"] == "debt"

@@ -27,14 +27,15 @@ export async function render(main, id) {
     ...d.exits.map(x => ({ date: x.date, k: 'exit', t: x.label, amt: x.amount ? usd(x.amount) : '', s: [src(x.url)] })),
   ].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   const moved = d.locations.filter((l, i, a) => l.dated && (!i || a[i - 1].state !== l.state));
+  const now = d.current && d.current.state && d.current.state !== 'TX' ? [d.current.city, d.current.state.length === 2 && !/^(LV|FI|GB|UK|CH|SE|DK|FR|NL|IE|SG|JP|KR|AU)$/.test(d.current.state) ? d.current.state : new Intl.DisplayNames('en', { type: 'region' }).of(d.current.state)].filter(Boolean).join(', ') : '';
   const sim = similar(c), kind = group(d.investors.filter(x => x.id), x => x.id);
   page.innerHTML = `<div class="crumbs"><a href="${href('startups')}">Startups</a> / ${esc(metroName(c.metroKey))}</div>
   <div class="profile"><div>
-    <h1>${esc(c.name)}</h1><div class="where">${c.addr ? `${esc(c.addr)} <a href="#/map?at=${c.id}">Show on map</a> <span class="src">(${src(c.addr_url, c.addr_src)})</span>` : esc([c.city, 'Texas'].filter(Boolean).join(', '))}${!c.addr && c.was ? ` <span class="src">Last filed from ${esc(c.was[2])} (${src(c.was[4], c.was[3])}). <a href="#/map?at=${c.id}">Show on map</a></span>` : ''} ${badge(c)} ${c.status ? `<span class="tag">${esc(statusLabel[c.statusName])}</span>` : ''}${c.moved_in ? '<span class="tag">Moved to Texas</span>' : ''}${D.also.has(c.id) ? ` <span class="src">Also ${esc(D.also.get(c.id).join(', '))}</span>` : ''}</div>
+    <h1>${esc(c.name)}</h1><div class="where">${c.addr ? `${esc(c.addr)} <a href="#/map?at=${c.id}">Show on map</a> <span class="src">(${src(c.addr_url, c.addr_src)})</span>` : c.labelName === 'LEFT_TEXAS' ? esc(`${now ? `${now}. ` : ''}Earlier in ${[c.city, 'Texas'].filter(Boolean).join(', ')}`) : esc([c.city, 'Texas'].filter(Boolean).join(', '))}${!c.addr && c.was && c.labelName !== 'LEFT_TEXAS' ? ` <span class="src">Last filed from ${esc(c.was[2])} (${src(c.was[4], c.was[3])}). <a href="#/map?at=${c.id}">Show on map</a></span>` : ''} ${badge(c)} ${c.status && !(c.labelName === 'LEFT_TEXAS' && c.statusName === 'moved_out') ? `<span class="tag">${esc(statusLabel[c.statusName])}</span>` : ''}${c.moved_in ? '<span class="tag">Moved to Texas</span>' : ''}${D.also.has(c.id) ? ` <span class="src">Also ${esc(D.also.get(c.id).join(', '))}</span>` : ''}</div>
     <div class="starrow">${starBtn('startup', c.id, c.name)}</div>
     ${d.description ? `<p class="desc">${esc(tidy(d.description))}</p><div class="src">${d.description_family === 'federal_awards' ? 'Title of a federal award' : 'As described on'} ${src(d.description_source, d.description_family === 'federal_awards' ? 'see award data' : 'this page')}</div>` : '<p class="src" style="margin-top:12px">No public description found yet.</p>'}
     <div style="margin-top:10px">${c.inds.map(i => `<a class="tag" href="${href('industries', { i: D.industries[i].key })}">${esc(indName(i))}</a>`).join('')}</div>
-    ${context(companyFacts(c))}
+    ${c.labelName === 'LEFT_TEXAS' ? '' : context(companyFacts(c))}
     ${climb(c, innerWidth < 700 ? {} : { w: 640, h: 190 })}
     ${benchHtml(c, (k, t) => `<button class="num" data-rec="bench.${k}">${t}</button>`, innerWidth < 700 ? innerWidth - 32 : 800)}
     <figure class="minisky" hidden><div data-sky></div></figure>

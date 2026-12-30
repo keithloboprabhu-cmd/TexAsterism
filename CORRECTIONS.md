@@ -2,6 +2,14 @@
 
 What was wrong in the money data, what was changed, and what each change did to the totals. Written by the data-correctness stream on 2026-12-29. Every figure here can be re-measured with `PYTHONPATH=pipeline python3 ops/truth/facts.py --compare` after a build; the full table is in `ops/truth/facts.md`.
 
+## December 30, 2026: money raised before a company came to Texas
+
+353 rounds of tracked startups were raised while the company was based elsewhere. Most rest on the address in the company's own Form D, with no record of it in Texas until later. They keep their place on the company's page and carry the label "raised outside Texas". Tracked equity since 2015 went from $56.4B to $55.8B. A raise filed from a lawyer's office by a company already on record in Texas still counts.
+
+## December 30, 2026: rounds, names and outcomes that were missing
+
+91 rounds were added, 71 startups got a name or an outcome they lacked, and 196 pairs of records that were one company were joined. The three sweeps that found the rounds failed their first check (6.0%, 8.8% and 22.6% wrong) and were read again in full before anything was added. With both changes, tracked startups went from 3,454 to 3,469 and equity since 2015 from $53.4B to $55.8B.
+
 ## December 30, 2026: records that joined two companies
 
 52 startup records held facts of more than one company, or facts nothing tied to it. They were split. Tracked startups went from 3,438 to 3,454, because Texas companies hidden inside another record now have their own, and equity since 2015 from $53.2B to $53.4B. Some pages lost investors or an exit that belonged to a namesake: Sana Benefits, Spire and Profit are no longer shown as exited.
@@ -200,7 +208,7 @@ Headline equity since 2015 went from $59.1B to $54.1B. By reason: rounds raised 
 
 Every round stays on its startup's page under its true label. Each decision, with its page, is in `ops/research/doubts_settled.csv`; eight are marked "not settled". Six filings were opened on SEC.gov itself: that restored Vascular Perfusion Solutions' $147M, first thought to be a slip, and showed that NEXT Renewable Fuels' $75M was shares given for assets.
 
-About 280 smaller rounds have a filing address outside Texas and were measured, not moved, so the total may still be somewhat high.
+About 280 smaller rounds had a filing address outside Texas. They were moved on 30 December (see the top of this page), except 45 of companies already on record in Texas.
 
 ## Files
 

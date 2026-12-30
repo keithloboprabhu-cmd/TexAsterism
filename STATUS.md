@@ -5,7 +5,7 @@ Last updated 30 Dec 2026. Written so a new session can pick this up cold.
 ## Where things are
 
 - **Integration branch:** `claude/asterism-instrument`, folder `/home/user/asterism`, cut from `claude/caprock`.
-  `main` still has an older design. Nothing is public.
+  Merged into `main` on 30 Dec 2026. The site is not hosted anywhere public.
 - **The programme** is the owner's brief "from a dashboard to the instrument Texas venture runs on". Its phases:
   Truth, one perfect slice, engine and data in parallel, the other features, launch kit, critic rounds, report.
 - **Rules** for every stream are in `ops/briefs/RULES.md`. Each stream has its own brief there, its own folder

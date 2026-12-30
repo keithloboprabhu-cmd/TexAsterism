@@ -301,3 +301,5 @@ Choices made while building, newest last. Each says what was chosen, why, and wh
 200. **A total of two filings is not a third raise.** An article said Alto raised "$13 million from two rounds"; the two filings add to $12.97M. The article is kept as their sum.
 
 201. **Hand-read files follow a merge.** They name a startup by its id, and a merge can change it. `tools/follow_ids.py` moves the rows; run it after `tools/old_links.py`.
+
+202. **Main's automatic refresh of December 28 was set aside in the merge.** It changed the dates on which lists were read, swapped 41 names on one investor's page, added one federal award, and lost 1,821 older research awards (12,433 against 14,254). The checked data of this branch stays. The collector now refuses an award file that holds under 98% of the awards already on record.

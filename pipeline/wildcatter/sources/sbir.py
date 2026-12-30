@@ -58,6 +58,12 @@ def download(max_age_days: int = 25) -> str:
     return utc_today()
 
 
+def check_complete(rows: int, before: int) -> None:
+    """The award file only grows. A copy that lost awards was cut off or misread, so the last good one stays."""
+    if rows < before * 0.98:
+        raise ValueError(f"the new copy holds {rows} awards against {before} before; the old one is kept")
+
+
 def build_extract(retrieved_at: str | None = None) -> pd.DataFrame:
     """Raw CSV -> Texas-linked slice without personal fields -> committed parquet."""
     retrieved_at = retrieved_at or utc_today()
@@ -73,6 +79,8 @@ def build_extract(retrieved_at: str | None = None) -> pd.DataFrame:
         WHERE state = 'TX' OR duns IN (SELECT duns FROM tx) OR upper(company) IN (SELECT c FROM txn)
         ORDER BY award_date, tracking_no
     """).df()
+    if EXTRACT.exists():
+        check_complete(len(df), duckdb.sql(f"SELECT count(*) FROM read_parquet('{EXTRACT}')").fetchone()[0])
     df["retrieved_at"] = retrieved_at
     config.EXTRACTS.mkdir(parents=True, exist_ok=True)
     df.to_parquet(EXTRACT, index=False, compression="zstd")

@@ -70,3 +70,12 @@ def test_withdrawn_round_without_a_link_holds_no_facts(tmp_path):
 
 def test_any_other_round_needs_a_link(tmp_path):
     assert any("missing source_url" in e for e in round_errors(tmp_path, amount_kind="undisclosed"))
+
+
+def test_an_award_file_that_lost_rows_is_refused():
+    import pytest
+    from wildcatter.sources import sbir
+    sbir.check_complete(14300, 14254)
+    sbir.check_complete(14200, 14254)
+    with pytest.raises(ValueError):
+        sbir.check_complete(12433, 14254)

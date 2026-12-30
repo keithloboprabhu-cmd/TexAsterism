@@ -541,7 +541,7 @@ export function apply(parsed, D) {
       if ((l.year != null && (l.year > y || l.year < y0 || l.year > y1)) || (stages && !(l.roundRow && stages.has(l.roundRow.stage))) || !match(l.co)) continue;
       const h = hit.get(l.inv) || hit.set(l.inv, { cos: new Set(), last: 0 }).get(l.inv); h.cos.add(l.co); h.last = Math.max(h.last, l.year || 0);
     }
-    rows = D.investors.filter(v => (!f.vfrom || f.vfrom.some(t => is(v, t))) && (!f.types || f.types.includes(v.typeName)) && (!side || hit.has(v)));
+    rows = D.investors.filter(v => (!D.moment || v.links.length) && (!f.vfrom || f.vfrom.some(t => is(v, t))) && (!f.types || f.types.includes(v.typeName)) && (!side || hit.has(v)));
     rows = sort(rows, v => hit.get(v)?.cos.size, v => hit.get(v)?.last || '', v => v.name);
   } else rows = sort(D.companies.filter(match), c => match(c).raised, c => match(c).last, c => c.name);
   const out = f.limit ? rows.slice(0, f.limit) : rows; out.matched = rows.length; return out;

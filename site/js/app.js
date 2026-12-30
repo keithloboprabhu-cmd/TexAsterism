@@ -6,11 +6,11 @@ const DEST = [['explore', 'Explore'], ['investors', 'Investors'], ['issues', 'Is
 export const SUB = {
   explore: [['explore', 'Sky'], ['industries', 'Industries'], ['metros', 'Metros'], ['momentum', 'Momentum'], ['map', 'Street map']],
   investors: [['investors', 'Directory'], ['network', 'Co-investors'], ['flow', 'Capital flow']],
-  issues: [['pulse', 'Latest rounds'], ['insights', 'Findings'], ['stories', 'Stories']],
+  issues: [['issues', 'By week'], ['pulse', 'Latest rounds'], ['insights', 'Findings'], ['stories', 'Stories']],
 };
-const HOME = { issues: 'pulse' }, OWNER = { startup: 'explore', investor: 'investors', compare: 'investors', match: 'investors', path: 'investors', watch: 'explore', funds: 'investors', programs: 'investors', story: 'issues' };
+const OWNER = { startup: 'explore', investor: 'investors', compare: 'investors', match: 'investors', path: 'investors', watch: 'explore', funds: 'investors', programs: 'investors', story: 'issues' };
 for (const [k, l] of Object.entries(SUB)) l.forEach(([v]) => { OWNER[v] = k; });
-const FILE = { map: 'home', startup: 'profile', investor: 'dossier', investors: 'directory', story: 'stories' }, NEW = new Set(['explore', 'insights', 'investor', 'compare', 'match', 'path', 'watch', 'funds', 'programs']);
+const FILE = { map: 'home', startup: 'profile', investor: 'dossier', investors: 'directory', story: 'stories' }, NEW = new Set(['explore', 'insights', 'investor', 'compare', 'match', 'path', 'watch', 'funds', 'programs', 'issues']);
 let current = null, token = 0, coreP, oldP;
 
 export const core = () => coreP ||= import('./core.js').then(async m => { await m.load(); m.D.ready = true; window.__wc = m; return m; });
@@ -21,22 +21,23 @@ const old = () => oldP ||= Promise.all([script('vendor/d3.min.js'), sheet('css/a
 const parts = () => { const [path, q] = location.hash.replace(/^#\/?/, '').split('?'); return { path: path || 'explore', q: new URLSearchParams(q || '') }; };
 
 // Old addresses that became part of Explore keep their meaning: the sky and the startup list are now lenses there.
-function moved(view, q) {
+function moved(view, q, id) {
+  if (view === 'issues' && !id && ['y', 'm', 'i', 's', 'v', 'c', 'embed', 'chart'].some(k => q.has(k))) return `#/pulse?${q}`;     // Issues was the filtered list of latest rounds
   if (view.startsWith('tonight')) { const id = view.split('/')[1]; return id && id !== 'all' ? `#/insights/${id}` : id ? '#/insights' : '#/explore'; }
   if (!['sky', 'startups', 'overview'].includes(view)) return null; const p = new URLSearchParams(), put = (k, v) => v && p.set(k, v), list = k => (q.get(k) || '').split(',').filter(Boolean).join('|');
   put('a.metro', list('m')); put('a.industry', list('i')); put('a.stage', list('s')); put('a.backed', q.get('v')); put('a.conf', { verified: 'verified', all: 'all' }[q.get('c')]); const [a, b] = (q.get('y') || '').split('-'); if (a) put('a.date', `${a}-01-01..${b ? b + '-12-31' : ''}`);
   put('pin', q.get('pin')); if (view === 'startups') p.set('lens', 'table'); if (q.get('embed')) p.set('embed', '1'); const s = p.toString(); return `#/explore${s ? '?' + s.replace(/%7C/g, '|') : ''}`;
 }
 async function route() {
-  const { path, q } = parts(); let [view, id] = path.split('/'); const me = ++token; const to = moved(view === 'tonight' && id ? `tonight/${id}` : view, q); if (to) { history.replaceState(null, '', to); return route(); }
-  if (HOME[view]) view = HOME[view]; if (!OWNER[view]) { history.replaceState(null, '', '#/explore'); return route(); } const dest = OWNER[view];
+  const { path, q } = parts(); let [view, id] = path.split('/'); const me = ++token; const to = moved(view === 'tonight' && id ? `tonight/${id}` : view, q, id); if (to) { history.replaceState(null, '', to); return route(); }
+  if (!OWNER[view]) { history.replaceState(null, '', '#/explore'); return route(); } const dest = OWNER[view];
   document.body.classList.toggle('embed', q.get('embed') === '1'); document.body.dataset.view = view;
   $('#dest').innerHTML = DEST.map(([k, l]) => `<a href="#/${k}" ${k === dest ? 'aria-current="page"' : ''}>${l}</a>`).join('');
   if (view === 'explore' && !current && !window.__wc) dawn(me);
-  await core(); if (me !== token) return;
+  const week = view === 'issues'; if (!week) await core(); if (me !== token) return;       // a week needs only its own small file
   let o = null; const legacy = !NEW.has(view); if (legacy || view === 'investors') o = await old(); if (me !== token) return;
-  const C = await core(); C.readFilters(q); C.invalidate();
-  const sub = $('#sub'), items = SUB[dest]; sub.hidden = !(items && view !== 'startup' && (legacy || dest === 'issues')); $('#filters').hidden = !legacy; if (!sub.hidden) { $('#subnav').innerHTML = items.map(([k, l]) => `<a href="${C.href(k)}" ${k === view || (view === 'story' && k === 'stories') ? 'aria-current="page"' : ''}>${l}</a>`).join(''); if (legacy) o.f.filterBar({ startup: 'about', story: 'stories' }[view] || view, setFilters); }
+  const C = week ? null : await core(); if (C) { C.readFilters(q); C.invalidate(); }
+  const sub = $('#sub'), items = SUB[dest]; sub.hidden = !(items && view !== 'startup' && (legacy || dest === 'issues')); $('#filters').hidden = !legacy; if (!sub.hidden) { $('#subnav').innerHTML = items.map(([k, l]) => `<a href="${C && k !== 'issues' ? C.href(k) : '#/' + k}" ${k === view || (view === 'story' && k === 'stories') ? 'aria-current="page"' : ''}>${l}</a>`).join(''); if (legacy) o.f.filterBar({ startup: 'about', story: 'stories' }[view] || view, setFilters); }
   const key = view + '/' + (view === 'explore' || view === 'insights' ? '' : id || ''), mod = await import(`./views/${FILE[view] || view}.js`); if (me !== token) return;
   const main = $('#main'); if (current?.key === key && current.mod.update) { current.mod.update(main, id, q); return; }
   current?.mod.leave?.(); o?.u.closeLedger(); const same = current?.key === key, y = main.scrollTop; current = { key, mod }; main.innerHTML = ''; if (oldCss) oldCss.disabled = !legacy; main.className = 'v-' + view + (legacy ? ' old' : '');

@@ -227,3 +227,17 @@ Choices made while building, newest last. Each says what was chosen, why, and wh
 163. **"Listed as exited" needs at least as many lists as "active".** One investor's exit is not the company's. Until now a single list was enough, which would have turned ZenBusiness, Literati and Rollick into exits against two or three lists that show them active. A sale, listing or closing with its own source still counts by itself.
 
 164. **A checked later batch adds evidence and links, never a new name.** `data/curated/late_sources.txt` lists the portfolio pages read after the site had its addresses. They count towards who is tracked, but the earlier sources keep the company's name (Self Financial, not Self) and its match score.
+
+165. **A weekly issue is set once.** It is dated a Monday and covers the seven days before it. It is set by a command (`python -m wildcatter issue`), written once to `data/issues`, and no build may rewrite it; a test holds this. Each build compares every issue with the record as it now stands and the page says what is different, on the line it changes and in a list at the end.
+
+166. **Dates that name only a month are in no week.** A round or exit known only to its month or year is in no weekly issue, because its week is not known. It stays in the record and in Explore. First seen means the earliest dated round or award, and only when nothing else on the startup's record is from an earlier year.
+
+167. **What a quiet week is.** It is one with fewer raises than three in four of the 52 weeks before it. Weeks after the last filing read (30 September 2026) look quiet partly because the filings are missing, so those issues carry one line with that date.
+
+168. **Back issues say less.** Issues from January 2025 to December 2026 were set together on 29 December 2026 from today's record. They are back issues: they carry no finding and no list of record changes, because nobody set them at the time. The first issue compares the record with the first full build of 25 December.
+
+169. **Issues opens on the newest week.** The filtered list that used to open there is at Latest records (`#/pulse`), and an old Issues link with filters goes there. The page reads the week's own small file, not the whole record.
+
+170. **The years control reads the whole record at a day, not only the sky.** Counts, sums, map, table, round sizes and the lists behind them are all taken from what is dated by the last day of the quarter shown. A round, award or exit with no date is in no moment but today. An investor's link counts from the date of its round, or from the end of the year its source names, so undated portfolio links appear only today. A startup counts from its first dated record. This is what had happened by then, not what the site knew then; the control says "Records dated by this day" to a pointer and to a screen reader, and shows only the date.
+
+171. **Old links to a year keep working.** `year=2019` still means the end of 2019, and `year=2019-q3` names a quarter. The moment stays when a filter or the arrangement changes.

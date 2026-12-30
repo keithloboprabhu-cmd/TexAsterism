@@ -14,14 +14,14 @@ export function steps(c) { let t = 0; return c.rounds.filter(r => r.kind === 'eq
 export const kinds = c => { const rs = c.rounds.filter(r => !r.date || r.date <= D.meta.as_of); return { eq: rs.filter(r => r.kind === 'equity'), un: rs.filter(r => r.kind === 'undisclosed'), debt: rs.filter(r => r.kind === 'debt'), mixed: rs.filter(r => r.kind === 'mixed') }; };
 
 // The climbing line: across is the date, up is equity raised so far on the sky's own log scale. Each step is one raise.
-export function climb(c, { w = 352, h = 168 } = {}) {
+export function climb(c, { w = 352, h = 168, as_of = D.meta.as_of } = {}) {
   const st = steps(c); if (!st.length) return '';
-  const k = kinds(c), left = k.eq.length - st.length, L = 44, R = 14, top = 16, bot = h - 24, t0 = T(st[0].date), t1 = Math.max(T(D.meta.as_of), t0 + 864e5), span = Math.max(t1 - t0, 200 * 864e5), lead = span * .06;
+  const k = kinds(c), left = k.eq.length - st.length, L = 44, R = 14, top = 16, bot = h - 24, t0 = T(st[0].date), t1 = Math.max(T(as_of), t0 + 864e5), span = Math.max(t1 - t0, 200 * 864e5), lead = span * .06;
   const lo = Math.min(Math.log10(st[0].total) - .45, Math.log10(st.at(-1).total) - 1), hi = Math.log10(st.at(-1).total) + .12, X = t => L + (t - t0 + lead) / (span + lead) * (w - L - R), Y = v => bot - (Math.log10(v) - lo) / (hi - lo) * (bot - top);
   // plain construction: a flat run to each date, then a riser to the new total
   let d = '', y = bot; for (const s of st) { const x = X(T(s.date)).toFixed(1); d += `${d ? 'L' : 'M'}${x} ${y.toFixed(1)}`; y = Y(s.total); d += `L${x} ${y.toFixed(1)}`; } d += `L${X(t1).toFixed(1)} ${y.toFixed(1)}`;
   const ticks = []; for (let e = Math.ceil(lo); e <= Math.floor(hi); e++) ticks.push(10 ** e); if (!ticks.length) ticks.push(st.at(-1).total);
-  const y0 = +st[0].date.slice(0, 4), y1 = +D.meta.as_of.slice(0, 4), every = Math.max(1, Math.ceil((y1 - y0 + 1) / 5)), years = []; for (let yv = y0 + 1; yv <= y1; yv += every) years.push(yv);
+  const y0 = +st[0].date.slice(0, 4), y1 = +as_of.slice(0, 4), every = Math.max(1, Math.ceil((y1 - y0 + 1) / 5)), years = []; for (let yv = y0 + 1; yv <= y1; yv += every) years.push(yv);
   // name the raises that have room: the largest first, never two labels on top of each other
   const taken = st.map(s => { const x = X(T(s.date)); return [x - 1, Y(s.total) - 2, x + 1, bot]; }), lab = [];
   for (const s of [...st].sort((a, b) => b.amount - a.amount)) { const x = X(T(s.date)), yy = Y(s.total), text = `${usd(s.amount)}, ${my(s.date)}`, tw = text.length * 6.2; let done = false;
@@ -44,11 +44,11 @@ export function cardRecords(c, which) {
   return null;
 }
 // extra: html placed after the place line; backer: v => html after an investor's name
-export function cardHtml(c, S, { note = '', backer = () => '', compact = false } = {}) {
+export function cardHtml(c, S, { note = '', backer = () => '', compact = false, as_of } = {}) {
   const k = kinds(c), rs = c.rounds.filter(r => !r.date || r.date <= D.meta.as_of).sort((a, b) => (b.date || '').localeCompare(a.date || '')), inv = [...new Set(c.links.map(l => l.inv))].sort((a, b) => b.n_tx - a.n_tx), unAmt = sum(k.un, r => r.amount);
   const srcOf = r => sourced(S, r.date ? `${c.id}|${r.date}` : null, r.amount ?? null, site(r.url)).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}${l.other && l.a != null ? ` says ${usd(l.a)}` : ''}</a>`).join(' ');
   return `<button class="close" data-shut aria-label="Close">×</button><h2 tabindex="-1">${esc(c.name)}</h2><p class="where">${esc([c.city || metroName(c.metroKey), ...c.inds.slice(0, 2).map(indName)].join(', '))}${c.status ? `. ${STATUS[c.statusName]}` : ''} ${c.label ? `<span class="soft">${{ LIKELY: 'Likely a startup', UNCONFIRMED: 'Not confirmed as a startup' }[c.labelName]}</span>` : ''}</p>${note}<p class="desc" hidden></p>
-    ${climb(c)}
+    ${climb(c, { as_of })}
     <dl><dt>Equity raised</dt><dd>${c.equity ? `<button class="num" data-card="eq">${usd(c.equity)}</button> in ${plural(k.eq.length, 'round')}` : k.eq.length ? `<button class="num" data-card="eq">${plural(k.eq.length, 'round')}</button>, amount not stated` : 'no equity round found'}</dd>${k.un.length ? `<dt>Kind not stated</dt><dd><button class="num" data-card="un">${unAmt ? usd(unAmt) : plural(k.un.length, 'round')}</button>${unAmt ? ` in ${plural(k.un.length, 'round')}` : ''}, beside equity and not in it</dd>` : ''}${k.debt.length ? `<dt>Debt</dt><dd>${sum(k.debt, r => r.amount) ? usd(sum(k.debt, r => r.amount)) : 'amount not stated'}</dd>` : ''}${c.grantRows.length ? `<dt>Public awards</dt><dd><button class="num" data-card="aw">${usd(c.grants)}</button> in ${plural(c.grantRows.length, 'award')}</dd>` : ''}<dt>First seen</dt><dd>${c.first_seen || 'not known'}</dd></dl>
     ${rs.length && !compact ? `<h3>Rounds</h3><ol class="rounds">${rs.slice(0, 4).map(r => `<li><span>${day(r.date)}</span><b>${r.amount ? usd(r.amount) : 'amount not stated'}</b><em>${[r.kind === 'undisclosed' ? 'Kind not stated' : r.kind === 'equity' ? '' : r.kind === 'mixed' ? 'Equity and debt together' : r.kind[0].toUpperCase() + r.kind.slice(1), r.stage !== 'unstated' ? stageName(r.stage) : ''].filter(Boolean).join(', ')} ${srcOf(r)}</em></li>`).join('')}</ol>${rs.length > 4 ? `<p class="soft">${rs.length - 4} more in the full record</p>` : ''}` : ''}
     <h3>Investors on record</h3>${inv.length ? `<ul class="backers">${inv.slice(0, 6).map(v => `<li><a href="#/investor/${v.id}">${esc(v.name)}</a>${backer(v)}</li>`).join('')}</ul>${inv.length > 6 ? `<p class="soft">${inv.length - 6} more in the full record</p>` : ''}` : '<p class="soft">None. A Form D filing never names investors.</p>'}

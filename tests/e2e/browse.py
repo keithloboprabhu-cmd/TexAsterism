@@ -1,6 +1,6 @@
 """Open the built site in Chromium: every view, desktop and phone, plus the main interactions.
 
-    python tests/e2e/browse.py [--shots DIR] [--only desk|phone|light|layout|use|none]
+    python tests/e2e/browse.py [--shots DIR] [--only desk|phone|light|layout|issues|years|use|none]
 
 --only runs one part, so that parts can run side by side. "use" (or "none") is the interactions alone.
 
@@ -18,10 +18,13 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
+import issue_checks
+import moment_checks
+
 SITE = Path(__file__).resolve().parents[2] / "site"
 ap = argparse.ArgumentParser()
 ap.add_argument("--shots")
-ap.add_argument("--only", help="desk, phone, light, layout, use or none")
+ap.add_argument("--only", help="desk, phone, light, layout, issues, years, use or none")
 a = ap.parse_args()
 OUT = Path(a.shots) if a.shots else None
 if OUT:
@@ -58,7 +61,7 @@ top_inv = max(core["investors"]["rows"], key=lambda r: r[icols.index("n_tx")])
 ins = json.loads((SITE / "data" / "insights.json").read_text())
 cap = next(r for r in core["investors"]["rows"] if r[icols.index("id")] == "liveoak-ventures") if any(r[icols.index("id")] == "liveoak-ventures" for r in core["investors"]["rows"]) else top_inv
 ASK = "explore?ask=Houston+energy+startups+that+raised+over+%245M+since+2024+and+are+profitable"
-NEW = ["explore", "insights", f"insights/{ins['insights'][0]['id']}", f"explore?finding={ins['insights'][0]['id']}", ASK, "explore?a.metro=houston&lens=map", "explore?a.metro=houston&lens=table", "explore?ask=Austin+Series+A+rounds+since+2023&lens=sizes", f"explore?at={big[0]}", f"investor/{top_inv[0]}", "compare/liveoak-ventures,silverton-partners", "funds", "funds?period=2021&turn=first", "programs", "programs?years=5", "watch", f"watch?s={big[0]}&i=liveoak-ventures|{top_inv[0]}&since=2026-01-15", "path", "path/investor:liveoak-ventures,investor:8vc", "match", "match?ask=Austin+software+startup+raising+a+%2410M+Series+A", "tonight/no.such.finding"]
+NEW = ["explore", "issues", "issues/all", "explore?year=2019", "explore?a.metro=austin&year=2016-q2&lens=table", "insights", f"insights/{ins['insights'][0]['id']}", f"explore?finding={ins['insights'][0]['id']}", ASK, "explore?a.metro=houston&lens=map", "explore?a.metro=houston&lens=table", "explore?ask=Austin+Series+A+rounds+since+2023&lens=sizes", f"explore?at={big[0]}", f"investor/{top_inv[0]}", "compare/liveoak-ventures,silverton-partners", "funds", "funds?period=2021&turn=first", "programs", "programs?years=5", "watch", f"watch?s={big[0]}&i=liveoak-ventures|{top_inv[0]}&since=2026-01-15", "path", "path/investor:liveoak-ventures,investor:8vc", "match", "match?ask=Austin+software+startup+raising+a+%2410M+Series+A", "tonight/no.such.finding"]
 VIEWS = [*NEW, "map", "flow", "investors", "network", "industries", "metros", "momentum", "pulse", "stories", "story/outside-money", "story/defense-and-space",
          "story/semiconductors", "story/three-metros", "story/overlooked-regions", f"startup/{big[0]}"]
 READY = "document.body.classList.contains('ready') && document.querySelector('#main').children.length > 0"
@@ -154,6 +157,10 @@ with sync_playwright() as p:
                     small = page.evaluate("[...document.querySelectorAll('.dest a, .part, .btn, .lenses button, .icon-btn, .ask')].filter(e => e.offsetParent && (e.getBoundingClientRect().height < 41.9 || (e.getBoundingClientRect().width < 44 && !e.closest('ol')))).map(e => e.className + e.textContent.trim().slice(0, 20)).slice(0, 4).join('; ')")
                     check(not small, f"phone {v}: small targets: {small}")
             ctx.close()
+    # ---- the weekly issues, and the record at a moment ---------------------------------------------
+    for part, checks in (("issues", issue_checks), ("years", moment_checks)):
+        if a.only in (None, part):
+            checks.run(b, BASE, check, notes, OUT)
     if a.only not in (None, "none", "use"):
         b.close()
         print(json.dumps(notes))
@@ -355,14 +362,14 @@ with sync_playwright() as p:
     page.wait_for_function("location.hash.includes('ink=1')")
     page.wait_for_timeout(900)
     yr = re.search(r"year=(\d{4})", page.url)
-    check(bool(yr) and page.is_visible(".years") and yr.group(1) in page.inner_text(".years output") and "today" in page.inner_text(".tally"), "after Years then Colors the sky stands at a year that the page does not name")
+    check(bool(yr) and page.is_visible(".years") and yr.group(1) in page.inner_text(".years output"), "after Years then Colors the sky stands at a year that the page does not name")
     page.reload()
     page.wait_for_selector("[data-play]")
     page.wait_for_timeout(900)
     check(not yr or (page.is_visible(".years") and yr.group(1) in page.inner_text(".years output")), "a reloaded page stands at a year without showing it")
     page.click(".years [data-stop]")
     page.wait_for_function("!location.hash.includes('year=')")
-    check(page.is_hidden(".years") and "today" not in page.inner_text(".tally"), "Today leaves the year bar up")
+    check(page.is_hidden(".years"), "Today leaves the year bar up")
     # a star opened from the keyboard: Escape gives the place back, and Back does not reopen it
     page.goto(BASE + "#/explore?a.metro=houston")
     page.wait_for_selector(".stage-canvas")

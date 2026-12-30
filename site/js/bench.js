@@ -2,12 +2,15 @@
 // One rule for who is compared, used by the startup page, by Explore and by the tests. Equity only: debt, grants and
 // money whose kind no source states never enter, and a round whose source states no stage cannot be compared.
 import { D, day, esc, indName, num, stageName, usd } from './core.js';
+// the store these rounds are counted from: today's, or the record at a moment (then.js)
+let B = D;
+export const countFrom = store => { B = store; };
 
 export const MIN = 20;                                       // fewer than this is too few to compare
 const VAGUE = new Set(['unstated', 'other']);
-export const fits = r => r.kind === 'equity' && r.amount > 0 && !!r.date && r.date <= D.meta.as_of && r.co.label < 2 && !VAGUE.has(r.stage);
+export const fits = r => r.kind === 'equity' && r.amount > 0 && !!r.date && r.date <= B.meta.as_of && r.co.label < 2 && !VAGUE.has(r.stage);
 // g: { stage, ind (an industry key, or 'any'), from, to }. A startup in two industries counts in both.
-export const pool = g => D.rounds.filter(r => fits(r) && r.stage === g.stage && r.date >= g.from && r.date <= g.to && (g.ind === 'any' || r.co.inds.some(i => D.industries[i].key === g.ind)));
+export const pool = g => B.rounds.filter(r => fits(r) && r.stage === g.stage && r.date >= g.from && r.date <= g.to && (g.ind === 'any' || r.co.inds.some(i => B.industries[i].key === g.ind)));
 // the value a share q of the way up an ordered list, halfway between two rounds when it falls between them
 export const quantile = (xs, q) => { const k = (xs.length - 1) * q, i = Math.floor(k); return xs[i] + (xs[Math.min(i + 1, xs.length - 1)] - xs[i]) * (k - i); };
 export function sizes(rs) {
@@ -16,22 +19,22 @@ export function sizes(rs) {
 }
 // the period of one round: its own year with the year before and the year after
 export const around = y => ({ from: `${y - 1}-01-01`, to: `${y + 1}-12-31` });
-const main = c => D.industries[c.inds[0]]?.key, known = k => k && k !== 'other';
+const main = c => B.industries[c.inds[0]]?.key, known = k => k && k !== 'other';
 export const groupOf = r => ({ stage: r.stage, ind: known(main(r.co)) ? main(r.co) : 'any', ...around(r.year) });
 
 // ---- words -------------------------------------------------------------------------------------------
 export function period(g) {
-  const last = D.meta.as_of, a = g.from, b = g.to > last ? last : g.to, whole = a.endsWith('-01-01') && (b.endsWith('-12-31') || b === last), ya = a.slice(0, 4), yb = b.slice(0, 4);
+  const last = B.meta.as_of, a = g.from, b = g.to > last ? last : g.to, whole = a.endsWith('-01-01') && (b.endsWith('-12-31') || b === last), ya = a.slice(0, 4), yb = b.slice(0, 4);
   return whole ? ya === yb ? `in ${ya}` : `from ${ya} to ${yb}` : `from ${day(a)} to ${day(b)}`;
 }
-export const industry = g => g.ind === 'any' ? 'any industry' : D.industries.find(i => i.key === g.ind)?.label || g.ind;
+export const industry = g => g.ind === 'any' ? 'any industry' : B.industries.find(i => i.key === g.ind)?.label || g.ind;
 export const groupName = g => `${stageName(g.stage)} rounds in ${industry(g)} ${period(g)}`;
 export const groupKey = g => [g.stage, g.ind, g.from, g.to].join('.');
 export function readGroup(s) {
   const [stage, ind, from, to] = String(s || '').split('.'), iso = /^\d{4}-\d\d-\d\d$/;
-  return D.stages.some(x => x.key === stage) && !VAGUE.has(stage) && (ind === 'any' || D.industries.some(i => i.key === ind)) && iso.test(from) && iso.test(to) && from <= to ? { stage, ind, from, to } : null;
+  return B.stages.some(x => x.key === stage) && !VAGUE.has(stage) && (ind === 'any' || B.industries.some(i => i.key === ind)) && iso.test(from) && iso.test(to) && from <= to ? { stage, ind, from, to } : null;
 }
-export const sizesHref = (g, at) => `#/explore?a.subject=rounds&a.stage=${g.stage}${g.ind === 'any' ? '' : `&a.industry=${g.ind}`}&a.date=${g.from}..${g.to > D.meta.as_of ? '' : g.to}&lens=sizes&size=${groupKey(g)}${at ? `&at=${encodeURIComponent(at)}` : ''}`;
+export const sizesHref = (g, at) => `#/explore?a.subject=rounds&a.stage=${g.stage}${g.ind === 'any' ? '' : `&a.industry=${g.ind}`}&a.date=${g.from}..${g.to > B.meta.as_of ? '' : g.to}&lens=sizes&size=${groupKey(g)}${at ? `&at=${encodeURIComponent(at)}` : ''}`;
 
 // ---- records -----------------------------------------------------------------------------------------
 const place = (s, r) => r.amount < s.q1 ? 'Below the middle half' : r.amount > s.q3 ? 'Above the middle half' : 'In the middle half';
@@ -76,7 +79,7 @@ const commonest = xs => { const m = new Map(); for (const x of xs) m.set(x, (m.g
 // f: the filters of the request; rounds: the equity rounds of its answer. What the request names is kept; what it
 // leaves open is taken from the answer: its latest stage-stated year, then its commonest stage, then industry.
 export function groupFor(f, rounds) {
-  let rs = rounds.filter(fits); if (!rs.length) return null; const as = D.meta.as_of, one = (l, ok = () => true) => l?.length === 1 && ok(l[0]) ? l[0] : null;
+  let rs = rounds.filter(fits); if (!rs.length) return null; const as = B.meta.as_of, one = (l, ok = () => true) => l?.length === 1 && ok(l[0]) ? l[0] : null;
   const last = Math.max(...rs.map(r => r.year)), span = f.date ? { from: f.date.from || rs.map(r => r.date).sort()[0].slice(0, 4) + '-01-01', to: f.date.to || `${as.slice(0, 4)}-12-31` } : { from: `${last - 2}-01-01`, to: `${last}-12-31` };
   const near = rs.filter(r => r.date >= span.from && r.date <= span.to); if (near.length) rs = near;
   const stage = one(f.stages, s => !VAGUE.has(s)) || commonest(rs.map(r => r.stage)), at = rs.filter(r => r.stage === stage), ind = one(f.inds, known) || commonest(at.map(r => main(r.co)).filter(known)) || 'any';

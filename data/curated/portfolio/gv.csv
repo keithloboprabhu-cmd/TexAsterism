@@ -1,658 +1,658 @@
 company_name,company_url,hq_city,hq_state,status,description,sector,first_investment_year,source_url,retrieved_at,extraction
-23andMe,https://www.23andme.org,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-99 Counties,https://99counties.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-AMP Robotics,https://ampsortation.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-ARMO BioSciences,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Abacus,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-About.me,https://about.me,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Acalvio,https://acalvio.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Accent Therapeutics,https://accenttx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Accompany Health,https://accompanyhealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Adagio Therapeutics,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Adapter,https://www.adapter.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Adelphic Mobile,https://adelphic.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Aera Therapeutics,https://aeratx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Affinia Therapeutics,https://affiniatx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Again,https://again.bio,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Agtonomy,https://agtonomy.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Ahana,https://ahana.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Air Protein,https://airprotein.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Airtime,https://airtime.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Alector,https://alector.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Aledade,https://aledade.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Alethea,https://alethea.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Alkira,https://www.alkira.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Allara Health,https://www.allarahealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Alta,https://alta.finance,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Altana AI,https://altana.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-AltspaceVR,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Amaro,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Ambition,https://ambition.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Anchor,https://anchor.fm,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Andela,https://andela.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-AngelList,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Ankyra Therapeutics,https://ankyratx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Anomali,https://anomali.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Antiva Biosciences,https://antivabio.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Apostra,https://apostra.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Apptentive,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Apptimize,https://apptimize.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Appurify,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Apteligent,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Arboretum,https://arboretum.bio,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Arcus Biosciences,https://arcusbio.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Arda Therapeutics,https://www.ardatx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Areteia Therapeutics,https://areteiatx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Armadin,https://www.armadin.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Arrakis,https://arrakistx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Arsanis,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Artifact,https://heyartifact.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Aspen Neuroscience,https://aspenneuroscience.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Aspire Health,https://aspirehealthcare.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Astrid,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Attio,https://attio.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Autolus,https://autolus.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Basis,https://www.getbasis.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Beacon Biosignals,https://beacon.bio,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Beam Therapeutics,https://beamtx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Benson Hill,https://bensonhill.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Biomodal,https://biomodal.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Bites,https://withbites.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Bitterroot Bio,https://brbio.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-BlackThorn Therapeutics,https://neumoratx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Blacksmith,https://www.blacksmith.sh,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Blavity,https://blavity.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Blockaid,https://www.blockaid.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Blockchain,https://www.blockchain.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Bloom Institute of Technology,https://bloomtech.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Blue Bottle Coffee,https://www.bluebottlecoffee.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Blue Vision Labs,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Blue Water Autonomy,https://www.blw.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Bolt,https://www.bolt.new,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Bonnet,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Bounti,https://www.bounti.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-BridgeBio Oncology Therapeutics,https://bbotx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Brightline,https://www.brightline.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Buena,https://buena.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-BufferBox,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Bugsnag,https://bugsnag.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Buoyant,https://buoyant.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-CTRL-labs,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-CacheFlow,https://www.getcacheflow.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Cala Health,https://calahealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Cambly,https://cambly.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Cameo,https://www.cameo.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Caraway Health,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Carbon,https://carbon3d.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Cardurion Pharmaceuticals,https://cardurion.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-CareBridge,https://carebridgehealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Career Karma,https://careerkarma.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Carmera,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Carnival Mobile,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Carrick Therapeutics,https://carricktherapeutics.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Celsius Therapeutics,https://www.abbvie.com/celsius-therapeutics.html,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Censys,https://censys.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Cerevance,https://cerevance.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Checkmate,https://joincheckmate.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Checkr,https://checkr.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Chronosphere,https://chronosphere.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-CircleUp,https://circleup.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-CircuitHub,https://circuithub.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Clarifai,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-ClassPass,https://www.classpass.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Clear Labs,https://clearlabs.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-ClearStory Data,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Clever,https://clever.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Clever Care,https://clevercarehealthplan.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-CliQr Technologies,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Climate-X,https://www.climate-x.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Cloudera,https://cloudera.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Clover Health,https://cloverhealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Clutter,https://clutter.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Cmd,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Cockroach Labs,https://cockroachlabs.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Cognosys,https://cohere.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Cohesity,https://cohesity.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Collaborate,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Collective Health,https://collectivehealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Comanche Biopharma,https://comanchebiopharma.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Comfy,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Compass Therapeutics,https://compasstherapeutics.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Complyance,https://www.complyance.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Comstruct,https://www.comstruct.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Confide,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Context.ai,https://context.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Continua,https://www.continua.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Contraline,https://www.contraline.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Cool Planet,https://www.coolplanet.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Copper,https://copper.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Cord,https://www.cordproject.co,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Corduro,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-CoreOS,https://coreos.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Cosmos,https://www.cosmos.so,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Counsel Health,https://www.counselhealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Courier,https://courier.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Cozy,https://www.apartments.com/rental-manager,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Crash Override,https://crashoverride.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Crews By Core,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Cribl,https://cribl.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Cur8,https://cur8.earth,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Curie.Bio,https://curie.bio,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Currencycloud,https://currencycloud.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-CyberGRX,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Cymbal,https://cymbal.xyz,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-DNAnexus,https://dnanexus.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Dandelion Energy,https://dandelionenergy.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Dapper Labs,https://dapperlabs.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Dasient,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-DataFox,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Datanyze,https://www.datanyze.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Daydream,https://daydream.ing,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Decibel Therapeutics,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Deepset,https://deepset.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Delighted,https://www.qualtrics.com/delighted,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Delphia Therapeutics,https://www.delphiatx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Delve Bio,https://www.delve.bio,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Denali Therapeutics,https://www.denalitherapeutics.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Desktop Metal,https://desktopmetal.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Desmos,https://desmos.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Determined AI,https://developer.hpe.com/platform/determined-ai/home,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Devoted Health,https://devoted.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Dialpad,https://dialpad.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Digits,https://digits.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Distance,https://distance.tech,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Diverge Health,https://divergehealth.org,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Divide,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Doctor On Demand,https://doctorondemand.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-DocuSign,https://docusign.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Doppler,https://doppler.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Driver,https://www.driver.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-DualEntry,https://www.dualentry.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Duo Security,https://duo.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Dyno Therapeutics,https://dynotx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-EQRx,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-EasyPost,https://easypost.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Editas Medicine,https://editasmedicine.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Egnyte,https://www.egnyte.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Element Science,https://elementscience.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Emergent VR,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Emissary,https://emissary.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Encoded Therapeutics,https://encoded.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Endurosat,https://www.endurosat.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-English Central,https://englishcentral.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-EpiBiologics,https://www.epibiologics.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Estuary Biotherapeutics,https://www.estuarybio.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Ethos,https://www.ethos.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Evelo Biosciences,https://evelobio.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Evergreen,https://evergreen.food,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-EveryONE Medicines,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Evident.io,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Evox Therapeutics,https://www.evoxtherapeutics.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Fabric,https://www.fabrichealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Farmers Business Network,https://www.fbn.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Farmwise,https://farmwise.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Fathom,https://fathomhealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Fin,https://fin.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Firefly,https://fireflyon.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-FitStar,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Flapping Airplanes,https://flappingairplanes.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Flatiron Health,https://flatiron.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Flexport,https://flexport.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Flick,https://flick.art,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Flock Freight,https://flockfreight.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Flourish,https://www.flourishlabs.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-FlutterFlow,https://flutterflow.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Forty Seven,https://fortyseveninc.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Found,https://joinfound.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Foundation Medicine,https://foundationmedicine.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Framed,https://framed.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Freenome,https://freenome.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Freshplum,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-FullStory,https://fullstory.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Fyto,https://fyto.us,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Gametime,https://gametime.co,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Gate Bioscience,https://www.gatebio.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Genesis,https://genesis.global,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Genie AI,https://www.genieai.co,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Genome Medical,https://genomemedical.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Genomics Medicine Ireland,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Giphy,https://giphy.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-GitLab,https://about.gitlab.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Glass Imaging,https://www.glass-imaging.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-GoCardless,https://gocardless.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Good Eggs,https://goodeggs.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Gowalla,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Graft,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Grail,https://grail.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Granata Bio,https://www.granata.bio,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Granular,https://granular.ag,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Gravity,https://gravitytechnologies.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Gravity Sketch,https://gravitysketch.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Gritstone Bio,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Groundswell,https://groundswell.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Guide Therapeutics,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Guidelight Health,https://guidelighthealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Guild.ai,https://www.guild.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Gusto,https://www.gusto.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Gyft,https://gyft.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-HAGS,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-HEAVY.AI,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-HOVER,https://hover.to,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Happiest Baby,https://happiestbaby.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Harness,https://harness.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Harvey,https://www.harvey.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Haven,https://www.starthaven.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-HeadSpin,https://headspin.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Headway,https://headway.co,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-HeartThis,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Hebbia,https://www.hebbia.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Helium,https://helium.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Helix,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-HelloSign,https://hellosign.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-High Fidelity,https://highfidelity.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Highfive,https://www.dialpad.com/highfive,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Hipster,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Home From College,https://www.homefromcollege.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-HomeAway,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-HomeLight,https://homelight.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Homebound,https://homebound.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-HubSpot,https://hubspot.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Hustle,https://hustle.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Hyperfine Research,https://www.hyperfinemri.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-IconOVir Bio,https://iconovir.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Ideaya Biosciences,https://ideayabio.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Imagen,https://imagen.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Impossible Foods,https://impossiblefoods.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Incorta,https://incorta.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Inertia,https://inertia.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Infinitus,http://infinitus.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Insitro,https://insitro.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Instawork,https://instawork.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Invetx,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-IonQ,https://ionq.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Ionic Security,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Isomorphic Labs,https://www.isomorphiclabs.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Iterative Health,https://iterative.health,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Jaunt,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Jet,https://jet.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Jetify,https://www.jetify.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-JumpCam,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Kabam,https://kabam.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Kairos Power,https://kairospower.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Kamcord,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Kensho,https://kensho.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Kindbody,https://kindbody.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Kindred,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Kinetic,https://www.kineticapps.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Kitchen United,https://kitchenunited.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Kobalt,https://kobaltmusic.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Kronos Bio,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Lacework,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Lapse,https://lapse.app,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Lattice,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-LaunchKit,https://launchkit.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Launchpoint,https://www.launchpointhq.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Laurel,https://www.laurel.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-LawPivot,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Lawhive,https://lawhive.co.uk,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Layer Health,https://www.layerhealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-LedgerX,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Lemonade,https://lemonade.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-LendUp,https://lendup.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-LevelUp,https://thelevelup.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Leyden Labs,https://leydenlabs.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-LifeMine Therapeutics,https://lifeminetx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Lightmatter,https://lightmatter.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Lime,https://www.li.me,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Locker Room,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Lola,https://lola.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Loom,https://www.loom.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-LotusFlare,https://lotusflare.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Lovevery,https://lovevery.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Luminate,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Luminate Wireless,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Luminoah,https://luminoah.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Luvocracy,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Luxe,https://luxevalet.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Machinify,https://machinify.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Magenta Therapeutics,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Makani,https://google.com/makani,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Managed by Q,https://managedbyq.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Matter,https://getmatter.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Maze Therapeutics,https://mazetx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Mechanical Orchard,https://www.mechanical-orchard.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Medallion,https://www.medallion.co,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Medium,https://www.medium.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Merida Biosciences,https://meridabio.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-MessageMe,https://messageme.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Mestag Therapeutics,https://www.mestagtherapeutics.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Metabiota,https://metabiota.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Metaview,https://www.metaview.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Metsera,https://metsera.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Midi Health,https://www.joinmidi.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Mighty AI,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Milk,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Mill,https://www.mill.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Mimic,https://mimic.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-MindMeld,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-MindSumo,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Mirvie,https://mirvie.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Mist Systems,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Mitro,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Mode,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Modern Age,https://modern-age.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Modsy,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Modular,https://www.modular.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Mohawk,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-MokN,https://mokn.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Monte Rosa Therapeutics,https://monterosatx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Monzo,https://www.monzo.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Moonhub,https://moonhub.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Moonwalk Biosciences,https://moonwalk.bio,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Mother Games,https://www.mothergames.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Motive,https://gomotive.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Multiverse,https://multiverse.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-N3twork,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Namo Media,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Nanit,https://nanit.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Nava Benefits,https://navabenefits.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Nava Therapeutics,https://navatx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Nebex,https://www.nebex.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Nectar Social,https://www.nectarsocial.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Neo.Tax,https://neo.tax,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Neo4j,https://neo4j.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Nest,https://nest.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Neuralink,https://neuralink.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Neurosterix,https://neurosterix.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Nextbit,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Nextdoor,https://nextdoor.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Ngmoco,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Nimble,https://www.nimble.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Nimbus Therapeutics,https://nimbustx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-NoRedInk,https://noredink.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Nothing,https://www.nothing.tech,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Nym Health,https://nym.health,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-OMass Therapeutics,https://omass.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-OWKIN,https://owkin.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Oasis Health Partners,https://oasishealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Oblenio Bio,https://www.obleniobio.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Obsidian Security,https://obsidiansecurity.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Obsidian Therapeutics,https://obsidiantx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Odyssey,https://odyssey.systems,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Omni Analytics,https://omni.co/,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-OnDeck,https://ondeck.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Oncologic,https://www.oncologic.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-One Medical,https://onemedical.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-OpenEvidence,https://www.openevidence.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Openbay,https://app.openbay.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Opendoor,https://opendoor.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Oportun,https://oportun.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Optimizely,https://optimizely.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Optiwatt,https://optiwatt.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Oration,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Orbital Insight,https://orbitalinsight.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Oscar,https://hioscar.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Osmo,https://osmo.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Oula Health,https://oulahealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Outdoor Voices,https://outdoorvoices.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Outlier,https://outlier.org,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Overture,https://overture.life,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Overview,https://overview.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Oxford Science Enterprises,https://oxfordscienceenterprises.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-PACT Pharma,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Packagd,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Pager,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Pangea,https://pangea.cloud,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Panorama Education,https://panoramaed.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Parabilis Medicines,https://parabilismed.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Paradigm Health,https://www.paradigmhealth.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Parsable,https://caisoft.com/product/parsable-connected-worker,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Parse,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Partiful,https://partiful.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-PatientPing,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-PayRange,https://payrange.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Pecan AI,https://pecan.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Peerspace,http://peerspace.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Pelage Pharmaceuticals,https://pelagepharma.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Pensando,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-PeopleOne Health,https://peopleonehealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Perceive Bio,https://perceivebio.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Percolata,https://percolata.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Periscope,https://periscope.tv,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Periscope Data,https://periscopedata.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Phoebe,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Physna,https://physna.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Pindrop,https://pindrop.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Pixie Labs,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Plaid,https://plaid.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-PlanGrid,https://plangrid.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Plexxi,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Pocket,https://getpocket.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Podium,https://podium.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Polar Signals,https://polarsignals.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-PostHog,https://posthog.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Poynt,https://www.poynt.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Premise,https://premise.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Pretzel Therapeutics,https://pretzeltx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Prime Medicine,https://primemedicine.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Product Hunt,http://producthunt.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Prudentia Sciences,https://www.prudentiasciences.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Puppet Labs,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Push Security,https://pushsecurity.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Q.ai,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Q1,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Q2,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Quadratic,https://www.quadratichq.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Quartet,https://quartethealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Quettra,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Quinn,https://meetquinn.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-RAPT Therapeutics,https://rapt.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-ROME Therapeutics,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Ramp,https://ramp.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Rani Therapeutics,https://ranitherapeutics.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Rattle,https://gorattle.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Reaction Commerce,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Recorded Future,https://recordedfuture.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Recursive,https://www.recursive.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Redpanda,https://redpanda.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Relay Therapeutics,https://relaytx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Republic Project,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Reserve,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Resilience,https://resilience.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Resistant AI,https://resistant.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Resolution Games,https://resolutiongames.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-RetailMeNot,http://retailmenot.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Revolution Medicines,https://www.revmed.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-RhyGaze,https://www.rhygaze.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-RightHand Robotics,https://righthandrobotics.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Rilla,https://rilla.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Ripcord,https://www.ripcord.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Rippl Care,https://ripplcare.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Ripple Foods,https://ripplefoods.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Ripple Labs,https://ripple.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Rise,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Robinhood,https://robinhood.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Roboflow,https://roboflow.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Rocana,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Rockbot,https://rockbot.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Rocket Lawyer,https://rocketlawyer.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Rocketrip,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Rodin Therapeutics,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Roger,https://www.goroger.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Rox,https://www.rox.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-SQZ Biotech,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-SambaNova Systems,https://sambanova.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Sana Biotechnology,https://sana.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Sanas,https://sanas.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Santa Ana Bio,https://www.santaana.bio,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Sardine,https://sardine.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Savioke,https://relayrobotics.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Scalus,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Scalyr,http://scalyr.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Scan,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Scandit,https://scandit.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Schematic Labs,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Schrödinger,https://schrodinger.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Science 37,https://science37.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-ScoutRFP,https://scoutrfp.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Secret Escapes,https://secretescapes.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Security​Scorecard,https://securityscorecard.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Segment,https://segment.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Seismic Therapeutic,https://seismictx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Sense,https://sensehq.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Sensorum Health,https://www.sensorum.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Sesame,https://sesamecare.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Shape Security,https://shapesecurity.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-SideQuest,https://sidequestvr.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Sierra,https://sierra.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Sift,https://www.siftstack.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Signos,https://signos.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Signpost,https://signpost.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Silver Spring Networks,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Simply,https://www.hellosimply.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-SingleStore,https://singlestore.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Skycatch,https://skycatch.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Skyport Systems,https://skyportsystems.net,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Slack,https://slack.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Smarterer,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Smol,https://smol.com/uk,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Snorkel AI,https://snorkel.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Snowball,https://trysnowball.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Snyk,https://snyk.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Sold,https://usesold.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-SolveAI,https://solve.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Sonoma Biotherapeutics,https://sonomabio.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Soylent,https://soylent.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Space Monkey,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Speakeasy,https://www.speakeasy.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-SpeedyBrand,https://speedybrand.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Spero Therapeutics,https://www.sperotx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-SpinLaunch,https://www.spinlaunch.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Spring,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Sprinter Health,https://sprinterhealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Spruce Finance,https://sprucepower.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Spruce Health,https://sprucehealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-SpyBiotech,https://spybiotech.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-StackOne,https://www.stackone.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Stamped,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-StatusPRO,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Steadfast Health,https://steadfasthealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Stipple Bio,https://stipple.bio,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-StockX,http://stockx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Strella Biotechnology,https://strellabiotech.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Stripe,https://stripe.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-StrongDM,https://delinea.com/strongdm,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Subtext,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-SweetLabs,https://sweetlabs.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Swell,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Swing Education,https://swingeducation.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Synack,https://synack.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Synapse Health,https://www.synapsehealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Synapticure,https://synapticure.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Sync Labs,https://sync.so,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Synthesia,https://synthesia.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Syremis Therapeutics,https://syremis.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-TMRW Life Sciences,https://www.tmrwlifesciences.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-TScan Therapeutics,https://www.tscan.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Tala,https://tala.co,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Tamr,https://tamr.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Taysha Gene Therapies,https://tayshagtx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Teem,https://teem.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-TenSixteen Bio,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Tenaya Therapeutics,https://tenayatherapeutics.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Tend,https://hellotend.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Tennr,https://www.tennr.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Tessl,https://www.tessl.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Thatch,https://thatch.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-The Climate Corporation,https://climate.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-The Pill Club,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-The Players' Tribune,https://theplayerstribune.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-TheSkimm,https://theskimm.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-ThinkNear,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Thinking Machines Lab,https://thinkingmachines.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-ThousandEyes,https://thousandeyes.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Toast,https://pos.toasttab.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Trace Neuroscience,https://www.traceneuro.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Tracelytics,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Translucent AI,https://www.translucent.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Transphorm,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-TravelJoy,https://traveljoy.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Treeline Biosciences,https://treelinebiosciences.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-TrueLens,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-TuneIn,https://tunein.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Turo,https://turo.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Twyla,https://twyla.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Typeface,https://www.typeface.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-UJET,https://ujet.cx,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-URX,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Uber,https://uber.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-UberSense,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Udacity,https://udacity.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Ultromics,https://ultromics.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Unbabel,https://unbabel.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Universe,https://univer.se,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Upbound,https://upbound.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Upstart,https://www.upstart.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Upthere,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Urban Engines,https://en.wikipedia.org/wiki/Urban_Engines,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Urban Machine,https://urbanmachine.build,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Ursa Computing,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-VIDA,https://shopvida.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Vaccitech,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Vareto,https://vareto.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Veem,https://veem.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Ventus Therapeutics,https://ventustx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Veo Robotics,https://veobot.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Vera Therapeutics,https://veratx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Verana Health,https://veranahealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Vercel,https://vercel.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Verse Enterprises,https://verse.inc,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Verve Therapeutics,https://vervetx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Veza,https://veza.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Vicinitas Therapeutics,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-VigLink,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Vir Biotechnology,https://www.vir.bio,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Vitara Biomedical,https://vitara.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Viz.ai,https://viz.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Vocode,https://github.com/vocodedev,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Voicea,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Voltage,https://voltage.cloud,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Voltron Data,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Vungle,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Walker and Company,https://walkerandcompany.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Waltz Health,https://waltzhealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Wander,https://onwander.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Warp,https://www.warp.dev,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Watch Club,https://watchclubtv.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Waymo,https://www.waymo.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Wealth.com,https://www.wealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Weaveworks,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Wingu,https://wingu.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Witness AI,https://witness.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Wonder,https://www.wonder.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Wonder Workshop,https://makewonder.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Wonderbly,https://wonderbly.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Xilis,https://xilis.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Yellowbrick Data,https://www.yellowbrick.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Yesware,https://yesware.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Yieldify,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Yieldmo,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Yuga Labs,https://yuga.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-ZappRx,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Zencoder,https://zencoder.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Zephyr Health,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Zest,https://www.zest.co,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-Zipline,https://www.zipline.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-creativeLIVE,https://creativelive.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-dbt Labs,https://getdbt.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-dope.security,https://dope.security,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-firsthand,https://www.firsthandcares.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-humans&,https://humansand.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-iPierian,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-mParticle,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-mabl,https://mabl.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-myLaurel,https://www.mylaurelhealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-nChroma Bio,https://www.nchromabio.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-nPlan,https://nplan.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-oneNav,https://onenav.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
-tenXer,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-25,scraper
+23andMe,https://www.23andme.org,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+99 Counties,https://99counties.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+AMP Robotics,https://ampsortation.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+ARMO BioSciences,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Abacus,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+About.me,https://about.me,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Acalvio,https://acalvio.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Accent Therapeutics,https://accenttx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Accompany Health,https://accompanyhealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Adagio Therapeutics,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Adapter,https://www.adapter.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Adelphic Mobile,https://adelphic.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Aera Therapeutics,https://aeratx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Affinia Therapeutics,https://affiniatx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Again,https://again.bio,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Agtonomy,https://agtonomy.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Ahana,https://ahana.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Air Protein,https://airprotein.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Airtime,https://airtime.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Alector,https://alector.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Aledade,https://aledade.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Alethea,https://alethea.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Alkira,https://www.alkira.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Allara Health,https://www.allarahealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Alta,https://alta.finance,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Altana AI,https://altana.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+AltspaceVR,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Amaro,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Ambition,https://ambition.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Anchor,https://anchor.fm,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Andela,https://andela.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+AngelList,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Ankyra Therapeutics,https://ankyratx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Anomali,https://anomali.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Antiva Biosciences,https://antivabio.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Apostra,https://apostra.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Apptentive,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Apptimize,https://apptimize.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Appurify,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Apteligent,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Arboretum,https://arboretum.bio,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Arcus Biosciences,https://arcusbio.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Arda Therapeutics,https://www.ardatx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Areteia Therapeutics,https://areteiatx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Armadin,https://www.armadin.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Arrakis,https://arrakistx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Arsanis,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Artifact,https://heyartifact.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Aspen Neuroscience,https://aspenneuroscience.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Aspire Health,https://aspirehealthcare.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Astrid,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Attio,https://attio.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Autolus,https://autolus.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Basis,https://www.getbasis.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Beacon Biosignals,https://beacon.bio,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Beam Therapeutics,https://beamtx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Benson Hill,https://bensonhill.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Biomodal,https://biomodal.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Bites,https://withbites.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Bitterroot Bio,https://brbio.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+BlackThorn Therapeutics,https://neumoratx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Blacksmith,https://www.blacksmith.sh,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Blavity,https://blavity.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Blockaid,https://www.blockaid.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Blockchain,https://www.blockchain.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Bloom Institute of Technology,https://bloomtech.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Blue Bottle Coffee,https://www.bluebottlecoffee.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Blue Vision Labs,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Blue Water Autonomy,https://www.blw.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Bolt,https://www.bolt.new,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Bonnet,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Bounti,https://www.bounti.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+BridgeBio Oncology Therapeutics,https://bbotx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Brightline,https://www.brightline.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Buena,https://buena.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+BufferBox,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Bugsnag,https://bugsnag.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Buoyant,https://buoyant.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+CTRL-labs,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+CacheFlow,https://www.getcacheflow.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Cala Health,https://calahealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Cambly,https://cambly.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Cameo,https://www.cameo.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Caraway Health,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Carbon,https://carbon3d.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Cardurion Pharmaceuticals,https://cardurion.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+CareBridge,https://carebridgehealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Career Karma,https://careerkarma.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Carmera,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Carnival Mobile,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Carrick Therapeutics,https://carricktherapeutics.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Celsius Therapeutics,https://www.abbvie.com/celsius-therapeutics.html,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Censys,https://censys.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Cerevance,https://cerevance.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Checkmate,https://joincheckmate.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Checkr,https://checkr.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Chronosphere,https://chronosphere.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+CircleUp,https://circleup.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+CircuitHub,https://circuithub.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Clarifai,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+ClassPass,https://www.classpass.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Clear Labs,https://clearlabs.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+ClearStory Data,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Clever,https://clever.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Clever Care,https://clevercarehealthplan.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+CliQr Technologies,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Climate-X,https://www.climate-x.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Cloudera,https://cloudera.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Clover Health,https://cloverhealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Clutter,https://clutter.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Cmd,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Cockroach Labs,https://cockroachlabs.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Cognosys,https://cohere.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Cohesity,https://cohesity.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Collaborate,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Collective Health,https://collectivehealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Comanche Biopharma,https://comanchebiopharma.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Comfy,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Compass Therapeutics,https://compasstherapeutics.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Complyance,https://www.complyance.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Comstruct,https://www.comstruct.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Confide,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Context.ai,https://context.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Continua,https://www.continua.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Contraline,https://www.contraline.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Cool Planet,https://www.coolplanet.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Copper,https://copper.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Cord,https://www.cordproject.co,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Corduro,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+CoreOS,https://coreos.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Cosmos,https://www.cosmos.so,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Counsel Health,https://www.counselhealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Courier,https://courier.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Cozy,https://www.apartments.com/rental-manager,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Crash Override,https://crashoverride.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Crews By Core,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Cribl,https://cribl.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Cur8,https://cur8.earth,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Curie.Bio,https://curie.bio,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Currencycloud,https://currencycloud.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+CyberGRX,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Cymbal,https://cymbal.xyz,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+DNAnexus,https://dnanexus.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Dandelion Energy,https://dandelionenergy.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Dapper Labs,https://dapperlabs.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Dasient,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+DataFox,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Datanyze,https://www.datanyze.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Daydream,https://daydream.ing,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Decibel Therapeutics,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Deepset,https://deepset.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Delighted,https://www.qualtrics.com/delighted,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Delphia Therapeutics,https://www.delphiatx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Delve Bio,https://www.delve.bio,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Denali Therapeutics,https://www.denalitherapeutics.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Desktop Metal,https://desktopmetal.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Desmos,https://desmos.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Determined AI,https://developer.hpe.com/platform/determined-ai/home,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Devoted Health,https://devoted.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Dialpad,https://dialpad.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Digits,https://digits.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Distance,https://distance.tech,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Diverge Health,https://divergehealth.org,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Divide,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Doctor On Demand,https://doctorondemand.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+DocuSign,https://docusign.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Doppler,https://doppler.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Driver,https://www.driver.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+DualEntry,https://www.dualentry.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Duo Security,https://duo.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Dyno Therapeutics,https://dynotx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+EQRx,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+EasyPost,https://easypost.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Editas Medicine,https://editasmedicine.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Egnyte,https://www.egnyte.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Element Science,https://elementscience.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Emergent VR,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Emissary,https://emissary.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Encoded Therapeutics,https://encoded.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Endurosat,https://www.endurosat.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+English Central,https://englishcentral.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+EpiBiologics,https://www.epibiologics.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Estuary Biotherapeutics,https://www.estuarybio.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Ethos,https://www.ethos.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Evelo Biosciences,https://evelobio.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Evergreen,https://evergreen.food,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+EveryONE Medicines,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Evident.io,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Evox Therapeutics,https://www.evoxtherapeutics.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Fabric,https://www.fabrichealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Farmers Business Network,https://www.fbn.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Farmwise,https://farmwise.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Fathom,https://fathomhealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Fin,https://fin.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Firefly,https://fireflyon.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+FitStar,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Flapping Airplanes,https://flappingairplanes.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Flatiron Health,https://flatiron.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Flexport,https://flexport.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Flick,https://flick.art,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Flock Freight,https://flockfreight.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Flourish,https://www.flourishlabs.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+FlutterFlow,https://flutterflow.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Forty Seven,https://fortyseveninc.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Found,https://joinfound.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Foundation Medicine,https://foundationmedicine.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Framed,https://framed.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Freenome,https://freenome.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Freshplum,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+FullStory,https://fullstory.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Fyto,https://fyto.us,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Gametime,https://gametime.co,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Gate Bioscience,https://www.gatebio.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Genesis,https://genesis.global,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Genie AI,https://www.genieai.co,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Genome Medical,https://genomemedical.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Genomics Medicine Ireland,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Giphy,https://giphy.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+GitLab,https://about.gitlab.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Glass Imaging,https://www.glass-imaging.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+GoCardless,https://gocardless.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Good Eggs,https://goodeggs.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Gowalla,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Graft,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Grail,https://grail.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Granata Bio,https://www.granata.bio,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Granular,https://granular.ag,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Gravity,https://gravitytechnologies.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Gravity Sketch,https://gravitysketch.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Gritstone Bio,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Groundswell,https://groundswell.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Guide Therapeutics,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Guidelight Health,https://guidelighthealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Guild.ai,https://www.guild.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Gusto,https://www.gusto.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Gyft,https://gyft.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+HAGS,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+HEAVY.AI,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+HOVER,https://hover.to,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Happiest Baby,https://happiestbaby.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Harness,https://harness.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Harvey,https://www.harvey.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Haven,https://www.starthaven.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+HeadSpin,https://headspin.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Headway,https://headway.co,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+HeartThis,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Hebbia,https://www.hebbia.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Helium,https://helium.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Helix,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+HelloSign,https://hellosign.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+High Fidelity,https://highfidelity.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Highfive,https://www.dialpad.com/highfive,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Hipster,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Home From College,https://www.homefromcollege.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+HomeAway,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+HomeLight,https://homelight.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Homebound,https://homebound.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+HubSpot,https://hubspot.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Hustle,https://hustle.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Hyperfine Research,https://www.hyperfinemri.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+IconOVir Bio,https://iconovir.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Ideaya Biosciences,https://ideayabio.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Imagen,https://imagen.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Impossible Foods,https://impossiblefoods.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Incorta,https://incorta.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Inertia,https://inertia.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Infinitus,http://infinitus.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Insitro,https://insitro.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Instawork,https://instawork.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Invetx,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+IonQ,https://ionq.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Ionic Security,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Isomorphic Labs,https://www.isomorphiclabs.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Iterative Health,https://iterative.health,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Jaunt,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Jet,https://jet.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Jetify,https://www.jetify.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+JumpCam,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Kabam,https://kabam.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Kairos Power,https://kairospower.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Kamcord,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Kensho,https://kensho.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Kindbody,https://kindbody.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Kindred,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Kinetic,https://www.kineticapps.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Kitchen United,https://kitchenunited.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Kobalt,https://kobaltmusic.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Kronos Bio,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Lacework,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Lapse,https://lapse.app,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Lattice,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+LaunchKit,https://launchkit.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Launchpoint,https://www.launchpointhq.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Laurel,https://www.laurel.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+LawPivot,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Lawhive,https://lawhive.co.uk,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Layer Health,https://www.layerhealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+LedgerX,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Lemonade,https://lemonade.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+LendUp,https://lendup.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+LevelUp,https://thelevelup.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Leyden Labs,https://leydenlabs.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+LifeMine Therapeutics,https://lifeminetx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Lightmatter,https://lightmatter.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Lime,https://www.li.me,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Locker Room,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Lola,https://lola.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Loom,https://www.loom.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+LotusFlare,https://lotusflare.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Lovevery,https://lovevery.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Luminate,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Luminate Wireless,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Luminoah,https://luminoah.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Luvocracy,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Luxe,https://luxevalet.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Machinify,https://machinify.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Magenta Therapeutics,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Makani,https://google.com/makani,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Managed by Q,https://managedbyq.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Matter,https://getmatter.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Maze Therapeutics,https://mazetx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Mechanical Orchard,https://www.mechanical-orchard.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Medallion,https://www.medallion.co,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Medium,https://www.medium.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Merida Biosciences,https://meridabio.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+MessageMe,https://messageme.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Mestag Therapeutics,https://www.mestagtherapeutics.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Metabiota,https://metabiota.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Metaview,https://www.metaview.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Metsera,https://metsera.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Midi Health,https://www.joinmidi.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Mighty AI,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Milk,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Mill,https://www.mill.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Mimic,https://mimic.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+MindMeld,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+MindSumo,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Mirvie,https://mirvie.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Mist Systems,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Mitro,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Mode,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Modern Age,https://modern-age.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Modsy,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Modular,https://www.modular.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Mohawk,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+MokN,https://mokn.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Monte Rosa Therapeutics,https://monterosatx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Monzo,https://www.monzo.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Moonhub,https://moonhub.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Moonwalk Biosciences,https://moonwalk.bio,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Mother Games,https://www.mothergames.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Motive,https://gomotive.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Multiverse,https://multiverse.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+N3twork,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Namo Media,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Nanit,https://nanit.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Nava Benefits,https://navabenefits.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Nava Therapeutics,https://navatx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Nebex,https://www.nebex.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Nectar Social,https://www.nectarsocial.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Neo.Tax,https://neo.tax,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Neo4j,https://neo4j.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Nest,https://nest.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Neuralink,https://neuralink.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Neurosterix,https://neurosterix.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Nextbit,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Nextdoor,https://nextdoor.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Ngmoco,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Nimble,https://www.nimble.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Nimbus Therapeutics,https://nimbustx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+NoRedInk,https://noredink.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Nothing,https://www.nothing.tech,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Nym Health,https://nym.health,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+OMass Therapeutics,https://omass.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+OWKIN,https://owkin.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Oasis Health Partners,https://oasishealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Oblenio Bio,https://www.obleniobio.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Obsidian Security,https://obsidiansecurity.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Obsidian Therapeutics,https://obsidiantx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Odyssey,https://odyssey.systems,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Omni Analytics,https://omni.co/,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+OnDeck,https://ondeck.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Oncologic,https://www.oncologic.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+One Medical,https://onemedical.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+OpenEvidence,https://www.openevidence.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Openbay,https://app.openbay.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Opendoor,https://opendoor.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Oportun,https://oportun.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Optimizely,https://optimizely.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Optiwatt,https://optiwatt.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Oration,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Orbital Insight,https://orbitalinsight.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Oscar,https://hioscar.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Osmo,https://osmo.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Oula Health,https://oulahealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Outdoor Voices,https://outdoorvoices.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Outlier,https://outlier.org,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Overture,https://overture.life,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Overview,https://overview.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Oxford Science Enterprises,https://oxfordscienceenterprises.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+PACT Pharma,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Packagd,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Pager,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Pangea,https://pangea.cloud,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Panorama Education,https://panoramaed.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Parabilis Medicines,https://parabilismed.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Paradigm Health,https://www.paradigmhealth.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Parsable,https://caisoft.com/product/parsable-connected-worker,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Parse,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Partiful,https://partiful.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+PatientPing,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+PayRange,https://payrange.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Pecan AI,https://pecan.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Peerspace,http://peerspace.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Pelage Pharmaceuticals,https://pelagepharma.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Pensando,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+PeopleOne Health,https://peopleonehealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Perceive Bio,https://perceivebio.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Percolata,https://percolata.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Periscope,https://periscope.tv,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Periscope Data,https://periscopedata.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Phoebe,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Physna,https://physna.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Pindrop,https://pindrop.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Pixie Labs,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Plaid,https://plaid.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+PlanGrid,https://plangrid.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Plexxi,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Pocket,https://getpocket.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Podium,https://podium.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Polar Signals,https://polarsignals.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+PostHog,https://posthog.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Poynt,https://www.poynt.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Premise,https://premise.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Pretzel Therapeutics,https://pretzeltx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Prime Medicine,https://primemedicine.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Product Hunt,http://producthunt.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Prudentia Sciences,https://www.prudentiasciences.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Puppet Labs,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Push Security,https://pushsecurity.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Q.ai,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Q1,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Q2,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Quadratic,https://www.quadratichq.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Quartet,https://quartethealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Quettra,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Quinn,https://meetquinn.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+RAPT Therapeutics,https://rapt.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+ROME Therapeutics,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Ramp,https://ramp.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Rani Therapeutics,https://ranitherapeutics.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Rattle,https://gorattle.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Reaction Commerce,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Recorded Future,https://recordedfuture.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Recursive,https://www.recursive.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Redpanda,https://redpanda.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Relay Therapeutics,https://relaytx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Republic Project,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Reserve,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Resilience,https://resilience.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Resistant AI,https://resistant.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Resolution Games,https://resolutiongames.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+RetailMeNot,http://retailmenot.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Revolution Medicines,https://www.revmed.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+RhyGaze,https://www.rhygaze.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+RightHand Robotics,https://righthandrobotics.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Rilla,https://rilla.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Ripcord,https://www.ripcord.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Rippl Care,https://ripplcare.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Ripple Foods,https://ripplefoods.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Ripple Labs,https://ripple.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Rise,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Robinhood,https://robinhood.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Roboflow,https://roboflow.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Rocana,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Rockbot,https://rockbot.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Rocket Lawyer,https://rocketlawyer.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Rocketrip,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Rodin Therapeutics,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Roger,https://www.goroger.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Rox,https://www.rox.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+SQZ Biotech,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+SambaNova Systems,https://sambanova.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Sana Biotechnology,https://sana.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Sanas,https://sanas.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Santa Ana Bio,https://www.santaana.bio,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Sardine,https://sardine.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Savioke,https://relayrobotics.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Scalus,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Scalyr,http://scalyr.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Scan,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Scandit,https://scandit.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Schematic Labs,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Schrödinger,https://schrodinger.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Science 37,https://science37.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+ScoutRFP,https://scoutrfp.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Secret Escapes,https://secretescapes.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Security​Scorecard,https://securityscorecard.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Segment,https://segment.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Seismic Therapeutic,https://seismictx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Sense,https://sensehq.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Sensorum Health,https://www.sensorum.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Sesame,https://sesamecare.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Shape Security,https://shapesecurity.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+SideQuest,https://sidequestvr.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Sierra,https://sierra.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Sift,https://www.siftstack.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Signos,https://signos.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Signpost,https://signpost.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Silver Spring Networks,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Simply,https://www.hellosimply.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+SingleStore,https://singlestore.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Skycatch,https://skycatch.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Skyport Systems,https://skyportsystems.net,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Slack,https://slack.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Smarterer,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Smol,https://smol.com/uk,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Snorkel AI,https://snorkel.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Snowball,https://trysnowball.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Snyk,https://snyk.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Sold,https://usesold.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+SolveAI,https://solve.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Sonoma Biotherapeutics,https://sonomabio.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Soylent,https://soylent.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Space Monkey,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Speakeasy,https://www.speakeasy.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+SpeedyBrand,https://speedybrand.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Spero Therapeutics,https://www.sperotx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+SpinLaunch,https://www.spinlaunch.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Spring,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Sprinter Health,https://sprinterhealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Spruce Finance,https://sprucepower.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Spruce Health,https://sprucehealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+SpyBiotech,https://spybiotech.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+StackOne,https://www.stackone.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Stamped,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+StatusPRO,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Steadfast Health,https://steadfasthealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Stipple Bio,https://stipple.bio,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+StockX,http://stockx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Strella Biotechnology,https://strellabiotech.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Stripe,https://stripe.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+StrongDM,https://delinea.com/strongdm,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Subtext,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+SweetLabs,https://sweetlabs.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Swell,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Swing Education,https://swingeducation.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Synack,https://synack.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Synapse Health,https://www.synapsehealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Synapticure,https://synapticure.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Sync Labs,https://sync.so,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Synthesia,https://synthesia.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Syremis Therapeutics,https://syremis.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+TMRW Life Sciences,https://www.tmrwlifesciences.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+TScan Therapeutics,https://www.tscan.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Tala,https://tala.co,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Tamr,https://tamr.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Taysha Gene Therapies,https://tayshagtx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Teem,https://teem.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+TenSixteen Bio,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Tenaya Therapeutics,https://tenayatherapeutics.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Tend,https://hellotend.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Tennr,https://www.tennr.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Tessl,https://www.tessl.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Thatch,https://thatch.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+The Climate Corporation,https://climate.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+The Pill Club,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+The Players' Tribune,https://theplayerstribune.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+TheSkimm,https://theskimm.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+ThinkNear,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Thinking Machines Lab,https://thinkingmachines.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+ThousandEyes,https://thousandeyes.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Toast,https://pos.toasttab.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Trace Neuroscience,https://www.traceneuro.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Tracelytics,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Translucent AI,https://www.translucent.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Transphorm,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+TravelJoy,https://traveljoy.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Treeline Biosciences,https://treelinebiosciences.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+TrueLens,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+TuneIn,https://tunein.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Turo,https://turo.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Twyla,https://twyla.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Typeface,https://www.typeface.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+UJET,https://ujet.cx,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+URX,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Uber,https://uber.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+UberSense,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Udacity,https://udacity.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Ultromics,https://ultromics.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Unbabel,https://unbabel.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Universe,https://univer.se,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Upbound,https://upbound.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Upstart,https://www.upstart.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Upthere,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Urban Engines,https://en.wikipedia.org/wiki/Urban_Engines,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Urban Machine,https://urbanmachine.build,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Ursa Computing,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+VIDA,https://shopvida.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Vaccitech,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Vareto,https://vareto.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Veem,https://veem.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Ventus Therapeutics,https://ventustx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Veo Robotics,https://veobot.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Vera Therapeutics,https://veratx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Verana Health,https://veranahealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Vercel,https://vercel.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Verse Enterprises,https://verse.inc,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Verve Therapeutics,https://vervetx.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Veza,https://veza.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Vicinitas Therapeutics,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+VigLink,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Vir Biotechnology,https://www.vir.bio,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Vitara Biomedical,https://vitara.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Viz.ai,https://viz.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Vocode,https://github.com/vocodedev,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Voicea,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Voltage,https://voltage.cloud,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Voltron Data,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Vungle,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Walker and Company,https://walkerandcompany.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Waltz Health,https://waltzhealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Wander,https://onwander.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Warp,https://www.warp.dev,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Watch Club,https://watchclubtv.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Waymo,https://www.waymo.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Wealth.com,https://www.wealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Weaveworks,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Wingu,https://wingu.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Witness AI,https://witness.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Wonder,https://www.wonder.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Wonder Workshop,https://makewonder.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Wonderbly,https://wonderbly.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Xilis,https://xilis.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Yellowbrick Data,https://www.yellowbrick.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Yesware,https://yesware.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Yieldify,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Yieldmo,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Yuga Labs,https://yuga.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+ZappRx,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Zencoder,https://zencoder.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Zephyr Health,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Zest,https://www.zest.co,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+Zipline,https://www.zipline.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+creativeLIVE,https://creativelive.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+dbt Labs,https://getdbt.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+dope.security,https://dope.security,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+firsthand,https://www.firsthandcares.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+humans&,https://humansand.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+iPierian,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+mParticle,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+mabl,https://mabl.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+myLaurel,https://www.mylaurelhealth.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+nChroma Bio,https://www.nchromabio.com,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+nPlan,https://nplan.io,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+oneNav,https://onenav.ai,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper
+tenXer,,,,unknown,,,,https://www.gv.com/portfolio/,2026-12-30,scraper

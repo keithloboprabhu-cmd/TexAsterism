@@ -7,14 +7,14 @@ Generated 2026-12-30 by `python -m wildcatter coverage`. Counts are tracked star
 | Route | Companies | Found by this route alone |
 |---|---:|---:|
 | Form D filings | 1,752 | 657 |
-| News of rounds and exits | 1,176 | 255 |
-| Investor portfolio pages | 934 | 145 |
-| Program and cohort pages | 1,102 | 361 |
+| News of rounds and exits | 1,177 | 259 |
+| Investor portfolio pages | 928 | 145 |
+| Program and cohort pages | 1,085 | 347 |
 | Federal and state awards | 899 | 472 |
 
 ## How much is probably missing
 
-Among tracked startups that raised equity since 2015, Form D shows 1,613, news shows 1,021, and 557 appear in both. Capture-recapture puts the total near 2,955 (95% interval 2,822 to 3,089). The two routes are not independent, so treat this as a scale, not a count.
+Among tracked startups that raised equity since 2015, Form D shows 1,613, news shows 1,022, and 557 appear in both. Capture-recapture puts the total near 2,958 (95% interval 2,824 to 3,092). The two routes are not independent, so treat this as a scale, not a count.
 
 ## By year of round
 
@@ -27,19 +27,19 @@ Among tracked startups that raised equity since 2015, Form D shows 1,613, news s
 | 2019 | 345 | 270 | 142 | 67 | 92 |
 | 2020 | 326 | 251 | 126 | 51 | 101 |
 | 2021 | 430 | 335 | 168 | 73 | 142 |
-| 2022 | 417 | 331 | 164 | 78 | 127 |
+| 2022 | 419 | 332 | 164 | 77 | 127 |
 | 2023 | 328 | 261 | 118 | 51 | 105 |
 | 2024 | 338 | 251 | 136 | 49 | 120 |
-| 2025 | 349 | 256 | 145 | 52 | 128 |
+| 2025 | 350 | 256 | 146 | 52 | 129 |
 | 2026 | 323 | 223 | 153 | 53 | 132 |
 
 ## By metro
 
 | Metro | Verified | Likely | Unconfirmed |
 |---|---:|---:|---:|
-| austin | 379 | 982 | 1,398 |
-| houston | 200 | 592 | 1,205 |
-| dfw | 285 | 716 | 557 |
+| austin | 373 | 987 | 1,397 |
+| houston | 197 | 581 | 1,214 |
+| dfw | 285 | 716 | 556 |
 | san-antonio | 41 | 125 | 111 |
 | lubbock | 3 | 16 | 86 |
 | rgv | 0 | 6 | 88 |
@@ -48,10 +48,10 @@ Among tracked startups that raised equity since 2015, Form D shows 1,613, news s
 | el-paso | 2 | 13 | 8 |
 | waco | 1 | 8 | 4 |
 | permian | 1 | 5 | 5 |
-| killeen-temple | 0 | 8 | 1 |
 | corpus-christi | 1 | 4 | 4 |
-| abilene | 0 | 3 | 3 |
+| killeen-temple | 0 | 8 | 1 |
 | east-texas | 0 | 3 | 3 |
+| abilene | 0 | 3 | 3 |
 | amarillo | 0 | 3 | 2 |
 | beaumont | 0 | 1 | 1 |
 | laredo | 0 | 1 | 0 |
@@ -60,20 +60,20 @@ Among tracked startups that raised equity since 2015, Form D shows 1,613, news s
 
 | Industry | Companies |
 |---|---:|
-| health-bio | 910 |
-| ai-software | 869 |
-| other | 592 |
-| energy-climate | 345 |
-| consumer-cpg | 292 |
+| health-bio | 909 |
+| ai-software | 866 |
+| other | 591 |
+| energy-climate | 335 |
+| consumer-cpg | 291 |
 | robotics-manufacturing | 238 |
 | fintech | 185 |
 | defense | 140 |
 | mobility | 138 |
-| proptech | 123 |
+| proptech | 122 |
 | cybersecurity | 108 |
 | semiconductors | 103 |
-| edtech | 88 |
-| space | 69 |
+| edtech | 87 |
+| space | 68 |
 | agtech | 40 |
 
 ## Held-out lists

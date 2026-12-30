@@ -1,101 +1,101 @@
 company_name,company_url,hq_city,hq_state,status,description,sector,first_investment_year,source_url,retrieved_at,extraction
-15Five,https://www.15five.com/,,,unknown,,B2B,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Acacia,https://acacia-inc.com/,,,exited,,Semiconductors,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Accord,https://inaccord.com/,,,unknown,,B2B,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Affirmed,https://www.affirmednetworks.com/,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Afterpay,https://www.afterpay.com/en-US,,,exited,,FinTech; Consumer,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Airvana,https://www.commscope.com/press-releases/2015/commscope-completes-acquisition-of-airvana/,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Alteon,https://www.radware.com/products/alteon/,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Aluna,https://alunacare.com/,,,unknown,,HealthTech,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Ambarella,https://www.ambarella.com/,,,exited,,Semiconductors,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-AMCC,https://www.eetimes.com/amcc-to-acquire-cimaron-for-155-million/,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Ampersand,https://www.withampersand.com/,,,unknown,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-ApartmentList,https://www.apartmentlist.com/,,,unknown,,Consumer,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Apollo GraphQL,https://www.apollographql.com/,,,unknown,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-AppIQ,https://www.networkcomputing.com/network-automation/hp-finalizes-appiq-acquisition-details-server-and-storage-roadmap,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Apple,https://www.apple.com/,,,exited,,Consumer,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Argon,https://www.nytimes.com/1999/03/09/business/international-business-siemens-buys-2-companies-to-enter-data-networking.html,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-ArrowPoint,https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2000/m05/cisco-systems-to-acquire-arrowpoint-communications.html,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Aruba,https://www.arubanetworks.com/,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-August Health,https://www.augusthealth.com/,,,unknown,,HealthTech,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Baselane,https://www.baselane.com/,,,unknown,,FinTech; B2B,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Baya Systems,https://www.bayasystems.com/,,,unknown,,Semiconductors,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Benny,https://www.bennyapi.com/,,,unknown,,FinTech,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Bonsai,https://www.hellobonsai.com/,,,unknown,,FinTech,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Broadband Access,https://money.cnn.com/2000/09/20/deals/adc/,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Bugsnag,https://www.bugsnag.com/blog/bugsnag-joins-smartbear/,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Camiant,https://www.nexttv.com/news/tekelec-acquires-camiant-130-million-258441,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Canva,https://www.canva.com/en_gb/,,,unknown,,B2B,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Care.com,https://www.care.com/,,,exited,,Consumer,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Cascade,https://cascadecomm.com/,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Centaur Labs,https://www.centaurlabs.com/,,,unknown,,AI; HealthTech,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Chameleon,https://www.chameleon.io/,,,unknown,,B2B,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-CloudBees,https://www.cloudbees.com/,,,unknown,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-CloudSwitch,https://www.verizon.com/about/news/verizon-acquires-cloudswitch,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-CloudZero,https://www.cloudzero.com/,,,unknown,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-CommonGround,https://www.commonground-ai.com/,,,unknown,,AI,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Concerto,https://www.concertocard.com/,,,unknown,,FinTech,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Conductor,https://conductor.build/,,,unknown,,AI,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Confer,https://www.wsj.com/articles/carbon-black-to-acquire-confer-in-100-m-deal-1468927501,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Copper Mountain,https://www.wsj.com/articles/SB926621300915430381,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Cosmos,https://www.cosmos.so/,,,unknown,,Consumer,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Courier,https://www.courier.com/,,,unknown,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-CTRL Labs,https://www.meta.com/,,,exited,,Frontier,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Delos Data,https://www.delosdata.com/,,,unknown,,Semiconductors,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-EarnIn,https://www.earnin.com/home-new/,,,unknown,,FinTech,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Educative,https://www.educative.io/,,,unknown,,Consumer,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Emerge Tools,https://www.emergetools.com/,,,unknown,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Empirix,https://www.infovista.com/press-release/infovista-acquires-empirix,,,exited,,Semiconductors,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Fabletics,https://www.fabletics.com/,,,unknown,,Consumer,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-FedEx,https://www.fedex.com/global/choose-location.html,,,exited,,Frontier,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Fini,https://www.usefini.com,,,unknown,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Fivetran,https://www.fivetran.com/,,,unknown,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Flex,https://getflex.com/,,,unknown,,FinTech; Consumer,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Flock Safety,https://www.flocksafety.com/,,,unknown,,AI,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-General Medicine,https://www.generalmedicine.co/,,,unknown,,HealthTech,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Gentrace,https://gentrace.ai/,,,unknown,,AI,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Gilt Groupe,https://www.hbcheritage.ca/history/acquisitions/gilt,,,exited,,Consumer,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-GOAT,https://www.goat.com/,,,unknown,,Consumer,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-GrabCAD,https://investors.stratasys.com/news-events/press-releases/detail/234/stratasys-completes-acquisition-of-grabcad,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Hashboard,https://hashboard.com/,,,unknown,,B2B,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Headlight,https://headlight.health/,,,unknown,,Consumer; HealthTech,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Hookdeck,https://hookdeck.com/,,,unknown,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Hubspot,https://www.hubspot.com/,,,exited,,B2B,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Infinity AI,https://infinity.ai/,,,unknown,,AI,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Inflection,https://www.bizjournals.com/sanjose/news/2022/04/12/checkr-scoops-up-inflection-in-400m-deal.html,,,exited,,B2B,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-JBoss,https://www.redhat.com/en/technologies/jboss-middleware/application-platform,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Keeper Tax,https://www.keepertax.com/,,,unknown,,FinTech,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Kolide,https://blog.1password.com/1password-acquires-kolide/,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Lam Research,https://www.lamresearch.com/,,,exited,,Semiconductors,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Lever,https://www.lever.co/,,,exited,,B2B,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Light,https://www.poweredbylight.com/,,,unknown,,B2B; FinTech; Infrastructure,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Lightforce,https://lf.co/,,,unknown,,HealthTech,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Lightmatter,https://lightmatter.co/,,,unknown,,Semiconductors,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Lightspark,https://www.lightspark.com/,,,unknown,,FinTech,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-LM Studio,https://lmstudio.ai/,,,unknown,,AI,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-LogRocket,https://logrocket.com/,,,unknown,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Luma AI,https://lumalabs.ai/,,,unknown,,AI,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Markforged,https://markforged.com/,,,exited,,Frontier,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Mashgin,https://www.mashgin.com/,,,unknown,,AI,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Meadow,https://www.meadowfi.com/,,,unknown,,FinTech; B2B,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Mesa,https://earlypay.joinmesa.com/,,,unknown,,FinTech,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Meshcapade,https://meshcapade.com/,,,unknown,,AI,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Mevo,https://mevo.com.br/,,,unknown,,HealthTech,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Mudflap,https://www.mudflapinc.com/,,,unknown,,FinTech,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Namely,https://namely.com/,,,exited,,B2B,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Netezza,https://www.ibm.com/products/netezza,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-nference,https://nference.com/,,,unknown,,HealthTech,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Nubis,https://www.nubis-inc.com/,,,unknown,,Semiconductors,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Objective,,,,exited,,,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Oculus,https://www.forbes.com/sites/briansolomon/2014/03/25/facebook-buys-oculus-virtual-reality-gaming-startup-for-2-billion/,,,exited,,Frontier; Consumer,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-OmniML,https://www.datacenterdynamics.com/en/news/nvidia-acquires-omniml-for-ai-edge-workloads/,,,exited,,Semiconductors,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-ONDisplay,https://www.marketwatch.com/story/ipo-report-ondisplay-lights-up-new-issues-market,,,exited,,B2B,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-OpenPages,"https://www.prnewswire.com/news-releases/ibm-to-acquire-openpages-102948254.html#:~:text=The%20acquisition%20of%20OpenPages%20expands,compliance%20and%20risk%20management%20processes.",,,exited,,B2B,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Openwave,"https://money.cnn.com/1999/06/11/technology/phone/#:~:text=Phone.com%20rings%20in%20IPO,11%2C%201999&text=NEW%20YORK%20(CNNfn)%20%2D%20Shares,in%20the%20last%20few%20weeks",,,exited,,B2B,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Owl Labs,https://owllabs.com/,,,unknown,,Frontier,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Parabola,https://parabola.io/,,,unknown,,B2B,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-PayRange,https://www.payrange.com/,,,unknown,,FinTech,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Pingo,https://mypingoai.com/,,,unknown,,AI; Consumer,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Pixcel,https://www.pixcel.com/,,,unknown,,,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Plexxi,https://www.networkcomputing.com/data-center-networking/hewlett-packard-enterprise-scoops-up-plexxi,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-25,scraper
-Polyvore,https://finance.yahoo.com/news/yahoo-completes-acquisition-shopping-website-175505318.html,,,exited,,Consumer,,https://www.matrix.vc/portfolio,2026-12-25,scraper
+15Five,https://www.15five.com/,,,unknown,,B2B,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Acacia,https://acacia-inc.com/,,,exited,,Semiconductors,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Accord,https://inaccord.com/,,,unknown,,B2B,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Affirmed,https://www.affirmednetworks.com/,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Afterpay,https://www.afterpay.com/en-US,,,exited,,FinTech; Consumer,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Airvana,https://www.commscope.com/press-releases/2015/commscope-completes-acquisition-of-airvana/,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Alteon,https://www.radware.com/products/alteon/,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Aluna,https://alunacare.com/,,,unknown,,HealthTech,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Ambarella,https://www.ambarella.com/,,,exited,,Semiconductors,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+AMCC,https://www.eetimes.com/amcc-to-acquire-cimaron-for-155-million/,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Ampersand,https://www.withampersand.com/,,,unknown,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+ApartmentList,https://www.apartmentlist.com/,,,unknown,,Consumer,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Apollo GraphQL,https://www.apollographql.com/,,,unknown,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+AppIQ,https://www.networkcomputing.com/network-automation/hp-finalizes-appiq-acquisition-details-server-and-storage-roadmap,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Apple,https://www.apple.com/,,,exited,,Consumer,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Argon,https://www.nytimes.com/1999/03/09/business/international-business-siemens-buys-2-companies-to-enter-data-networking.html,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+ArrowPoint,https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2000/m05/cisco-systems-to-acquire-arrowpoint-communications.html,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Aruba,https://www.arubanetworks.com/,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+August Health,https://www.augusthealth.com/,,,unknown,,HealthTech,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Baselane,https://www.baselane.com/,,,unknown,,FinTech; B2B,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Baya Systems,https://www.bayasystems.com/,,,unknown,,Semiconductors,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Benny,https://www.bennyapi.com/,,,unknown,,FinTech,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Bonsai,https://www.hellobonsai.com/,,,unknown,,FinTech,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Broadband Access,https://money.cnn.com/2000/09/20/deals/adc/,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Bugsnag,https://www.bugsnag.com/blog/bugsnag-joins-smartbear/,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Camiant,https://www.nexttv.com/news/tekelec-acquires-camiant-130-million-258441,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Canva,https://www.canva.com/en_gb/,,,unknown,,B2B,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Care.com,https://www.care.com/,,,exited,,Consumer,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Cascade,https://cascadecomm.com/,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Centaur Labs,https://www.centaurlabs.com/,,,unknown,,AI; HealthTech,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Chameleon,https://www.chameleon.io/,,,unknown,,B2B,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+CloudBees,https://www.cloudbees.com/,,,unknown,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+CloudSwitch,https://www.verizon.com/about/news/verizon-acquires-cloudswitch,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+CloudZero,https://www.cloudzero.com/,,,unknown,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+CommonGround,https://www.commonground-ai.com/,,,unknown,,AI,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Concerto,https://www.concertocard.com/,,,unknown,,FinTech,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Conductor,https://conductor.build/,,,unknown,,AI,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Confer,https://www.wsj.com/articles/carbon-black-to-acquire-confer-in-100-m-deal-1468927501,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Copper Mountain,https://www.wsj.com/articles/SB926621300915430381,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Cosmos,https://www.cosmos.so/,,,unknown,,Consumer,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Courier,https://www.courier.com/,,,unknown,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+CTRL Labs,https://www.meta.com/,,,exited,,Frontier,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Delos Data,https://www.delosdata.com/,,,unknown,,Semiconductors,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+EarnIn,https://www.earnin.com/home-new/,,,unknown,,FinTech,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Educative,https://www.educative.io/,,,unknown,,Consumer,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Emerge Tools,https://www.emergetools.com/,,,unknown,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Empirix,https://www.infovista.com/press-release/infovista-acquires-empirix,,,exited,,Semiconductors,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Fabletics,https://www.fabletics.com/,,,unknown,,Consumer,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+FedEx,https://www.fedex.com/global/choose-location.html,,,exited,,Frontier,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Fini,https://www.usefini.com,,,unknown,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Fivetran,https://www.fivetran.com/,,,unknown,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Flex,https://getflex.com/,,,unknown,,FinTech; Consumer,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Flock Safety,https://www.flocksafety.com/,,,unknown,,AI,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+General Medicine,https://www.generalmedicine.co/,,,unknown,,HealthTech,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Gentrace,https://gentrace.ai/,,,unknown,,AI,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Gilt Groupe,https://www.hbcheritage.ca/history/acquisitions/gilt,,,exited,,Consumer,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+GOAT,https://www.goat.com/,,,unknown,,Consumer,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+GrabCAD,https://investors.stratasys.com/news-events/press-releases/detail/234/stratasys-completes-acquisition-of-grabcad,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Hashboard,https://hashboard.com/,,,unknown,,B2B,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Headlight,https://headlight.health/,,,unknown,,Consumer; HealthTech,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Hookdeck,https://hookdeck.com/,,,unknown,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Hubspot,https://www.hubspot.com/,,,exited,,B2B,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Infinity AI,https://infinity.ai/,,,unknown,,AI,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Inflection,https://www.bizjournals.com/sanjose/news/2022/04/12/checkr-scoops-up-inflection-in-400m-deal.html,,,exited,,B2B,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+JBoss,https://www.redhat.com/en/technologies/jboss-middleware/application-platform,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Keeper Tax,https://www.keepertax.com/,,,unknown,,FinTech,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Kolide,https://blog.1password.com/1password-acquires-kolide/,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Lam Research,https://www.lamresearch.com/,,,exited,,Semiconductors,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Lever,https://www.lever.co/,,,exited,,B2B,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Light,https://www.poweredbylight.com/,,,unknown,,B2B; FinTech; Infrastructure,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Lightforce,https://lf.co/,,,unknown,,HealthTech,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Lightmatter,https://lightmatter.co/,,,unknown,,Semiconductors,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Lightspark,https://www.lightspark.com/,,,unknown,,FinTech,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+LM Studio,https://lmstudio.ai/,,,unknown,,AI,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+LogRocket,https://logrocket.com/,,,unknown,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Luma AI,https://lumalabs.ai/,,,unknown,,AI,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Markforged,https://markforged.com/,,,exited,,Frontier,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Mashgin,https://www.mashgin.com/,,,unknown,,AI,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Meadow,https://www.meadowfi.com/,,,unknown,,FinTech; B2B,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Mesa,https://earlypay.joinmesa.com/,,,unknown,,FinTech,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Meshcapade,https://meshcapade.com/,,,unknown,,AI,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Mevo,https://mevo.com.br/,,,unknown,,HealthTech,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Mudflap,https://www.mudflapinc.com/,,,unknown,,FinTech,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Namely,https://namely.com/,,,exited,,B2B,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Netezza,https://www.ibm.com/products/netezza,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+nference,https://nference.com/,,,unknown,,HealthTech,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Nubis,https://www.nubis-inc.com/,,,unknown,,Semiconductors,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Objective,,,,exited,,,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Oculus,https://www.forbes.com/sites/briansolomon/2014/03/25/facebook-buys-oculus-virtual-reality-gaming-startup-for-2-billion/,,,exited,,Frontier; Consumer,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+OmniML,https://www.datacenterdynamics.com/en/news/nvidia-acquires-omniml-for-ai-edge-workloads/,,,exited,,Semiconductors,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+ONDisplay,https://www.marketwatch.com/story/ipo-report-ondisplay-lights-up-new-issues-market,,,exited,,B2B,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+OpenPages,"https://www.prnewswire.com/news-releases/ibm-to-acquire-openpages-102948254.html#:~:text=The%20acquisition%20of%20OpenPages%20expands,compliance%20and%20risk%20management%20processes.",,,exited,,B2B,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Openwave,"https://money.cnn.com/1999/06/11/technology/phone/#:~:text=Phone.com%20rings%20in%20IPO,11%2C%201999&text=NEW%20YORK%20(CNNfn)%20%2D%20Shares,in%20the%20last%20few%20weeks",,,exited,,B2B,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Owl Labs,https://owllabs.com/,,,unknown,,Frontier,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Parabola,https://parabola.io/,,,unknown,,B2B,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+PayRange,https://www.payrange.com/,,,unknown,,FinTech,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Pingo,https://mypingoai.com/,,,unknown,,AI; Consumer,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Pixcel,https://www.pixcel.com/,,,unknown,,,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Plexxi,https://www.networkcomputing.com/data-center-networking/hewlett-packard-enterprise-scoops-up-plexxi,,,exited,,Infrastructure,,https://www.matrix.vc/portfolio,2026-12-30,scraper
+Polyvore,https://finance.yahoo.com/news/yahoo-completes-acquisition-shopping-website-175505318.html,,,exited,,Consumer,,https://www.matrix.vc/portfolio,2026-12-30,scraper

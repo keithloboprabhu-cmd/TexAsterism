@@ -1,6 +1,6 @@
 # Status
 
-Last updated 29 Dec 2026. Written so a new session can pick this up cold.
+Last updated 30 Dec 2026. Written so a new session can pick this up cold.
 
 ## Where things are
 
@@ -13,26 +13,25 @@ Last updated 29 Dec 2026. Written so a new session can pick this up cold.
 
 ## Done
 
-- **Truth.** Correctness, headquarters and the doubtful large rounds are settled and checked. 3,454 tracked startups, 2,400 investors (250 in Texas), $53.4B equity since 2015, $3.3B of a kind no source states. History in `CORRECTIONS.md`; error rate of every batch in `ops/research/LEDGER.md`.
+- **Truth.** Correctness, headquarters and the doubtful large rounds are settled and checked. 3,469 tracked startups, 2,499 investors (252 in Texas), $55.8B equity since 2015, $5.1B of a kind no source states. History in `CORRECTIONS.md`; error rate of every batch in `ops/research/LEDGER.md`.
 - **The slice.** The Almanac design won and is the site.
-- **Insight engine.** 426 questions tried, 11 findings ship, each recounted with separate code (`ops/truth/recount.py`). Notes in `ops/truth/recount.md`.
+- **Insight engine.** 426 questions tried, 12 findings ship, each recounted with separate code (`ops/truth/recount.py`). Notes in `ops/truth/recount.md`.
 - **Features.** Explore with filter buttons, Ask (in search), findings, investor and startup dossiers, Compare, round sizes, investor match, paths, watchlist, funds, program outcomes, weekly issue, years control.
 - **Coverage on four lists we never collect from** is measured at every build and written to `COVERAGE.md`. Strong on funded firms, weak on young ones.
 
 ## Running
 
-| Stream | Brief | Folder, branch |
-|---|---|---|
-| O investors outside Texas | `ops/briefs/O-outside.md` | `/home/user/ast-outside`, `stream/outside`: checked (1.8% wrong), fixed and merged |
+- **Critic round 2.** Four readers (Austin investor, Houston founder, reporter, first-time visitor) on a frozen copy. Results go to `ops/critics/round2.md`.
+- **Descriptions.** 480 startups that had none, largest first. They go to `data/curated/descriptions.csv` after a separate check.
 
 ## Next, in order
 
-1. Reset the back issues once, on the final data (`python -m wildcatter issue --reset --back 2025-01-06`). Never after launch. 2. Launch kit (prepared, not launched). 3. Two critic rounds with four critics. 4. Final report.
+1. Fix what the critics find. 2. Reset the back issues once, on the final data (`python -m wildcatter issue --reset --back 2025-01-06`). Never after launch. 3. Refresh the figures in `docs/launch/KIT.md`. 4. Final report.
 
 ## Known and open
 
 - 18 startups whose newest filing gives an address outside Texas are Unconfirmed until a page of their own settles it (`ops/research/left_texas.csv`).
-- Eight doubtful rounds are not settled, and about 280 smaller rounds have a filing address outside Texas and were not checked one by one.
+- Eight doubtful rounds are not settled. 45 rounds of companies on record in Texas ($326M) were filed from an address elsewhere and still count.
 - Vascular Perfusion Solutions' $147M rests on its filing alone.
 - 98 pairs of Form D filings with the same amount (about $60M) are kept as separate raises.
 - Only about one equity round in five states a stage, so many round-size comparisons are too small to show.

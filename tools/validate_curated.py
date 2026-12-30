@@ -38,6 +38,19 @@ HELD_OUT_TEXT = re.compile(r"technology fast 500|fast500|masschallenge-texas-sel
 
 errors = []
 
+# One sentence on what a company does, written from a page a reader opened.
+PUFF = re.compile(r"\b(leading|innovative|cutting[- ]edge|world[- ]class|revolutioni\w+|best[- ]in[- ]class|state[- ]of[- ]the[- ]art|next[- ]generation|AI[- ]powered|game[- ]chang\w+|seamless\w*|empower\w*)\b", re.I)
+if (CUR / "descriptions.csv").exists():
+    with (CUR / "descriptions.csv").open(newline="", encoding="utf-8") as fh:
+        for n, r in enumerate(csv.DictReader(fh), 2):
+            d = r["description"]
+            if not r["company_id"] or not (d or r["website"]):
+                errors.append(f"descriptions.csv:{n}: needs a company and a sentence or a website")
+            if d and (len(d) > 160 or PUFF.search(d) or not r["desc_url"].startswith("https://") and not r["desc_url"].startswith("http://")):
+                errors.append(f"descriptions.csv:{n}: {r['company_id']}: too long, puffed up, or without a page: {d}")
+            if EMAIL.search(d) or PHONE.search(d) or "/" in r["website"]:
+                errors.append(f"descriptions.csv:{n}: {r['company_id']}: contact details, or a website that is not a bare domain")
+
 
 def check(path: Path, kind: str):
     want = SCHEMAS[kind].split(",")

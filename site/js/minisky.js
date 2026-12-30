@@ -53,8 +53,9 @@ export function miniSky(el, { investors = [], company = null, h = 190 } = {}) {
   g.globalAlpha = 1; g.strokeStyle = css('--line'); g.lineWidth = 1; g.beginPath(); g.moveTo(0, base + .5); g.lineTo(W, base + .5); g.stroke();
   investors.forEach((v, k) => {
     const mine = [...(P.members.get(v.i) || [])].map(i => pts.get(i)).filter(Boolean), col = css(SERIES[k % 3]);
-    g.strokeStyle = col; g.globalAlpha = .8; lines(g, mine.filter(p => p.e > 0), 1, 2);
-    g.globalAlpha = 1; g.fillStyle = star; mine.forEach(p => { g.beginPath(); g.arc(p.x, p.y, p.r + .5, 0, 7); g.fill(); });
+    const raised = mine.filter(p => p.e > 0), many = raised.length > 64;      // a very large portfolio is colored, not joined: its lines would be a net, not a figure
+    g.strokeStyle = col; g.globalAlpha = .8; if (!many) lines(g, raised, 1, 2);
+    g.globalAlpha = 1; g.fillStyle = many ? col : star; mine.forEach(p => { g.beginPath(); g.arc(p.x, p.y, p.r + .5, 0, 7); g.fill(); });
   });
   const me = company && pts.get(company.i);
   if (me) { g.fillStyle = css('--flare-hot'); g.beginPath(); g.arc(me.x, me.y, me.r + 1.4, 0, 7); g.fill(); g.strokeStyle = css('--ink'); g.lineWidth = 1; const r = me.r + 8; g.beginPath(); g.arc(me.x, me.y, r, 0, 7); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { g.moveTo(me.x + dx * (r + 2), me.y + dy * (r + 2)); g.lineTo(me.x + dx * (r + 7), me.y + dy * (r + 7)); } g.stroke(); }

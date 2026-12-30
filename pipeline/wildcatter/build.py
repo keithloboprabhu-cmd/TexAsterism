@@ -85,6 +85,17 @@ def tidy_description(text, family=None) -> str | None:
     return t[0].upper() + t[1:] if t[:2].islower() else t
 
 
+def load_descriptions(path=None) -> dict[str, dict]:
+    """{company id and normalized name: row} of descriptions.csv: one sentence and the company's own website, read by hand."""
+    path = path or config.CURATED / "descriptions.csv"
+    out = {}
+    if path.exists():
+        with path.open(newline="", encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                out[r["company_id"]] = out[normalize_name(r["name"])] = r
+    return out
+
+
 def _js(v):
     if not v:
         return {}
@@ -167,6 +178,8 @@ def build(con) -> dict:
     if p.exists():
         with p.open(newline="", encoding="utf-8") as fh:
             placed = {r["company_id"]: r for r in csv.DictReader(fh)}
+    described = load_descriptions()                   # what a company does, in one sentence written from a page a reader opened
+    used_descriptions = set()
     reviewed = set()
     for f in sorted((config.DATA / "labels").glob("added_review*.csv")):
         with f.open(newline="", encoding="utf-8") as fh:
@@ -404,8 +417,15 @@ def build(con) -> dict:
         description = tidy_description(descs[0][2]["description"], descs[0][2]["family"]) if descs else None
         desc_src = descs[0][2]["source_url"] if descs else None
         desc_family = descs[0][2]["family"] if descs else None
+        read = described.get(cid) or described.get(normalize_name(ent_name[(kind, cid)]))
+        if read and read["company_id"] != cid and (kind, read["company_id"]) in ent_name:
+            read = None                               # the sentence belongs to another company of this name
+        if read:
+            used_descriptions.add(read["company_id"])
+            if read["description"]:
+                description, desc_src, desc_family = read["description"], read["desc_url"], "read"
         sbir_text = " ".join(f"{e['detail'].get('title') or ''}. {(e['detail'].get('abstract') or '')[:400]}" for e in g_events[-6:])
-        text = " ".join([m["description"] or "" for m in ms]) + " " + sbir_text
+        text = " ".join([m["description"] or "" for m in ms] + [read["description"] if read else ""]) + " " + sbir_text
         hints = [m["sector_hint"] for m in ms if m["sector_hint"] and m["family"] != "federal_awards"]
         agencies = Counter(e["detail"].get("agency") for e in g_events if e["detail"].get("agency"))
         formd_groups = sorted({e["detail"].get("industry_group") for e in events if e["type"] == "formd" and e["detail"].get("industry_group")})
@@ -478,7 +498,7 @@ def build(con) -> dict:
             verdict = {**verdict, "label": "UNCONFIRMED",
                        "reasons": verdict["reasons"] + ["Label: UNCONFIRMED because recent pages disagree on where its headquarters is"]}
         webs = Counter(m["domain"] for m in ms if m["domain"])
-        domain = webs.most_common(1)[0][0] if webs else None
+        domain = (read and read["website"]) or (webs.most_common(1)[0][0] if webs else None)
         if len(webs) > 1:
             conflicts.append({"entity_id": cid, "attribute": "website", "shown": domain, "rule": "most common domain across sources",
                               "candidates": json.dumps([{"value": m["domain"], "source": m["source"], "source_url": m["source_url"]} for m in ms if m["domain"]])})
@@ -515,6 +535,9 @@ def build(con) -> dict:
         raise ValueError("data/curated/round_decisions.csv names records that are not in the data (was a round's date or amount edited?):\n" + "\n".join(
             f"  {d['company']}: {d['a']} / {d['b']}" + (f" (missing {undecided[d['_n']]['missing']})" if d["_n"] in undecided else " (no company of that name)") for d in stale))
     unused_support = [f"  amount_support.csv: {d['company']}: {ref}" for ds in support.values() for ref, d in ds.items() if ref not in supported]
+    lost = sorted({r["company_id"] for r in described.values()} - used_descriptions)
+    if lost:
+        print("descriptions.csv: no company for", ", ".join(lost[:20]))
     if unlisted or unlabelled or unused_support:      # the same for a listing or a label: silently not applying it would put the money back in the total
         raise ValueError("records named in data/curated are not in the data:\n" + "\n".join(
             [f"  listings.csv: no company {listings[k]['company']!r}" for k in sorted(unlisted)]

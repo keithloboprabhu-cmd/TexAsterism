@@ -9,6 +9,7 @@ What was wrong in the money data, what was changed, and what each change did to 
 - **Not equity.** Caris's $150M of 2018 was senior secured debt and convertible notes.
 - **Not a startup.** Standel Auto Holdings runs repair shops. Fannin Innovation Studio is an investment firm.
 - **One round, not two.** Pattern Bioscience's news of February 2020 and its filing of June 2020. Scoot's $8.4M of December 2022 and the $12M Series A it announced in February 2023.
+- **Moved.** Green Dot gives Provo, Utah as its headquarters, and Mountain Health Technologies' newest filing gives Minneapolis. 18 cities had been settled by the day a page was read; they now follow the evidence.
 - **Incomplete.** Bedrock Energy's $12M Series A was missing and its $24M had the day of a roundup. Rakiya's seed is $2.65M, not $625K.
 - **Outcomes.** 55 startups shown as active had been sold, listed or closed.
 - **Dates, founding years and industries** were wrong in ways that touched many pages; see decisions 190 to 197.

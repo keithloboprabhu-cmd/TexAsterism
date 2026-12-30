@@ -5,6 +5,7 @@ Usage: python3 tools/refresh_gate.py [REV]      (default HEAD)
 A week adds a few dozen startups and well under one percent of the money; a larger jump is a broken source or a real event
 that a person should look at. The table is printed either way, and goes to the job's summary page on GitHub.
 """
+import csv
 import json
 import os
 import subprocess
@@ -17,6 +18,14 @@ LIMITS = {          # measure: the largest fall and rise allowed, as shares of t
     "startups": (0.01, 0.05), "investors": (0.02, 0.05), "equity since 2015": (0.02, 0.05), "rounds": (0.01, 0.05),
     "investor links": (0.03, 0.08), "awards": (0.01, 0.05),
 }
+DROPPED = 5         # more startups than this no longer counted, whatever came in at the same time, is a lost source and not news
+
+
+def dropped(old: dict, new: dict, moved: dict) -> list[str]:
+    """Names of the startups counted before and not now. One that was joined to another record is not lost."""
+    a, b = ([dict(zip(c["companies"]["cols"], r)) for r in c["companies"]["rows"]] for c in (old, new))
+    now = {c["id"] for c in b if c["label"] < 2}
+    return sorted(c["name"] for c in a if c["label"] < 2 and c["id"] not in now and moved.get(c["id"]) not in now)
 
 
 def totals(core: dict) -> dict:
@@ -43,12 +52,15 @@ def main() -> int:
     rows = judge(totals(old), totals(new))
     text = ["| | before | now | change | |", "|---|---:|---:|---:|---|"]
     text += [f"| {k} | {a:,.0f} | {b:,.0f} | {m:+.2%} | {'ok' if ok else 'LOOK'} |" for k, a, b, m, ok in rows]
+    with (ROOT / "data/moved_ids.csv").open(newline="") as fh:
+        lost = dropped(old, new, {r["old"]: r["new"] for r in csv.DictReader(fh) if r["kind"] == "startup"})
+    text.append(f"\nNo longer counted ({len(lost)}, {'ok' if len(lost) <= DROPPED else 'LOOK'}): {', '.join(lost[:40]) or 'none'}")
     text.append(f"\nData of {old['meta']['as_of']} and {new['meta']['as_of']}; SEC filings through {old['meta'].get('formd_through')} and {new['meta']['formd_through']}.")
     print("\n".join(text))
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as fh:
             fh.write("## Weekly refresh\n\n" + "\n".join(text) + "\n")
-    return 0 if all(r[-1] for r in rows) else 1
+    return 0 if all(r[-1] for r in rows) and len(lost) <= DROPPED else 1
 
 
 if __name__ == "__main__":

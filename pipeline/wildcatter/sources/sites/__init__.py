@@ -78,6 +78,26 @@ def fetch_html(url: str, render: bool = False, interact=None, fetcher: Fetcher |
     return html, utc_today()
 
 
+def joined(rows: list[dict], before: list[dict]) -> list[dict]:
+    """This reading of a page, plus what the file holds that it does not replace.
+
+    Rows a reader added by hand stay as they are. A company the page no longer shows stays with the day it was last seen there:
+    pages rotate, load in part and drop companies that were sold, and none of that undoes the investment or the membership.
+    A field the page leaves empty keeps what the file had: saying nothing takes nothing back.
+    A page that shows under 70% of what its last reading showed was not read whole, and is refused."""
+    old = [r for r in before if r["extraction"] == "scraper"]
+    last = max((r["retrieved_at"] for r in old), default="")
+    whole(len(rows), sum(r["retrieved_at"] == last for r in old), 0.7)
+    was = {r["company_name"].lower(): r for r in old}
+    rows = [{k: v or (was.get(r["company_name"].lower()) or {}).get(k, "") for k, v in r.items()} for r in rows]
+    shown = {r["company_name"].lower() for r in rows}
+    gone = [r for r in old if r["company_name"].lower() not in shown]
+    for r in gone:
+        if "current member" in (r.get("cohort") or ""):
+            r["cohort"] = r["cohort"].replace("current member", f"member, last listed {r['retrieved_at']}")
+    return rows + gone + [r for r in before if r["extraction"] != "scraper"]
+
+
 def run(slug: str) -> Path:
     mod = importlib.import_module(f"{__name__}.{slug.replace('-', '_')}")
     cols = PORTFOLIO_COLS if mod.KIND == "portfolio" else PROGRAM_COLS
@@ -98,7 +118,7 @@ def run(slug: str) -> Path:
     out = config.CURATED / ("programs" if mod.KIND == "program" else mod.KIND) / f"{mod.SLUG}.csv"
     if out.exists():
         with out.open(newline="", encoding="utf-8") as fh:
-            whole(len(rows), sum(1 for _ in csv.DictReader(fh)), 0.7)
+            rows = joined(rows, list(csv.DictReader(fh)))
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=cols)

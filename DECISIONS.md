@@ -302,7 +302,7 @@ Choices made while building, newest last. Each says what was chosen, why, and wh
 
 201. **Hand-read files follow a merge.** They name a startup by its id, and a merge can change it. `tools/follow_ids.py` moves the rows; run it after `tools/old_links.py`.
 
-202. **Main's automatic refresh of December 28 was set aside in the merge.** It changed the dates on which lists were read, swapped 41 names on one investor's page, added one federal award, and lost 1,821 older research awards (12,433 against 14,254). The checked data of this branch stays. The collector now refuses a copy that clearly shrank (see 205).
+202. **Main's automatic refresh of December 28 was set aside in the merge.** It changed the dates on which lists were read, swapped 41 names on one investor's page, added one federal award, and held 1,821 fewer award rows (12,433 against 14,254; harmless, see 212). The checked data of this branch stays. The collector now refuses a copy that clearly shrank (see 205).
 
 203. **New Form D filings are read one by one from SEC's nightly index** (`sources/formd_recent.py`). The quarterly file comes out up to three months late. The index does not give a state, so every notice is opened once, at most six a second (SEC allows ten), and only Texas issuers and issuers already on record are kept. 160 notices the quarterly file also holds were read this way first: every field agreed, apart from one list of more than twelve officers cut at a different name. The quarterly file replaces these copies as soon as it covers them.
 
@@ -315,3 +315,12 @@ Choices made while building, newest last. Each says what was chosen, why, and wh
 207. **A headline is a lead, not a source.** The job lists deal headlines from outlets with an open feed (`data/queue/news.csv`). Outlets whose robots.txt closes the feed are left out. Nothing in the queue is read by the build. `ops/briefs/weekly_news.md` says how a lead becomes a row, with a second reader.
 
 208. **A week the job missed is filled in** and marked as set afterwards, so the issues have no gap.
+
+209. **A page read again adds to the record, it does not replace it.** The first Monday run on GitHub rewrote each investor's and program's file from its page and so deleted rows a reader had added there (General Catalyst and Saronic, six Greentown members): 16 startups dropped out while the net change looked harmless. Rows read by hand now always stay. A company a page no longer shows stays too, with the day it was last seen there, because pages rotate and drop companies that were sold. A field the page leaves empty keeps what the file had. A Greentown "current member" that left the page becomes "member, last listed" on that day.
+
+210. **The gate names every startup that is no longer counted and stops at more than five.** The totals alone hid the loss above.
+
+211. **Reading a page again may not move a headquarters.** A list carries no date of its own, so the day it was read stood in for one. Two things followed: ties between cities went to the page read first, and a headquarters settled by hand (67 of them) lost as soon as any list was read later. Now a hand-settled place gives way only to a filing or award of a later day. A page that says only "Texas" no longer competes with one that names the city. Ties go to the city more records name, then the newest dated record, then the alphabet. 18 cities changed, and two companies turned out to have left Texas (Green Dot, whose own site says Provo, and Mountain Health Technologies, by its newest filing). Tested by re-dating every page to the next Monday and building again: not one field of any startup changed.
+
+212. **The 1,821 missing award rows were never awards to Texas firms.** SBIR.gov's file is the same as before: 8,967 Texas awards then and now. The old extract also held out-of-state firms that share a filler number such as 000000000 with a Texas firm, and the build has always dropped those. The clean extract is stored now, so the weekly check stops calling it cut short. That file ends in 2024; newer awards come from USAspending and NIH.
+

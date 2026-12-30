@@ -32,6 +32,15 @@ FAMILY_DESC_RANK = {"company_site": 0, "investor_page": 1, "program_page": 2, "u
                     "state": 5, "sec": 6, "federal_awards": 7, "patent": 8}
 
 
+def _by_support(votes: Counter, obs: list[dict]) -> list[tuple]:
+    """Places (state, city key) from the best supported down. An equal number of votes is settled by how many records of any kind name
+    the city, then by the newest dated one, then by name: never by the day a page happened to be read."""
+    def key(v):
+        same = [o for o in obs if v[1] and geo.city_key(o["city"]) == v[1] and o["state"] in (v[0], None)]
+        return (-votes[v], -len(same), -max((o["eff"].toordinal() for o in same if o["dated"] and o["eff"]), default=0), v[0] or "", v[1] or "")
+    return sorted(votes, key=key)
+
+
 def _clean(v):
     if v is None:
         return None
@@ -304,10 +313,15 @@ def build(con) -> dict:
             best_basis = min(BASIS_RANK.get(o["basis"], 9) for o in window)
             top = [o for o in window if BASIS_RANK.get(o["basis"], 9) == best_basis]
             votes = Counter((o["state"], geo.city_key(o["city"])) for o in top)
-            win = votes.most_common(1)[0][0]
+            ranked = _by_support(votes, obs)
+            win = ranked[0]
+            if not win[1]:              # a page that only says "Texas" agrees with one that names the city there; it is no rival to it
+                win = next((v for v in ranked if v[0] == win[0] and v[1]), win)
             current = next(o for o in reversed(top) if (o["state"], geo.city_key(o["city"])) == win)
             hand = next((o for o in dated if o["source"] == "hq_checked"), None)
-            if hand and latest_day <= hand["eff"]:       # a person read the page to settle the place: nothing older outvotes it
+            # a person read the page to settle the place: only a filing or award of a later day outvotes it. A list that is merely
+            # read again carries a new date and no new fact.
+            if hand and not any(o["dated"] and o["eff"] > hand["eff"] for o in dated):
                 current = hand
             alts = {(o["state"], geo.city_key(o["city"])) for o in window}
             if len({a[0] for a in alts}) > 1 or len(alts) > 1 and len({a[1] for a in alts if a[1]}) > 1:

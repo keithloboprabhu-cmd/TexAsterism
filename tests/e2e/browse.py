@@ -192,7 +192,7 @@ with sync_playwright() as p:
     check(page.url.split("#")[0] == BASE and page.locator(".explore .part").count() == 7, "the site does not open on Explore with its filters")
     check([t.strip() for t in page.locator(".part").all_inner_texts()] == ["Startups", "Metro", "Industry", "Equity raised", "Date", "Investor", "More"], "the filters are not the ones asked for")
     check(page.is_hidden(".result") and len(page.inner_text(".explore .bar").split()) < 20, "the front page opens with a line of text")
-    check([t.strip() for t in page.locator(".dest a").all_inner_texts()] == ["Explore", "Investors", "Insights", "This week"], "the main menu is not Explore, Investors, Insights, This week")
+    check([t.strip() for t in page.locator(".dest a").all_inner_texts()] == ["Explore", "Investors", "Insights", "Latest news"], "the main menu is not Explore, Investors, Insights, Latest news")
     # a filter pressed while the records are still loading opens once they are here
     early = b.new_page(viewport={"width": 1280, "height": 800})
     held = []                              # the records are kept back until the filter has been pressed
@@ -733,6 +733,11 @@ with sync_playwright() as p:
     check(big[1][:6].lower() in slow.inner_text(".card h2").lower(), "letters typed before the search box opened are lost")
     slow.close()
     page.keyboard.press("/")
+    page.fill(".command input", "sar")
+    page.wait_for_function("document.querySelectorAll('.command li[data-i]').length > 4")
+    hits = page.locator(".command li[data-i]").all_inner_texts()
+    check(hits[0].startswith("Saronic") and not any("Investor" in t for t in hits[:2]), "a search does not put startups first")
+    check(page.locator("#find").bounding_box()["width"] > 200, "the search field is not in plain sight")
     page.fill(".command input", "zzqx")
     page.wait_for_timeout(300)
     check(page.locator(".command li[data-i]").count() == 0, "a search for nonsense returns results")

@@ -82,7 +82,7 @@ function all() {
   root.innerHTML = `<div class="ibody all"><h1 tabindex="-1">Every week</h1>${[...by].map(([y, rows]) => part(y, `<ol class="wk">${rows.map(r => `<li><div class="w"><a class="name" href="#/issues/${r.issue}">${span(shift(r.issue, -7), shift(r.issue, -1))}</a></div><div class="m">${[r.rounds || !(r.exits || r.funds) ? r.rounds ? plural(r.rounds, 'round') : 'No rounds' : '', r.exits && plural(r.exits, 'exit'), r.funds && plural(r.funds, 'fund filing')].filter(Boolean).join(', ')}</div><b>${r.equity ? `${usd(r.equity)} equity` : ''}</b></li>`).join('')}</ol>`)).join('')}</div>`;
 }
 function none(id) {
-  P = null; const a = /^\d{4}-\d\d-\d\d$/.test(id) && !Number.isNaN(Date.parse(id)) && issueOf(id), from = a && shift(a, -7), to = a && shift(a, -1); document.title = 'This week · Asterism';
+  P = null; const a = /^\d{4}-\d\d-\d\d$/.test(id) && !Number.isNaN(Date.parse(id)) && issueOf(id), from = a && shift(a, -7), to = a && shift(a, -1); document.title = 'Latest news · Asterism';
   root.innerHTML = `<div class="ibody all"><h1 tabindex="-1">No week at ${a ? span(from, to) : 'that address'}</h1><div class="acts">${a && a < IX.rows[0].issue ? `<a class="btn primary" href="#/explore?a.subject=rounds&a.date=${from}..${to}">Rounds of that week</a>` : ''}<a class="btn" href="#/issues">Newest week</a><a class="btn" href="#/issues/all">Every week</a></div></div>`;
 }
 async function copy(b) {

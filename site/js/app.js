@@ -2,7 +2,7 @@
 // needs; core.json (every record) follows once it is drawn, or at once when a page needs it.
 import { forward } from './forward.js';
 const $ = s => document.querySelector(s);
-const DEST = [['explore', 'Explore'], ['investors', 'Investors'], ['insights', 'Insights'], ['issues', 'This week']];
+const DEST = [['explore', 'Explore'], ['investors', 'Investors'], ['insights', 'Insights'], ['issues', 'Latest news']];
 // Where every older page lives now. Each keeps its own address.
 export const SUB = {
   explore: [['explore', 'Sky'], ['industries', 'Industries'], ['metros', 'Metros'], ['map', 'Addresses']],

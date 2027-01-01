@@ -330,3 +330,6 @@ Choices made while building, newest last. Each says what was chosen, why, and wh
 215. **A record is dated by the day its source was read, never by the day of the build.** A rebuild on January 1 moved two startups whose program is named for 2027 to "first seen 2027", a year no round has reached, and the address map left one out. The cap is now the newest reading date, and the site treats a later year as the last one on its time line.
 
 216. **The tested findings are no longer shown as a section.** The owner asked for it to go. The engine still runs its tests: the Insights lists are its records, and each opened list states what was counted and what was left out. Links to a single finding lead to Insights. The stopped questions stay in `site/data/rejected.json`, which no page loads.
+
+217. **Search is a field in plain sight on every page.** It lists up to forty matching startups with city and industry, startups before investors when both match equally well.
+218. **"Past year", not an end date.** At the owner's request Insights and the sky no longer print the day of the last SEC filing. The windows are unchanged: they still end with the last filing read. The weekly page, now **Latest news**, keeps its dates and still says when a week rests on news alone.

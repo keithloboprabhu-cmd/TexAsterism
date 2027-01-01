@@ -131,7 +131,6 @@ function scene(p, final) {
   return { ...common, mode: 'sky', rect: skyRect, extras: below, over: c && D.byId.has(st.at) ? trail(D.byId.get(st.at), c) : null, get avoid() { const z = phone() ? [0, 0, 206, 64] : [0, 0, 400, 62]; return c && c.x ? [z, [c.x - 48, 0, c.x + 8, stage.T.H]] : [z]; }, names: L && L.size <= 24 ? 24 : true, cam: S._cam || fullCam() };
 }
 // With nothing asked, the sky draws one figure: the startups with an equity round dated in the last 90 days of the record.
-const filed = () => `SEC filings read to ${day(filed.at())}.`; filed.at = () => ALL.meta.formd_through;
 const since = () => new Date(Date.parse(ALL.meta.as_of) - 90 * 864e5).toISOString().slice(0, 10);
 const month = () => [...new Set(ALL.rounds.filter(r => r.kind === 'equity' && r.amount && r.date >= since() && r.date <= ALL.meta.as_of && r.co.label < 2).map(r => SKY.byId.get(r.co.id)))].filter(s => s && s.eq > 0);
 // asked for one metro, the map opens on it
@@ -151,8 +150,8 @@ function caption() {
   if (S.f.subject === 'investors' && S.lens === 'sky') { const o = outside(); bits.push(`Blue: investors under their Texas metro.${o ? ` ${num(o)} based elsewhere or unknown.` : ''}`); }
   if (ik) bits.push('By main industry: ' + ik.key.map(([l, k, col]) => `<span class="k" style="--c:var(${col})">${esc(l)} ${num(k)}</span>`).join('') + (ik.rest > 0 ? `<span class="k" style="--c:var(--steel)">Other or not classified ${num(ik.rest)}</span>` : ''));
   if (S.lens === 'map') { const un = [...(S._lit || SKY.stars.filter(s => !s.extra && here(s)).map(s => s.n))].filter(k => !D.byId.get(SKY.stars[k].id)?.addr).length; bits.push(`${num(un)} placed by ZIP or city, not address.`); }
-  if (!bits.length) { if (S._month) bits.push(`Lines: <a href="#/explore?a.date=${since()}..&a.raised=any">raised in the last 90 days</a>, not partners.`); bits.push('Brighter: active recently. Ring: sold, listed or closed.'); if (S._month) bits.push(filed()); }
-  else if (S.f.date?.from && !(S.f.date.to <= filed.at()) && Date.parse(ALL.meta.as_of) - Date.parse(S.f.date.from) < 366 * 864e5) bits.push(filed()); c.innerHTML = bits.join(' ');
+  if (!bits.length) { if (S._month) bits.push(`Lines: <a href="#/explore?a.date=${since()}..&a.raised=any">raised in the last 90 days</a>, not partners.`); bits.push('Brighter: active recently. Ring: sold, listed or closed.'); }
+  c.innerHTML = bits.join(' ');
 }
 async function draw(ms, play) {
   const me = ++seq, wide = $('.field'); clearTimeout(timer); root.dataset.lens = S.lens; $('.table').hidden = S.lens !== 'table'; $('.sizes').hidden = S.lens !== 'sizes'; wide.hidden = flat(); $('.nothing').hidden = true;

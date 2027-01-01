@@ -1,6 +1,7 @@
 // One box for finding a name and for asking. Names come first; a request that the parser can read is offered as one.
 import { SKY, loadSky } from './sky.js';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+const place = s => { const i = SKY.industries[s.inds[0]]; return [s.city || 'Texas', i && i.key !== 'other' ? i.label : ''].filter(Boolean).join(', '); };
 let box, items = [], at = 0, C, A, N, V, ctx, early = false;       // early: Enter was pressed before every name was loaded
 const rank = (n, t) => { n = n.toLowerCase(); return n === t ? 0 : n.startsWith(t) ? 1 : n.includes(' ' + t) ? 2 : n.includes(t) ? 3 : 9; };
 // Features with no place in the menu: found by their name or by the words a reader would use for them.
@@ -25,14 +26,14 @@ const ASKS = [
 function slips(a, b, max) { if (Math.abs(a.length - b.length) > max) return 9; let p = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { const q = [i]; let low = i; for (let j = 1; j <= b.length; j++) { q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); low = Math.min(low, q[j]); } if (low > max) return 9; p = q; } return p[b.length]; }
 function close(t) {
   const max = t.length > 7 ? 2 : 1, try1 = n => { n = n.toLowerCase(); return Math.min(slips(t, n, max), n.includes(' ') ? slips(t, n.split(' ')[0], max) : 9); };
-  return [...SKY.stars.filter(s => !s.extra).map(s => ({ d: try1(s.name), w: s.eq, t: s.name, k: s.city || 'Texas', go: `#/explore?at=${encodeURIComponent(s.id)}` })), ...(C ? C.D.investors.map(v => ({ d: try1(v.name), w: v.n_tx * 1e7, t: v.name, k: 'Investor', go: `#/investor/${v.id}` })) : [])].filter(x => x.d <= max).sort((a, b) => a.d - b.d || b.w - a.w).slice(0, 5).map(x => ({ ...x, r: 4 }));
+  return [...SKY.stars.filter(s => !s.extra).map(s => ({ d: try1(s.name), w: s.eq, t: s.name, k: place(s), go: `#/explore?at=${encodeURIComponent(s.id)}` })), ...(C ? C.D.investors.map(v => ({ d: try1(v.name), w: v.n_tx * 1e7, t: v.name, k: 'Investor', go: `#/investor/${v.id}` })) : [])].filter(x => x.d <= max).sort((a, b) => a.d - b.d || b.w - a.w).slice(0, 5).map(x => ({ ...x, r: 4 }));
 }
 let PROG; const programs = () => PROG ||= (() => { const n = new Map(); for (const c of C.D.companies) if (c.label !== 2) for (const k of new Set(c.programs.map(m => m.program))) n.set(k, (n.get(k) || 0) + 1); return [...n].map(([k, v]) => [C.D.programs[k], v]).filter(x => x[0]); })();
 function find() {
   const text = box.querySelector('input').value.trim(), t = text.toLowerCase(); items = [];
   if (t.length > 1) {
-    const also = C?.D.also || new Map(), cos = SKY.stars.filter(s => !s.extra).map(s => { const r = rank(s.name, t), old = r < 9 ? null : (also.get(s.id) || []).find(n => rank(n, t) < 9); return [old ? rank(old, t) + .02 : r, -s.eq, s, old]; }).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 6).map(([r, , s, old]) => ({ r, t: s.name, k: old ? `Also ${old}` : s.city || 'Texas', go: `#/explore?at=${encodeURIComponent(s.id)}` }));
-    const inv = C ? C.D.investors.map(v => [rank(v.name, t), -v.n_tx, v]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 5).map(([r, , v]) => ({ r: r - .1, t: v.name, k: 'Investor', go: `#/investor/${v.id}` })) : [];
+    const also = C?.D.also || new Map(), cos = SKY.stars.filter(s => !s.extra).map(s => { const r = rank(s.name, t), old = r < 9 ? null : (also.get(s.id) || []).find(n => rank(n, t) < 9); return [old ? rank(old, t) + .02 : r, -s.eq, s, old]; }).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 40).map(([r, , s, old], i) => ({ r: r + (i > 7 ? .06 : 0), t: s.name, k: old ? `Also ${old}` : place(s), go: `#/explore?at=${encodeURIComponent(s.id)}` }));
+    const inv = C ? C.D.investors.map(v => [rank(v.name, t), -v.n_tx, v]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 8).map(([r, , v]) => ({ r: r + .04, t: v.name, k: 'Investor', go: `#/investor/${v.id}` })) : [];
     const progs = C ? programs().map(([p, n]) => [rank(p.name, t), -n, p]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 3).map(([r, n, p]) => ({ r: r + .05, t: p.name, k: `Program, ${-n} tracked`, go: `#/programs?rec=${encodeURIComponent(p.key)}.list` })) : [];
     items = [...cos, ...inv, ...progs].sort((a, b) => a.r - b.r);
     if (!items.length && t.length > 4) items = close(t);
@@ -48,7 +49,7 @@ const run = i => { const x = items[i]; if (!x) return; box.close(); x.run ? x.ru
 export async function open(c, typed = () => ['', false]) {
   ctx = c; if (box?.open) return box.close();
   if (!box) {
-    box = document.createElement('dialog'); box.className = 'command'; box.setAttribute('aria-label', 'Search or ask'); box.innerHTML = '<input type="text" placeholder="Austin fintech since 2024" aria-label="Search or ask" role="combobox" aria-expanded="true" aria-controls="cm-list" autocomplete="off" spellcheck="false"><ul id="cm-list" role="listbox"></ul>'; document.body.append(box);
+    box = document.createElement('dialog'); box.className = 'command'; box.setAttribute('aria-label', 'Search or ask'); box.innerHTML = '<input type="text" placeholder="Search startups and investors" aria-label="Search or ask" role="combobox" aria-expanded="true" aria-controls="cm-list" autocomplete="off" spellcheck="false"><ul id="cm-list" role="listbox"></ul>'; document.body.append(box);
     const inp = box.querySelector('input'); inp.oninput = () => { early = false; find(); }; inp.onkeydown = e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); at = (at + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % Math.max(1, items.length); draw(); } else if (e.key === 'Enter') { e.preventDefault(); if (V || !inp.value.trim()) run(at); else early = true; } };
     box.onclose = () => { early = false; }; box.onclick = e => { if (e.target === box) return box.close(); const li = e.target.closest('[data-i]'); if (li) run(+li.dataset.i); };
   }

@@ -1,6 +1,6 @@
 # TexAsterism
 
-A dashboard of the Texas startup ecosystem, built only from public sources: who is building what and where, who funds it, and how the metros compare. Live at **https://texas-asterism.vercel.app**, updated every Monday.
+A dashboard of the Texas startup ecosystem, built only from public sources: who is building what and where, who funds it, and how the metros compare. Live at **https://texasterism.vercel.app**, updated every Monday.
 
 ![The night sky: tracked Texas startups as stars](docs/img/sky.jpg)
 

@@ -31,7 +31,7 @@ jobs:
           SHA: ${{ github.event.workflow_run.head_sha }}
           PROJECT: ${{ vars.VERCEL_PROJECT || 'texasterism' }}
           SCOPE: ${{ vars.VERCEL_SCOPE }}
-          DOMAIN: ${{ vars.VERCEL_DOMAIN || 'texas-asterism.vercel.app' }}
+          DOMAIN: ${{ vars.VERCEL_DOMAIN || 'texasterism.vercel.app' }}
         run: |
           set -o pipefail
           if [ -z "$VERCEL_TOKEN" ]; then echo "::notice::Not sent: the repository secret VERCEL_TOKEN is not set."; exit 0; fi
@@ -40,9 +40,11 @@ jobs:
           out="$RUNNER_TEMP/asterism"; mkdir -p "$out"; cp -r site/. "$out/"; cp ops/vercel.json "$out/"; cd "$out"
           npx --yes vercel@69.12.0 project rename asterism "$PROJECT" ${SCOPE:+--scope "$SCOPE"} < /dev/null || true      # its first name; nothing to do after the first time
           npx --yes vercel@69.12.0 deploy --prod --yes --project "$PROJECT" --create-if-missing ${SCOPE:+--scope "$SCOPE"} 2>&1 | tee /tmp/out.txt
-          # the site's own address, and the first one it had, which now leads to it; both are already there after the first run
+          # the site's own address, and its earlier ones, which lead to it; they are already there after the first run
           npx --yes vercel@69.12.0 domains add "$DOMAIN" "$PROJECT" ${SCOPE:+--scope "$SCOPE"} || true
-          npx --yes vercel@69.12.0 domains add asterism-sigma.vercel.app "$PROJECT" --redirect "$DOMAIN" --redirect-status-code 308 ${SCOPE:+--scope "$SCOPE"} || true
+          for old in texas-asterism asterism-sigma; do
+            npx --yes vercel@69.12.0 domains add "$old.vercel.app" "$PROJECT" --redirect "$DOMAIN" --redirect-status-code 308 ${SCOPE:+--scope "$SCOPE"} || true
+          done
           url="https://$DOMAIN"
           # a new address takes a few seconds to answer: wait until it serves the very files that were sent
           same() { [ "$(curl -sf "$url/$1" | sha256sum)" = "$(sha256sum < "$1")" ]; }

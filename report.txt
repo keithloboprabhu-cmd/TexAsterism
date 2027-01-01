@@ -1,0 +1,3 @@
+{"desk_first_view_s": 0.37, "desk_map_points_drawn": 3463, "desk_map_drawn_after_s": 1, "phone_first_view_s": 0.31, "phone_map_points_drawn": 3463, "phone_map_drawn_after_s": 1, "light_first_view_s": 0.4, "light_map_points_drawn": 3463, "light_map_drawn_after_s": 1, "issues_first_view_ms": 168, "years_frame_ms": [16.7, 16.7], "opening_over_ms": 3401, "phone_explore_controls_px": 154}
+
+0 problem(s)

@@ -31,6 +31,7 @@ jobs:
           SHA: ${{ github.event.workflow_run.head_sha }}
           PROJECT: ${{ vars.VERCEL_PROJECT || 'asterism' }}
           SCOPE: ${{ vars.VERCEL_SCOPE }}
+          DOMAIN: ${{ vars.VERCEL_DOMAIN || 'texas-asterism.vercel.app' }}
         run: |
           set -o pipefail
           if [ -z "$VERCEL_TOKEN" ]; then echo "::notice::Not sent: the repository secret VERCEL_TOKEN is not set."; exit 0; fi
@@ -38,8 +39,10 @@ jobs:
           if [ "$RUN" = "ci" ] && [ "$SHA" != "$(git rev-parse HEAD)" ]; then echo "::notice::Not sent: main has a newer commit."; exit 0; fi
           out="$RUNNER_TEMP/asterism"; mkdir -p "$out"; cp -r site/. "$out/"; cp ops/vercel.json "$out/"; cd "$out"
           npx --yes vercel@69.12.0 deploy --prod --yes --project "$PROJECT" --create-if-missing ${SCOPE:+--scope "$SCOPE"} 2>&1 | tee /tmp/out.txt
-          url=$(grep 'Aliased' /tmp/out.txt | grep -oE 'https://[A-Za-z0-9.-]+' | tail -n 1)
-          [ -n "$url" ] || { echo "::error::Vercel gave no public address."; exit 1; }
+          # the site's own address, and the first one it had, which now leads to it; both are already there after the first run
+          npx --yes vercel@69.12.0 domains add "$DOMAIN" "$PROJECT" ${SCOPE:+--scope "$SCOPE"} || true
+          npx --yes vercel@69.12.0 domains add asterism-sigma.vercel.app "$PROJECT" --redirect "$DOMAIN" --redirect-status-code 308 ${SCOPE:+--scope "$SCOPE"} || true
+          url="https://$DOMAIN"
           # a new address takes a few seconds to answer: wait until it serves the very files that were sent
           same() { [ "$(curl -sf "$url/$1" | sha256sum)" = "$(sha256sum < "$1")" ]; }
           for i in $(seq 20); do

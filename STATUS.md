@@ -47,4 +47,4 @@ Nothing.
 
 - A proper trademark and domain check of the name Asterism.
 - When to make the repository or the site public.
-- **Brand.** The mark is Eclipse, the name and headlines are in Gloock (DECISIONS 219). Every set of fewer than 200 startups gets its asterism; the full sky has none (DECISIONS 220). The site opens with its logo, once per tab (`site/js/opening.js`, DECISIONS 222). Live at https://asterism-sigma.vercel.app: `deploy.yml` sends the site there after every change that passes its checks (DECISIONS 223).
+- **Brand.** The mark is Eclipse, the name and headlines are in Gloock (DECISIONS 219). Every set of fewer than 200 startups gets its asterism; the full sky has none (DECISIONS 220). The site opens with its logo, once per tab (`site/js/opening.js`, DECISIONS 222). Live at https://texas-asterism.vercel.app: `deploy.yml` sends the site there after every change that passes its checks (DECISIONS 223).

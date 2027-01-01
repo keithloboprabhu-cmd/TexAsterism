@@ -1,0 +1,41 @@
+# Puts the site on Vercel after every change that passed its checks: a push to main (ci) or the Monday update (collect).
+# Needs one repository secret, VERCEL_TOKEN. Without it this says so and stops. The project is made on the first run.
+# Vercel's own Git link is not used: on a free plan it ignores commits to a private repository that the owner did not write,
+# and the Monday update is written by a bot.
+name: deploy
+on:
+  workflow_run:
+    workflows: [ci, collect]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - name: Send the site to Vercel
+        env:
+          RUN: ${{ github.event.workflow_run.name }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+          PROJECT: ${{ vars.VERCEL_PROJECT || 'asterism' }}
+          SCOPE: ${{ vars.VERCEL_SCOPE }}
+        run: |
+          set -o pipefail
+          if [ -z "$VERCEL_TOKEN" ]; then echo "::notice::Not sent: the repository secret VERCEL_TOKEN is not set."; exit 0; fi
+          # main has moved on since these checks ran: the newer commit's own checks will send it
+          if [ "$RUN" = "ci" ] && [ "$SHA" != "$(git rev-parse HEAD)" ]; then echo "::notice::Not sent: main has a newer commit."; exit 0; fi
+          out="$RUNNER_TEMP/asterism"; mkdir -p "$out"; cp -r site/. "$out/"; cp ops/vercel.json "$out/"; cd "$out"
+          npx --yes vercel@69.12.0 deploy --prod --yes --project "$PROJECT" --create-if-missing --verify ${SCOPE:+--scope "$SCOPE"} | tee /tmp/out.txt
+          { echo "## Live"; grep -oE 'https://[a-z0-9.-]+\.vercel\.app' /tmp/out.txt | sort -u | sed 's/^/- /'; } >> "$GITHUB_STEP_SUMMARY"

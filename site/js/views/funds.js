@@ -31,7 +31,7 @@ function page() {
 }
 function showRec() { const k = recKey(), o = k && open[k]; if (!o || !o[1].length) return shut(); records(o[0], '', o[1], { key: k, note: o[2] }); }
 export async function render(main, id, q) {
-  const p = q.get('period'), t = q.get('turn'), m = q.get('metro'); S = { period: /^20\d\d$/.test(p || '') ? +p : 'last', turn: ['first', 'later', 'unstated'].includes(t) ? t : '', metro: D.metros.some(x => x.key === m) ? m : '' }; shownN = 40; was = bare(); document.title = 'Texas funds that filed to raise · Asterism';
+  const p = q.get('period'), t = q.get('turn'), m = q.get('metro'); S = { period: /^20\d\d$/.test(p || '') ? +p : 'last', turn: ['first', 'later', 'unstated'].includes(t) ? t : '', metro: D.metros.some(x => x.key === m) ? m : '' }; shownN = 40; was = bare(); document.title = 'Texas funds that filed to raise · TexAsterism';
   main.innerHTML = '<article class="dossier funds"></article>'; root = main.firstElementChild; page(); showRec();
   root.onchange = e => { const k = e.target.dataset.f; if (!k) return; location.hash = url({ ...S, [k]: e.target.value }); };
   root.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.rec) openRec(b.dataset.rec); else if ('more' in b.dataset) { shownN += 100; const y = main.scrollTop; page(); main.scrollTop = y; }; };

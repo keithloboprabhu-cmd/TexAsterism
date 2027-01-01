@@ -5,7 +5,7 @@ Prepared, not launched. Nothing here has been sent or posted. The figures are fr
 
 ## Before it goes public: your decisions
 
-1. **The name.** Have someone check "Asterism" for trademarks and buy the domain. Neither has been done.
+1. **The name.** Have someone check "TexAsterism" for trademarks and buy the domain. Neither has been done.
 2. **The old name.** The repository is still called `wildcatter`. Rename it before anyone links to it.
 3. **Where it lives.** It is a folder of plain files (`site/`), so any static host works. No server, no database, no keys.
 4. **Who answers corrections.** The site links to GitHub issues, which only work once the repository is public. Until then a reader has nowhere to write.
@@ -14,7 +14,7 @@ Prepared, not launched. Nothing here has been sent or posted. The figures are fr
 
 ## In one sentence
 
-Asterism is a night sky of the Texas startup economy: every star is a company we track, and every number opens the public record it came from.
+TexAsterism is a night sky of the Texas startup economy: every star is a company we track, and every number opens the public record it came from.
 
 ## To an investor you know
 
@@ -32,7 +32,7 @@ Asterism is a night sky of the Texas startup economy: every star is a company we
 >
 > In the two years to December 28, 223 Texas startups told the SEC about 277 share sales for which we found no funding announcement in any source we read. The list is open, with a link to each filing.
 >
-> It comes from Asterism, a free site that tracks the Texas startup economy from public records. The method, the limits and a public list of what we got wrong are on the site and in the repository.
+> It comes from TexAsterism, a free site that tracks the Texas startup economy from public records. The method, the limits and a public list of what we got wrong are on the site and in the repository.
 >
 > One caution: "we found none" is not "there was none". We read a set list of outlets, so check any company you name.
 

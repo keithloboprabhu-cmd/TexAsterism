@@ -55,7 +55,7 @@ function scene(shared) {
 }
 function showRec() { const k = recKey(), o = k && open[k]; if (!o) return shut(); records(o[0], o[1], o[2], { key: k, note: o[3], groups: o[2].some(x => x.group) ? [['Led by it', ''], ['Led by another', '']] : null }); }
 export async function render(main, id) {
-  await loadSky(); vs = ids(id); P = vs.map(i => profile(D.invById.get(i))); document.title = `${P.map(p => p.v.name).join(' and ') || 'Compare'} · Asterism`;
+  await loadSky(); vs = ids(id); P = vs.map(i => profile(D.invById.get(i))); document.title = `${P.map(p => p.v.name).join(' and ') || 'Compare'} · TexAsterism`;
   if (!P.length) { main.innerHTML = '<p class="empty">Name two investors to set side by side, from any investor’s page. <a href="#/investors">All investors</a></p>'; root = null; return; }
   main.innerHTML = '<article class="dossier compare"><header class="dhead"><div class="sheet"></div><div class="who"></div><p class="figcap"></p></header><div class="dbody"></div></article>'; root = main.firstElementChild; was = bare();
   root.onclick = e => { const t = e.target.closest('button'); if (!t) return; const d = t.dataset; if (d.rec) openRec(d.rec); else if ('add' in d) { const f = root.querySelector('.adder'); f.hidden = !f.hidden; if (!f.hidden) f.v.focus(); } else if (d.drop) location.hash = here(vs.filter(i => i !== d.drop)); };

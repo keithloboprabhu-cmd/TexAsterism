@@ -76,7 +76,7 @@ top_inv = max(core["investors"]["rows"], key=lambda r: r[icols.index("n_tx")])
 ins = json.loads((SITE / "data" / "insights.json").read_text())
 cap = next(r for r in core["investors"]["rows"] if r[icols.index("id")] == "liveoak-ventures") if any(r[icols.index("id")] == "liveoak-ventures" for r in core["investors"]["rows"]) else top_inv
 ASK = "explore?ask=Houston+energy+startups+that+raised+over+%245M+since+2024+and+are+profitable"
-NEW = ["explore", "issues", "issues/all", "explore?year=2019", "explore?a.metro=austin&year=2016-q2&lens=table", "insights", "insights?m=houston&i=energy-climate", f"explore?finding={ins['insights'][0]['id']}", ASK, "explore?a.metro=houston&lens=map", "explore?a.metro=houston&lens=table", "explore?ask=Austin+Series+A+rounds+since+2023&lens=sizes", f"explore?at={big[0]}", f"investor/{top_inv[0]}", "compare/liveoak-ventures,silverton-partners", "funds", "funds?period=2021&turn=first", "programs", "programs?years=5", "watch", f"watch?s={big[0]}&i=liveoak-ventures|{top_inv[0]}&since=2026-01-15", "path", "path/investor:liveoak-ventures,investor:8vc", "match", "match?ask=Austin+software+startup+raising+a+%2410M+Series+A", "tonight/no.such.finding"]
+NEW = ["explore", "privacy", "terms", "disclaimer", "issues", "issues/all", "explore?year=2019", "explore?a.metro=austin&year=2016-q2&lens=table", "insights", "insights?m=houston&i=energy-climate", f"explore?finding={ins['insights'][0]['id']}", ASK, "explore?a.metro=houston&lens=map", "explore?a.metro=houston&lens=table", "explore?ask=Austin+Series+A+rounds+since+2023&lens=sizes", f"explore?at={big[0]}", f"investor/{top_inv[0]}", "compare/liveoak-ventures,silverton-partners", "funds", "funds?period=2021&turn=first", "programs", "programs?years=5", "watch", f"watch?s={big[0]}&i=liveoak-ventures|{top_inv[0]}&since=2026-01-15", "path", "path/investor:liveoak-ventures,investor:8vc", "match", "match?ask=Austin+software+startup+raising+a+%2410M+Series+A", "tonight/no.such.finding"]
 VIEWS = [*NEW, "map", "flow", "investors", "network", "industries", "metros", "pulse", f"startup/{big[0]}"]
 READY = "document.body.classList.contains('ready') && document.querySelector('#main').children.length > 0"
 problems, notes = [], {}
@@ -165,6 +165,7 @@ with sync_playwright() as p:
                 page.goto(BASE + "#/" + v)
                 page.wait_for_function(READY, timeout=30000)
                 page.wait_for_timeout(250)
+                check([x.inner_text() for x in page.locator(".legal a").all()] == ["Privacy", "Terms", "Disclaimer"], f"{wide} {theme} {v}: privacy, terms and disclaimer are not at the bottom once")
                 over = page.evaluate("Math.max(document.querySelector('#main').scrollWidth - document.querySelector('#main').clientWidth, document.documentElement.scrollWidth - innerWidth)")
                 check(over <= 1, f"{wide} {theme} {v}: scrolls sideways by {over}px")
                 if wide == 390:

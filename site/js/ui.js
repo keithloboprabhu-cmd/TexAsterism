@@ -58,7 +58,7 @@ export function openLedger(kind, rows, title, sub = '') {
   paint(); L.hidden = false; $('#scrim').hidden = false; L.querySelector('#ledger-h').focus({ preventScroll: true });
   L.onclick = e => {
     if (e.target.closest('[data-x]')) closeLedger();
-    else if (e.target.closest('[data-csv]')) download(`asterism-${kind}.csv`, [K.cols, ...rows.map(K.csv)]);
+    else if (e.target.closest('[data-csv]')) download(`texasterism-${kind}.csv`, [K.cols, ...rows.map(K.csv)]);
     else if (e.target.closest('[data-more]')) { shown += 200; paint(); }
   };
   window.dispatchEvent(new Event('resize'));
@@ -91,12 +91,12 @@ export function panel(el, { title, cap = '', draw, head, rows, wide = false, id 
   };
   p.querySelector('[data-t]').onclick = e => { asTable = !asTable; e.target.textContent = asTable ? 'Chart' : 'Table'; e.target.setAttribute('aria-pressed', asTable); paint(); };
   const nb = p.querySelector('[data-n]'); if (nb) nb.onclick = () => { const c = p.querySelector('.cap'); c.hidden = !c.hidden; nb.setAttribute('aria-expanded', !c.hidden); };
-  p.querySelector('[data-c]').onclick = () => download(`asterism-${(id || title).toLowerCase().replace(/[^a-z0-9]+/g, '-')}.csv`, [head, ...rows]);
+  p.querySelector('[data-c]').onclick = () => download(`texasterism-${(id || title).toLowerCase().replace(/[^a-z0-9]+/g, '-')}.csv`, [head, ...rows]);
   const eb = p.querySelector('[data-e]'); if (eb) eb.onclick = () => {
     const base = location.href.split('#')[0], path = location.hash.replace(/^#\/?/, '').split('?')[0];
     const url = base + href(path, { embed: 1, chart: id });
     const box = document.createElement('div'); box.className = 'embed-box';
-    box.innerHTML = `<label>Paste this where you want the chart<textarea readonly rows="3">${esc(`<iframe src="${url}" width="100%" height="460" style="border:0" title="${title} (Asterism)"></iframe>`)}</textarea></label>`;
+    box.innerHTML = `<label>Paste this where you want the chart<textarea readonly rows="3">${esc(`<iframe src="${url}" width="100%" height="460" style="border:0" title="${title} (TexAsterism)"></iframe>`)}</textarea></label>`;
     p.querySelector('.embed-box')?.remove() ?? fig.before(box); box.querySelector('textarea')?.select();
   };
   paint(); return p;
@@ -118,7 +118,7 @@ export function dataTable(el, { cols, rows, sort = 0, desc = true, page = 50, na
     const h = e.target.closest('[data-s]'), p = e.target.closest('[data-p]');
     if (h) { const i = +h.dataset.s; if (i === s) d = !d; else { s = i; d = !!cols[i].num; } n = 0; paint(); wrap.querySelector(`[data-s="${i}"]`).focus(); }
     else if (p) { n += +p.dataset.p; paint(); wrap.scrollIntoView({ block: 'start' }); }
-    else if (e.target.closest('[data-csv]')) download(`asterism-${name}.csv`, [cols.map(c => c.label), ...rows.map(r => cols.map(c => c.csv ? c.csv(r) : c.val(r)))]);
+    else if (e.target.closest('[data-csv]')) download(`texasterism-${name}.csv`, [cols.map(c => c.label), ...rows.map(r => cols.map(c => c.csv ? c.csv(r) : c.val(r)))]);
   };
   paint();
 }

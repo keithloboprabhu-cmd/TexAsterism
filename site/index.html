@@ -3,9 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Asterism: the Texas startup sky</title>
+<title>TexAsterism: the Texas startup sky</title>
 <meta name="description" content="A public-source map of Texas startups, their investors and the money moving between them. Every number opens its records and sources.">
 <meta name="theme-color" content="#06080f">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="icons/180.png">
+<meta name="apple-mobile-web-app-title" content="TexAsterism">
+<meta property="og:title" content="TexAsterism: the Texas startup sky">
+<meta property="og:site_name" content="TexAsterism">
 <link rel="preload" href="vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="vendor/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="data/sky.json" as="fetch" crossorigin>
@@ -41,10 +46,10 @@
 <a class="skip" href="#main">Skip to content</a>
 <div id="app" class="app">
   <header class="top" id="top">
-    <a class="brand" href="#/explore" aria-label="Asterism"><svg class="mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M15 4.3L15.3 4.3L15.6 4.5L15.8 4.8L15.9 5.1L15.9 9L16.5 9.1L16.8 9.3L17.1 9.6L17.6 9.8L18.9 9.7L19.3 9.9L19.6 10.2L24 10.3L24.4 10.2L24.6 10.2L25 10.3L26 11L27.1 11.2L27.5 11.5L27.8 12.1L27.8 15.4L28.8 17.8L28.8 18.3A11.3 11.3 0 0 0 15 4.3Z" fill="var(--star)"/><path d="M5.2 18.9L6 21.2L8.2 22.6L8.8 22.7L9.2 22.2L9.5 20.8L12.1 20.8L12.4 21.3L12.5 21L15.2 25.4L16 25.7L15.8 26.5L16.8 28.7L20.2 30L20.4 28.9L20.6 29.4L20.2 26.9L20.9 25.2L26 21.4L27.2 21.1L27.9 18.1L26.8 15.6L26.8 12.1L25.6 12L24.4 11.1L24.1 11.9L23.8 11.2L19.2 11.1L18.7 10.7L17.5 10.8L16.2 10.3L16.2 10L15.4 10.1L15 9.5L15 5.2L8.9 5.2L8.9 15.7L1.8 15.9ZM19.1 16.5L21.7 16.6L19.7 18.1L20.4 20.6L18.3 19.1L16.2 20.6L16.9 18.1L14.9 16.6L17.4 16.5L18.3 14.1Z" fill="currentColor" fill-rule="evenodd"/></svg><span class="brand-name">Asterism</span></a>
+    <a class="brand" href="#/explore" aria-label="TexAsterism"><svg class="mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M15 4.3L15.3 4.3L15.6 4.5L15.8 4.8L15.9 5.1L15.9 9L16.5 9.1L16.8 9.3L17.1 9.6L17.6 9.8L18.9 9.7L19.3 9.9L19.6 10.2L24 10.3L24.4 10.2L24.6 10.2L25 10.3L26 11L27.1 11.2L27.5 11.5L27.8 12.1L27.8 15.4L28.8 17.8L28.8 18.3A11.3 11.3 0 0 0 15 4.3Z" fill="var(--star)"/><path d="M5.2 18.9L6 21.2L8.2 22.6L8.8 22.7L9.2 22.2L9.5 20.8L12.1 20.8L12.4 21.3L12.5 21L15.2 25.4L16 25.7L15.8 26.5L16.8 28.7L20.2 30L20.4 28.9L20.6 29.4L20.2 26.9L20.9 25.2L26 21.4L27.2 21.1L27.9 18.1L26.8 15.6L26.8 12.1L25.6 12L24.4 11.1L24.1 11.9L23.8 11.2L19.2 11.1L18.7 10.7L17.5 10.8L16.2 10.3L16.2 10L15.4 10.1L15 9.5L15 5.2L8.9 5.2L8.9 15.7L1.8 15.9ZM19.1 16.5L21.7 16.6L19.7 18.1L20.4 20.6L18.3 19.1L16.2 20.6L16.9 18.1L14.9 16.6L17.4 16.5L18.3 14.1Z" fill="currentColor" fill-rule="evenodd"/></svg><span class="brand-name">TexAsterism</span></a>
     <nav class="dest" id="dest" aria-label="Main"></nav>
     <div class="top-actions">
-      <button id="find" class="ask" aria-label="Search startups and investors"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg><span>Search startups<i> and investors</i></span><kbd>/</kbd></button>
+      <button id="find" class="ask" aria-label="Search startups and investors"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg><span>Search<em> startups</em><i> and investors</i></span><kbd>/</kbd></button>
       <button id="theme" class="plain icon-btn" aria-label="Switch between dark and light theme" title="Switch theme"><svg class="ico i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg><svg class="ico i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg></button>
     </div>
   </header>
@@ -53,7 +58,7 @@
   <aside class="ledger" id="ledger" aria-label="Records" hidden></aside>
   <div class="scrim" id="scrim" hidden></div>
 </div>
-<noscript><p style="padding:2rem">Asterism needs JavaScript to draw the map and tables. The data files are plain JSON under <code>data/</code>.</p></noscript>
+<noscript><p style="padding:2rem">TexAsterism needs JavaScript to draw the map and tables. The data files are plain JSON under <code>data/</code>.</p></noscript>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

@@ -19,7 +19,7 @@ const link = (k, t, title, items) => { open[k] = [title, items]; return `<button
 export async function render(main, id) {
   await loadSky(); v = D.invById.get(id); key = 0; open = {};
   if (!v) { main.innerHTML = '<p class="empty">That investor is not in this build. It may have been merged with another record. <a href="#/investors">All investors</a></p>'; root = null; return; }
-  const d = await detail('investor', id); document.title = `${v.name} · Asterism`; const today = D.meta.as_of;
+  const d = await detail('investor', id); document.title = `${v.name} · TexAsterism`; const today = D.meta.as_of;
   cos = [...new Set(v.links.map(l => l.co))].filter(c => c.label < 2); const rs = D.rounds.filter(r => r.investors.includes(v.i) && r.co.label < 2 && (!r.date || r.date <= today)).sort((a, b) => (b.date || '').localeCompare(a.date || '')), dated = rs.filter(r => r.date), led = rs.filter(r => r.leads.includes(v.i)), named = rs.filter(r => r.leads.length);
   const progs = v.links.filter(l => l.relName === 'cohort' && l.year && l.co.label < 2), datedCo = new Set([...dated.map(r => r.co), ...progs.map(l => l.co)]), undated = cos.filter(c => !datedCo.has(c));
   const ys = [...dated.map(r => r.year), ...progs.map(l => l.year)], y0 = Math.min(...ys), y1 = +today.slice(0, 4), years = []; if (ys.length) for (let y = y0; y <= y1; y++) years.push(y);

@@ -1,6 +1,6 @@
 # Rules every stream works under
 
-Asterism is a public dashboard of the Texas startup economy, built only from public sources. First audience:
+TexAsterism is a public dashboard of the Texas startup economy, built only from public sources. First audience:
 Texas VCs, then reporters, then founders. Read README.md, DESIGN.md, METHODOLOGY.md and docs/COLLECTING.md.
 
 ## Must not change

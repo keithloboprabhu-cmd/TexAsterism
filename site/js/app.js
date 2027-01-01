@@ -1,6 +1,7 @@
 // Shell: four destinations, the router, the theme and the command box. The first screen loads only what the sky
 // needs; core.json (every record) follows once it is drawn, or at once when a page needs it.
 import { forward } from './forward.js';
+import { LEGAL } from './records.js';
 const $ = s => document.querySelector(s);
 const DEST = [['explore', 'Explore'], ['investors', 'Investors'], ['insights', 'Insights'], ['issues', 'Latest news']];
 // Where every older page lives now. Each keeps its own address.
@@ -9,9 +10,9 @@ export const SUB = {
   investors: [['investors', 'Directory'], ['match', 'For your raise'], ['network', 'Co-investors'], ['flow', 'Capital flow']],
   issues: [['issues', 'By week'], ['pulse', 'Latest rounds']],
 };
-const OWNER = { startup: 'explore', investor: 'investors', compare: 'investors', path: 'investors', watch: 'explore', funds: 'investors', programs: 'investors', insights: 'insights' };
+const OWNER = { startup: 'explore', investor: 'investors', compare: 'investors', path: 'investors', watch: 'explore', funds: 'investors', programs: 'investors', insights: 'insights', privacy: 'legal', terms: 'legal', disclaimer: 'legal' };
 for (const [k, l] of Object.entries(SUB)) l.forEach(([v]) => { OWNER[v] = k; });
-const FILE = { map: 'home', startup: 'profile', investor: 'dossier', investors: 'directory' }, NEW = new Set(['explore', 'insights', 'investor', 'compare', 'match', 'path', 'watch', 'funds', 'programs', 'issues']);
+const FILE = { map: 'home', startup: 'profile', investor: 'dossier', investors: 'directory', privacy: 'legal', terms: 'legal', disclaimer: 'legal' }, NEW = new Set(['explore', 'insights', 'investor', 'compare', 'match', 'path', 'watch', 'funds', 'programs', 'issues', 'privacy', 'terms', 'disclaimer']);
 let current = null, token = 0, coreP, oldP;
 
 export const core = () => coreP ||= import('./core.js').then(async m => { await m.load(); m.D.ready = true; window.__wc = m; return m; });
@@ -31,20 +32,25 @@ function moved(view, q, id) {
   put('a.metro', list('m')); put('a.industry', list('i')); put('a.stage', list('s')); put('a.backed', q.get('v')); put('a.conf', { verified: 'verified', all: 'all' }[q.get('c')]); const [a, b] = (q.get('y') || '').split('-'); if (a) put('a.date', `${a}-01-01..${b ? b + '-12-31' : ''}`);
   put('pin', q.get('pin')); if (view === 'startups') p.set('lens', 'table'); if (q.get('embed')) p.set('embed', '1'); const s = p.toString(); return `#/explore${s ? '?' + s.replace(/%7C/g, '|') : ''}`;
 }
+// Privacy, terms and disclaimer: the last line of every page, also after a page redraws itself. Explore carries them in its own bottom bar.
+new MutationObserver(() => {
+  const main = $('#main'), at = main.querySelector(':scope > footer.legal'); if (!main.children.length || main.querySelector('.explore') || document.body.classList.contains('embed')) { at?.remove(); return; }
+  if (!at || main.lastElementChild !== at) { const f = at || document.createElement('footer'); f.className = 'legal'; f.innerHTML ||= LEGAL; main.append(f); }
+}).observe($('#main'), { childList: true });
 async function route() {
   const { path, q } = parts(); let [view, id] = path.split('/'); const me = ++token; const to = moved(view === 'tonight' && id ? `tonight/${id}` : view, q, id); if (to) { history.replaceState(null, '', to); return route(); }
   if (!OWNER[view]) { history.replaceState(null, '', '#/explore'); return route(); } const dest = OWNER[view];
   document.body.classList.toggle('embed', q.get('embed') === '1'); document.body.dataset.view = view;
   $('#dest').innerHTML = DEST.map(([k, l]) => `<a href="#/${k}" ${k === dest ? 'aria-current="page"' : ''}>${l}</a>`).join('');
   if (view === 'explore' && !current && !window.__wc) dawn(me);
-  const week = view === 'issues'; if (!week) await core(); if (me !== token) return;       // a week needs only its own small file
+  const week = view === 'issues' || dest === 'legal'; if (!week) await core(); if (me !== token) return;       // a week needs only its own small file
   let o = null; const legacy = !NEW.has(view); if (legacy || view === 'investors') o = await old(); if (me !== token) return;
   const C = week ? null : await core(); if (C) { const to = await forward(C.D, location.hash); if (me !== token) return; if (to) { history.replaceState(null, '', to); return route(); } C.readFilters(q); C.invalidate(); }
   const sub = $('#sub'), items = SUB[dest]; sub.hidden = !(items && view !== 'startup' && (legacy || dest === 'issues')); $('#filters').hidden = !legacy; if (!sub.hidden) { $('#subnav').innerHTML = items.map(([k, l]) => `<a href="${C && k !== 'issues' ? C.href(k) : '#/' + k}" ${k === view ? 'aria-current="page"' : ''}>${l}</a>`).join(''); if (legacy) o.f.filterBar({ startup: 'about' }[view] || view, setFilters); }
   const key = view + '/' + (view === 'explore' ? '' : id || ''), mod = await import(`./views/${FILE[view] || view}.js`); if (me !== token) return;
   const main = $('#main'); if (current?.key === key && current.mod.update) { current.mod.update(main, id, q); return; }
   current?.mod.leave?.(); o?.u.closeLedger(); const same = current?.key === key, y = main.scrollTop; current = { key, mod }; main.innerHTML = ''; if (oldCss) oldCss.disabled = !legacy; main.className = 'v-' + view + (legacy ? ' old' : '');
-  const name = SUB[dest]?.find(v => v[0] === view)?.[1] || DEST.find(d => d[0] === dest)[1]; document.title = `${name} · Asterism`;
+  const name = SUB[dest]?.find(v => v[0] === view)?.[1] || DEST.find(d => d[0] === dest)?.[1]; document.title = `${name} · TexAsterism`;
   await mod.render(main, id, q); if (early) { const k = early; early = ''; main.querySelector(`.part[data-k="${k}"]`)?.click(); } main.scrollTop = same ? y : 0;
   const only = q.get('chart'); if (only) { const c = document.getElementById('chart-' + only); if (c) { main.replaceChildren(c); c.classList.add('solo'); } }
 }

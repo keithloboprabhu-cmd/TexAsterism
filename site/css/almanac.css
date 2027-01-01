@@ -1,4 +1,4 @@
-/* Asterism, the Almanac front door. One sheet: type and chart share it. See ops/slice/almanac/NOTES.md. */
+/* TexAsterism, the Almanac front door. One sheet: type and chart share it. See ops/slice/almanac/NOTES.md. */
 @font-face { font-family: "Inter"; src: url("../vendor/fonts/inter-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "Gloock"; src: url("../vendor/fonts/gloock-latin.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 :root {
@@ -51,7 +51,7 @@ table, dl, .ramt, .dn, .rounds, .rlist, .mlabel { font-variant-numeric: tabular-
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); flex: none; } #opening { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 200; background: var(--bg); animation: opening-gone 0s 8s forwards; } @keyframes opening-gone { to { visibility: hidden; } } .brand-name { font-size: 20px; line-height: 1; letter-spacing: -.012em; }
 .dest { display: flex; gap: 4px; } .dest a { display: flex; align-items: center; height: 36px; padding: 0 12px; color: var(--ink-2); text-decoration: none; font-weight: 500; font-size: 14px; border-radius: var(--r2); } .dest a:hover { color: var(--ink); } .dest a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); border-radius: 0; }
 .top-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
-.ask { display: flex; align-items: center; gap: 10px; width: clamp(210px, 27vw, 340px); height: 40px; padding: 0 10px 0 13px; border: 1px solid var(--line-strong); border-radius: var(--r2); background: var(--surface-2); color: var(--ink-2); font-size: 15px; text-align: left; white-space: nowrap; cursor: text; } .ask:hover { border-color: var(--ink-3); color: var(--ink); } .ask i { font-style: normal; } .ask kbd { margin-left: auto; font: 500 12px var(--sans); color: var(--ink-3); border: 1px solid var(--line-strong); border-radius: 4px; padding: 0 6px; line-height: 18px; }
+.ask { display: flex; align-items: center; gap: 10px; width: clamp(210px, 27vw, 340px); height: 40px; padding: 0 10px 0 13px; border: 1px solid var(--line-strong); border-radius: var(--r2); background: var(--surface-2); color: var(--ink-2); font-size: 15px; text-align: left; white-space: nowrap; cursor: text; } .ask:hover { border-color: var(--ink-3); color: var(--ink); } .ask i, .ask em { font-style: normal; } .ask kbd { margin-left: auto; font: 500 12px var(--sans); color: var(--ink-3); border: 1px solid var(--line-strong); border-radius: 4px; padding: 0 6px; line-height: 18px; }
 .icon-btn { width: 36px; height: 36px; display: grid; place-items: center; } :root[data-theme="dark"] .i-moon, :root[data-theme="light"] .i-sun { display: none; }
 #sub { grid-area: sub; display: flex; align-items: center; gap: 24px; padding: 0 40px; min-height: 48px; border-bottom: 1px solid var(--line); z-index: 20; } #subnav { display: flex; gap: 20px; flex: none; } #subnav a { font-size: 14px; color: var(--ink-2); text-decoration: none; padding: 12px 0; } #subnav a:hover { color: var(--ink); } #subnav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
 .sub .filters { margin-left: auto; flex: 0 1 auto; }
@@ -92,7 +92,7 @@ dialog { color: var(--ink); } dialog::backdrop { background: rgba(3, 5, 10, .6);
 @media (max-width: 859px) {
   :root { --top-h: 52px; } .only-phone, .btn.only-phone { display: inline-flex; }
   .app { grid-template-rows: auto auto minmax(0, 1fr) auto; grid-template-areas: "top" "sub" "main" "dest"; }
-  .top { display: contents; } .brand { position: absolute; left: 16px; top: 0; height: var(--top-h); z-index: 31; } .top::before { content: ""; grid-area: top; height: var(--top-h); background: var(--sky-0); } .top-actions { position: absolute; left: 150px; right: 8px; top: 0; height: var(--top-h); z-index: 31; gap: 0; } .ask { flex: 1; width: auto; min-width: 0; height: 44px; } .ask i, .ask kbd { display: none; } .icon-btn { width: 44px; height: 44px; }
+  .top { display: contents; } .brand { position: absolute; left: 16px; top: 0; height: var(--top-h); z-index: 31; } .top::before { content: ""; grid-area: top; height: var(--top-h); background: var(--sky-0); } .top-actions { position: absolute; left: 176px; right: 6px; top: 0; height: var(--top-h); z-index: 31; gap: 0; } .ask { flex: 1; width: auto; min-width: 0; height: 44px; } .ask i, .ask kbd { display: none; } .ask { padding: 0 10px; gap: 8px; } .icon-btn { width: 44px; height: 44px; }
   .dest { grid-area: dest; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--line); background: var(--bg); padding-bottom: env(safe-area-inset-bottom); z-index: 25; } .dest a { justify-content: center; height: 52px; padding: 0; font-size: 13px; } .dest a[aria-current="page"] { box-shadow: inset 0 2px 0 var(--ink); }
   #sub { padding: 0 16px; gap: 12px; } #subnav { overflow-x: auto; flex: 1; scrollbar-width: none; } #subnav a { white-space: nowrap; padding: 13px 0; }
   .btn { height: 44px; } .plain { min-height: 24px; }
@@ -191,3 +191,10 @@ dialog { color: var(--ink); } dialog::backdrop { background: rgba(3, 5, 10, .6);
 @media (max-width: 859px) { .mwho .star { height: 44px; } #subnav { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); padding-right: 24px; } }
 .nb { white-space: nowrap; }
 .bench.few { padding: 10px 0 0; display: flex; flex-wrap: wrap; gap: 2px 16px; align-items: baseline; } .bench.few + .bench.few { margin-top: 10px; } .bench.few p { margin: 0; font-size: 14px; }
+
+/* privacy, terms and disclaimer: there when looked for */
+.legal { font-size: 12px; color: var(--ink-3, var(--ink-2)); } .legal a { color: inherit; text-decoration: none; } .legal a:hover, .legal a:focus-visible { color: var(--ink); text-decoration: underline; } footer.legal { display: flex; gap: 18px; justify-content: flex-end; padding: 28px 40px 24px; } .under-stage .legal { display: flex; gap: 14px; align-items: center; }
+.legal-page { max-width: 680px; padding: 56px 40px 24px; } .legal-page h1 { font-size: 34px; line-height: 1.1; margin-bottom: 20px; } .legal-page h2 { font-size: 15px; letter-spacing: 0; margin: 26px 0 4px; } .legal-page p { font-size: 15px; line-height: 1.6; color: var(--ink-2); } .legal-page .when { margin-top: 32px; font-size: 13px; }
+@media (max-width: 859px) { footer.legal { justify-content: flex-start; padding: 20px 16px; } .under-stage nav, .under-stage .legal { gap: 12px; } .legal a { padding: 8px 0; } .legal-page { padding: 28px 16px 12px; } }
+@media (max-width: 379px) { .ask em { display: none; } .under-stage nav, .under-stage .legal { gap: 7px; } .under-stage { font-size: 12px; } }
+@media print { .legal { display: none; } }

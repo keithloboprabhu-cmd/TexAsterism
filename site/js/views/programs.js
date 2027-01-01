@@ -29,7 +29,7 @@ function page() {
 }
 function showRec() { const k = recKey(), o = k && open[k]; if (!o || !o[1].length) return shut(); records(o[0], '', o[1], { key: k, note: o[2], groups: o[3] }); }
 export async function render(main, id, q) {
-  const y = +q.get('years'); Y = WORDS[y] ? y : 3; at = { metro: D.metros.some(m => m.key === q.get('metro')) ? q.get('metro') : '', ind: D.industries.some(i => i.key === q.get('industry')) ? q.get('industry') : '' }; was = bare(); document.title = 'Program outcomes · Asterism'; main.innerHTML = '<article class="dossier programs"></article>'; root = main.firstElementChild; page(); showRec();
+  const y = +q.get('years'); Y = WORDS[y] ? y : 3; at = { metro: D.metros.some(m => m.key === q.get('metro')) ? q.get('metro') : '', ind: D.industries.some(i => i.key === q.get('industry')) ? q.get('industry') : '' }; was = bare(); document.title = 'Program outcomes · TexAsterism'; main.innerHTML = '<article class="dossier programs"></article>'; root = main.firstElementChild; page(); showRec();
   root.onchange = e => { const t = e.target, n = { ...at, years: Y }; if ('y' in t.dataset) n.years = +t.value; else if (t.dataset.p) n[t.dataset.p] = t.value; else return; const u = new URLSearchParams(); if (n.years !== 3) u.set('years', n.years); if (n.metro) u.set('metro', n.metro); if (n.ind) u.set('industry', n.ind); location.hash = `#/programs${u.size ? '?' + u : ''}`; };
   root.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.rec) openRec(b.dataset.rec); else if ('dir' in b.dataset) { allDir = true; const t = main.scrollTop; page(); main.scrollTop = t; } else if ('more' in b.dataset) { all = true; const t = main.scrollTop; page(); main.scrollTop = t; }; };
 }

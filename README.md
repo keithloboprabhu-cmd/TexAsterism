@@ -1,4 +1,4 @@
-# Asterism
+# TexAsterism
 
 A dashboard of the Texas startup ecosystem, built only from public sources: who is building what and where, who funds it, and how the metros compare. Live at **https://texas-asterism.vercel.app**, updated every Monday.
 
@@ -6,7 +6,7 @@ A dashboard of the Texas startup ecosystem, built only from public sources: who 
 
 ![Map of tracked Texas startups](docs/img/map.jpg)
 
-Asterism (formerly Caprock and Wildcatter; the repository and Python package keep the old name). The front page is a night sky: every tracked startup is a star above the Texas horizon, placed west to east by metro and raised by the equity it has taken in, with filters for metro, industry, equity raised, date and investor above it. The same results show as a map, a table or round sizes. Tested findings sit under Issues, each with its counts, doubts and records. A command bar opens on Ctrl or Cmd K. The interface follows [DESIGN.md](DESIGN.md).
+TexAsterism (formerly Asterism, Caprock and Wildcatter; the repository and Python package keep the old name). The front page is a night sky: every tracked startup is a star above the Texas horizon, placed west to east by metro and raised by the equity it has taken in, with filters for metro, industry, equity raised, date and investor above it. The same results show as a map, a table or round sizes. Tested findings sit under Issues, each with its counts, doubts and records. A command bar opens on Ctrl or Cmd K. The interface follows [DESIGN.md](DESIGN.md).
 
 As of December 30, 2026 it tracks **3,463 startups**, **2,521 investors** (261 based in Texas) and **$56.3B** in equity raised since 2015. Another $4.3B was announced without any source saying it was equity, so it is counted apart. [CORRECTIONS.md](CORRECTIONS.md) says what was wrong before. "Tracked" means found in public sources. It misses a lot, and the [Coverage page](COVERAGE.md) says how much.
 

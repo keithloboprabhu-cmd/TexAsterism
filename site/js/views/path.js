@@ -51,7 +51,7 @@ function scene() {
     onpick: s => { if (s) location.hash = s.kind === 'investor' ? `#/investor/${s.id}` : `#/startup/${s.id}`; } }, P ? 900 : 0);
 }
 function showRec() { const k = recKey(), o = k && open[k]; if (!o) return shut(); records(o[0], '', o[1], { key: k, note: o[2] }); }
-function load(id) { [a, b] = String(id || '').split(',').map(readEnd); a ||= null; b ||= null; if (!a && b) { a = b; b = null; } was = bare(); document.title = `${a && b ? `${a.x.name} to ${b.x.name}` : 'Paths'} · Asterism`; }
+function load(id) { [a, b] = String(id || '').split(',').map(readEnd); a ||= null; b ||= null; if (!a && b) { a = b; b = null; } was = bare(); document.title = `${a && b ? `${a.x.name} to ${b.x.name}` : 'Paths'} · TexAsterism`; }
 export async function render(main, id) {
   await loadSky(); load(id); main.innerHTML = '<article class="dossier path"><header class="dhead"><div class="sheet"></div><div class="who"></div><p class="figcap"></p></header><div class="dbody"></div></article>'; root = main.firstElementChild;
   root.addEventListener('input', e => { if (!e.target.list) return; e.target.setCustomValidity(''); const t = e.target.value.trim().toLowerCase(); if (t.length < 2) return; const rank = n => { n = n.toLowerCase(); return n.startsWith(t) ? 0 : n.includes(' ' + t) ? 1 : 9; }, hit = (l, k, w) => l.map(x => [rank(x.name), -w(x), { kind: k, x }]).filter(h => h[0] < 9).sort((p, q) => p[0] - q[0] || p[1] - q[1]).slice(0, 7); root.querySelector('datalist').innerHTML = [...hit(D.investors, 'investor', v => v.n_tx || 0), ...hit(D.companies.filter(c => c.label < 2), 'startup', c => c.equity || 0)].sort((p, q) => p[0] - q[0]).map(h => `<option value="${esc(label(h[2]))}">${h[2].kind}</option>`).join(''); });

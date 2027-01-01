@@ -19,7 +19,7 @@ const stageText = k => { const t = k.replace(/\b(pre-)?series-([a-z])(?![a-z])-?
 export async function render(main, id) {
   const page = document.createElement('div'); page.className = 'page'; main.append(page);
   const c = D.byId.get(id); if (!c) { page.innerHTML = '<div class="empty">That company is not in this build. It may have been merged with another record or no longer meets the definition.</div>'; return; }
-  document.title = `${c.name} · Asterism`; const d = await detail('company', id), open = opener(page);
+  document.title = `${c.name} · TexAsterism`; const d = await detail('company', id), open = opener(page);
   const raw = u => u && !/^https?:/.test(u) ? 'https://' + u : u;
   const ev = [
     ...d.rounds.map(r => ({ date: r.date, exact: r.exact, k: 'equity', t: r.kind === 'equity' || r.kind === 'undisclosed' ? (r.stage ? stageText(r.stage) : r.basis === 'form_d_total_sold' ? 'Raise reported on Form D' : 'Announced round') : notVenture[r.kind] || r.kind[0].toUpperCase() + r.kind.slice(1) + ' financing', amt: usd(r.amount),

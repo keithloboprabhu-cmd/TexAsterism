@@ -42,7 +42,7 @@ function scene() {
 function showRec() { const k = recKey(), o = k && open[k]; if (!o || !o[1].length) return shut(); records(o[0], o[3] || wantText(W), o[1], { key: k, note: o[2] }); }
 function load(q) {
   V ||= vocabulary(D); text = q.get('ask') || ''; order = q.get('order') === 'recent' ? 'recent' : 'most'; unread = []; said = []; shownN = 30; W = readParams(q);
-  if (text) { const r = readWant(text, V); W = r.want; unread = r.unread; said = r.said; } was = bare(); document.title = 'Investors in rounds like yours · Asterism';
+  if (text) { const r = readWant(text, V); W = r.want; unread = r.unread; said = r.said; } was = bare(); document.title = 'Investors in rounds like yours · TexAsterism';
 }
 export async function render(main, id, q) {
   await loadSky(); load(q); main.innerHTML = '<article class="dossier match"><header class="dhead"><div class="sheet"></div><div class="who"></div><p class="figcap"></p></header><div class="dbody"></div></article>'; root = main.firstElementChild;

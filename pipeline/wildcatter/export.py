@@ -327,7 +327,7 @@ def export(con) -> dict:
     as_of = max((s["retrieved_at"] for s in src_rows if s["retrieved_at"]), default=None)
     headline = [c for c in comps if c["label"] in ("VERIFIED", "LIKELY")]
     meta = {
-        "name": "Asterism", "as_of": _iso(as_of), "formd_through": _iso(con.execute("SELECT max(filing_date) FROM raw.formd").fetchone()[0]), "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
+        "name": "TexAsterism", "as_of": _iso(as_of), "formd_through": _iso(con.execute("SELECT max(filing_date) FROM raw.formd").fetchone()[0]), "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
         "start_year": config.START_YEAR,
         "counts": {"companies_tracked": len(headline), "companies_unconfirmed": sum(c["label"] == "UNCONFIRMED" for c in comps), "companies_left": sum(c["label"] == "LEFT_TEXAS" for c in comps),
                    "investors": len(investors), "investors_tx": sum(1 for i in investors if i["tx_based"]),

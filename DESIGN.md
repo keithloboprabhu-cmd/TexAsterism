@@ -1,4 +1,4 @@
-# Asterism design system
+# TexAsterism design system
 
 Minimal. The interface follows the minimal-design-system skill (`.claude/skills/minimal-design-system`):
 shadcn-style neutral tokens, one typeface, generous whitespace, borders before shadows, and colour only

@@ -1,0 +1,35 @@
+{
+ "name": "TexAsterism",
+ "short_name": "TexAsterism",
+ "description": "Texas startups, their investors and the money moving between them.",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#06080f",
+ "theme_color": "#06080f",
+ "icons": [
+  {
+   "src": "icons/192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icons/512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

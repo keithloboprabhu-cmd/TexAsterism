@@ -42,4 +42,4 @@ Issues, then the raises of the week in their sector. Then "young, raised, no inv
 
 ## Waiting for you
 
-Trademark and domain for "Asterism"; the repository's old name; where to host it; the footer line about advice and AI. The launch kit is in `docs/launch/KIT.md`.
+Trademark and domain for "Asterism"; the repository's old name; where to host it; the footer line about advice and AI.

@@ -1,7 +1,7 @@
 # Stream B: baseline of the interface ("what would I never come back for")
 
 Folder `/home/user/asterism` (read only: change no file in the repo except those named below). Read
-ops/briefs/RULES.md and DESIGN.md first.
+ops/briefs/RULES.md and docs/DESIGN.md first.
 
 Serve `site/` (`python3 -m http.server` from that folder) and open every view in Chromium with Playwright
 (already installed; `require('playwright')` or Python `playwright.sync_api`). Views: #/sky, #/map, #/insights,

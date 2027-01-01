@@ -1,0 +1,7 @@
+# what GitHub counts as this project's own code
+site/vendor/** linguist-vendored
+.claude/** linguist-vendored
+site/data/** linguist-generated
+site/geo/** linguist-generated
+data/** linguist-generated
+ops/** linguist-documentation

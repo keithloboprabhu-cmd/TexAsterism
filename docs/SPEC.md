@@ -135,7 +135,7 @@ Entity resolution: blocking on normalised name, domain, identifier (UEI/DUNS/CIK
 similarity, domain, ZIP/city, people, identifiers; evidence stored per merged pair; evaluated on
 ≥500 labelled pairs with precision/recall published and AI labelling disclosed.
 
-Not built yet, though the schema allows for them: patents, procurement contracts and people (see `BACKLOG.md`).
+Not built yet, though the schema allows for them: patents, procurement contracts and people (see `notes/BACKLOG.md`).
 
 ## 3. Product
 Static site (`site/`), no server. Views: Night Sky (home), Map, Capital Flow, Investors, Startups,

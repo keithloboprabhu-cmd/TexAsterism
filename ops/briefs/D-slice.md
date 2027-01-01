@@ -1,7 +1,7 @@
 # Stream D: one perfect slice, three competing designs
 
 Three designers each build a different, working Tonight and Explore. Critics who did not build will judge them.
-Read ops/briefs/RULES.md, DESIGN.md, `ops/truth/ui-baseline.md` (what is wrong today, measured),
+Read ops/briefs/RULES.md, docs/DESIGN.md, `ops/truth/ui-baseline.md` (what is wrong today, measured),
 `ops/insights/SCHEMA.md` (the insight records) and `ops/ask/GRAMMAR.md` (the Ask parser) first.
 
 ## What every design must do

@@ -16,7 +16,7 @@ Reproduce the build and the tests, then resolve these suspects and search for th
 4. Look for other errors of the same kinds: one company under two records, the same round under two dates,
    an amount that is a fund size or a debt facility recorded as equity, a round credited to the wrong company.
 
-Done when: every pair is listed in `ops/truth/round-pairs.csv` with a decision and a reason; `CORRECTIONS.md`
+Done when: every pair is listed in `ops/truth/round-pairs.csv` with a decision and a reason; `docs/CORRECTIONS.md`
 at the repo root states the change to total tracked equity before and after, with the list of corrections;
 the tests pass; and `ops/truth/facts.md` holds this table measured again on the corrected build, with the
 SQL or code that produced each line:

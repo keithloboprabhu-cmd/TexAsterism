@@ -1,6 +1,6 @@
 # Brief N: five features on the new site
 
-Read ops/briefs/RULES.md, DESIGN.md and ops/briefs/I-tonight.md first. Work only in your worktree and branch. Do not push.
+Read ops/briefs/RULES.md, docs/DESIGN.md and ops/briefs/I-tonight.md first. Work only in your worktree and branch. Do not push.
 The site has four destinations (Tonight, Explore, Investors, Issues) over one sky. The owner removed Coverage, About and
 the explanation box on Momentum: do not bring them back in any form. Add nothing to the main menu. Each feature must be
 reachable from the place where a reader would want it, and through the search box. Simpler on screen, not busier.

@@ -118,4 +118,4 @@ def write_md(r: dict) -> None:
     if r["heldout"]:
         L += ["", "## Held-out lists", "", "Lists that were never used for collection.", "", "| List | Companies | Tracked | Unconfirmed | In database, excluded | Missing |", "|---|---:|---:|---:|---:|---:|"]
         L += [f"| [{h['list']}]({h['source_url']}) | {h['n']} | {h['tracked']} | {h['unconfirmed']} | {h['in_database']} | {h['missing']} |" for h in r["heldout"]]
-    (config.ROOT / "COVERAGE.md").write_text("\n".join(L) + "\n")
+    (config.ROOT / "docs" / "COVERAGE.md").write_text("\n".join(L) + "\n")

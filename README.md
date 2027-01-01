@@ -1,71 +1,98 @@
+<div align="center">
+
+<a href="https://texasterism.vercel.app"><img src="docs/img/hero.gif" width="900" alt="Stars gather into the outline of Texas, the TexAsterism logo appears, and the sky of tracked startups opens. Filtering to space startups joins them into a constellation."></a>
+
 # TexAsterism
 
-A dashboard of the Texas startup ecosystem, built only from public sources: who is building what and where, who funds it, and how the metros compare. Live at **https://texasterism.vercel.app**, updated every Monday.
+**The Texas startup economy as a night sky, built only from public records.**
 
-![The night sky: tracked Texas startups as stars](docs/img/sky.jpg)
+Every star is a startup. Its height is the equity it has raised. Every number opens the filing, award or article behind it.
 
-![Map of tracked Texas startups](docs/img/map.jpg)
+### [Explore it live →](https://texasterism.vercel.app)
 
-TexAsterism (formerly Asterism, Caprock and Wildcatter; the repository and Python package keep the old name). The front page is a night sky: every tracked startup is a star above the Texas horizon, placed west to east by metro and raised by the equity it has taken in, with filters for metro, industry, equity raised, date and investor above it. The same results show as a map, a table or round sizes. Tested findings sit under Issues, each with its counts, doubts and records. A command bar opens on Ctrl or Cmd K. The interface follows [DESIGN.md](DESIGN.md).
+[![Tests](https://github.com/keithloboprabhu-cmd/wildcatter/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/keithloboprabhu-cmd/wildcatter/actions/workflows/ci.yml)
+[![Weekly update](https://github.com/keithloboprabhu-cmd/wildcatter/actions/workflows/collect.yml/badge.svg?branch=main)](https://github.com/keithloboprabhu-cmd/wildcatter/actions/workflows/collect.yml)
 
-As of December 30, 2026 it tracks **3,463 startups**, **2,521 investors** (261 based in Texas) and **$56.3B** in equity raised since 2015. Another $4.3B was announced without any source saying it was equity, so it is counted apart. [CORRECTIONS.md](CORRECTIONS.md) says what was wrong before. "Tracked" means found in public sources. It misses a lot, and the [Coverage page](COVERAGE.md) says how much.
+</div>
 
-## See it run
+| 3,463 | 2,521 | $56.3B | 49,747 |
+|:---:|:---:|:---:|:---:|
+| startups tracked | investors tracked | equity raised since 2015 | records examined |
+
+<div align="center"><sub>As of December 30, 2026. The site updates itself every Monday.</sub></div>
+
+## Why it exists
+
+Nobody publishes an open list of Texas startups. The facts exist, but in pieces: SEC filings that never name the investors, news stories that name investors but not the check sizes, award databases, and more than a hundred portfolio pages. TexAsterism joins those pieces, shows its sources, and says plainly what it doesn't know.
+
+## What it does
+
+<table>
+<tr>
+<td width="50%"><img src="docs/img/space.jpg" alt="Space startups joined into a constellation"><br><b>Filters draw constellations.</b> Any set under 200 startups becomes its own asterism.</td>
+<td width="50%"><img src="docs/img/investor.jpg" alt="LiveOak Ventures' page"><br><b>Every investor has a sky.</b> Its startups, the rounds it joined and the ones it led.</td>
+</tr>
+<tr>
+<td><img src="docs/img/insights.jpg" alt="The Insights page"><br><b>Insights read the market.</b> Where rounds are moving, by industry and metro.</td>
+<td><img src="docs/img/compare.jpg" alt="Two investors compared"><br><b>Compare investors.</b> Side by side, with the startups they share.</td>
+</tr>
+<tr>
+<td><img src="docs/img/map.jpg" alt="Energy and climate startups on a map of Texas"><br><b>The same records as a map,</b> a table or round sizes.</td>
+<td><img src="docs/img/flow.jpg" alt="Capital flowing into Texas from other regions"><br><b>Capital flow.</b> Where the investors behind Texas startups are based.</td>
+</tr>
+</table>
+
+<img src="docs/img/phones.jpg" alt="The sky, a startup and the weekly news on a phone">
+
+**Try this:** press <kbd>/</kbd> and type *austin startups founded since 2024 with no investor*.
+
+## The hard parts
+
+**The same money shows up twice.** A round is often both announced in the press and filed with the SEC, with different dates and amounts. Date windows, amount ratios and filing amendments decide when two records are one raise, so it's counted once. Fixing this kind of mistake took the equity total *down* from $62.1B to $56.3B, and [every correction is written down](docs/CORRECTIONS.md).
+
+**Names don't match across sources.** Records are compared on name, domain, location and government IDs. On 505 labeled pairs, matching scored 97.7% precision and 96.6% recall. On a second, harder set scored before any tuning, it was 96.2% and 81.7%.
+
+**Filings don't name investors.** So a round shows its total and who took part. It's never split evenly, and no investor is credited with the full amount.
+
+**Most patterns are noise.** Of 426 questions put to the data, 414 were rejected for thin samples, weak evidence or gaps that could be chance.
+
+**An opening sky shouldn't wait for a database.** The first screen needs about 240 KB and appears before the full set of records arrives. There's no framework, no build step, and no request to any outside server.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A["SEC, federal and state awards"] --> E[Extracts]
+  B["Investor and accelerator pages"] --> E
+  C["News, read and checked"] --> F[Curated facts]
+  E --> D[("DuckDB")]
+  F --> D
+  D -->|"match · reconcile · label"| J["Static JSON"]
+  J --> S["Site: canvas, D3, MapLibre"]
+  S -->|"tests pass"| V["Vercel"]
+```
+
+Every Monday, GitHub Actions collects new filings, awards and portfolio pages, rebuilds the data and runs the tests. If they pass, the site deploys itself. If a check fails or a total jumps, the live site stays as it was and the attempt is set aside for review.
+
+| | |
+|---|---|
+| **Data** | Python, DuckDB, Parquet |
+| **Site** | plain JavaScript modules, Canvas, D3, MapLibre GL |
+| **Tests** | pytest (349), Node (90), and Playwright runs on desktop, tablet and phone sizes in both themes |
+| **Automation** | GitHub Actions, Vercel |
+
+Collection follows robots.txt, rate limits and the SEC's access rules. Crunchbase, PitchBook, LinkedIn and anything behind a login or paywall are blocked in code.
+
+## Run it
+
+The built data is in the repo, so there's nothing to install:
 
 ```bash
 git clone https://github.com/keithloboprabhu-cmd/wildcatter && cd wildcatter
 python3 -m http.server 8000 --directory site
 ```
 
-Open http://localhost:8000. Nothing needs installing, because the built data is in the repo.
-
-**A three-minute demo**
-
-1. On the sky, press **Play years** and watch the state fill in from 2015. Click any star.
-2. Set **Metro** to Houston and **Industry** to Energy & climate, then copy the address. The link holds the filters. Click any number to open its records.
-3. Press `/` and ask in plain words: "austin startups founded since 2024 with no investor".
-4. Search for an investor, then **Co-investors** and **Path to…**.
-5. Open **Investors**, then **For your raise**, and type what you are raising.
-6. Open **Insights** and pick a metro or an industry: where rounds are moving, who is investing and which startups stand out. **Latest news** has each week's records.
-
-| Capital flow | Metro face-off |
-|---|---|
-| ![Capital flow](docs/img/flow.jpg) | ![Metro face-off](docs/img/metros.jpg) |
-| **Startup profile** | **On a phone** |
-| ![Startup profile](docs/img/profile.jpg) | ![Phone](docs/img/phone.jpg) |
-
-## What the data shows
-
-These describe the tracked records. They are not causes, and they are not advice.
-
-- **Most of the money names an investor, most of the rounds do not.** Rounds worth 23% of tracked equity name nobody, but three in four rounds do not, mostly because Form D does not ask.
-- **Bigger rounds bring outside money.** Among rounds with an investor we can place, 67% of those under $5M had someone from outside Texas, against 98% of those of $50M or more.
-- **Austin leads per person by a wide margin:** 53 tracked startups per 100,000 people, against 12 in Dallas–Fort Worth and 10 in Houston. College Station is second at 13.
-- **Money has come back since 2024.** Tracked equity was $7.9B in 2021, fell to $4.2B in 2024, and reached $11.9B in 2026, much of it in a few very large rounds.
-- **Nine in ten tracked startups are in three metros.** Outside them, research awards are often the only public record.
-
-## How it works
-
-```mermaid
-flowchart LR
-  A[Public sources] -->|GitHub Actions, every Monday| B[data/extracts]
-  Q[Outlets' open feeds] -->|every Monday| R[data/queue: headlines to read]
-  R --> N[Articles read by AI, then checked] --> C[data/curated]
-  B --> D[(DuckDB: raw, clean, analytics)]
-  C --> D
-  D -->|match, reconcile, label| E[site/data JSON]
-  E --> F[Static site: MapLibre, D3]
-  L[Labelled pairs and held-out lists] -->|test| D
-```
-
-| Folder | What is in it |
-|---|---|
-| `pipeline/wildcatter` | collection, matching, definitions, export |
-| `data` | committed extracts, curated facts, labels used for testing |
-| `site` | the whole website |
-| `pipeline/tests`, `tests/e2e` | rule tests, data checks, browser test |
-
-Rebuild everything offline in about 80 seconds:
+Then open http://localhost:8000. To rebuild the data offline (about 80 seconds) and test it:
 
 ```bash
 pip install -r requirements.txt
@@ -73,20 +100,25 @@ PYTHONPATH=pipeline python -m wildcatter build-db
 PYTHONPATH=pipeline python -m pytest -q pipeline/tests
 ```
 
-### Every Monday
+| Folder | Contents |
+|---|---|
+| [`site/`](site) | the website |
+| [`pipeline/`](pipeline/wildcatter) | collecting, matching, reconciling and exporting |
+| [`data/`](data) | extracts, curated facts and the labeled test sets |
+| [`docs/`](docs) | [methodology](docs/METHODOLOGY.md), [decisions](docs/DECISIONS.md), [corrections](docs/CORRECTIONS.md), [design](docs/DESIGN.md) |
+| [`tests/`](tests), [`ops/`](ops) | browser tests, the weekly job and audit records |
 
-`.github/workflows/collect.yml` reads what is new: each Form D filed since SEC's last quarterly file, federal awards, and investors' and programs' own pages. It lists new deal headlines in `data/queue/news.csv` for reading. Then `ops/refresh.sh` rebuilds the site data, sets the week's issue (never rewritten afterwards) and runs every check, and a gate compares the totals with last week's.
+`wildcatter` was the project's first name. The Python package still uses it.
 
-If a check fails or a total jumps, `main` stays as it is, the attempt goes to the branch `refresh-held`, and GitHub mails the owner. Run it by hand under Actions, collect, Run workflow. The job needs a repository secret named `SEC_CONTACT_EMAIL`, because SEC asks automated clients to say who they are.
+## What it can't tell you
 
-## Limits
+- **It isn't complete.** Against four outside lists it never collects from, it had 7 of 49, 17 of 38, 24 of 29 and 8 of 42 names. Very young companies are the weak spot.
+- **AI did the reading.** AI agents read the news, labeled the test pairs and checked samples of each other's work. No person has reviewed those labels, which is why records link to their sources.
+- **New press rounds wait for a check.** Filings, awards and portfolio pages refresh by themselves. A round in the news is added only after its article is read and verified.
+- **It isn't investment advice.**
 
-- An AI read the news, labelled the test pairs and checked the samples. No person has reviewed them. Every fact links to its source.
-- On four published lists it never collects from, it had 7 of 49, 17 of 38, 24 of 29 and 8 of 42 names. Young companies are the weak spot.
-- Out-of-state investors are undercounted, because Texas portfolio pages are the ones read in full.
-- Headlines are found every Monday, but a round enters only after its article was read and checked. Filings, awards and portfolio pages refresh by themselves.
-- Industries were read from text for seven startups in ten; a second reader agreed on 115 of 120. The rest come from the box a filing ticks, or are not classified.
+## Credits
 
-Read more: [METHODOLOGY](METHODOLOGY.md), [DECISIONS](DECISIONS.md), [WALKTHROUGH](WALKTHROUGH.md), [SPEC](SPEC.md), [STATUS](STATUS.md), [BACKLOG](BACKLOG.md).
+Designed and directed by [Keith Loboprabhu](https://github.com/keithloboprabhu-cmd), and built with [Claude Code](https://claude.com/claude-code).
 
-Built with [Claude Code](https://claude.com/claude-code). Map boundaries and roads: U.S. Census Bureau (public domain). Fonts: Inter and Gloock (both SIL OFL). Icons: Lucide (ISC). The interface follows the minimal-design-system skill (MIT), kept with the UI/UX Pro Max skill (MIT) in `.claude/skills`.
+Map data: U.S. Census Bureau. Fonts: Inter and Gloock (SIL OFL). Icons: Lucide (ISC).

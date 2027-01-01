@@ -28,7 +28,7 @@ records from several sources joined together. Starting ideas; add your own and d
 Every candidate goes through the same gates as before, unchanged: 1.5 times or 10 points; 20 records a side; not noise
 after correction for every comparison tried, old and new; holds on Form D alone where that applies; holds without the
 largest round; fair in time; a critic would repeat it. Do not loosen a gate or pick thresholds after seeing results.
-Decide each question's definition in DECISIONS.md before you compute it. Log every rejection. If little survives, say
+Decide each question's definition in docs/DECISIONS.md before you compute it. Log every rejection. If little survives, say
 so: an honest small number is the result. Names of private people never appear.
 
 ## 3. An order for Tonight

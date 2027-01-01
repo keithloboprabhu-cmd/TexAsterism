@@ -34,7 +34,7 @@ date, amount, what looks wrong, the page that shows it, what you would do.
 - `ops/research/names_log.csv`: rank, company, pages read, result (named / not named / doubt), note.
 - Run `python3 tools/validate_curated.py`, the pipeline tests and `PYTHONPATH=pipeline python3 -m wildcatter build-db`.
   Check that your rows joined the filing they describe and did not create a second round; report how many joined.
-  Restore `site/data` and `COVERAGE.md` afterwards with git checkout.
+  Restore `site/data` and `docs/COVERAGE.md` afterwards with git checkout.
 - Commit small steps to `stream/names`. A separate checker will read a random sample; more than 5% wrong and the
   batch is rejected.
 Final message under 250 words: rounds named, share of the 300 and of the $26.5B, investors new to the database, how

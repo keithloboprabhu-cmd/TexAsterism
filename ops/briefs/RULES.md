@@ -1,7 +1,7 @@
 # Rules every stream works under
 
 TexAsterism is a public dashboard of the Texas startup economy, built only from public sources. First audience:
-Texas VCs, then reporters, then founders. Read README.md, DESIGN.md, METHODOLOGY.md and docs/COLLECTING.md.
+Texas VCs, then reporters, then founders. Read README.md, docs/DESIGN.md, docs/METHODOLOGY.md and docs/COLLECTING.md.
 
 ## Must not change
 - Public sources only. Respect robots.txt, rate limits and terms. No Crunchbase, PitchBook, LinkedIn, or anything
@@ -25,5 +25,5 @@ Texas VCs, then reporters, then founders. Read README.md, DESIGN.md, METHODOLOGY
   `python3 tests/e2e/browse.py` opens every view in Chromium.
 - Every rule you add gets a test. Made-up data lives in test files only.
 - When a goal cannot be met honestly, report the real number, say why, and say what would change it.
-- Log each real decision as one numbered paragraph appended to DECISIONS.md, in plain words.
+- Log each real decision as one numbered paragraph appended to docs/DECISIONS.md, in plain words.
 - Final message: under 250 words. What is done, the numbers, what is not done, and what you doubt.

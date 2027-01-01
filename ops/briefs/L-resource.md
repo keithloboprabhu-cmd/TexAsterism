@@ -16,7 +16,7 @@ cache, no archive copy of a refusing site. Search results help you find a page; 
 - Not found: remove the row, unless other sources in the database already carry the same fact.
 - Investors: the city must come from the investor's own site or another page we may read; otherwise blank city and
   state, keep the investor.
-- `docs/AGENT_BRIEF.md` told collectors to use another reader and allowed facts from search text. Rewrite it to match
+- `docs/notes/AGENT_BRIEF.md` told collectors to use another reader and allowed facts from search text. Rewrite it to match
   this rule and docs/COLLECTING.md. Add a test that runs `rule_for` in tools/robots_audit.py on made-up rules.
 - `tools/investor_outcomes.py` says "read, listed under its program" for 12 investors when the real reason is that the
   investor's id differs from the file's or that no file was kept. Find each true outcome and make the tool say it.

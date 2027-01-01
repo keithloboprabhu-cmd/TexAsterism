@@ -37,5 +37,13 @@ jobs:
           # main has moved on since these checks ran: the newer commit's own checks will send it
           if [ "$RUN" = "ci" ] && [ "$SHA" != "$(git rev-parse HEAD)" ]; then echo "::notice::Not sent: main has a newer commit."; exit 0; fi
           out="$RUNNER_TEMP/asterism"; mkdir -p "$out"; cp -r site/. "$out/"; cp ops/vercel.json "$out/"; cd "$out"
-          npx --yes vercel@69.12.0 deploy --prod --yes --project "$PROJECT" --create-if-missing --verify ${SCOPE:+--scope "$SCOPE"} | tee /tmp/out.txt
-          { echo "## Live"; grep -oE 'https://[a-z0-9.-]+\.vercel\.app' /tmp/out.txt | sort -u | sed 's/^/- /'; } >> "$GITHUB_STEP_SUMMARY"
+          npx --yes vercel@69.12.0 deploy --prod --yes --project "$PROJECT" --create-if-missing ${SCOPE:+--scope "$SCOPE"} 2>&1 | tee /tmp/out.txt
+          url=$(grep 'Aliased' /tmp/out.txt | grep -oE 'https://[A-Za-z0-9.-]+' | tail -n 1)
+          [ -n "$url" ] || { echo "::error::Vercel gave no public address."; exit 1; }
+          # a new address takes a few seconds to answer: wait until it serves the very files that were sent
+          same() { [ "$(curl -sf "$url/$1" | sha256sum)" = "$(sha256sum < "$1")" ]; }
+          for i in $(seq 20); do
+            if same index.html && same js/app.js && same data/core.json; then echo "Live: $url" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+            sleep 6
+          done
+          echo "::error::$url does not serve the files that were sent."; exit 1

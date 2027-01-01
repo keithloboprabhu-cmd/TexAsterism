@@ -21,12 +21,12 @@ Open http://localhost:8000. Nothing needs installing, because the built data is 
 
 **A three-minute demo**
 
-1. On the sky, press **Years** and watch the state fill in from 2015. Click any star.
+1. On the sky, press **Play years** and watch the state fill in from 2015. Click any star.
 2. Set **Metro** to Houston and **Industry** to Energy & climate, then copy the address. The link holds the filters. Click any number to open its records.
 3. Press `/` and ask in plain words: "austin startups founded since 2024 with no investor".
 4. Search for an investor, then **Co-investors** and **Path to…**.
 5. Open **Investors**, then **For your raise**, and type what you are raising.
-6. Open **Issues** for the week, and **Findings** for what held up when tested.
+6. Open **Insights** and pick a metro or an industry: where rounds are moving, who is investing, which startups stand out and what held up when tested. **This week** has the week's records.
 
 | Capital flow | Metro face-off |
 |---|---|

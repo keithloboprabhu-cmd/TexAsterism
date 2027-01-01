@@ -1,6 +1,6 @@
 # Coverage
 
-Generated 2026-12-30 by `python -m wildcatter coverage`. Counts are tracked startups labelled VERIFIED or LIKELY unless stated.
+Generated 2027-01-01 by `python -m wildcatter coverage`. Counts are tracked startups labelled VERIFIED or LIKELY unless stated.
 
 ## How companies were found
 
@@ -53,8 +53,8 @@ Among tracked startups that raised equity since 2015, Form D shows 1,612, news s
 | east-texas | 0 | 3 | 3 |
 | abilene | 0 | 3 | 3 |
 | amarillo | 0 | 3 | 2 |
-| beaumont | 0 | 0 | 1 |
 | laredo | 0 | 1 | 0 |
+| beaumont | 0 | 0 | 1 |
 
 ## By industry (a company can carry up to three tags)
 

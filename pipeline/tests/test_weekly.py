@@ -197,3 +197,10 @@ def test_a_tie_between_cities_is_settled_by_evidence_and_not_by_reading_day():
         assert _by_support(votes, obs)[0] == ("TX", k("Dallas"))
     obs = [ob("Dallas", "TX", date(2024, 7, 31), True), ob("Minneapolis", "MN", date(2025, 1, 31), True)]
     assert _by_support(Counter({("TX", k("Dallas")): 1, ("MN", k("Minneapolis")): 1}), obs)[0][0] == "MN"
+
+
+def test_contact_details_in_public_files_are_not_kept():
+    from wildcatter.sources import CONTACT, no_contacts
+    assert no_contacts("Call (512) 555-0199 or 512-555-0142, or write to jo@acme.test.") == "Call [removed] or [removed], or write to [removed]."
+    for ok in ("DFARS 252.204-7012", "https://www.youtube.com/@acme.vc", "award 404-107-2010", "$2,500,000 in 2024-2026"):
+        assert not CONTACT.search(ok)

@@ -18,7 +18,7 @@ import pandas as pd
 from .. import config
 from ..fetch import utc_today
 from ..names import aliases, clean_display_name, normalize_domain, normalize_name, zip5
-from . import held, whole
+from . import held, no_contacts, whole
 
 URL = "https://data.www.sbir.gov/awarddatapublic/award_data.csv"
 LANDING = "https://www.sbir.gov/data-resources"
@@ -75,6 +75,7 @@ def build_extract(retrieved_at: str | None = None) -> pd.DataFrame:
         ORDER BY award_date, tracking_no
     """).df()
     whole(len(df), held(EXTRACT), 0.98)          # the award file only grows
+    df["abstract"], df["title"] = df["abstract"].map(no_contacts), df["title"].map(no_contacts)
     df["retrieved_at"] = retrieved_at
     config.EXTRACTS.mkdir(parents=True, exist_ok=True)
     df.to_parquet(EXTRACT, index=False, compression="zstd")

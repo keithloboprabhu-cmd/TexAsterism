@@ -22,7 +22,7 @@ const startup = r => `${co(r)}<span>${place(r)}</span>`;
 const late = r => !!P?.formd_through && r.issue && shift(r.issue, -1) > P.formd_through;       // a week the SEC filings read so far do not reach
 function strip() {
   const max = Math.max(1, ...IX.rows.map(r => r.rounds));
-  return `<nav class="weeks" aria-label="Issues by week">${IX.rows.map((r, i) => `<a href="#/issues/${r.issue}" tabindex="-1" ${r.issue === P?.issue ? 'aria-current="page"' : ''} ${late(r) ? `class="late"${late(IX.rows[i - 1] || {}) ? '' : ' data-f="News only"'}` : ''} title="${span(shift(r.issue, -7), shift(r.issue, -1))}: ${plural(r.rounds, 'round')}${late(r) ? ', from news alone' : ''}" ${!i || r.issue.slice(0, 4) !== IX.rows[i - 1].issue.slice(0, 4) ? `data-y="${r.issue.slice(0, 4)}"` : ''}><i style="height:${Math.max(4, 100 * r.rounds / max).toFixed(0)}%"></i></a>`).join('')}</nav>`;
+  return `<nav class="weeks" aria-label="Weeks">${IX.rows.map((r, i) => `<a href="#/issues/${r.issue}" tabindex="-1" ${r.issue === P?.issue ? 'aria-current="page"' : ''} ${late(r) ? `class="late"${late(IX.rows[i - 1] || {}) ? '' : ' data-f="News only"'}` : ''} title="${span(shift(r.issue, -7), shift(r.issue, -1))}: ${plural(r.rounds, 'round')}${late(r) ? ', from news alone' : ''}" ${!i || r.issue.slice(0, 4) !== IX.rows[i - 1].issue.slice(0, 4) ? `data-y="${r.issue.slice(0, 4)}"` : ''}><i style="height:${Math.max(4, 100 * r.rounds / max).toFixed(0)}%"></i></a>`).join('')}</nav>`;
 }
 const arrow = d => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="${d > 0 ? 'M9 5l7 7-7 7' : 'M15 5l-7 7 7 7'}" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const beside = d => { const i = IX.rows.findIndex(r => r.issue === P?.issue) + d; return IX.rows[i]?.issue; };
@@ -52,10 +52,10 @@ function page() {
       ${part('Funds', list('funds', p.whole, f => row('funds', f, `<span class="name">${esc(f.name)}</span><span>${esc(f.city)}</span>`, sought(f), sold(f))) + (p.deals.length ? `<p>${btn('deals', plural(p.deals.length, 'deal vehicle'), 1)}</p>` : ''))}
       ${part('Loans and other filings', list('other', p.other, r => row('rounds', r, startup(r), esc(cap(KIND[r.kind])), money(r))))}
       ${part('Awards', list('awards', p.awards, r => row('awards', r, startup(r), esc(r.agency), money(r)), 8))}
-      ${p.finding ? part('Finding', `<p class="find">${esc(p.finding.headline)} ${btn('find', `${num(p.finding.rows.length)} records`)}</p>`) : ''}
+      ${p.finding ? part('Insight', `<p class="find">${esc(p.finding.headline)} ${btn('find', `${num(p.finding.rows.length)} records`)}</p>`) : ''}
       ${p.since.length ? part(`Changed since ${long(p.set)}`, `<ol class="wk fix">${p.since.map(c => { const r = c.new || c.old; return `<li><div class="w">${r.co ? co(r) : `<span class="name">${esc(r.name)}</span>`}</div><div class="m">${esc({ rounds: 'Round', exits: 'Exit', funds: 'Fund', first: 'New startup', awards: 'Award' }[c.what])}: ${esc(change(c))}</div><time datetime="${r.date}">${short(r.date)}</time><div class="s">${src(r)}</div></li>`; }).join('')}</ol>`) : ''}
       ${p.record ? part(`The record, ${short(p.record.from)} to ${short(p.record.to)}`, record()) : ''}
-      <footer><span>Set ${long(p.set)}</span><a href="#/issues/all">All issues</a></footer>
+      <footer><span>Set ${long(p.set)}</span><a href="#/issues/all">Every week</a></footer>
     </div>`;
   document.title = `${span(p.from, p.to)} · Asterism`; sky(); root.querySelector('.weeks [aria-current]')?.scrollIntoView?.({ block: 'nearest', inline: 'center' });
 }
@@ -78,15 +78,15 @@ async function showRec() {
 
 // ---- every issue --------------------------------------------------------------------------------------------------
 function all() {
-  P = null; const by = new Map(); for (const r of [...IX.rows].reverse()) { const y = r.issue.slice(0, 4); (by.get(y) || by.set(y, []).get(y)).push(r); } document.title = 'Issues · Asterism';
-  root.innerHTML = `<div class="ibody all"><h1 tabindex="-1">Issues</h1>${[...by].map(([y, rows]) => part(y, `<ol class="wk">${rows.map(r => `<li><div class="w"><a class="name" href="#/issues/${r.issue}">${span(shift(r.issue, -7), shift(r.issue, -1))}</a></div><div class="m">${[r.rounds || !(r.exits || r.funds) ? r.rounds ? plural(r.rounds, 'round') : 'No rounds' : '', r.exits && plural(r.exits, 'exit'), r.funds && plural(r.funds, 'fund filing')].filter(Boolean).join(', ')}</div><b>${r.equity ? `${usd(r.equity)} equity` : ''}</b></li>`).join('')}</ol>`)).join('')}</div>`;
+  P = null; const by = new Map(); for (const r of [...IX.rows].reverse()) { const y = r.issue.slice(0, 4); (by.get(y) || by.set(y, []).get(y)).push(r); } document.title = 'Every week · Asterism';
+  root.innerHTML = `<div class="ibody all"><h1 tabindex="-1">Every week</h1>${[...by].map(([y, rows]) => part(y, `<ol class="wk">${rows.map(r => `<li><div class="w"><a class="name" href="#/issues/${r.issue}">${span(shift(r.issue, -7), shift(r.issue, -1))}</a></div><div class="m">${[r.rounds || !(r.exits || r.funds) ? r.rounds ? plural(r.rounds, 'round') : 'No rounds' : '', r.exits && plural(r.exits, 'exit'), r.funds && plural(r.funds, 'fund filing')].filter(Boolean).join(', ')}</div><b>${r.equity ? `${usd(r.equity)} equity` : ''}</b></li>`).join('')}</ol>`)).join('')}</div>`;
 }
 function none(id) {
-  P = null; const a = /^\d{4}-\d\d-\d\d$/.test(id) && !Number.isNaN(Date.parse(id)) && issueOf(id), from = a && shift(a, -7), to = a && shift(a, -1); document.title = 'Issues · Asterism';
-  root.innerHTML = `<div class="ibody all"><h1 tabindex="-1">No issue for ${a ? span(from, to) : 'that address'}</h1><div class="acts">${a && a < IX.rows[0].issue ? `<a class="btn primary" href="#/explore?a.subject=rounds&a.date=${from}..${to}">Rounds of that week</a>` : ''}<a class="btn" href="#/issues">Newest issue</a><a class="btn" href="#/issues/all">All issues</a></div></div>`;
+  P = null; const a = /^\d{4}-\d\d-\d\d$/.test(id) && !Number.isNaN(Date.parse(id)) && issueOf(id), from = a && shift(a, -7), to = a && shift(a, -1); document.title = 'This week · Asterism';
+  root.innerHTML = `<div class="ibody all"><h1 tabindex="-1">No week at ${a ? span(from, to) : 'that address'}</h1><div class="acts">${a && a < IX.rows[0].issue ? `<a class="btn primary" href="#/explore?a.subject=rounds&a.date=${from}..${to}">Rounds of that week</a>` : ''}<a class="btn" href="#/issues">Newest week</a><a class="btn" href="#/issues/all">Every week</a></div></div>`;
 }
 async function copy(b) {
-  const old = root.querySelector('.cited'); if (old) { old.remove(); b.setAttribute('aria-expanded', 'false'); return; } const t = text(P, `${location.href.split('#')[0]}#/issues/${P.issue}`), box = document.createElement('div'); box.className = 'cited'; box.innerHTML = `<div class="chead"><p role="status"></p></div><textarea readonly rows="8" aria-label="The issue as text">${esc(t)}</textarea>`; b.closest('.acts').after(box); b.setAttribute('aria-expanded', 'true');
+  const old = root.querySelector('.cited'); if (old) { old.remove(); b.setAttribute('aria-expanded', 'false'); return; } const t = text(P, `${location.href.split('#')[0]}#/issues/${P.issue}`), box = document.createElement('div'); box.className = 'cited'; box.innerHTML = `<div class="chead"><p role="status"></p></div><textarea readonly rows="8" aria-label="The week as text">${esc(t)}</textarea>`; b.closest('.acts').after(box); b.setAttribute('aria-expanded', 'true');
   let ok = false; try { await navigator.clipboard.writeText(t); ok = true; } catch { /* no permission: the text is selected instead */ } if (!box.isConnected) return; const ta = box.querySelector('textarea'); ta.focus({ preventScroll: true }); ta.select(); box.querySelector('p').textContent = ok ? 'Copied' : 'Press Ctrl C or Cmd C';
 }
 function keys(e) { if (!root || !P || e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA|SELECT|CANVAS/.test(document.activeElement.tagName) || document.querySelector('dialog[open]')) return; const to = e.key === 'ArrowLeft' ? beside(-1) : e.key === 'ArrowRight' ? beside(1) : null; if (to) { e.preventDefault(); location.hash = `#/issues/${to}`; } }

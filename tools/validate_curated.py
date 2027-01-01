@@ -105,7 +105,7 @@ def check(path: Path, kind: str):
             if st and not re.match(r"^[A-Z]{2}$", st) and kind != "investors.csv":
                 errors.append(f"{where}: hq_state={st!r} should be a 2-letter code")
             blob = " ".join(v or "" for k, v in row.items() if k not in ("source_url", "company_url", "website", "portfolio_url", "recipient_url"))
-            if EMAIL.search(blob):
+            if EMAIL.search(blob) or "mailto:" in " ".join(v or "" for v in row.values()):
                 errors.append(f"{where}: contains an email address")
             if PHONE.search(blob):
                 errors.append(f"{where}: contains a phone number")

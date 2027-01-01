@@ -1,11 +1,9 @@
 // The filter bar of the older pages, unchanged in what it does. Explore uses the request sentence instead.
 import { CONF, D, F, esc, filtersOn, indName, metroName, num, stageName } from './core.js';
 const $ = s => document.querySelector(s); let openPop = null, setFilters;
-const noFilters = new Set(['stories']);
 export function filterBar(view, set) {
   setFilters = set;
-  const bar = $('#filters'); bar.classList.toggle('none', noFilters.has(view)); $('#filters-toggle').hidden = noFilters.has(view);
-  if (noFilters.has(view)) { bar.innerHTML = ''; return; }
+  const bar = $('#filters'); $('#filters-toggle').hidden = false;
   const nm = (set, f, none, many) => set.size === 0 ? none : set.size === 1 ? f([...set][0]) : `${set.size} ${many}`;
   const chips = [
     ['y', 'Years', `${F.y0}–${F.y1}`, F.y0 !== D.minYear || F.y1 !== D.maxYear], ['m', 'Metro', nm(F.metros, metroName, 'any', 'metros'), F.metros.size],

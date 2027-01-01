@@ -199,6 +199,7 @@ def build(con) -> dict:
         with (config.CURATED / "exclusions.csv").open(newline="", encoding="utf-8") as fh:
             excluded = {normalize_name(r["name"]): r["reason"] for r in csv.DictReader(fh)}
     mentions = {m["mention_id"]: m for m in _records(con, "SELECT * FROM clean.mention")}
+    read_on = min(date.today(), max((date.fromisoformat(str(m["retrieved_at"])[:10]) for m in mentions.values() if m["retrieved_at"]), default=date.today()))
     for m in mentions.values():
         m["extra"] = _js(m.get("extra"))
     emap = _records(con, "SELECT * FROM analytics.entity_map")
@@ -382,9 +383,9 @@ def build(con) -> dict:
                               "candidates": json.dumps([{"value": m["founded_year"], "source": m["source"], "source_url": m["source_url"]} for m in ms if m["founded_year"]])})
         all_dates = [e["event_date"] for e in events if e["event_date"]] + [m["first_date"] for m in ms if m["first_date"]] \
             + [k["link_date"] for k in plinks if k["link_date"]]
-        # A 2027 accelerator batch announced in 2026 was seen in 2026.
-        first_seen = min(min(all_dates).year, date.today().year) if all_dates else None
-        last_dated = min(max(all_dates), date.today()) if all_dates else None
+        # A 2027 accelerator batch announced in 2026 was seen in 2026, on whatever day the record is rebuilt.
+        first_seen = min(min(all_dates), read_on).year if all_dates else None
+        last_dated = min(max(all_dates), read_on) if all_dates else None
         if founded and first_seen and founded > first_seen:      # a later filing gives the year a parent or a successor was formed
             conflicts.append({"entity_id": cid, "attribute": "founded_year", "shown": "", "rule": "left blank: later than the company's own first dated record",
                               "candidates": json.dumps([{"value": m["founded_year"], "source": m["source"], "source_url": m["source_url"]} for m in ms if m["founded_year"]])})

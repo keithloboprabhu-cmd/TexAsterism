@@ -28,7 +28,7 @@ from urllib.parse import urlparse
 
 from ... import config
 from ...fetch import Blocked, Fetcher, utc_today
-from .. import whole
+from .. import CONTACT, whole
 
 PORTFOLIO_COLS = ["company_name", "company_url", "hq_city", "hq_state", "status", "description",
                   "sector", "first_investment_year", "source_url", "retrieved_at", "extraction"]
@@ -111,6 +111,8 @@ def run(slug: str) -> Path:
                 continue
             seen.add(name.lower())
             rec = {**rec, "company_name": name}
+            if CONTACT.search(str(rec.get("company_url") or "")):        # a mail link where the site should be
+                rec["company_url"] = ""
             rec.setdefault("source_url", url)
             rec.setdefault("retrieved_at", retrieved)
             rec.setdefault("extraction", "scraper")

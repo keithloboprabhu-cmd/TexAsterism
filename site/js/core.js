@@ -31,6 +31,7 @@ export async function load() {
   table(core.memberships).forEach(m => D.companies[m.c].programs.push(m));
   D.byId = new Map(D.companies.map(c => [c.id, c])); D.invById = new Map(D.investors.map(v => [v.id, v]));
   D.maxYear = Math.max(...D.rounds.map(r => r.year || 0)); D.minYear = D.meta.start_year;
+  D.companies.forEach(c => { if (c.first_seen > D.maxYear) c.first_seen = D.maxYear; });       // in January a startup can be dated a year no round has reached yet
   F.y0 = D.minYear; F.y1 = D.maxYear;
 }
 

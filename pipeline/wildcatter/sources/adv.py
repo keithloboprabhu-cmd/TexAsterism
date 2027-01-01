@@ -15,7 +15,7 @@ import zipfile
 import pandas as pd
 
 from .. import config
-from . import held, whole
+from . import CONTACT, held, whole
 from ..names import normalize_name
 from .formd import _get, _session
 
@@ -64,6 +64,7 @@ def build_extract(retrieved_at: str) -> pd.DataFrame:
         out["website"] = df[web] if web else None
         frames.append(out)
     full = pd.concat(frames, ignore_index=True).drop_duplicates(["business_name", "legal_name", "city"])
+    full.loc[full["website"].astype(str).str.contains(CONTACT), "website"] = None       # some filers type an e-mail address there
     whole(len(full), held(EXTRACT), 0.9)
     full["retrieved_at"] = retrieved_at
     full.to_parquet(EXTRACT, index=False, compression="zstd")

@@ -75,9 +75,8 @@ top_inv = max(core["investors"]["rows"], key=lambda r: r[icols.index("n_tx")])
 ins = json.loads((SITE / "data" / "insights.json").read_text())
 cap = next(r for r in core["investors"]["rows"] if r[icols.index("id")] == "liveoak-ventures") if any(r[icols.index("id")] == "liveoak-ventures" for r in core["investors"]["rows"]) else top_inv
 ASK = "explore?ask=Houston+energy+startups+that+raised+over+%245M+since+2024+and+are+profitable"
-NEW = ["explore", "issues", "issues/all", "explore?year=2019", "explore?a.metro=austin&year=2016-q2&lens=table", "insights", f"insights/{ins['insights'][0]['id']}", f"explore?finding={ins['insights'][0]['id']}", ASK, "explore?a.metro=houston&lens=map", "explore?a.metro=houston&lens=table", "explore?ask=Austin+Series+A+rounds+since+2023&lens=sizes", f"explore?at={big[0]}", f"investor/{top_inv[0]}", "compare/liveoak-ventures,silverton-partners", "funds", "funds?period=2021&turn=first", "programs", "programs?years=5", "watch", f"watch?s={big[0]}&i=liveoak-ventures|{top_inv[0]}&since=2026-01-15", "path", "path/investor:liveoak-ventures,investor:8vc", "match", "match?ask=Austin+software+startup+raising+a+%2410M+Series+A", "tonight/no.such.finding"]
-VIEWS = [*NEW, "map", "flow", "investors", "network", "industries", "metros", "pulse", "stories", "story/outside-money", "story/defense-and-space",
-         "story/semiconductors", "story/three-metros", "story/overlooked-regions", f"startup/{big[0]}"]
+NEW = ["explore", "issues", "issues/all", "explore?year=2019", "explore?a.metro=austin&year=2016-q2&lens=table", "insights", "insights?m=houston&i=energy-climate", f"insights/{ins['insights'][0]['id']}", f"explore?finding={ins['insights'][0]['id']}", ASK, "explore?a.metro=houston&lens=map", "explore?a.metro=houston&lens=table", "explore?ask=Austin+Series+A+rounds+since+2023&lens=sizes", f"explore?at={big[0]}", f"investor/{top_inv[0]}", "compare/liveoak-ventures,silverton-partners", "funds", "funds?period=2021&turn=first", "programs", "programs?years=5", "watch", f"watch?s={big[0]}&i=liveoak-ventures|{top_inv[0]}&since=2026-01-15", "path", "path/investor:liveoak-ventures,investor:8vc", "match", "match?ask=Austin+software+startup+raising+a+%2410M+Series+A", "tonight/no.such.finding"]
+VIEWS = [*NEW, "map", "flow", "investors", "network", "industries", "metros", "pulse", f"startup/{big[0]}"]
 READY = "document.body.classList.contains('ready') && document.querySelector('#main').children.length > 0"
 problems, notes = [], {}
 
@@ -143,15 +142,11 @@ with sync_playwright() as p:
                 n = f"{dev}-{re.sub('[^a-z0-9]+', '_', v)[:44]}"
                 page.screenshot(path=str(OUT / f"{n}.jpg"), type="jpeg", quality=62)
                 h = page.evaluate("document.querySelector('#main').scrollHeight")
-                if h > size[1] * 1.3 and not v.startswith("story/"):      # second and third screens
+                if h > size[1] * 1.3:      # second and third screens
                     for k in (1, 2):
                         page.evaluate(f"document.querySelector('#main').scrollTop = {k} * (document.querySelector('#main').clientHeight - 40)")
                         page.wait_for_timeout(350)
                         page.screenshot(path=str(OUT / f"{n}-{k + 1}.jpg"), type="jpeg", quality=62)
-                elif v.startswith("story/"):
-                    page.evaluate("document.querySelectorAll('.step')[1].scrollIntoView({block:'center'})")
-                    page.wait_for_timeout(600)
-                    page.screenshot(path=str(OUT / f"{n}-2.jpg"), type="jpeg", quality=62)
         ctx.close()
     # ---- the front door at every width, in both themes ---------------------------------------------
     for wide in (1440, 1360, 1024, 390) if a.only in (None, "layout") else ():
@@ -197,7 +192,7 @@ with sync_playwright() as p:
     check(page.url.split("#")[0] == BASE and page.locator(".explore .part").count() == 7, "the site does not open on Explore with its filters")
     check([t.strip() for t in page.locator(".part").all_inner_texts()] == ["Startups", "Metro", "Industry", "Equity raised", "Date", "Investor", "More"], "the filters are not the ones asked for")
     check(page.is_hidden(".result") and len(page.inner_text(".explore .bar").split()) < 20, "the front page opens with a line of text")
-    check([t.strip() for t in page.locator(".dest a").all_inner_texts()] == ["Explore", "Investors", "Issues"], "the main menu is not Explore, Investors, Issues")
+    check([t.strip() for t in page.locator(".dest a").all_inner_texts()] == ["Explore", "Investors", "Insights", "This week"], "the main menu is not Explore, Investors, Insights, This week")
     # a filter pressed while the records are still loading opens once they are here
     early = b.new_page(viewport={"width": 1280, "height": 800})
     held = []                              # the records are kept back until the filter has been pressed
@@ -228,6 +223,7 @@ with sync_playwright() as p:
     page.wait_for_function("!location.hash.includes('rec=')")
     X0 = ins["insights"][0]
     side = X0["sides"]["a"]
+    page.click(f'[data-id="{X0["id"]}"] summary')
     page.click(f'[data-id="{X0["id"]}"] p [data-side="a"]')
     page.wait_for_selector(".records[open] li")
     check(f"{side['n']:,}" in page.get_attribute(".records input", "placeholder"), "a finding opens a different number of records than it says")
@@ -258,6 +254,34 @@ with sync_playwright() as p:
     few.goto(BASE + "#/insights")
     few.wait_for_selector(".findings .gone:not([data-gone])")
     few.context.close()
+    # the page above the findings: its numbers counted here on their own, then for one metro and industry
+    def year_of(metro=None, ind=None):
+        cs, rs, end = core["companies"], core["rounds"], core["meta"]["formd_through"]
+        ci, ri = {k: n for n, k in enumerate(cs["cols"])}, {k: n for n, k in enumerate(rs["cols"])}
+        mk, ik = [m["key"] for m in core["metros"]], [i["key"] for i in core["industries"]]
+        ok = lambda co: co[ci["label"]] < 2 and (not metro or co[ci["metro"]] >= 0 and mk[co[ci["metro"]]] == metro) and (not ind or ik.index(ind) in co[ci["inds"]])
+        day = lambda y: f"{int(end[:4]) - y}{end[4:]}"
+        eq = [r for r in rs["rows"] if r[ri["kind"]] == "equity" and r[ri["amount"]] and r[ri["date"]] and ok(cs["rows"][r[ri["c"]]])]
+        return [sum(1 for r in eq if day(y + 1) < r[ri["date"]] <= day(y)) for y in (0, 1)]
+    for q, want_ in (("", year_of()), ("?m=houston&i=energy-climate", year_of("houston", "energy-climate"))):
+        page.goto(BASE + "#/explore")
+        page.goto(BASE + "#/insights" + q)
+        page.wait_for_selector(".insights .lead [data-rec=now]")
+        got = [int(re.sub(r"\D", "", page.inner_text(f".lead [data-rec={k}]"))) for k in ("now", "was")]
+        check(got == want_, f"insights{q}: the rounds of the two years are {got}, counted here {want_}")
+    page.click(".insights [data-rec='l-quietmoney']")
+    page.wait_for_selector(".records[open] li")
+    check(page.locator(".records li a[href^='#/startup/']").count() == int(re.sub(r"\D", "", page.text_content(".insights [data-rec='l-quietmoney']"))), "a list on Insights opens a different number of startups than it says")
+    page.keyboard.press("Escape")
+    page.wait_for_function("!location.hash.includes('rec=')")
+    page.select_option(".scope [data-w=metro]", "austin")
+    page.wait_for_function("location.hash === '#/insights?m=austin&i=energy-climate' && document.activeElement.dataset.w === 'metro'")
+    page.go_back()
+    page.wait_for_function("document.querySelector('.scope [data-w=metro]').value === 'houston'")
+    page.goto(BASE + "#/story/outside-money")
+    page.wait_for_function("location.hash === '#/insights'")
+    page.click(".seg [data-cut=metros]")
+    check("Austin" in page.inner_text(".moves"), "the year's rounds do not break down by metro")
     check(page.locator("[data-cite], .cite").count() == 0, "a Cite button is left")
     # ---- Explore: one request, three arrangements -----------------------------------------------------
     YEAR = core["meta"]["as_of"][:4]
@@ -669,7 +693,7 @@ with sync_playwright() as p:
         page.wait_for_function("t => document.querySelector('.command li[data-i]')?.textContent.startsWith(t)", arg=says)
         page.keyboard.press("Enter")
         page.wait_for_function("w => location.hash.includes(w)", arg=to)
-    check(page.locator(".dest a").count() == 3, "the main menu has grown")
+    check(page.locator(".dest a").count() == 4, "the main menu has grown")
     # the phone
     ph_ctx = b.new_context(viewport={"width": 360, "height": 740}, is_mobile=True, has_touch=True)
     ph = ph_ctx.new_page()
@@ -815,7 +839,7 @@ with sync_playwright() as p:
     phone.click('[data-f="i"]')
     phone.goto(BASE + "#/map")
     phone.wait_for_selector(".atlas-list li[data-i]", timeout=30000)
-    check(phone.locator(".dest a:visible").count() == 3, "phone: the bar should show three destinations")
+    check(phone.locator(".dest a:visible").count() == 4, "phone: the bar should show four destinations")
     small = phone.evaluate("[...document.querySelectorAll('.dest a')].filter(e => { const r = e.getBoundingClientRect(); return r.width < 44 || r.height < 44; }).length")
     check(small == 0, f"phone: {small} bottom-bar targets are smaller than 44px")
     rm = b.new_context(viewport={"width": 1200, "height": 800}, reduced_motion="reduce").new_page()

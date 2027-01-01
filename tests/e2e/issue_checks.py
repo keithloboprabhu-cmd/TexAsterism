@@ -50,7 +50,7 @@ def run(b, base, check, notes, shots=None):
     first = next(r["issue"] for r in reversed(rows) if r["rounds"])
     check(g.locator(".weeks [aria-current]").get_attribute("href") == f"#/issues/{first}", "Issues does not open on the newest issue with a round")
     check(not g.evaluate("performance.getEntriesByType('resource').some(r => r.name.includes('core.json'))"), "Issues loads the whole record to show a week")
-    check([t.strip() for t in g.locator("#subnav a").all_inner_texts()] == ["By week", "Latest rounds", "Findings", "Stories"], "the pages under Issues are not all one click away")
+    check([t.strip() for t in g.locator("#subnav a").all_inner_texts()] == ["By week", "Latest rounds"], "the pages under This week are not all one click away")
     # each number opens exactly as many records as it says
     for v in ("issues", f"issues/{busy['issue']}"):
         go(g, v)

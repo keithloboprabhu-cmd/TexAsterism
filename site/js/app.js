@@ -25,8 +25,8 @@ const parts = () => { const [path, q] = location.hash.replace(/^#\/?/, '').split
 function moved(view, q, id) {
   if (view === 'issues' && !id && ['y', 'm', 'i', 's', 'v', 'c', 'embed', 'chart'].some(k => q.has(k))) return `#/pulse?${q}`;     // Issues was the filtered list of latest rounds
   if (view === 'momentum') return '#/explore?a.subject=rounds&lens=table&sort=date.d';      // the score did little better than the date of the last raise, so its page is now the rounds by date
-  if (['stories', 'story'].includes(view)) return '#/insights';
-  if (view.startsWith('tonight')) { const id = view.split('/')[1]; return id && id !== 'all' ? `#/insights/${id}` : id ? '#/insights' : '#/explore'; }
+  if (['stories', 'story'].includes(view) || (view === 'insights' && id)) return '#/insights';
+  if (view.startsWith('tonight')) { const id = view.split('/')[1]; return id ? '#/insights' : '#/explore'; }
   if (!['sky', 'startups', 'overview'].includes(view)) return null; const p = new URLSearchParams(), put = (k, v) => v && p.set(k, v), list = k => (q.get(k) || '').split(',').filter(Boolean).join('|');
   put('a.metro', list('m')); put('a.industry', list('i')); put('a.stage', list('s')); put('a.backed', q.get('v')); put('a.conf', { verified: 'verified', all: 'all' }[q.get('c')]); const [a, b] = (q.get('y') || '').split('-'); if (a) put('a.date', `${a}-01-01..${b ? b + '-12-31' : ''}`);
   put('pin', q.get('pin')); if (view === 'startups') p.set('lens', 'table'); if (q.get('embed')) p.set('embed', '1'); const s = p.toString(); return `#/explore${s ? '?' + s.replace(/%7C/g, '|') : ''}`;
@@ -41,11 +41,11 @@ async function route() {
   let o = null; const legacy = !NEW.has(view); if (legacy || view === 'investors') o = await old(); if (me !== token) return;
   const C = week ? null : await core(); if (C) { const to = await forward(C.D, location.hash); if (me !== token) return; if (to) { history.replaceState(null, '', to); return route(); } C.readFilters(q); C.invalidate(); }
   const sub = $('#sub'), items = SUB[dest]; sub.hidden = !(items && view !== 'startup' && (legacy || dest === 'issues')); $('#filters').hidden = !legacy; if (!sub.hidden) { $('#subnav').innerHTML = items.map(([k, l]) => `<a href="${C && k !== 'issues' ? C.href(k) : '#/' + k}" ${k === view ? 'aria-current="page"' : ''}>${l}</a>`).join(''); if (legacy) o.f.filterBar({ startup: 'about' }[view] || view, setFilters); }
-  const key = view + '/' + (view === 'explore' || view === 'insights' ? '' : id || ''), mod = await import(`./views/${FILE[view] || view}.js`); if (me !== token) return;
+  const key = view + '/' + (view === 'explore' ? '' : id || ''), mod = await import(`./views/${FILE[view] || view}.js`); if (me !== token) return;
   const main = $('#main'); if (current?.key === key && current.mod.update) { current.mod.update(main, id, q); return; }
   current?.mod.leave?.(); o?.u.closeLedger(); const same = current?.key === key, y = main.scrollTop; current = { key, mod }; main.innerHTML = ''; if (oldCss) oldCss.disabled = !legacy; main.className = 'v-' + view + (legacy ? ' old' : '');
   const name = SUB[dest]?.find(v => v[0] === view)?.[1] || DEST.find(d => d[0] === dest)[1]; document.title = `${name} · Asterism`;
-  await mod.render(main, id, q); if (early) { const k = early; early = ''; main.querySelector(`.part[data-k="${k}"]`)?.click(); } if (view !== 'insights' || !id) main.scrollTop = same ? y : 0;
+  await mod.render(main, id, q); if (early) { const k = early; early = ''; main.querySelector(`.part[data-k="${k}"]`)?.click(); } main.scrollTop = same ? y : 0;
   const only = q.get('chart'); if (only) { const c = document.getElementById('chart-' + only); if (c) { main.replaceChildren(c); c.classList.add('solo'); } }
 }
 // Explore needs every record. Until they arrive, the sky it opens on is already up, drawn from the small file, with

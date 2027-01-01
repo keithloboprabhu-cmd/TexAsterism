@@ -1,14 +1,12 @@
-// Insights: what moved, who invests, which startups stand out and what held up when tested, for one metro and industry.
+// Insights: what moved, who invests and which startups stand out, for one metro and industry.
 import { D, dateText, day, indName, metroName, usd } from '../core.js';
-import { loadSky } from '../sky.js';
 import { bare, openRec, recKey, records, shut } from '../records.js';
-import { esc, evidence, live, loadInsights, num, openList } from '../findings.js';
+import { esc, loadInsights, num } from '../findings.js';
 import { active, lists, money, newcomers } from '../intel.js';
 
-let root, INS, on = '', want = {}, cutBy = 'inds', open = {}, was = '';
+let root, INS, want = {}, cutBy = 'inds', open = {}, was = '';
 const css = () => document.getElementById('insights-css') ? Promise.resolve() : new Promise(ok => { const l = document.createElement('link'); l.id = 'insights-css'; l.rel = 'stylesheet'; l.href = 'css/insights.css'; l.onload = l.onerror = ok; document.head.append(l); });
-const first = s => { const m = s.match(/^(.+?[.!?])\s+(?=[A-Z0-9])(.*)$/s); return m && m[1].length > 40 ? [m[1], m[2]] : [s, '']; };
-const at = id => INS.insights.find(x => x.id === id), plural = (n, w) => `${num(n)} ${n === 1 ? w : w + 's'}`;
+const plural = (n, w) => `${num(n)} ${n === 1 ? w : w + 's'}`;
 const btn = (k, t, blue) => `<button class="num${blue ? ' b' : ''}" data-rec="${esc(k)}">${t}</button>`;
 const mon = d => d ? new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }) : '';
 const where = c => [c.city || metroName(c.metroKey), c.inds.length && D.industries[c.inds[0]].key !== 'other' ? indName(c.inds[0]) : ''].filter(Boolean).join(', ');
@@ -38,12 +36,7 @@ const SAY = { quietmoney: r => `Form D, ${mon(r.date)}`, gaps: r => `last raised
 function stand(L) {
   const some = L.filter(l => l.rows.length); if (!some.length) return '';
   return `<section><header><h2>Startups that stand out</h2></header><div class="two">${some.map(l => { open['l-' + l.k] = [l.title, l.rows.map(r => ({ name: r.c.name, href: `#/startup/${r.c.id}`, meta: [where(r.c), SAY[l.k](r)].filter(Boolean).join(', '), amount: r.amount ? usd(r.amount) : '', n: r.amount, ...(r.date ? { rk: `${r.c.id}|${r.date}` } : {}) })), l.x.finding];
-    return `<div><h3>${l.title}</h3><ol class="rows">${l.rows.slice(0, 5).map(r => `<li><div><a href="#/startup/${r.c.id}">${esc(r.c.name)}</a><span>${esc(where(r.c))}</span></div><div class="v"><b>${r.amount ? usd(r.amount) : ''}</b><span>${SAY[l.k](r)}</span></div></li>`).join('')}</ol><p>${btn('l-' + l.k, `All ${num(l.rows.length)}`)}<a href="#/insights/${encodeURIComponent(l.x.id)}">How this was tested</a></p></div>`; }).join('')}</div></section>`;
-}
-function patterns() {
-  const c = INS.counts;
-  return `<section class="findings"><header><h2>What held up when tested</h2><p><button class="num b" data-side="rej">${num(c.comparisons_tried)} comparisons tested</button>, ${num(c.comparisons_shipped)} held up. ${num(c.single_facts_shipped)} single facts.${want.metro || want.ind ? ' Not narrowed by the choices above.' : ''}</p></header><p class="gone" data-gone role="status" hidden></p>
-    <ol>${INS.insights.map(x => `<li data-id="${esc(x.id)}"><details><summary><h3>${esc(x.headline || x.question)}</h3></summary><div class="inside"><p>${live(first(x.finding)[0], x)}</p>${x.about.length > 1 ? `<div class="acts"><a class="btn" href="#/explore?finding=${encodeURIComponent(x.id)}">See them in the sky</a></div>` : ''}<div class="evidence">${first(x.finding)[1] ? `<p>${esc(first(x.finding)[1])}</p>` : ''}${evidence(x)}</div></div></details></li>`).join('')}</ol>${INS.insights.length ? '' : '<p class="gone">Nothing held this time.</p>'}</section>`;
+    return `<div><h3>${l.title}</h3><ol class="rows">${l.rows.slice(0, 5).map(r => `<li><div><a href="#/startup/${r.c.id}">${esc(r.c.name)}</a><span>${esc(where(r.c))}</span></div><div class="v"><b>${r.amount ? usd(r.amount) : ''}</b><span>${SAY[l.k](r)}</span></div></li>`).join('')}</ol><p>${btn('l-' + l.k, `All ${num(l.rows.length)}`)}</p></div>`; }).join('')}</div></section>`;
 }
 const name = () => [want.metro && metroName(want.metro), want.ind && D.industries.find(i => i.key === want.ind).label].filter(Boolean).join(', ') || 'Texas';
 function lead(M) {
@@ -54,20 +47,18 @@ function lead(M) {
 function page() {
   open = {}; const M = money(D, want), opt = (k, l, cur) => `<option value="${k}"${k === cur ? ' selected' : ''}>${esc(l)}</option>`;
   root.innerHTML = `<header class="ihd"><h1 tabindex="-1">Insights</h1><div class="scope"><select data-w="metro" aria-label="Metro" class="${want.metro ? 'on' : ''}">${opt('', 'All of Texas', want.metro || '')}${D.metros.filter(m => m.key !== 'rest-of-texas').map(m => opt(m.key, m.name, want.metro)).join('')}</select><select data-w="ind" aria-label="Industry" class="${want.ind ? 'on' : ''}">${opt('', 'Every industry', want.ind || '')}${D.industries.filter(i => i.key !== 'other').map(i => opt(i.key, i.label, want.ind)).join('')}</select></div></header>
-    ${lead(M)}${moved(M)}${who(active(D, want), newcomers(D, INS, want))}${stand(lists(D, INS, want))}${patterns()}`;
+    ${lead(M)}${moved(M)}${who(active(D, want), newcomers(D, INS, want))}${stand(lists(D, INS, want))}`;
 }
 function read(q) { const m = q.get('m'), i = q.get('i'); want = { metro: D.metros.some(x => x.key === m) ? m : '', ind: D.industries.some(x => x.key === i) ? i : '' }; }
-function list() { const k = recKey(); if (!k) return shut(); if (open[k]) return records(open[k][0], name(), open[k][1], { key: k, note: open[k][2], groups: open[k][3] }); const [id, key] = k.includes('~') ? k.split('~') : [on, k]; openList(at(id), key); }
-function mark(id) { on = at(id) ? id : ''; const g = root.querySelector('[data-gone]'); g.hidden = !id || !!on; g.textContent = g.hidden ? '' : `“${id}” no longer holds.`; const li = on && root.querySelector(`[data-id="${CSS.escape(on)}"]`); if (li) { li.querySelector('details').open = true; li.scrollIntoView({ block: 'start' }); } else if (id) g.scrollIntoView({ block: 'center' }); }
+function list() { const k = recKey(); if (!k) return shut(); if (open[k]) return records(open[k][0], name(), open[k][1], { key: k, note: open[k][2], groups: open[k][3] }); shut(); }
 
 export async function render(main, id, q) {
-  [INS] = await Promise.all([loadInsights(), loadSky(), css()]); main.innerHTML = '<article class="insights"></article>'; root = main.firstElementChild; read(q); page(); was = bare(); mark(id); list();
+  [INS] = await Promise.all([loadInsights(), css()]); main.innerHTML = '<article class="insights"></article>'; root = main.firstElementChild; read(q); page(); was = bare(); list();
   root.onclick = e => {
-    const r = e.target.closest('[data-rec]'), c = e.target.closest('[data-cut]'), b = e.target.closest('[data-side]');
+    const r = e.target.closest('[data-rec]'), c = e.target.closest('[data-cut]');
     if (r) return openRec(r.dataset.rec); if (c) { cutBy = c.dataset.cut; const s = c.closest('section'); s.outerHTML = moved(money(D, want)); root.querySelector(`[data-cut="${cutBy}"]`).focus(); return; }
-    if (b) { const li = b.closest('[data-id]'); openRec(li ? `${li.dataset.id}~${b.dataset.side}` : b.dataset.side); }
   };
-  root.onchange = e => { const w = e.target.dataset.w; if (!w) return; const n = { ...want, [w]: e.target.value }, p = [n.metro && `m=${n.metro}`, n.ind && `i=${n.ind}`].filter(Boolean).join('&'); history.pushState(null, '', `#/insights${p ? '?' + p : ''}`); want = n; on = ''; page(); was = bare(); mark(''); root.querySelector(`[data-w="${w}"]`).focus(); };
+  root.onchange = e => { const w = e.target.dataset.w; if (!w) return; const n = { ...want, [w]: e.target.value }, p = [n.metro && `m=${n.metro}`, n.ind && `i=${n.ind}`].filter(Boolean).join('&'); history.pushState(null, '', `#/insights${p ? '?' + p : ''}`); want = n; page(); was = bare(); root.querySelector(`[data-w="${w}"]`).focus(); };
 }
-export function update(main, id, q) { if (bare() !== was) { const old = JSON.stringify(want); read(q); if (JSON.stringify(want) !== old) page(); was = bare(); mark(id); if (!id) main.scrollTop = 0; } list(); }
+export function update(main, id, q) { if (bare() !== was) { const old = JSON.stringify(want); read(q); if (JSON.stringify(want) !== old) page(); was = bare(); main.scrollTop = 0; } list(); }
 export function leave() { root = null; shut(); }

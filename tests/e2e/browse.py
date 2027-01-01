@@ -75,7 +75,7 @@ top_inv = max(core["investors"]["rows"], key=lambda r: r[icols.index("n_tx")])
 ins = json.loads((SITE / "data" / "insights.json").read_text())
 cap = next(r for r in core["investors"]["rows"] if r[icols.index("id")] == "liveoak-ventures") if any(r[icols.index("id")] == "liveoak-ventures" for r in core["investors"]["rows"]) else top_inv
 ASK = "explore?ask=Houston+energy+startups+that+raised+over+%245M+since+2024+and+are+profitable"
-NEW = ["explore", "issues", "issues/all", "explore?year=2019", "explore?a.metro=austin&year=2016-q2&lens=table", "insights", "insights?m=houston&i=energy-climate", f"insights/{ins['insights'][0]['id']}", f"explore?finding={ins['insights'][0]['id']}", ASK, "explore?a.metro=houston&lens=map", "explore?a.metro=houston&lens=table", "explore?ask=Austin+Series+A+rounds+since+2023&lens=sizes", f"explore?at={big[0]}", f"investor/{top_inv[0]}", "compare/liveoak-ventures,silverton-partners", "funds", "funds?period=2021&turn=first", "programs", "programs?years=5", "watch", f"watch?s={big[0]}&i=liveoak-ventures|{top_inv[0]}&since=2026-01-15", "path", "path/investor:liveoak-ventures,investor:8vc", "match", "match?ask=Austin+software+startup+raising+a+%2410M+Series+A", "tonight/no.such.finding"]
+NEW = ["explore", "issues", "issues/all", "explore?year=2019", "explore?a.metro=austin&year=2016-q2&lens=table", "insights", "insights?m=houston&i=energy-climate", f"explore?finding={ins['insights'][0]['id']}", ASK, "explore?a.metro=houston&lens=map", "explore?a.metro=houston&lens=table", "explore?ask=Austin+Series+A+rounds+since+2023&lens=sizes", f"explore?at={big[0]}", f"investor/{top_inv[0]}", "compare/liveoak-ventures,silverton-partners", "funds", "funds?period=2021&turn=first", "programs", "programs?years=5", "watch", f"watch?s={big[0]}&i=liveoak-ventures|{top_inv[0]}&since=2026-01-15", "path", "path/investor:liveoak-ventures,investor:8vc", "match", "match?ask=Austin+software+startup+raising+a+%2410M+Series+A", "tonight/no.such.finding"]
 VIEWS = [*NEW, "map", "flow", "investors", "network", "industries", "metros", "pulse", f"startup/{big[0]}"]
 READY = "document.body.classList.contains('ready') && document.querySelector('#main').children.length > 0"
 problems, notes = [], {}
@@ -204,57 +204,26 @@ with sync_playwright() as p:
     early.unroute("**/data/core.json")
     early.wait_for_selector('.editor[open] input[value="houston"]', timeout=15000)
     early.close()
-    # ---- findings ------------------------------------------------------------------------------------
+    # ---- insights ------------------------------------------------------------------------------------
     page.goto(BASE + "#/insights")
-    page.wait_for_selector(".findings li[data-id]")
-    check(page.locator(".findings li[data-id]").count() == len(ins["insights"]) == c["shipped"], "the findings listed are not the ones in the data")
-    for x in ins["insights"]:
-        t = plain(page.evaluate("id => document.querySelector(`[data-id=\"${id}\"]`).textContent", x["id"]))
-        check(plain(x["headline"]) in t and len(x["headline"]) <= 90, f"{x['id']}: the headline is not the one in the data")
-        check(all(plain(p_) in t for p_ in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])", x["finding"])), f"{x['id']}: part of the finding is missing")
-        check(all(plain(ins["alternatives"][k]) in t for k in x["alternatives"]), f"{x['id']}: a doubt is missing from its evidence")
-        about = {r[1] for k in ("a", "b") for r in ((x["sides"].get(k) or {}).get("rows") or [])} & set(x["records"]["companies"])
-        check(len(about) < 2 or page.locator(f'[data-id="{x["id"]}"] a[href*="finding="]').count() == 1, f"{x['id']}: no way to its startups in the sky")
-    check(f"{c['comparisons_tried']:,} comparisons tested, {c['comparisons_shipped']:,} held up. {c['single_facts_shipped']:,} single facts" in plain(page.inner_text(".findings header")), "the findings do not say how many were tried")
-    page.click('.findings header [data-side="rej"]')
-    page.wait_for_selector(".records[open] li")
-    check(f"{c['rejected']:,}" in page.get_attribute(".records input", "placeholder") and "rec=rej" in page.url and page.locator(".records .rgroup").count() >= 2, "the stopped questions are not listed by the test that stopped them")
-    page.keyboard.press("Escape")
-    page.wait_for_function("!location.hash.includes('rec=')")
+    page.wait_for_selector(".insights .lead")
+    check(page.locator(".insights section").count() == 3 and "tested" not in page.inner_text(".insights"), "Insights is not three parts, or still shows its tests")
+    for old in (f"insights/{ins['insights'][0]['id']}", f"tonight/{ins['insights'][-1]['id']}?count=1", "story/outside-money"):       # older links
+        page.goto(BASE + "#/watch")
+        page.goto(BASE + "#/" + old)
+        page.wait_for_function("location.hash === '#/insights' && document.querySelector('.insights .lead')")
     X0 = ins["insights"][0]
-    side = X0["sides"]["a"]
-    page.click(f'[data-id="{X0["id"]}"] summary')
-    page.click(f'[data-id="{X0["id"]}"] p [data-side="a"]')
-    page.wait_for_selector(".records[open] li")
-    check(f"{side['n']:,}" in page.get_attribute(".records input", "placeholder"), "a finding opens a different number of records than it says")
-    flagged = [r for r in side["rows"] if r[3] == 1]
-    if flagged:
-        check(page.locator(".records .rgroup").count() == 2 and int(re.sub(r"\D", "", page.inner_text(".records .rgroup em >> nth=0"))) == len(flagged), "a list behind 'n of m' does not mark and count the n")
-    url = page.url
-    page.keyboard.press("Escape")
-    page.wait_for_function("!location.hash.includes('rec=')")
-    page.goto(BASE + "#/watch")
-    page.goto(url)
-    page.wait_for_function("document.querySelector('.records[open] li') && location.hash.includes('rec=')")
-    page.keyboard.press("Escape")
-    page.wait_for_function("!location.hash.includes('rec=')")
-    check("#/insights" in page.url, "closing a list opened by its link leaves the page")
-    # an old link to one finding opens that finding; one that no longer holds says so
-    page.goto(BASE + f"#/tonight/{ins['insights'][-1]['id']}?count=1")
-    page.wait_for_function("id => location.hash === '#/insights/' + id && document.querySelector(`[data-id=\"${id}\"] details`)?.open", arg=ins["insights"][-1]["id"])
-    page.goto(BASE + "#/tonight/no.such.finding")
-    page.wait_for_selector(".findings [data-gone]:not([hidden])")
-    check("no longer holds" in page.inner_text(".findings [data-gone]"), "an unknown finding address does not say the finding is gone")
     page.goto(BASE + f"#/explore?finding={X0['id']}")
-    page.wait_for_selector(".claim a")
+    page.wait_for_selector(".claim")
     check(plain(X0["headline"]) in plain(page.inner_text(".claim")), "a finding in the sky does not say which it is")
     few = b.new_context(viewport={"width": 1280, "height": 800}).new_page()         # a week with none
     watch(few, "no findings")
     few.route("**/data/insights.json", lambda r: r.fulfill(json={**ins, "insights": [], "counts": {**c, "shipped": 0}}))
     few.goto(BASE + "#/insights")
-    few.wait_for_selector(".findings .gone:not([data-gone])")
+    few.wait_for_selector(".insights .lead")
+    check(few.locator(".insights section").count() == 2, "without tested lists Insights should still show its rounds and investors")
     few.context.close()
-    # the page above the findings: its numbers counted here on their own, then for one metro and industry
+    # its numbers counted here on their own, then for one metro and industry
     def year_of(metro=None, ind=None):
         cs, rs, end = core["companies"], core["rounds"], core["meta"]["formd_through"]
         ci, ri = {k: n for n, k in enumerate(cs["cols"])}, {k: n for n, k in enumerate(rs["cols"])}
@@ -278,8 +247,8 @@ with sync_playwright() as p:
     page.wait_for_function("location.hash === '#/insights?m=austin&i=energy-climate' && document.activeElement.dataset.w === 'metro'")
     page.go_back()
     page.wait_for_function("document.querySelector('.scope [data-w=metro]').value === 'houston'")
-    page.goto(BASE + "#/story/outside-money")
-    page.wait_for_function("location.hash === '#/insights'")
+    page.goto(BASE + "#/insights")
+    page.wait_for_selector(".seg [data-cut=metros]")
     page.click(".seg [data-cut=metros]")
     check("Austin" in page.inner_text(".moves"), "the year's rounds do not break down by metro")
     check(page.locator("[data-cite], .cite").count() == 0, "a Cite button is left")

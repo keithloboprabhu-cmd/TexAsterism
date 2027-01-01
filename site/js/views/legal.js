@@ -1,28 +1,39 @@
-// Privacy, Terms and Disclaimer. They say what the site does today: change them when it starts to do something else.
-import { report } from '../records.js';
-const fix = `<a href="${report('the site', 'site').replace(/&/g, '&amp;').replace(/"/g, '&quot;')}" rel="noopener">GitHub</a>`;
+// Privacy policy, terms of service and disclaimer. They say what the site does today: change them when it starts to do something else.
+const UPDATED = 'January 1, 2027', MAIL = 'keith.loboprabhu@duke.edu', mail = `<a href="mailto:${MAIL}">${MAIL}</a>`, out = (u, t) => `<a href="${u}" rel="noopener">${t}</a>`;
+const list = a => `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`, p = (...a) => a.map(x => `<p>${x}</p>`).join('');
 const PAGES = {
-  privacy: ['Privacy', `
-    <h2>What we collect</h2><p>Nothing. TexAsterism has no accounts, no cookies, no ads and no visitor tracking. Your searches, filters and watchlist are not sent to us.</p>
-    <h2>What stays in your browser</h2><p>Your theme, your watchlist and whether the opening has played. Clearing your browser’s data for this site removes them.</p>
-    <h2>Our host</h2><p>The site is served by Vercel. Like any web host, it receives your IP address, your browser type and the files you request, and we may see those in its logs. <a href="https://vercel.com/legal/privacy-policy" rel="noopener">Vercel’s privacy policy</a> covers what it keeps.</p>
-    <h2>Links out</h2><p>Sources and the correction form open other sites, which have their own policies. A correction sent through GitHub can be seen by others.</p>
-    <h2>People in the records</h2><p>The records cover companies and investors and come from public sources. A record may name a person, for example when a firm is named after them. We aim never to publish personal contact details or home addresses. To have something about you corrected or removed, tell us on ${fix}.</p>`],
-  terms: ['Terms', `
-    <p>By using TexAsterism you accept these terms. If you don’t, please don’t use the site.</p>
-    <h2>Using it</h2><p>You may browse, link to, quote and download the records for your own research. Please name TexAsterism, and check the original source before you rely on a record. The sources keep their own rights and rules.</p>
-    <h2>What not to do</h2><p>Don’t break the law, harass anyone in the records, overload or attack the site, or present altered records as ours.</p>
-    <h2>No promises</h2><p>The site is free and provided as it is, without warranties of any kind. It may be wrong, change or go offline without notice. Your use of it is at your own risk, and the <a href="#/disclaimer">disclaimer</a> applies.</p>
-    <h2>Liability</h2><p>As far as the law allows, the people behind TexAsterism are not liable for losses that come from using the site or relying on it.</p>
-    <h2>Changes</h2><p>These terms may change. The date below says when they last did.</p>`],
-  disclaimer: ['Disclaimer', `
-    <h2>Not advice</h2><p>TexAsterism is for information only. Nothing here is investment, legal, tax or financial advice, a recommendation, or an offer to buy or sell a security.</p>
-    <h2>Not complete</h2><p>It shows what we tracked in public sources. Startups, investors and rounds are missing, and some records are out of date or wrong. A total counts only money with a known amount.</p>
-    <h2>How records are made</h2><p>Software, including AI tools, helped collect, match and check the records. Each one links to its source so you can check it yourself.</p>
-    <h2>Not connected</h2><p>TexAsterism is independent. It is not affiliated with or endorsed by the companies, investors, programs or agencies it lists, the SEC, or the State of Texas. Names belong to their owners. Being listed is not a judgment of quality.</p>
-    <h2>Mistakes</h2><p>Found one? Tell us on ${fix}.</p>`],
+  privacy: ['Privacy Policy', 'This policy explains what information TexAsterism (“we”, “us”) handles when you visit this site, and what we do with it.', [
+    ['Information we collect', p('We don’t ask for personal information to use the site. There are no accounts, no cookies, no ads and no analytics or tracking tools. Your searches, filters and watchlist are not sent to us.')],
+    ['Information stored in your browser', p('The site saves a few settings on your own device so that it works the way you left it:') + list(['your light or dark theme', 'the startups and investors on your watchlist', 'whether the opening animation has played']) + p('You can remove these at any time by clearing this site’s data in your browser.')],
+    ['Hosting and server logs', p(`The site is hosted by Vercel. Like any web host, Vercel receives your IP address, your browser type and the files you request, and we may see those in its logs. ${out('https://vercel.com/legal/privacy-notice', 'Vercel’s privacy notice')} explains how it handles them.`)],
+    ['When you contact us', p('If you email us, we receive your address and your message. We use them to reply and to handle your request, and for nothing else.')],
+    ['How we share information', p('We don’t sell your personal information or share it for advertising. We may disclose information if the law requires it.')],
+    ['Links to other sites', p('Records link to their sources, and some links open GitHub. Those sites have their own privacy policies. Anything you post on GitHub can be seen by others.')],
+    ['People named in the records', p(`TexAsterism publishes business information from public sources. A record may name a person, for example when a firm is named after them. We aim never to publish personal contact details or home addresses. To ask for something about you to be corrected or removed, email ${mail}.`)],
+    ['Children', p('The site is not directed at children under 13, and we don’t knowingly collect information from them.')],
+    ['Changes to this policy', p('If this policy changes, we will post the new version here and change the date at the top.')],
+    ['Contact', p(`Questions about privacy? Email ${mail}.`)]]],
+  terms: ['Terms of Service', 'These terms apply when you use TexAsterism (“we”, “us”, “the site”). Please read them along with our <a href="#/privacy">Privacy Policy</a> and <a href="#/disclaimer">Disclaimer</a>.', [
+    ['Agreement to these terms', p('By using the site, you agree to these terms. If you don’t agree, please don’t use the site.')],
+    ['The service', p('TexAsterism is a free site that organizes public information about Texas startups, their investors and their funding. We may change, pause or end it at any time.')],
+    ['What you may do', p('You may browse, link to, quote and download the records for your own research and reporting. Please credit TexAsterism, and check the original source before you rely on a record.')],
+    ['What you may not do', p('You agree not to:') + list(['break the law or violate anyone’s rights', 'use the records to harass people or send them spam', 'overload, attack or try to gain unauthorized access to the site', 'present altered records as ours, or suggest that we endorse you'])],
+    ['Ownership', p('The TexAsterism name, logo, design and text belong to us unless a license says otherwise. The underlying records come from other sources, which keep their own rights and terms. Company and investor names belong to their owners.')],
+    ['Other sites', p('The site links to pages we don’t control. We aren’t responsible for what they say or do.')],
+    ['No warranty', p('The site is provided “as is” and “as available”, without warranties of any kind, express or implied. We don’t promise that it is accurate, complete, current or always online.')],
+    ['Limitation of liability', p('To the extent the law allows, we are not liable for any loss or damage that comes from using the site, being unable to use it, or relying on its contents.')],
+    ['Changes to these terms', p('We may update these terms. The date at the top shows when they last changed. If you keep using the site after that, you accept the new version.')],
+    ['Contact', p(`Questions about these terms? Email ${mail}.`)]]],
+  disclaimer: ['Disclaimer', 'The information on TexAsterism is provided for general information only.', [
+    ['Not financial or legal advice', p('Nothing on this site is investment, financial, legal or tax advice, a recommendation, or an offer to buy or sell a security. Talk to a qualified professional before you make a decision.')],
+    ['Accuracy and completeness', p('The site shows what we tracked in public sources. Startups, investors and rounds are missing, and some records are out of date or wrong. Totals count only money with a known amount.')],
+    ['How the records are made', p('Software, including AI tools, helped collect, match and check the records. Each record links to its source so that you can check it yourself.')],
+    ['No affiliation or endorsement', p('TexAsterism is independent. It is not affiliated with, sponsored by or endorsed by the companies, investors, programs or agencies it lists, the U.S. Securities and Exchange Commission, or the State of Texas. Being listed is not a judgment of quality.')],
+    ['Corrections', p(`Found a mistake? Email ${mail} with a link to the record and, if you can, a source.`)]]],
 };
 export function render(main) {
-  const k = location.hash.replace(/^#\/?/, '').split(/[/?]/)[0], [title, body] = PAGES[k];
-  document.title = `${title} · TexAsterism`; main.innerHTML = `<article class="legal-page"><h1>${title}</h1>${body}<p class="when">Last changed January 1, 2027</p></article>`;
+  const k = location.hash.replace(/^#\/?/, '').split(/[/?]/)[0], [title, lead, sections] = PAGES[k]; document.title = `${title} · TexAsterism`;
+  main.innerHTML = `<article class="legal-page"><header><h1>${title}</h1><p class="when">Last updated ${UPDATED}</p>
+    <nav aria-label="Legal pages">${Object.entries(PAGES).map(([id, [t]]) => `<a href="#/${id}" ${id === k ? 'aria-current="page"' : ''}>${t}</a>`).join('')}</nav></header>
+    <p class="lead">${lead}</p>${sections.map(([h, body], i) => `<section><h2>${i + 1}. ${h}</h2>${body}</section>`).join('')}</article>`;
 }

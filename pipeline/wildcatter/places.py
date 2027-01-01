@@ -40,7 +40,7 @@ NEVER = re.compile(r"\b(p\.? ?o\.? ?box|post office box|box\s*#?\s*\d+|mail ?box
                    # buildings the checks found to be mail drops, virtual offices or registered-agent suites
                    r"|5900 balcones\D+100\b|3723 greenville|1401 lavaca\D+#?155\b|2221 justin|1606 headway|9901 brodie\D+160\b"
                    r"|440 louisiana\D+900\b|1700 s(?:outh|\.)? lamar\D+338\b", re.I)
-# street types houses are on: sharing one of these takes many more tenants to look like a business
+# street types houses are on: without a suite or a word like 'plaza', never taken for a business
 HOME_TYPES = re.compile(r"\b(dr|drive|ln|lane|ct|court|cir|circle|cv|cove|trail|trl|run|bend|pass|way|pl|place|ter|terrace|hollow|xing)\b\.?", re.I)
 SUITE = re.compile(r"\b(suite|ste\.?|floor|fl\.?|\d+(st|nd|rd|th) floor|building|bldg\.?)(?=\W|\d|$)", re.I)
 UNIT = re.compile(r"(#|\bunit\b)", re.I)
@@ -75,7 +75,9 @@ def reads_as_business(street: str, shared_by: int = 1) -> bool:
         return True
     if UNIT.search(s):
         return False                      # '#1204' is as likely a condo as an office
-    return bool(COMMERCIAL.search(s)) or shared_by >= (6 if HOME_TYPES.search(s) else 3)
+    if HOME_TYPES.search(s) and not COMMERCIAL.search(s):
+        return False                      # one person can file for many companies from the same house
+    return bool(COMMERCIAL.search(s)) or shared_by >= 3
 
 
 def _line(a, b) -> str:
@@ -170,7 +172,7 @@ def keep_business(rows: list[dict]) -> list[dict]:
         if not s or not re.search(r"\d", s) or NEVER.search(s):
             continue
         n = len(shared[(_key_street(s), r["zip"])])
-        if (r.get("declared_business") and not house_like(s)) or reads_as_business(s, n):
+        if (r.get("declared_business") and not house_like(s) and (SUITE.search(s) or not UNIT.search(s))) or reads_as_business(s, n):
             kept.append(r)
     return kept
 

@@ -35,7 +35,7 @@ function moved(view, q, id) {
 // Privacy, terms and disclaimer: the last line of every page, also after a page redraws itself. Explore carries them in its own bottom bar.
 new MutationObserver(() => {
   const main = $('#main'), at = main.querySelector(':scope > footer.legal'); if (!main.children.length || main.querySelector('.explore') || document.body.classList.contains('embed')) { at?.remove(); return; }
-  if (!at || main.lastElementChild !== at) { const f = at || document.createElement('footer'); f.className = 'legal'; f.innerHTML ||= LEGAL; main.append(f); }
+  if (!at || main.lastElementChild !== at) { const f = at || document.createElement('footer'); f.className = 'legal'; f.innerHTML ||= `<span>© 2027 TexAsterism</span>${LEGAL}`; main.append(f); }
 }).observe($('#main'), { childList: true });
 async function route() {
   const { path, q } = parts(); let [view, id] = path.split('/'); const me = ++token; const to = moved(view === 'tonight' && id ? `tonight/${id}` : view, q, id); if (to) { history.replaceState(null, '', to); return route(); }

@@ -12,6 +12,7 @@ def test_offices_are_published():
         assert places.reads_as_business(s), s
     assert places.reads_as_business("701 Brazos St", shared_by=3)
     assert not places.reads_as_business("3316 Saint Johns Drive", shared_by=3)
+    assert not places.reads_as_business("4024 Example Drive", shared_by=40)        # many filings from one house
 
 
 def test_filing_addresses_are_never_shown_as_current():

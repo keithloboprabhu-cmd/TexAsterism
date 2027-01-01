@@ -50,11 +50,11 @@ Among tracked startups that raised equity since 2015, Form D shows 1,612, news s
 | permian | 1 | 5 | 5 |
 | killeen-temple | 0 | 8 | 1 |
 | corpus-christi | 1 | 4 | 4 |
-| east-texas | 0 | 3 | 3 |
 | abilene | 0 | 3 | 3 |
+| east-texas | 0 | 3 | 3 |
 | amarillo | 0 | 3 | 2 |
-| laredo | 0 | 1 | 0 |
 | beaumont | 0 | 0 | 1 |
+| laredo | 0 | 1 | 0 |
 
 ## By industry (a company can carry up to three tags)
 

@@ -71,7 +71,7 @@ $('#theme').onclick = toggleTheme;
 let ahead = null, sent = false;
 const typed = () => { const r = [ahead || '', sent]; ahead = null; sent = false; return r; };
 const ask = () => { ahead ??= ''; return import('./command.js').then(m => m.open({ core, DEST, SUB, toggleTheme }, typed)).finally(typed); };
-$('#find').onclick = ask;
+$('#find').onclick = ask; $('.brand').addEventListener('click', () => { if (/^(#\/?(explore)?)?$/.test(location.hash)) import('./opening.js').then(m => m.play()); });
 document.addEventListener('keydown', e => {
   const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
   if (ahead !== null && !e.metaKey && !e.ctrlKey && !e.altKey) { if (e.key.length === 1) { ahead += e.key; return e.preventDefault(); } if (e.key === 'Backspace') { ahead = ahead.slice(0, -1); return e.preventDefault(); } if (e.key === 'Enter') { sent = true; return e.preventDefault(); } }

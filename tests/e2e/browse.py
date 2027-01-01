@@ -20,6 +20,7 @@ from playwright.sync_api import Error, Page, sync_playwright
 
 import issue_checks
 import moment_checks
+import opening_checks
 
 
 def _goto(page, url, _open=Page.goto, **kw):
@@ -38,7 +39,7 @@ Page.goto = _goto
 SITE = Path(__file__).resolve().parents[2] / "site"
 ap = argparse.ArgumentParser()
 ap.add_argument("--shots")
-ap.add_argument("--only", help="desk, phone, light, layout, issues, years, use or none")
+ap.add_argument("--only", help="desk, phone, light, layout, issues, years, opening, use or none")
 a = ap.parse_args()
 OUT = Path(a.shots) if a.shots else None
 if OUT:
@@ -101,6 +102,10 @@ CUT = "(() => { const shown = " + SHOWN + "; const bad = [...document.querySelec
 
 with sync_playwright() as p:
     b = p.chromium.launch(args=["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"])
+    # The opening has its own checks (opening_checks.py). Every other page starts as one that has already been visited.
+    b.real_context, b.real_page, SEEN = b.new_context, b.new_page, "try { sessionStorage.setItem('opened', '1'); } catch (e) {}"
+    b.new_context = lambda **k: (lambda c: (c.add_init_script(SEEN), c)[1])(b.real_context(**k))
+    b.new_page = lambda **k: (lambda g: (g.add_init_script(SEEN), g)[1])(b.real_page(**k))
     for dev, size, theme in [x for x in (("desk", (1440, 900), "dark"), ("phone", (390, 844), "dark"), ("light", (1440, 900), "light")) if a.only in (None, x[0])]:
         ctx = b.new_context(viewport={"width": size[0], "height": size[1]}, color_scheme="light" if theme == "dark" else "dark", device_scale_factor=1, has_touch=dev == "phone", is_mobile=dev == "phone")
         if theme == "light":
@@ -170,6 +175,8 @@ with sync_playwright() as p:
     for part, checks in (("issues", issue_checks), ("years", moment_checks)):
         if a.only in (None, part):
             checks.run(b, BASE, check, notes, OUT)
+    if a.only in (None, "opening"):
+        opening_checks.run(b, BASE, check, watch, notes)
     if a.only not in (None, "none", "use"):
         b.close()
         print(json.dumps(notes))

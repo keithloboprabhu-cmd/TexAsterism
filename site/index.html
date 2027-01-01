@@ -29,6 +29,15 @@
 </script>
 </head>
 <body>
+<script>
+  // The opening plays once a visit, on the front page only, and never for a reader who asked for less motion.
+  (function () {
+    if (!/^(#\/?(explore)?)?$/.test(location.hash) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    try { if (sessionStorage.getItem('opened')) return; sessionStorage.setItem('opened', '1'); } catch (e) {}
+    var c = document.createElement('canvas'), s = document.createElement('script'); c.id = 'opening'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c);
+    s.type = 'module'; s.src = 'js/opening.js'; s.onerror = function () { c.remove(); }; document.body.appendChild(s);
+  })();
+</script>
 <a class="skip" href="#main">Skip to content</a>
 <div id="app" class="app">
   <header class="top" id="top">

@@ -125,14 +125,12 @@ function scene(p, final) {
   const ink = inks(L), c = st.at && SKY.byId.get(st.at), common = { full: FULL(), ink: ink?.of, interactive: true, tally: true, lit: L, faint: p.n ? (L && L.size < 40 ? .3 : .2) : st.declined ? .2 : .42, boost: L && L.size < 60 ? 1.6 : 1.15, tip: tipOf, picked: c && here(c) ? c : null, drop: blues() ? 22 : 0,
     onpick: s => s ? s.kind === 'investor' ? location.hash = `#/investor/${s.id}` : openAt(s.id) : closeAt(), onmetro: k => go({ zoom: k }), oncam: () => homeBtn(), onsize: () => {}, hide: s => !!L && s.extra && !L.has(s.n) };
   if (st.year) { const now = +(D.meta.as_of.slice(0, 4) + D.meta.as_of.slice(5, 7)), of = s => D.byId.get(s.id); Object.assign(common, { year: here, eq: eqOf, gone: s => !!of(s)?.status, b: s => { const l = of(s)?.last; return bright(l ? +(l.slice(0, 4) + l.slice(5, 7)) : 0, now); } }); }
-  if (final && L) common.figures = () => { const list = pins.length ? pins.map((x, i) => ({ pts: x.cos.map(c => SKY.byId.get(c.id)).filter(s => s && L.has(s.n)), color: ['--brand', '--sage', '--violet'][i] })) : [{ pts: SKY.stars.filter(s => L.has(s.n)), color: '--flare' }]; S._drawn = list.map(f => f.pts.filter(s => eqOf(s) > 0 || f.all).length > 1 && (readable(f.pts, s => s.x1) || (pins.length > 0 && f.pts.length <= 40))); return list.filter((_, i) => S._drawn[i]); };
-  S._month = 0; if (final && all && st.lens === 'sky' && !st.year && !st.at) common.figures = () => { const pts = month(), ok = pts.length > 2 && readable(pts, s => s.x1); S._month = ok ? pts.length : 0; return ok ? [{ pts, color: '--flare' }] : []; };
+  S._drawn = null; if (final && L && (pins.length || shared())) common.figures = () => { const list = pins.length ? pins.map((x, i) => ({ pts: x.cos.map(c => SKY.byId.get(c.id)).filter(s => s && L.has(s.n)), color: ['--brand', '--sage', '--violet'][i] })) : [{ pts: SKY.stars.filter(s => L.has(s.n)), color: '--brand' }]; S._drawn = list.map(f => f.pts.filter(s => eqOf(s) > 0 || f.all).length > 1 && (readable(f.pts, s => s.x1) || (pins.length > 0 && f.pts.length <= 40))); return list.filter((_, i) => S._drawn[i]); };
   if (st.lens === 'map') return { ...common, mode: 'map', rect: mapRect, geo: geoP.v, roads: roadsP?.v, at: s => place().at.get(s.id), get names() { return L && L.size <= 40 ? 18 : mapZoom() > 9 ? 14 : false; }, avoid: [phone() ? [0, 0, 206, 64] : [0, 0, 400, 62]], under: discs, over: mapNames, map: S._map || oneMetro() };
   return { ...common, mode: 'sky', rect: skyRect, extras: below, over: c && D.byId.has(st.at) ? trail(D.byId.get(st.at), c) : null, get avoid() { const z = phone() ? [0, 0, 206, 64] : [0, 0, 400, 62]; return c && c.x ? [z, [c.x - 48, 0, c.x + 8, stage.T.H]] : [z]; }, names: L && L.size <= 24 ? 24 : true, cam: S._cam || fullCam() };
 }
-// With nothing asked, the sky draws one figure: the startups with an equity round dated in the last 90 days of the record.
-const since = () => new Date(Date.parse(ALL.meta.as_of) - 90 * 864e5).toISOString().slice(0, 10);
-const month = () => [...new Set(ALL.rounds.filter(r => r.kind === 'equity' && r.amount && r.date >= since() && r.date <= ALL.meta.as_of && r.co.label < 2).map(r => SKY.byId.get(r.co.id)))].filter(s => s && s.eq > 0);
+// Lines say one thing: these startups share a named investor. Nothing else joins two stars.
+const shared = () => { const ids = [...(S.f.backed || []), ...(S.f.led || [])]; return S.f.subject !== 'investors' && ids.length === 1 ? ids[0] : null; };
 // asked for one metro, the map opens on it
 const oneMetro = () => { const m = S.f.metros?.length === 1 && !S.f.cities && D.metros.find(m => m.key === S.f.metros[0]); return m?.lat ? { x: m.lon, y: m.lat, k: base() * 9 } : null; }, base = () => { const r = mapRect(stage.T.W, stage.T.H); return Math.min((r.r - r.l) / 11.6, (r.b - r.t) / 10.9); };
 const tipOf = s => s.kind === 'investor' ? (() => { const v = D.invById.get(s.id); return `<b>${esc(v.name)}</b><span>${esc(typeLabel[v.typeName] || 'Investor')}, ${plural(v.n_tx, 'startups')} tracked in Texas</span>`; })() : starTip(S.year && D.byId.has(s.id) ? (c => ({ ...s, eq: c.equity, round: c.rounds.length, gone: c.status > 0, status: c.statusName }))(D.byId.get(s.id)) : s) + (S.lens === 'map' && !D.byId.get(s.id)?.addr ? '<span>Place known only roughly</span>' : '');
@@ -146,11 +144,11 @@ function caption() {
   $('[data-street]').hidden = S.lens !== 'map';
   const c = $('.cap'), bits = [], n = S._lit?.size || 0, ik = inks(S._lit); if (flat()) { c.innerHTML = ''; return; }
   if (S.pins.length) bits.push(S.pins.map((id, i) => `<span class="k" style="--c:var(${['--brand', '--sage', '--violet'][i]})">${esc(D.invById.get(id).name)}<button class="x" data-unpin="${id}" aria-label="Remove the figure of ${esc(D.invById.get(id).name)}">×</button></span>`).join('') + (S._drawn?.some(x => !x) ? 'Too many stars to draw as lines.' : ''));
-  else if (S._drawn?.[0]) bits.push('Lines join the matches, not partners.');
+  else if (S._drawn?.[0]) bits.push(`Lines join startups ${S.f.led?.length ? 'with a round led' : 'backed'} by ${esc(D.invById.get(shared()).name)}.`);
   if (S.f.subject === 'investors' && S.lens === 'sky') { const o = outside(); bits.push(`Blue: investors under their Texas metro.${o ? ` ${num(o)} based elsewhere or unknown.` : ''}`); }
   if (ik) bits.push('By main industry: ' + ik.key.map(([l, k, col]) => `<span class="k" style="--c:var(${col})">${esc(l)} ${num(k)}</span>`).join('') + (ik.rest > 0 ? `<span class="k" style="--c:var(--steel)">Other or not classified ${num(ik.rest)}</span>` : ''));
   if (S.lens === 'map') { const un = [...(S._lit || SKY.stars.filter(s => !s.extra && here(s)).map(s => s.n))].filter(k => !D.byId.get(SKY.stars[k].id)?.addr).length; bits.push(`${num(un)} placed by ZIP or city, not address.`); }
-  if (!bits.length) { if (S._month) bits.push(`Lines: <a href="#/explore?a.date=${since()}..&a.raised=any">raised in the last 90 days</a>, not partners.`); bits.push('Brighter: active recently. Ring: sold, listed or closed.'); }
+  if (!bits.length) { bits.push('Brighter: active recently. Ring: sold, listed or closed.'); }
   c.innerHTML = bits.join(' ');
 }
 async function draw(ms, play) {

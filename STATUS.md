@@ -47,3 +47,4 @@ Nothing.
 
 - A proper trademark and domain check of the name Asterism.
 - When to make the repository or the site public.
+- **Brand.** The mark is Eclipse, the name and headlines are in Gloock (DECISIONS 219). Lines in the sky mean a shared investor only (DECISIONS 220).

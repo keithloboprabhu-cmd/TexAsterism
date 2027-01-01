@@ -40,7 +40,7 @@ Asterism is a night sky of the Texas startup economy: every star is a company we
 
 > Texas startups, as a night sky.
 >
-> Each star is a company. Height is money raised. The lines join those that raised in the last 90 days.
+> Each star is a company. Height is money raised. Pick an investor and lines join the companies it backed.
 >
 > Filter to your industry and the stars draw themselves into a shape. Click one and see who backed it, when, and the record that says so.
 >

@@ -89,4 +89,4 @@ If a check fails or a total jumps, `main` stays as it is, the attempt goes to th
 
 Read more: [METHODOLOGY](METHODOLOGY.md), [DECISIONS](DECISIONS.md), [WALKTHROUGH](WALKTHROUGH.md), [SPEC](SPEC.md), [STATUS](STATUS.md), [BACKLOG](BACKLOG.md).
 
-Built with [Claude Code](https://claude.com/claude-code). Map boundaries and roads: U.S. Census Bureau (public domain). Font: Inter (SIL OFL). Icons: Lucide (ISC). The interface follows the minimal-design-system skill (MIT), kept with the UI/UX Pro Max skill (MIT) in `.claude/skills`.
+Built with [Claude Code](https://claude.com/claude-code). Map boundaries and roads: U.S. Census Bureau (public domain). Fonts: Inter and Gloock (both SIL OFL). Icons: Lucide (ISC). The interface follows the minimal-design-system skill (MIT), kept with the UI/UX Pro Max skill (MIT) in `.claude/skills`.

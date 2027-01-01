@@ -117,6 +117,6 @@ PYTHONPATH=pipeline python -m pytest -q pipeline/tests
 
 ## Credits
 
-Designed and directed by [Keith Loboprabhu](https://github.com/keithloboprabhu-cmd), and built with [Claude Code](https://claude.com/claude-code).
+Designed and directed by [Keith LoboPrabhu](https://github.com/keithloboprabhu-cmd), and built with [Claude Code](https://claude.com/claude-code).
 
 Map data: U.S. Census Bureau. Fonts: Inter and Gloock (SIL OFL). Icons: Lucide (ISC).

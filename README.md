@@ -13,13 +13,11 @@ Every star is a startup. Its height is the equity it has raised. Every number op
 [![Tests](https://github.com/keithloboprabhu-cmd/wildcatter/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/keithloboprabhu-cmd/wildcatter/actions/workflows/ci.yml)
 [![Weekly update](https://github.com/keithloboprabhu-cmd/wildcatter/actions/workflows/collect.yml/badge.svg?branch=main)](https://github.com/keithloboprabhu-cmd/wildcatter/actions/workflows/collect.yml)
 
-</div>
-
 | 3,463 | 2,521 | $56.3B | 49,747 |
 |:---:|:---:|:---:|:---:|
 | startups tracked | investors tracked | equity raised since 2015 | records examined |
 
-<div align="center"><sub>As of December 30, 2026. The site updates itself every Monday.</sub></div>
+<sub>As of December 30, 2026. The site updates itself every Monday.</sub></div>
 
 ## Why it exists
 
@@ -48,7 +46,7 @@ Nobody publishes an open list of Texas startups. The facts exist, but in pieces:
 
 ## The hard parts
 
-**The same money shows up twice.** A round is often both announced in the press and filed with the SEC, with different dates and amounts. Date windows, amount ratios and filing amendments decide when two records are one raise, so it's counted once. Fixing this kind of mistake took the equity total *down* from $62.1B to $56.3B, and [every correction is written down](docs/CORRECTIONS.md).
+**The same money shows up twice.** A round is often both announced in the press and filed with the SEC, with different dates and amounts. Date windows, amount ratios and filing amendments decide when two records are one raise, so it's counted once. Removing double counts, misfiled debt and money raised outside Texas took the equity total *down* from $62.1B to $56.3B, and [every correction is written down](docs/CORRECTIONS.md).
 
 **Names don't match across sources.** Records are compared on name, domain, location and government IDs. On 505 labeled pairs, matching scored 97.7% precision and 96.6% recall. On a second, harder set scored before any tuning, it was 96.2% and 81.7%.
 

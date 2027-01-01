@@ -1,6 +1,6 @@
 // Data store, shared filters, aggregation and formatting. No view code here.
 export const D = {};            // decoded data: companies, investors, rounds, grants, links, exits, funds, memberships, metros, industries, meta
-export const REPO = 'https://github.com/keithloboprabhu-cmd/wildcatter';
+export const REPO = 'https://github.com/keithloboprabhu-cmd/TexAsterism';
 
 const table = t => t.rows.map(r => { const o = {}; t.cols.forEach((c, i) => { o[c] = r[i]; }); return o; });
 const yr = s => s ? +s.slice(0, 4) : null;

@@ -66,7 +66,7 @@ export function save(title, rows) {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(q).join(',')).join('\n')], { type: 'text/csv' })); a.download = `texasterism-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 60)}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 export const LEGAL = [['privacy', 'Privacy'], ['terms', 'Terms'], ['disclaimer', 'Disclaimer']].map(([k, l]) => `<a href="#/${k}">${l}</a>`).join('');
-const REPO = 'https://github.com/keithloboprabhu-cmd/wildcatter';
+const REPO = 'https://github.com/keithloboprabhu-cmd/TexAsterism';
 // a correction opens as an issue with the record already named
 export function report(name, id) {
   const body = `Record: ${name} (${id})\nPage: ${location.href}\n\nWhat is wrong:\n\nWhat it should say:\n\nPublic source (link):\n`;

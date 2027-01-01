@@ -10,8 +10,8 @@ Every star is a startup. Its height is the equity it has raised. Every number op
 
 ### [Explore it live →](https://texasterism.vercel.app)
 
-[![Tests](https://github.com/keithloboprabhu-cmd/wildcatter/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/keithloboprabhu-cmd/wildcatter/actions/workflows/ci.yml)
-[![Weekly update](https://github.com/keithloboprabhu-cmd/wildcatter/actions/workflows/collect.yml/badge.svg?branch=main)](https://github.com/keithloboprabhu-cmd/wildcatter/actions/workflows/collect.yml)
+[![Tests](https://github.com/keithloboprabhu-cmd/TexAsterism/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/keithloboprabhu-cmd/TexAsterism/actions/workflows/ci.yml)
+[![Weekly update](https://github.com/keithloboprabhu-cmd/TexAsterism/actions/workflows/collect.yml/badge.svg?branch=main)](https://github.com/keithloboprabhu-cmd/TexAsterism/actions/workflows/collect.yml)
 
 | 3,463 | 2,521 | $56.3B | 49,747 |
 |:---:|:---:|:---:|:---:|
@@ -86,7 +86,7 @@ Collection follows robots.txt, rate limits and the SEC's access rules. Crunchbas
 The built data is in the repo, so there's nothing to install:
 
 ```bash
-git clone https://github.com/keithloboprabhu-cmd/wildcatter && cd wildcatter
+git clone https://github.com/keithloboprabhu-cmd/TexAsterism && cd TexAsterism
 python3 -m http.server 8000 --directory site
 ```
 

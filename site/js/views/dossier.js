@@ -52,7 +52,7 @@ export function update(main, id, q) { if (root && bare() === was) return showRec
 function scene() {
   if (!root) return; const lit = new Set(cos.map(c => SKY.byId.get(c.id)?.n).filter(n => n != null)), W = stage.T.W, small = W < 860, sheet = root.querySelector('.sheet').getBoundingClientRect(), who = root.querySelector('.who').getBoundingClientRect(); let drawn = false;
   stage.show({ mode: 'sky', full: small ? .92 : .7, rect: (w, h) => w < 860 ? { l: 14, r: w - 56, t: 30, b: h - 46 } : { l: 40, r: w - 92, t: 44, b: h - 52 }, cam: fullCam(), tally: true, lit, faint: .22, boost: lit.size < 60 ? 1.6 : 1.2, quiet: small ? null : [who.left - sheet.left - 24, who.top - sheet.top - 20, who.width + 40, who.height + 20], names: small ? 5 : 10, tip: starTip, onsize: () => {},
-    figures: () => { const pts = SKY.stars.filter(s => lit.has(s.n)); drawn = readable(pts, s => s.x1); return drawn ? [{ pts, color: '--brand' }] : []; }, onpick: s => { if (s) location.hash = `#/explore?a.backed=${encodeURIComponent(v.id)}&at=${encodeURIComponent(s.id)}`; }, onmetro: k => { location.hash = `#/explore?a.backed=${encodeURIComponent(v.id)}&a.metro=${k}`; } }, 0);
+    figures: () => { const pts = SKY.stars.filter(s => lit.has(s.n)); drawn = readable(pts); return drawn ? [{ pts, color: '--brand' }] : []; }, onpick: s => { if (s) location.hash = `#/explore?a.backed=${encodeURIComponent(v.id)}&at=${encodeURIComponent(s.id)}`; }, onmetro: k => { location.hash = `#/explore?a.backed=${encodeURIComponent(v.id)}&a.metro=${k}`; } }, 0);
   root.querySelector('.figcap').textContent = '';
 }
 export function leave() { root = null; shut(); stage.leave(); }

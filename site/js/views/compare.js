@@ -2,7 +2,7 @@
 // Each investor keeps one colour in the sky, in the table and in the list; a shared startup is white.
 import { D, dateText, esc, indName, metroName, num, stageName, usd } from '../core.js';
 import { SKY, loadSky } from '../sky.js';
-import { fullCam, stage, starTip } from '../stage.js';
+import { fullCam, readable, stage, starTip } from '../stage.js';
 import { bare, openRec, recKey, records, shut } from '../records.js';
 
 const INK = ['--brand', '--sage', '--violet'];
@@ -49,6 +49,7 @@ function scene(shared) {
   const of = new Map(); P.forEach((p, i) => p.cos.forEach(c => { const s = SKY.byId.get(c.id); if (s) of.set(s.n, of.has(s.n) ? -1 : i); }));
   const W = stage.T.W, small = W < 860, sheet = root.querySelector('.sheet').getBoundingClientRect(), who = root.querySelector('.who').getBoundingClientRect(), lit = new Set(of.keys()), sh = new Set(shared.map(c => c.id));
   stage.show({ mode: 'sky', full: small ? .92 : .7, rect: (w, h) => w < 860 ? { l: 14, r: w - 56, t: 30, b: h - 46 } : { l: 40, r: w - 92, t: 44, b: h - 52 }, cam: fullCam(), tally: true, lit, faint: .18, boost: 1.5, ink: s => of.get(s.n) === -1 ? '--ink' : INK[of.get(s.n)] || '--steel', quiet: small ? null : [who.left - sheet.left - 24, who.top - sheet.top - 20, who.width + 40, who.height + 20], names: small ? 4 : 10, tip: starTip, onsize: () => {},
+    figures: () => P.map((p, i) => ({ pts: [...new Set(p.v.links.map(l => SKY.byId.get(l.co.id)))].filter(s => s && lit.has(s.n)), color: INK[i] })).filter(f => readable(f.pts)),
     onpick: s => { if (s) location.hash = `#/startup/${s.id}`; } }, 0);
   root.querySelector('.figcap').innerHTML = P.map((p, i) => `<span class="k" style="--c:var(${INK[i]})">${esc(p.v.name)}</span>`).join('') + (sh.size ? '<span class="k" style="--c:var(--ink)">on more than one record</span>' : '');
 }

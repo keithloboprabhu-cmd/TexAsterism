@@ -53,7 +53,7 @@ export function miniSky(el, { investors = [], company = null, h = 190 } = {}) {
   g.globalAlpha = 1; g.strokeStyle = css('--line'); g.lineWidth = 1; g.beginPath(); g.moveTo(0, base + .5); g.lineTo(W, base + .5); g.stroke();
   investors.forEach((v, k) => {
     const mine = [...(P.members.get(v.i) || [])].map(i => pts.get(i)).filter(Boolean), col = css(SERIES[k % 3]);
-    const raised = mine.filter(p => p.e > 0), many = raised.length > 64;      // a very large portfolio is colored, not joined: its lines would be a net, not a figure
+    const raised = mine.filter(p => p.e > 0), many = mine.length >= 200;      // 200 startups or more is colored, not joined: its lines would be a net, not a figure
     g.strokeStyle = col; g.globalAlpha = .8; if (!many) lines(g, raised, 1, 2);
     g.globalAlpha = 1; g.fillStyle = many ? col : star; mine.forEach(p => { g.beginPath(); g.arc(p.x, p.y, p.r + .5, 0, 7); g.fill(); });
   });

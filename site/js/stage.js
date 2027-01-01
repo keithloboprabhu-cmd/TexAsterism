@@ -56,7 +56,7 @@ function targets() {
     s.x1 = x; s.y1 = y; s.a1 = hid ? 0 : a; s.r1 = lit && on && !p ? r * (S.boost ?? 1.12) : lit && !on && !p ? .8 + (r - .8) * .4 : r; s.on = on; s.put = !!p; s.e1 = S.eq ? S.eq(s) : s.eq; s.g1 = S.gone ? S.gone(s) : s.gone;
   }
 }
-const figs = () => { const f = T.scene.figures; T.figs = typeof f === 'function' ? f() : f || null; T.figs?.forEach(x => { x.edges = null; }); };
+const figs = () => { const S = T.scene, f = S.figures, own = f === undefined && S.lit && !S.lines ? SKY.stars.filter(s => S.lit.has(s.n)) : []; T.figs = typeof f === 'function' ? f() : f || (readable(own) ? [{ pts: own, color: '--flare' }] : null); T.figs?.forEach(x => { x.edges = null; }); };
 export const mapXY = (lon, lat) => [mx(lon), my(lat)], mapZoom = () => T.map.k / mapHome().k;
 function show(scene, ms = 900) {
   const fresh = !T.scene; T.scene = scene; if (!T.W) return; if (still() || document.hidden) ms = 0;
@@ -134,12 +134,11 @@ function edges(pts) {
   if (pts.length > 64 || pts.length < 3) return tree(pts); const out = [], d = (a, b) => (a.x1 - b.x1) ** 2 + (a.y1 - b.y1) ** 2;
   for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) { const q = d(pts[i], pts[j]); if (!pts.some((r, k) => k !== i && k !== j && d(pts[i], r) < q && d(pts[j], r) < q)) out.push([pts[i], pts[j]]); } return out;
 }
-// A figure is drawn only when it can be read: few enough stars, and not so close that lines run together.
-export function readable(ns, x = s => s.x1) {
-  const small = T.W < 700, pts = ns.filter(s => (s.e1 ?? s.eq) > 0), cap = small ? 40 : 64; if (pts.length < 2 || pts.length > cap) return false; const d = tree(pts).map(([a, b]) => Math.hypot(a.x1 - b.x1, a.y1 - b.y1)).sort((a, b) => a - b); return d[d.length >> 1] >= (small ? 6 : 10);
-}
+// Every set of fewer than 200 startups gets its asterism. Only startups with a known raise have a height, so only they are joined.
+export const FEW = 200;
+export const readable = pts => pts.length < FEW && pts.filter(s => (s.e1 ?? s.eq) > 0).length > 1;
 function figure(f, grow) {
-  const pts = f.pts.filter(s => s.a1 > .02 && ((s.e1 ?? s.eq) > 0 || f.all)); if (pts.length < 2) return; g.strokeStyle = C(f.color || '--flare'); g.globalAlpha = T.dark ? .5 : .75; g.lineWidth = 1; g.beginPath();
+  const pts = f.pts.filter(s => s.a1 > .02 && ((s.e1 ?? s.eq) > 0 || f.all)); if (pts.length < 2) return; g.strokeStyle = C(f.color || '--flare'); g.globalAlpha = (T.dark ? .5 : .75) * (pts.length > 64 ? .8 : 1); g.lineWidth = 1; g.beginPath();
   for (const [a, b] of f.edges ||= edges(pts)) { const dx = b.x1 - a.x1, dy = b.y1 - a.y1, d = Math.hypot(dx, dy), s = a.r1 + 4, e = d - b.r1 - 4; if (e - s < 2) continue; T.segs.push([a.x1, a.y1, b.x1, b.y1]); const t = s + (e - s) * grow; g.moveTo(a.x1 + dx * s / d, a.y1 + dy * s / d); g.lineTo(a.x1 + dx * t / d, a.y1 + dy * t / d); } g.stroke(); g.globalAlpha = 1;
 }
 // ---- painting ----------------------------------------------------------------------------------------

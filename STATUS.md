@@ -1,6 +1,6 @@
 # Status
 
-Last updated 30 Dec 2026. Written so a new session can pick this up cold.
+Last updated 1 Jan 2027. Written so a new session can pick this up cold.
 
 ## Where things are
 
@@ -13,6 +13,8 @@ Last updated 30 Dec 2026. Written so a new session can pick this up cold.
 
 ## Done
 
+- **Insights.** One page for a metro and an industry replaces Findings and Stories; Issues is called This week (DECISIONS 214, 215).
+- **Ready to be public.** Files and history were scanned for keys and private addresses; contact details found in public files are out (DECISIONS 213). The owner asked for a public repository and switches it in GitHub's settings, which this session may not change.
 - **Truth.** Correctness, headquarters and the doubtful large rounds are settled and checked. 3,463 tracked startups, 2,521 investors (261 in Texas), $56.3B equity since 2015, $4.3B of a kind no source states. History in `CORRECTIONS.md`; error rate of every batch in `ops/research/LEDGER.md`.
 - **The slice.** The Almanac design won and is the site.
 - **Insight engine.** 426 questions tried, 12 findings ship, each recounted with separate code (`ops/truth/recount.py`). Notes in `ops/truth/recount.md`.
